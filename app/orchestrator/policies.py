@@ -11,8 +11,8 @@ Role = Literal["employee", "manager", "hr_admin", "admin"]
 
 @dataclass(frozen=True)
 class PermissionSet:
-    can_workplan_write: bool
-    can_workplan_publish: bool
+    can_workstyle_write: bool
+    can_workstyle_publish: bool
     default_tool_mode: Literal["read_only", "write"]
 
 
@@ -25,13 +25,13 @@ class PolicyEngine:
     def permissions_for_role(self, role: str) -> PermissionSet:
         r = (role or "").strip().lower()
         if r == "admin":
-            return PermissionSet(can_workplan_write=True, can_workplan_publish=True, default_tool_mode="write")
+            return PermissionSet(can_workstyle_write=True, can_workstyle_publish=True, default_tool_mode="write")
         if r == "hr_admin":
-            return PermissionSet(can_workplan_write=True, can_workplan_publish=True, default_tool_mode="write")
+            return PermissionSet(can_workstyle_write=True, can_workstyle_publish=True, default_tool_mode="write")
         if r == "manager":
-            return PermissionSet(can_workplan_write=True, can_workplan_publish=False, default_tool_mode="write")
+            return PermissionSet(can_workstyle_write=True, can_workstyle_publish=False, default_tool_mode="write")
         # employee or unknown: read-only by default
-        return PermissionSet(can_workplan_write=False, can_workplan_publish=False, default_tool_mode="read_only")
+        return PermissionSet(can_workstyle_write=False, can_workstyle_publish=False, default_tool_mode="read_only")
 
     def tool_policy(self, role: str, approvals: ApprovalsState) -> ToolAccessPolicy:
         perms = self.permissions_for_role(role)

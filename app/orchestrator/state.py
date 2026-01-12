@@ -16,41 +16,31 @@ from app.orchestrator.contracts import (
 
 
 class OrchestratorState(TypedDict, total=False):
+    # Identity & tracing
     request_id: str
     trace_id: str
 
-    # Stable thread id for state memory
-    thread_id: str
-
+    # Inputs
     raw_message: str
     normalized_message: str
     context: Dict[str, Any]
 
+    # Policies & approvals
     approvals: Dict[str, Any]
     tool_policy: Dict[str, Any]
 
-    # DEPRECATED: client-provided confirmation input (replaced by state_memory)
-    workstyle_confirmation: Dict[str, Any]
-
-    # NEW: persisted state memory (storage-agnostic)
-    state_memory: Dict[str, Any]
-
+    # Contract artifacts
     intent: Dict[str, Any]
     command: Dict[str, Any]
     result: Dict[str, Any]
     validation_report: Dict[str, Any]
 
+    # Output
     response_text: str
     error: Optional[Dict[str, Any]]
 
-    # NEW: conditional routing key
-    next_node: str
-
+    # Append-only audit log (reducer: list concatenation)
     audit_log: Annotated[list[AuditEvent], operator.add]
-
-    # Workstyle internal routing fields (MUST be declared for LangGraph typed state)
-    workstyle_decision: Dict[str, Any]
-    next_workstyle_node: str
 
 
 def state_get(state: OrchestratorState, key: str) -> Any:
@@ -76,9 +66,6 @@ def build_initial_state(
     timezone: str,
     locale: str,
     approval_granted: bool,
-    workstyle_confirmation: Optional[dict] = None,
-    thread_id: Optional[str] = None,
-    state_memory: Optional[dict] = None,
 ) -> OrchestratorState:
     ctx = RequestContext(
         org_id=org_id,
@@ -96,19 +83,19 @@ def build_initial_state(
         reason="API request flag (placeholder)",
     ).model_dump()
 
+    # default validation report; nodes can add issues later
     vr = ValidationReport(ok=True, issues=[]).model_dump()
+
+    # default tool policy: read-only until authz node sets it
     tool_policy = ToolAccessPolicy(mode="read_only", allowed_tools=["llm"]).model_dump()
 
     return OrchestratorState(
         request_id=new_request_id(),
         trace_id=new_trace_id(),
-        thread_id=thread_id or "",
         raw_message=message,
         context=ctx,
         approvals=approvals,
         tool_policy=tool_policy,
-        workstyle_confirmation=workstyle_confirmation or {},
-        state_memory=state_memory or {},
         validation_report=vr,
         audit_log=[
             audit_event("api", "request_received", {"org_id": org_id, "user_id": user_id, "role": role})

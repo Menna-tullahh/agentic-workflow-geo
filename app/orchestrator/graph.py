@@ -39,21 +39,11 @@ def build_orchestrator(settings: Settings, module_registry: ModuleRegistry):
 
     builder.add_node("knowledge_assistant", run_knowledge_assistant)
     builder.add_node("workstyle", run_workstyle)
-
     builder.add_edge(START, "guarded_intake")
     builder.add_edge("guarded_intake", "authz_guardrails")
     builder.add_edge("authz_guardrails", "routing")
     builder.add_edge("routing", "dispatch")
 
-    # def choose_next(state: OrchestratorState) -> str:
-    #     nxt = state.get("next_node") or "__end__"
-    #     if nxt == "knowledge_assistant":
-    #         return "knowledge_assistant"
-    #     if nxt == "workplan":
-    #         return "workplan"
-    #     return END
-
-    
     def choose_next(state: OrchestratorState) -> str:
         intent_dict = state.get("intent") or {}
         try:

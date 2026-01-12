@@ -1,24 +1,19 @@
 from __future__ import annotations
 
-from typing import Callable, Dict, Any
-import logging
-
-from app.llm.service import LLMService
+from typing import Callable
 from app.orchestrator.state import OrchestratorState
 from app.modules.workstyle.graph import build_graph
 
-logger = logging.getLogger(__name__)
 
+def build_runner(settings) -> Callable[[OrchestratorState], dict]:
+    """
+    Runner wraps a compiled subgraph invoke.
+    When workstyle grows, you only edit the workstyle folder.
+    """
+    graph = build_graph()
 
-def build_runner(settings) -> Callable[[OrchestratorState], Dict[str, Any]]:
-    llm = LLMService(
-        api_key=getattr(settings, "openai_api_key", None),
-        model=getattr(settings, "openai_model", "gpt-4o-mini"),
-        prefer_responses_parse=getattr(settings, "openai_prefer_responses_parse", True),
-    )
-    graph = build_graph(llm)
-
-    def run(state: OrchestratorState) -> Dict[str, Any]:
+    def run(state: OrchestratorState) -> dict:
+        # subgraph returns partial state updates; LangGraph already merges
         return graph.invoke(state)
 
     return run

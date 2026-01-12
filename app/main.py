@@ -5,12 +5,10 @@ from app.core.config import Settings
 from app.core.logging import configure_logging
 
 from app.orchestrator.module_registry import ModuleRegistry
-
-from app.memory.in_memory_store import InMemoryStateStore
-from app.memory.manager import StateMemoryManager
-
+from app.core.logging import configure_logging
 from app.modules.knowledge_assistant import build_runner as build_ka_runner, router as ka_router
-from app.modules.workstyle import build_runner as build_ws_runner, router as wp_router
+from app.modules.workstyle import build_runner as build_ws_runner, router as ws_router
+
 
 def create_app() -> FastAPI:
     settings = Settings()
@@ -21,14 +19,13 @@ def create_app() -> FastAPI:
         max_bytes=settings.log_max_bytes,
         backup_count=settings.log_backup_count,
     )
-    
     app = FastAPI(
         title="Agentic Orchestrator API",
-        version="0.1.0",
-        description="Orchestrator + independently modules.",
+        version="0.2.0",
+        description="Orchestrator + independently testable modules.",
     )
 
-    # Dependency injection container setup
+    # Dependency injection container (simple and explicit)
     module_registry = ModuleRegistry()
     module_registry.register("knowledge_assistant", build_ka_runner(settings))
     module_registry.register("workstyle", build_ws_runner(settings))
@@ -36,17 +33,12 @@ def create_app() -> FastAPI:
     app.state.settings = settings
     app.state.module_registry = module_registry
 
-    # State memory (in-memory for now; replace with DB store later)
-    state_store = InMemoryStateStore()
-    app.state.state_store = state_store
-    app.state.state_memory_manager = StateMemoryManager(state_store)
-
     # Orchestrator endpoints
     app.include_router(orchestrator_router)
 
-    # Module endpoints
+    # Module endpoints (test modules without orchestrator)
     app.include_router(ka_router(prefix="/v1/modules/knowledge-assistant"))
-    app.include_router(wp_router(prefix="/v1/modules/workstyle"))
+    app.include_router(ws_router(prefix="/v1/modules/workstyle"))
 
     return app
 

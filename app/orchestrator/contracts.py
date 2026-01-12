@@ -46,6 +46,9 @@ class ValidationReport(BaseModel):
 
 
 class ApprovalsState(BaseModel):
+    """
+    Placeholder for future approval workflows.
+    """
     model_config = ConfigDict(extra="forbid")
 
     required: bool = False
@@ -62,57 +65,28 @@ class ToolAccessPolicy(BaseModel):
     allowed_tools: List[str] = Field(default_factory=list)
 
 
+# --- Commands (minimal now; extensible later) ---
+
 class KnowledgeQueryCommand(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     query_text: str
 
 
-# --- Workstyle (NEW) ---
-
-WorkstyleType = Literal["workplan", "shift"]
-
-
-class WorkstyleDecision(BaseModel):
+class WorkstyleCommandStub(BaseModel):
     """
-    LLM decision: which workstyle type fits the user's constraints.
+    Stub command for workstyle actions; add fields later without changing orchestrator contract.
     """
     model_config = ConfigDict(extra="forbid")
 
-    workstyle_type: WorkstyleType
-    confidence: float = Field(ge=0.0, le=1.0)
-    needs_clarification: bool = False
-    rationale: str = Field(default="")
-
-
-class WorkstyleConfirmation(BaseModel):
-    """
-    Client-provided confirmation input (no memory).
-    """
-    model_config = ConfigDict(extra="forbid")
-
-    confirmed: bool = False
-    selection: Optional[WorkstyleType] = None
-
-
-class WorkstyleCommand(BaseModel):
-    model_config = ConfigDict(extra="forbid")
-
-    user_text: str
-    confirmation: WorkstyleConfirmation = Field(default_factory=WorkstyleConfirmation)
-
-
-class WorkplanCommandStub(BaseModel):
-    model_config = ConfigDict(extra="forbid")
-    pass
-
-
-class ShiftCommandStub(BaseModel):
-    model_config = ConfigDict(extra="forbid")
+    # Future fields: plan_id, title, start_date, end_date, milestones, etc.
     pass
 
 
 class CommandEnvelope(BaseModel):
+    """
+    Unified command envelope so orchestrator always populates `command`.
+    """
     model_config = ConfigDict(extra="forbid")
 
     module: ModuleName

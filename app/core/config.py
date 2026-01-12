@@ -1,17 +1,15 @@
 # app/core/config.py
 from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
-# from dotenv import load_dotenv
 
 class Settings(BaseSettings):
-    # load_dotenv()
-
     model_config = SettingsConfigDict(
         env_prefix="",
         extra="ignore",
         env_file=".env",
         env_file_encoding="utf-8",
     )
+    
     log_level: str = Field(default="INFO", alias="LOG_LEVEL")
 
     # File logging
@@ -25,13 +23,11 @@ class Settings(BaseSettings):
     audit_file_path: str = Field(default="logs/audit.jsonl", alias="AUDIT_FILE_PATH")
 
     # OpenAI
-    # openai_api_key: str | None = Field(default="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", alias="OPENAI_API_KEY")
     openai_api_key: str | None = Field(default=None, alias="OPENAI_API_KEY")
-
     openai_model: str = Field(default="gpt-4o-mini", alias="OPENAI_MODEL")
     openai_prefer_responses_parse: bool = Field(default=True, alias="OPENAI_PREFER_RESPONSES_PARSE")
-
-
+    
+    # RAG settings
     helpcenter_docs_dir: str = Field(default="data/help_center", alias="HELPCENTER_DOCS_DIR")
     rag_index_path: str = Field(default="data/rag/index.pkl", alias="RAG_INDEX_PATH")
     rag_embedding_model: str = Field(default="text-embedding-3-small", alias="RAG_EMBEDDING_MODEL")

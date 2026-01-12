@@ -10,7 +10,7 @@ from app.orchestrator.state import OrchestratorState, audit_event, state_get
 
 
 _publish_hint = re.compile(r"\bpublish\b", re.IGNORECASE)
-_workplan_hint = re.compile(r"\bworkplan\b|\bplan\b", re.IGNORECASE)
+_workstyle_hint = re.compile(r"\bworkstyle\b|\bplan\b", re.IGNORECASE)
 _create_hint = re.compile(r"\bcreate\b|\bmake\b|\bgenerate\b", re.IGNORECASE)
 _update_hint = re.compile(r"\bupdate\b|\bedit\b|\bmodify\b", re.IGNORECASE)
 
@@ -29,24 +29,24 @@ def authz_guardrails_node(state: OrchestratorState, policy: PolicyEngine) -> Dic
 
     # “Early block” heuristic: only blocks very explicit forbidden actions.
     # This avoids relying on free-form text for general routing, but still catches obvious violations.
-    explicit_workplan = bool(_workplan_hint.search(normalized))
+    explicit_workstyle = bool(_workstyle_hint.search(normalized))
     explicit_publish = bool(_publish_hint.search(normalized))
     explicit_create_update = bool(_create_hint.search(normalized) or _update_hint.search(normalized))
 
     blocked = False
     error = None
-    if explicit_workplan and explicit_publish and not perms.can_workplan_publish:
+    if explicit_workstyle and explicit_publish and not perms.can_workstyle_publish:
         blocked = True
         error = ErrorResponse(
             code="forbidden",
-            message="You are not permitted to publish workplans with your current role.",
+            message="You are not permitted to publish workstyles with your current role.",
             details={"role": role, "timestamp": utc_now_iso()},
         ).model_dump()
-    elif explicit_workplan and explicit_create_update and not perms.can_workplan_write:
+    elif explicit_workstyle and explicit_create_update and not perms.can_workstyle_write:
         blocked = True
         error = ErrorResponse(
             code="forbidden",
-            message="You are not permitted to create or update workplans with your current role.",
+            message="You are not permitted to create or update workstyles with your current role.",
             details={"role": role, "timestamp": utc_now_iso()},
         ).model_dump()
 
@@ -56,8 +56,8 @@ def authz_guardrails_node(state: OrchestratorState, policy: PolicyEngine) -> Dic
             "permissions_computed",
             {
                 "role": role,
-                "can_workplan_write": perms.can_workplan_write,
-                "can_workplan_publish": perms.can_workplan_publish,
+                "can_workstyle_write": perms.can_workstyle_write,
+                "can_workstyle_publish": perms.can_workstyle_publish,
                 "tool_policy": tool_policy,
                 "approvals": approvals,
             },
