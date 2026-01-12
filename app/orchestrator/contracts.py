@@ -118,3 +118,33 @@ class RequestContext(BaseModel):
     role: str
     timezone: str
     locale: str
+
+
+WorkstyleType = Literal["workplan", "shift"]
+
+class WorkstyleDecision(BaseModel):
+    """
+    LLM decision: which workstyle type fits the user's constraints.
+    """
+    model_config = ConfigDict(extra="forbid")
+
+    workstyle_type: WorkstyleType
+    confidence: float = Field(ge=0.0, le=1.0)
+    needs_clarification: bool = False
+    rationale: str = Field(default="")
+
+
+class WorkstyleConfirmation(BaseModel):
+    """
+    Client-provided confirmation input (no memory).
+    """
+    model_config = ConfigDict(extra="forbid")
+
+    confirmed: bool = False
+    selection: Optional[WorkstyleType] = None
+    
+class WorkstyleCommand(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    user_text: str
+    confirmation: WorkstyleConfirmation = Field(default_factory=WorkstyleConfirmation)

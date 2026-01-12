@@ -49,17 +49,35 @@ def routing_node(state: OrchestratorState, llm: LLMService, module_registry) -> 
     org_id = str(ctx.get("org_id") or "")
     user_id = str(ctx.get("user_id") or "")
 
-    # Memory-based hint: if a wizard is active, the next message is likely part of
-    # a workstyle flow even if the user writes a short answer.
+
     state_memory = state_get(state, "state_memory") or {}
     wiz = state_memory.get("wizard") or {}
     pending_workstyle = bool(
         wiz.get("status") in {"in_progress", "awaiting_confirmation"}
-        # Future-proof: wizard scenarios are expected to be namespaced by module.
         and str(wiz.get("scenario") or "").split(".")[0] in {"workstyle", "workplan"}
     ) or bool((state_memory.get("workstyle") or {}).get("pending_confirmation"))
 
-    
+    if pending_workstyle:
+        forced = Intent(
+            module="workstyle",
+            action="create",
+            sensitivity="write",
+            confidence=0.99,
+            needs_clarification=False,
+        )
+        return {
+            "intent": forced.model_dump(),
+            "audit_log": [
+                audit_event(
+                    node,
+                    "routing_forced_by_state_memory",
+                    {"pending_workstyle": True, "intent": forced.model_dump()},
+                    severity="info",
+                )
+            ],
+        }
+
+
     llm_res, intent_obj = llm.infer_structured(
         system_prompt=ROUTER_SYSTEM_PROMPT,
         user_prompt=f"Pending workstyle session: {pending_workstyle}\nUser request: {text}",

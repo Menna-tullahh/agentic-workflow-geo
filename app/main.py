@@ -9,6 +9,7 @@ from app.core.logging import configure_logging
 from app.modules.knowledge_assistant import build_runner as build_ka_runner, router as ka_router
 from app.modules.workstyle import build_runner as build_ws_runner, router as ws_router
 
+from app.orchestrator.session_store import InMemorySessionStore
 
 def create_app() -> FastAPI:
     settings = Settings()
@@ -32,6 +33,7 @@ def create_app() -> FastAPI:
 
     app.state.settings = settings
     app.state.module_registry = module_registry
+    app.state.session_store = InMemorySessionStore(ttl_seconds=3600)
 
     # Orchestrator endpoints
     app.include_router(orchestrator_router)

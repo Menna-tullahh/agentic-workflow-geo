@@ -58,25 +58,19 @@ def dispatch_node(state: OrchestratorState) -> Dict[str, Any]:
 
     command = CommandEnvelope(module=intent.module, action=intent.action, payload=cmd_payload).model_dump()
 
-    # Guardrail: read-only by default unless permitted and approved.
-    # Since workstyle is a write-sensitive module, require tool_policy.mode == "write" to proceed
-    # (even though module is stubbed now, this enforces future safety).
+    # IMPORTANT: Do NOT block the workstyle module at dispatch time.
+    # The workstyle module includes read-only triage/confirmation steps.
+    dispatch_events = [audit_event(node, "command_produced", {"command": command})]
     if intent.module == "workstyle" and tool_policy.get("mode") != "write":
-        err = ErrorResponse(
-            code="approval_required",
-            message="workstyle actions require explicit approval before any write-capable execution.",
-            details={"role": ctx.get("role"), "tool_policy": tool_policy},
-        ).model_dump()
-        return {
-            "command": command,
-            "error": err,
-            "response_text": err["message"],
-            "next_node": "__end__",
-            "audit_log": [
-                audit_event(node, "command_produced", {"command": command}),
-                audit_event(node, "blocked_by_approval_guardrail", {"error": err}, severity="warning"),
-            ],
-        }
+        dispatch_events.append(
+            audit_event(
+                node,
+                "workstyle_running_in_read_only_mode",
+                {"role": ctx.get("role"), "tool_policy": tool_policy},
+                severity="info",
+            )
+        )
+
 
     # Choose next node for LangGraph conditional edge
     next_node: NextNode

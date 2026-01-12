@@ -41,6 +41,7 @@ class OrchestratorState(TypedDict, total=False):
 
     # Append-only audit log (reducer: list concatenation)
     audit_log: Annotated[list[AuditEvent], operator.add]
+    state_memory: Dict[str, Any]
 
 
 def state_get(state: OrchestratorState, key: str) -> Any:
@@ -66,6 +67,7 @@ def build_initial_state(
     timezone: str,
     locale: str,
     approval_granted: bool,
+    state_memory: Optional[Dict[str, Any]] = None
 ) -> OrchestratorState:
     ctx = RequestContext(
         org_id=org_id,
@@ -89,6 +91,8 @@ def build_initial_state(
     # default tool policy: read-only until authz node sets it
     tool_policy = ToolAccessPolicy(mode="read_only", allowed_tools=["llm"]).model_dump()
 
+
+
     return OrchestratorState(
         request_id=new_request_id(),
         trace_id=new_trace_id(),
@@ -100,4 +104,7 @@ def build_initial_state(
         audit_log=[
             audit_event("api", "request_received", {"org_id": org_id, "user_id": user_id, "role": role})
         ],
+        state_memory=state_memory
+
+        
     )

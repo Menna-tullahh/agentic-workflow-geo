@@ -17,6 +17,7 @@ class OrchestrateRequest(BaseModel):
 
     # Approval placeholder (not a real approval workflow)
     approval_granted: bool = Field(default=False)
+    state_memory: Optional[Dict[str, Any]] = None
 
 
 class OrchestrateResponse(BaseModel):
@@ -31,6 +32,8 @@ class OrchestrateResponse(BaseModel):
 
     # Audit log is structured; returning it is useful for debugging
     audit_log: List[AuditEvent]
+
+    state_memory: Optional[Dict[str, Any]] = None
 
     # Optional error object
     error: Optional[Dict[str, Any]] = None
