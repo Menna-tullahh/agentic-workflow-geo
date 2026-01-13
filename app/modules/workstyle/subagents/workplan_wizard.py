@@ -50,6 +50,85 @@ _WEEKDAY_FULL: Dict[Weekday, str] = {
 }
 
 
+class ExplicitMultiExtract(BaseModel):
+    """
+    Extract multiple fields across steps, ONLY when explicitly labeled in the user text.
+    Never infer from unlabeled free text.
+    """
+    model_config = ConfigDict(extra="forbid")
+
+    # Step 1
+    office_name: Optional[str] = None
+
+    # Step 2
+    workplan_name: Optional[str] = None
+
+    # Step 3
+    week_start_day: Optional[str] = None
+
+    # Step 4
+    work_days: List[str] = Field(default_factory=list)
+
+    # Step 5 (optional)
+    attendance_none: bool = False
+    clock_in_late_minutes: Optional[int] = None
+    early_clock_in_minutes: Optional[int] = None
+    auto_clock_out_time: Optional[str] = None
+
+    # Step 6 (optional)
+    breaks_none: bool = False
+    breaks: List[BreakRule] = Field(default_factory=list)
+
+    # Step 7 (optional)
+    remote_all_office: bool = False
+    remote_all_remote: bool = False
+    remote_days: List[str] = Field(default_factory=list)
+
+    # Step 8 (optional)
+    is_default: Optional[bool] = None
+
+    # Step 9 (optional)
+    periodic_attendance: Optional[bool] = None
+
+    # Global ops (optional; your step extractors already handle these)
+    cancel: bool = False
+    restart: bool = False
+
+
+EXPLICIT_MULTI_PROMPT = """
+You extract fields for a workplan wizard.
+
+CRITICAL RULE:
+- Only extract a field if the user EXPLICITLY labels it in the message.
+- Do NOT infer from unlabeled free text.
+- If not explicitly labeled, return null/empty for that field.
+
+Accepted labels/examples (case-insensitive):
+- office / office name: <value>
+- workplan name / plan name: <value>
+- week start / week start day: <weekday>
+- working days / work days: <list of weekdays>
+
+Attendance buffers (only if explicitly labeled, e.g. "attendance buffers:", "clock in buffer:", "early clock in buffer:", "auto clock out:"):
+- If user explicitly says attendance buffers: none / no buffers => attendance_none=true
+- clock_in_late_minutes, early_clock_in_minutes, auto_clock_out_time
+
+Breaks (only if explicitly labeled, e.g. "break:", "breaks:", "paid break", "unpaid break"):
+- If user explicitly says breaks: none / no breaks => breaks_none=true
+- Otherwise parse break rules using paid/unpaid + duration or time range.
+
+Remote vs office (only if explicitly labeled, e.g. "remote:", "remote days:", "all remote", "all office"):
+- remote_all_office, remote_all_remote, remote_days (list), no_remote
+
+Other:
+- default workplan / default: yes|no
+- periodic attendance: yes|no
+
+Return ONLY JSON matching the schema. No extra keys.
+""".strip()
+
+
+
 def normalize_weekday(text: str) -> Optional[Weekday]:
     t = (text or "").strip().lower()
     return _WEEKDAY_ALIASES.get(t)
@@ -306,9 +385,8 @@ def workplan_wizard_definition() -> WizardDefinition:
             return ["break_settings.answered"]
 
         rules = bs.get("breaks") or []
-        if not isinstance(rules, list) or len(rules) == 0:
-            # At least one break rule required by your spec
-            return ["break_settings.breaks"]
+        if not rules:
+            return []  # default "no breaks" is valid
 
         missing: List[str] = []
         for i, r in enumerate(rules):
@@ -384,6 +462,103 @@ def _llm_extract(
         output_model=model,
     )
     return obj
+
+
+def _explicit_multi_patch(llm: LLMService, *, user_text: str, draft: Dict[str, Any]) -> Tuple[ExplicitMultiExtract, Dict[str, Any]]:
+    obj = _llm_extract(
+        llm,
+        system_prompt=EXPLICIT_MULTI_PROMPT,
+        user_text=user_text,
+        model=ExplicitMultiExtract,
+    )
+    ex = obj if isinstance(obj, ExplicitMultiExtract) else ExplicitMultiExtract()
+
+    patch: Dict[str, Any] = {}
+
+    # Step 1
+    if ex.office_name:
+        patch["office_name"] = ex.office_name.strip()
+
+    # Step 2 — ONLY if explicitly labeled (prompt enforces that)
+    if ex.workplan_name:
+        patch["workplan_name"] = ex.workplan_name.strip()
+
+    # Step 3
+    if ex.week_start_day:
+        wd = normalize_weekday(ex.week_start_day)
+        if wd:
+            patch["week_start_day"] = wd
+
+    # Step 4
+    if ex.work_days:
+        days: List[Weekday] = []
+        for d in ex.work_days:
+            wd = normalize_weekday(d)
+            if wd and wd not in days:
+                days.append(wd)
+        if days:
+            patch["work_days"] = days
+
+    # Step 5 (optional) — only if explicitly labeled
+    if ex.attendance_none or any(x is not None for x in [ex.clock_in_late_minutes, ex.early_clock_in_minutes, ex.auto_clock_out_time]):
+        ab: Dict[str, Any] = {"answered": True}
+
+        if ex.attendance_none:
+            ab["clock_in_late_minutes"] = None
+            ab["early_clock_in_minutes"] = None
+            # your default:
+            ab["auto_clock_out_time"] = "23:59"
+        else:
+            if ex.clock_in_late_minutes is not None:
+                ab["clock_in_late_minutes"] = int(ex.clock_in_late_minutes)
+            if ex.early_clock_in_minutes is not None:
+                ab["early_clock_in_minutes"] = int(ex.early_clock_in_minutes)
+            if ex.auto_clock_out_time:
+                ab["auto_clock_out_time"] = parse_time_hhmm(ex.auto_clock_out_time) or ex.auto_clock_out_time
+            # ensure default clock out if they set other buffers but omitted clock out
+            ab.setdefault("auto_clock_out_time", "23:59")
+
+        patch["attendance_buffers"] = ab
+
+    # Step 6 (optional) — only if explicitly labeled
+    if ex.breaks_none or ex.breaks:
+        if ex.breaks_none:
+            patch["break_settings"] = {"answered": True, "breaks": []}
+        else:
+            patch["break_settings"] = {"answered": True, "breaks": [b.model_dump() for b in ex.breaks]}
+
+    # Step 7 (optional) — only if explicitly labeled
+    # Needs work_days to build full modes map (office default)
+    if ex.remote_all_office or ex.remote_all_remote or ex.remote_days:
+        # prefer newly extracted work_days, otherwise current draft
+        work_days: List[Weekday] = patch.get("work_days") or (draft.get("work_days") or [])
+        if work_days:
+            modes_map: Dict[Weekday, DayMode] = {d: "office" for d in work_days}
+            if ex.remote_all_remote:
+                for d in work_days:
+                    modes_map[d] = "remote"
+            elif not ex.remote_all_office:
+                # specific remote days
+                rd: List[Weekday] = []
+                for d in ex.remote_days:
+                    wd = normalize_weekday(d)
+                    if wd and wd not in rd:
+                        rd.append(wd)
+                for d in rd:
+                    if d in modes_map:
+                        modes_map[d] = "remote"
+
+            patch["day_modes"] = {"answered": True, "modes": modes_map}
+
+    # Step 8 (optional)
+    if ex.is_default is not None:
+        patch["is_default"] = bool(ex.is_default)
+
+    # Step 9 (optional)
+    if ex.periodic_attendance is not None:
+        patch["periodic_attendance"] = bool(ex.periodic_attendance)
+
+    return ex, patch
 
 
 def _heuristic_step1(text: str) -> Step1Extract:
@@ -868,43 +1043,64 @@ def _apply_day_modes_office_default(wizard: WizardState) -> None:
     # Remove interim field so draft stays clean
     wizard.draft.pop("remote_selection", None)
 
-
 def apply_user_text(llm: LLMService, *, wizard: WizardState, user_text: str) -> WizardState:
     """
-    Apply the user's message to the CURRENT wizard step only.
+    Apply the user's message to the wizard.
+
+    Behavior:
+    - First: extract any explicitly-labeled fields across ALL steps (safe multi-fill).
+    - Second: extract current-step fields (single-step).
+    - Then: advance until blocked.
     """
     definition = workplan_wizard_definition()
 
     if wizard.status not in {"in_progress", "not_started"}:
         return wizard
 
-    ex, patch = _extract_for_step(
-        llm,
-        step=wizard.step,
-        user_text=user_text,
-        draft=wizard.draft,
-    )
+    # 1) Global explicit multi-fill (safe: explicit labels only)
+    multi_ex, multi_patch = _explicit_multi_patch(llm, user_text=user_text, draft=wizard.draft)
 
-    # Global restart/cancel
-    if getattr(ex, "cancel", False) is True:
+    # Allow global cancel/restart if you want (optional; your step extractors already detect these)
+    if getattr(multi_ex, "cancel", False) is True:
         wizard.status = "cancelled"
         return wizard
-    if getattr(ex, "restart", False) is True:
+    if getattr(multi_ex, "restart", False) is True:
         wizard.step = 1
         wizard.status = "in_progress"
         wizard.draft = {}
         return wizard
 
-    if patch:
-        wizard.draft = deep_merge(wizard.draft, patch)
+    if multi_patch:
+        wizard.draft = deep_merge(wizard.draft, multi_patch)
 
-    # Derived structures (step 7 conversion)
-    # _apply_day_modes_office_default(wizard)
+    # 2) If current step is still missing, apply current-step extraction (single-step)
+    st = definition.step_def(wizard.step)
+    if st:
+        missing_now = step_missing(wizard.draft, st)
+        if missing_now:
+            ex, patch = _extract_for_step(
+                llm,
+                step=wizard.step,
+                user_text=user_text,
+                draft=wizard.draft,
+            )
 
-    # Advance based on required slots/validators
+            # Global restart/cancel from step extractor
+            if getattr(ex, "cancel", False) is True:
+                wizard.status = "cancelled"
+                return wizard
+            if getattr(ex, "restart", False) is True:
+                wizard.step = 1
+                wizard.status = "in_progress"
+                wizard.draft = {}
+                return wizard
+
+            if patch:
+                wizard.draft = deep_merge(wizard.draft, patch)
+
+    # 3) Advance — this will skip any steps already satisfied by multi_patch
     wizard = advance_until_blocked(wizard=wizard, definition=definition)
     return wizard
-
 
 # ----------------------------
 # Prompts / summaries
