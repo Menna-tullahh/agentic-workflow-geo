@@ -23,14 +23,11 @@ Return ONLY JSON matching schema:
   "needs_clarification": boolean
 }
 
-<<<<<<< HEAD
 If WIZARD_ACTIVE is true:
 - Route to knowledge_assistant when the user is asking a question, requesting explanation/help, or asking about policies/how-to.
 - Route to workstyle when the user is providing information that could fill the current wizard step (even if short, e.g. "Cairo HQ" or "Yes").
 - If unsure, prefer knowledge_assistant only if the message is clearly a question; otherwise prefer workstyle to continue the wizard.
 
-=======
->>>>>>> d65b9fafe22049bf8e2fa782d25e6f91f7794da3
 Rules:
 - knowledge_assistant is ALWAYS read_only and action=query unless truly none.
 - workstyle is typically write for create/update/publish.
@@ -40,7 +37,6 @@ Return only JSON.
 """.strip()
 
 
-<<<<<<< HEAD
 def _wizard_routing_context(state_memory: dict) -> str:
     wiz = (state_memory or {}).get("wizard") or {}
     if not wiz:
@@ -65,8 +61,6 @@ def _wizard_routing_context(state_memory: dict) -> str:
         "or requesting help/documentation, route to knowledge_assistant. "
         "If the user message provides data that fills the current step, route to workstyle.\n"
     )
-=======
->>>>>>> d65b9fafe22049bf8e2fa782d25e6f91f7794da3
 
 
 def routing_node(state: OrchestratorState, llm: LLMService, module_registry) -> Dict[str, Any]:
@@ -84,7 +78,6 @@ def routing_node(state: OrchestratorState, llm: LLMService, module_registry) -> 
     org_id = str(ctx.get("org_id") or "")
     user_id = str(ctx.get("user_id") or "")
 
-<<<<<<< HEAD
     # --- Wizard-aware routing context (LLM decides help-center vs wizard answer) ---
     state_memory = state_get(state, "state_memory") or {}
     wiz = (state_memory.get("wizard") or {})
@@ -127,22 +120,6 @@ def routing_node(state: OrchestratorState, llm: LLMService, module_registry) -> 
     llm_res, intent_obj = llm.infer_structured(
         system_prompt=ROUTER_SYSTEM_PROMPT,
         user_prompt=user_prompt,
-=======
-    # Memory-based hint: if a wizard is active, the next message is likely part of
-    # a workstyle flow even if the user writes a short answer.
-    state_memory = state_get(state, "state_memory") or {}
-    wiz = state_memory.get("wizard") or {}
-    pending_workstyle = bool(
-        wiz.get("status") in {"in_progress", "awaiting_confirmation"}
-        # Future-proof: wizard scenarios are expected to be namespaced by module.
-        and str(wiz.get("scenario") or "").split(".")[0] in {"workstyle", "workplan"}
-    ) or bool((state_memory.get("workstyle") or {}).get("pending_confirmation"))
-
-    
-    llm_res, intent_obj = llm.infer_structured(
-        system_prompt=ROUTER_SYSTEM_PROMPT,
-        user_prompt=f"Pending workstyle session: {pending_workstyle}\nUser request: {text}",
->>>>>>> d65b9fafe22049bf8e2fa782d25e6f91f7794da3
         output_model=Intent,
     )
 
@@ -169,7 +146,6 @@ def routing_node(state: OrchestratorState, llm: LLMService, module_registry) -> 
             confidence=0.0,
             needs_clarification=True,
         )
-<<<<<<< HEAD
         vr = ValidationReport(
             ok=False,
             issues=[
@@ -188,12 +164,6 @@ def routing_node(state: OrchestratorState, llm: LLMService, module_registry) -> 
                 "warning",
             )
         )
-=======
-        vr = ValidationReport(ok=False, issues=[
-            ValidationIssue(code="router_parse_failed", message=llm_res.error or "Router validation failed", severity="warning")
-        ])
-        events.append(audit_event(node, "router_fallback_used", {"intent": safe_intent.model_dump()},"warning"))
->>>>>>> d65b9fafe22049bf8e2fa782d25e6f91f7794da3
         return {
             "intent": safe_intent.model_dump(),
             "validation_report": vr.model_dump(),
@@ -206,10 +176,6 @@ def routing_node(state: OrchestratorState, llm: LLMService, module_registry) -> 
 
     return {
         "intent": intent_obj.model_dump(),
-<<<<<<< HEAD
         "audit_log": events
         + [audit_event(node, "intent_validated", {"intent": intent_obj.model_dump()})],
-=======
-        "audit_log": events + [audit_event(node, "intent_validated", {"intent": intent_obj.model_dump()})],
->>>>>>> d65b9fafe22049bf8e2fa782d25e6f91f7794da3
     }

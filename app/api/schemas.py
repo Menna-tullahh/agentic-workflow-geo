@@ -7,7 +7,6 @@ from app.orchestrator.contracts import AuditEvent
 WorkstyleType = Literal["workplan", "shift"]
 
 
-<<<<<<< HEAD
 # class WorkstyleConfirmationInput(BaseModel):
 #     """
 #     No memory: client passes this on the *next* request to confirm.
@@ -16,16 +15,6 @@ WorkstyleType = Literal["workplan", "shift"]
 #     """
 #     confirmed: bool = False
 #     selection: Optional[WorkstyleType] = None
-=======
-class WorkstyleConfirmationInput(BaseModel):
-    """
-    No memory: client passes this on the *next* request to confirm.
-    - confirmed=True means user explicitly agreed to proceed.
-    - selection can override the model decision if user wants a different setup.
-    """
-    confirmed: bool = False
-    selection: Optional[WorkstyleType] = None
->>>>>>> d65b9fafe22049bf8e2fa782d25e6f91f7794da3
 
 
 class OrchestrateRequest(BaseModel):
@@ -47,7 +36,6 @@ class OrchestrateRequest(BaseModel):
     conversation_id: str = Field(default="default")
 
     # NEW: Workstyle confirmation input (no memory)
-<<<<<<< HEAD
     # workstyle_confirmation: Optional[WorkstyleConfirmationInput] = None
 
 
@@ -68,9 +56,6 @@ class WizardProgress(BaseModel):
     # Optional: missing slots grouped by step number (string keys for JSON friendliness)
     missing_by_step: Dict[str, List[str]] = Field(default_factory=dict)
 
-=======
-    workstyle_confirmation: Optional[WorkstyleConfirmationInput] = None
->>>>>>> d65b9fafe22049bf8e2fa782d25e6f91f7794da3
 
 
 class OrchestrateResponse(BaseModel):
@@ -82,14 +67,9 @@ class OrchestrateResponse(BaseModel):
     intent: Dict[str, Any]
     command: Dict[str, Any]
 
-<<<<<<< HEAD
     wizard: Optional[WizardProgress] = None
 
     # audit_log: List[AuditEvent]
     error: Optional[Dict[str, Any]] = None
 
 
-=======
-    audit_log: List[AuditEvent]
-    error: Optional[Dict[str, Any]] = None
->>>>>>> d65b9fafe22049bf8e2fa782d25e6f91f7794da3
