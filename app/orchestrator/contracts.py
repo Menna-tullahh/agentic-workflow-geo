@@ -99,7 +99,11 @@ class WorkstyleCommand(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     user_text: str
+<<<<<<< HEAD
     # confirmation: WorkstyleConfirmation = Field(default_factory=WorkstyleConfirmation)
+=======
+    confirmation: WorkstyleConfirmation = Field(default_factory=WorkstyleConfirmation)
+>>>>>>> d65b9fafe22049bf8e2fa782d25e6f91f7794da3
 
 
 class WorkplanCommandStub(BaseModel):

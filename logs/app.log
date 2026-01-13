@@ -511,6 +511,7 @@
 2026-01-12 17:45:28,719 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
 2026-01-12 17:45:29,394 INFO httpx HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
 2026-01-12 17:45:30,913 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+<<<<<<< HEAD
 2026-01-13 12:30:52,014 INFO app.modules.knowledge_assistant.service Loaded RAG index from data/rag/index.pkl (chunks=17)
 2026-01-13 12:31:29,632 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
 2026-01-13 12:31:32,556 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
@@ -1108,3 +1109,5 @@
 2026-01-13 23:27:46,416 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
 2026-01-13 23:27:58,855 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
 2026-01-13 23:28:00,263 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+=======
+>>>>>>> d65b9fafe22049bf8e2fa782d25e6f91f7794da3
