@@ -1,0 +1,46 @@
+from __future__ import annotations
+
+import re
+from typing import Dict, Any
+
+from app.orchestrator.state import OrchestratorState, audit_event, state_get
+
+
+_ws_re = re.compile(r"\s+")
+
+
+def normalize_message(text: str) -> str:
+    text = (text or "").strip()
+    text = _ws_re.sub(" ", text)
+    return text
+
+
+def guarded_intake_node(state: OrchestratorState) -> Dict[str, Any]:
+    node = "guarded_intake"
+
+    raw = state_get(state, "raw_message") or ""
+    normalized = normalize_message(raw)
+
+    ctx = state_get(state, "context") or {}
+    request_id = state_get(state, "request_id")
+    trace_id = state_get(state, "trace_id")
+
+    return {
+        "normalized_message": normalized,
+        "audit_log": [
+            audit_event(
+                node,
+                "intake_normalized",
+                {
+                    "request_id": request_id,
+                    "trace_id": trace_id,
+                    "normalized_len": len(normalized),
+                    "org_id": ctx.get("org_id"),
+                    "user_id": ctx.get("user_id"),
+                    "role": ctx.get("role"),
+                    "timezone": ctx.get("timezone"),
+                    "locale": ctx.get("locale"),
+                },
+            )
+        ],
+    }
