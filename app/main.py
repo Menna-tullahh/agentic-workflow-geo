@@ -6,7 +6,7 @@ from app.core.logging import configure_logging
 
 from app.orchestrator.module_registry import ModuleRegistry
 
-from app.memory.in_memory_store import InMemoryStateStore
+from app.memory.factory import build_state_store
 from app.memory.manager import StateMemoryManager
 
 from app.modules.knowledge_assistant import build_runner as build_ka_runner, router as ka_router
@@ -36,10 +36,12 @@ def create_app() -> FastAPI:
     app.state.settings = settings
     app.state.module_registry = module_registry
 
-    # State memory (in-memory for now; replace with DB store later)
-    state_store = InMemoryStateStore()
+    # State memory (select backend)
+    state_store = build_state_store(settings)
     app.state.state_store = state_store
     app.state.state_memory_manager = StateMemoryManager(state_store)
+
+
 
     # Orchestrator endpoints
     app.include_router(orchestrator_router)

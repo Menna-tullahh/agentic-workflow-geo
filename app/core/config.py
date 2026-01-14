@@ -39,3 +39,11 @@ class Settings(BaseSettings):
     rag_chunk_overlap: int = Field(default=150, alias="RAG_CHUNK_OVERLAP")
     rag_top_k: int = Field(default=6, alias="RAG_TOP_K")
     rag_min_similarity: float = Field(default=0.20, alias="RAG_MIN_SIMILARITY")
+
+    # State memory backend
+    memory_backend: str = Field(default="in_memory", alias="MEMORY_BACKEND")
+    # Elasticsearch connection (used when MEMORY_BACKEND=elasticsearch)
+    es_url: str = Field(default="http://localhost:9200", alias="ES_URL")
+    es_api_key: str | None = Field(default=None, alias="ES_API_KEY")
+    es_index: str = Field(default="agentic_state_memory", alias="ES_INDEX")
+    es_request_timeout_s: int = Field(default=10, alias="ES_REQUEST_TIMEOUT_S")

@@ -49,7 +49,7 @@ Your job:
 - Decide if the user confirms proceeding, cancels, or overrides the type.
 - The user may respond with:
   - explicit confirmation (e.g., "yes", "confirm", "ok", "go ahead")
-  - explicit cancellation (e.g., "no", "cancel", "stop")
+  - explicit cancellation ("cancel", "stop" only)
   - direct type selection (e.g., "workplan", "shift") -> this should confirm and set chosen_type accordingly
   - ambiguous text -> needs_clarification true
   - a help/documentation question -> is_help_question true
