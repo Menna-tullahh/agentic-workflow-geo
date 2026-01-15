@@ -1,0 +1,13 @@
+version: "3.9"
+
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: agentic_api
+    env_file:
+      - .env.prod
+    ports:
+      - "8000:8000"
+    restart: unless-stopped

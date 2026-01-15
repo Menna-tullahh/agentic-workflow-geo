@@ -18,6 +18,8 @@ def build_state_store(settings: Settings) -> StateStore:
             index=settings.es_index,
             api_key=settings.es_api_key,
             request_timeout_s=settings.es_request_timeout_s,
+            username=settings.es_username,
+            password=settings.es_password,
         )
         return ElasticsearchStateStore(cfg)
 

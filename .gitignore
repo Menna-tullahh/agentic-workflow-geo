@@ -1,2 +1,5 @@
 **/__pycashe__/
 app.zip
+infra/
+logs/
+*.zip

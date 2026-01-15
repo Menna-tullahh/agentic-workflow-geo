@@ -44,6 +44,9 @@ class Settings(BaseSettings):
     memory_backend: str = Field(default="in_memory", alias="MEMORY_BACKEND")
     # Elasticsearch connection (used when MEMORY_BACKEND=elasticsearch)
     es_url: str = Field(default="http://localhost:9200", alias="ES_URL")
+    es_username: str | None = Field(default=None, alias="ES_USERNAME")
+    es_password: str | None = Field(default=None, alias="ES_PASSWORD")
+
     es_api_key: str | None = Field(default=None, alias="ES_API_KEY")
     es_index: str = Field(default="agentic_state_memory", alias="ES_INDEX")
     es_request_timeout_s: int = Field(default=10, alias="ES_REQUEST_TIMEOUT_S")

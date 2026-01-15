@@ -6,6 +6,7 @@ import logging
 from dataclasses import dataclass
 from hashlib import sha256
 from typing import Any, Dict, Optional
+from elasticsearch import Elasticsearch
 
 from app.core.time import utc_now_iso
 from app.memory.store import StateStore
@@ -20,7 +21,8 @@ class ElasticsearchStoreConfig:
     index: str
     api_key: str | None
     request_timeout_s: int
-
+    username: str | None = None
+    password: str | None = None
 
 class ElasticsearchStateStore(StateStore):
     """
@@ -96,13 +98,20 @@ class ElasticsearchStateStore(StateStore):
     # --------------------
     # Internal helpers
     # --------------------
-    def _build_client(self, cfg: ElasticsearchStoreConfig):
-        # elasticsearch-py v8/v9 style import
-        from elasticsearch import Elasticsearch  # type: ignore
 
+    def _build_client(self, cfg: ElasticsearchStoreConfig):
+        # NOTE: if your cluster uses HTTPS + self-signed certs locally, see TLS section below.
         if cfg.api_key:
-            # API key auth is typical in secured clusters
             return Elasticsearch(cfg.url, api_key=cfg.api_key, request_timeout=cfg.request_timeout_s)
+
+        # Username/password auth
+        if getattr(cfg, "username", None) and getattr(cfg, "password", None):
+            return Elasticsearch(
+                cfg.url,
+                basic_auth=(cfg.username, cfg.password),
+                request_timeout=cfg.request_timeout_s,
+            )
+
         return Elasticsearch(cfg.url, request_timeout=cfg.request_timeout_s)
 
     def _ensure_index_exists(self) -> None:
