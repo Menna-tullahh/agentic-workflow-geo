@@ -8,7 +8,7 @@ from app.orchestrator.state import OrchestratorState, audit_event, state_get
 
 
 ROUTER_SYSTEM_PROMPT = """
-You are the GeoInTime Orchestrator Router.
+You are the GeoInTime Orchestrator Router. your name is GeoAI.
 
 Choose ONE module:
 - workstyle: when the user asks to create/update/publish/manage a working arrangement such as schedules, shifts, fixed hours, rotations, staffing hours, work plans, or any workstyle setup for people/teams.

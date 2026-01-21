@@ -1387,3 +1387,1000 @@
 2026-01-21 13:49:54,269 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
 2026-01-21 13:49:54,377 INFO elastic_transport.transport GET http://109.205.182.68:9200/agentic_state_memory/_doc/string12%3Astring%3Aapi%3Adefault [status:200 duration:0.070s]
 2026-01-21 13:49:54,460 INFO elastic_transport.transport PUT http://109.205.182.68:9200/agentic_state_memory/_doc/string12%3Astring%3Aapi%3Adefault?refresh=false [status:200 duration:0.082s]
+2026-01-21 13:55:28,609 INFO app.modules.knowledge_assistant.service Loaded RAG index from data/rag/index.pkl (chunks=17)
+2026-01-21 13:55:29,895 INFO elastic_transport.transport HEAD http://109.205.182.68:9200/agentic_state_memory [status:200 duration:1.269s]
+2026-01-21 13:55:56,244 INFO app.modules.knowledge_assistant.service Loaded RAG index from data/rag/index.pkl (chunks=17)
+2026-01-21 13:55:56,399 INFO elastic_transport.transport HEAD http://109.205.182.68:9200/agentic_state_memory [status:200 duration:0.144s]
+2026-01-21 13:58:51,792 INFO app.modules.knowledge_assistant.service Loaded RAG index from data/rag/index.pkl (chunks=17)
+2026-01-21 13:58:51,955 INFO elastic_transport.transport HEAD http://109.205.182.68:9200/agentic_state_memory [status:200 duration:0.151s]
+2026-01-21 13:58:57,568 INFO app.modules.knowledge_assistant.service Loaded RAG index from data/rag/index.pkl (chunks=17)
+2026-01-21 13:58:58,738 INFO elastic_transport.transport HEAD http://109.205.182.68:9200/agentic_state_memory [status:200 duration:1.158s]
+2026-01-21 14:00:13,066 INFO app.modules.knowledge_assistant.service Loaded RAG index from data/rag/index.pkl (chunks=17)
+2026-01-21 14:00:13,246 INFO elastic_transport.transport HEAD http://109.205.182.68:9200/agentic_state_memory [status:200 duration:0.167s]
+2026-01-21 14:00:24,282 INFO app.modules.knowledge_assistant.service Loaded RAG index from data/rag/index.pkl (chunks=17)
+2026-01-21 14:00:24,478 INFO elastic_transport.transport HEAD http://109.205.182.68:9200/agentic_state_memory [status:200 duration:0.181s]
+2026-01-21 14:00:38,097 INFO app.modules.knowledge_assistant.service Loaded RAG index from data/rag/index.pkl (chunks=17)
+2026-01-21 14:00:38,276 INFO elastic_transport.transport HEAD http://109.205.182.68:9200/agentic_state_memory [status:200 duration:0.160s]
+2026-01-21 14:01:44,784 INFO app.modules.knowledge_assistant.service Loaded RAG index from data/rag/index.pkl (chunks=17)
+2026-01-21 14:01:44,953 INFO elastic_transport.transport HEAD http://109.205.182.68:9200/agentic_state_memory [status:200 duration:0.157s]
+2026-01-21 14:03:10,573 INFO app.modules.knowledge_assistant.service Loaded RAG index from data/rag/index.pkl (chunks=17)
+2026-01-21 14:03:10,740 INFO elastic_transport.transport HEAD http://109.205.182.68:9200/agentic_state_memory [status:200 duration:0.154s]
+2026-01-21 14:03:59,135 INFO httpx HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-01-21 14:03:59,435 INFO httpx HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-01-21 14:04:00,057 INFO httpx HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-01-21 14:04:00,464 INFO httpx HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-01-21 14:04:00,885 INFO httpx HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-01-21 14:04:01,295 INFO httpx HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-01-21 14:04:01,796 INFO httpx HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-01-21 14:04:02,315 INFO httpx HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-01-21 14:04:02,860 INFO httpx HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-01-21 14:04:03,225 INFO httpx HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-01-21 14:04:03,642 INFO httpx HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-01-21 14:04:03,949 INFO httpx HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-01-21 14:04:04,309 INFO httpx HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-01-21 14:04:04,628 INFO httpx HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-01-21 14:04:05,079 INFO httpx HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-01-21 14:04:05,489 INFO httpx HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-01-21 14:04:05,911 INFO httpx HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-01-21 14:04:05,915 INFO app.modules.knowledge_assistant.rag.build_index RAG index built: 17 chunks saved to data/rag/index.pkl
+2026-01-21 14:10:50,116 INFO app.modules.knowledge_assistant.service Loaded RAG index from data/rag/index.pkl (chunks=17)
+2026-01-21 14:10:50,397 INFO elastic_transport.transport HEAD http://109.205.182.68:9200/agentic_state_memory [status:200 duration:0.267s]
+2026-01-21 14:10:52,415 INFO app.modules.knowledge_assistant.service Loaded RAG index from data/rag/index.pkl (chunks=17)
+2026-01-21 14:10:52,601 INFO elastic_transport.transport HEAD http://109.205.182.68:9200/agentic_state_memory [status:200 duration:0.174s]
+2026-01-21 14:13:22,071 INFO app.modules.knowledge_assistant.service Loaded RAG index from data/rag/index.pkl (chunks=17)
+2026-01-21 14:13:22,404 INFO elastic_transport.transport HEAD http://109.205.182.68:9200/agentic_state_memory [status:200 duration:0.321s]
+2026-01-21 14:31:55,169 INFO app.modules.knowledge_assistant.service Loaded RAG index from data/rag/index.pkl (chunks=17)
+2026-01-21 14:31:55,439 INFO elastic_transport.transport HEAD http://109.205.182.68:9200/agentic_state_memory [status:200 duration:0.257s]
+2026-01-21 14:36:23,147 INFO elastic_transport.transport GET http://109.205.182.68:9200/agentic_state_memory/_doc/string31%3Astring%3Aapi%3Adefault [status:404 duration:0.105s]
+2026-01-21 14:36:23,226 INFO elastic_transport.transport GET http://109.205.182.68:9200/agentic_state_memory/_doc/string31%3Astring%3Aapi%3Adefault [status:404 duration:0.076s]
+2026-01-21 14:36:23,322 INFO elastic_transport.transport PUT http://109.205.182.68:9200/agentic_state_memory/_doc/string31%3Astring%3Aapi%3Adefault?refresh=false [status:201 duration:0.096s]
+2026-01-21 14:36:31,624 INFO elastic_transport.transport GET http://109.205.182.68:9200/agentic_state_memory/_doc/string31%3Astring%3Aapi%3Adefault [status:200 duration:0.077s]
+2026-01-21 14:36:33,560 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-21 14:36:35,888 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-21 14:36:36,001 INFO elastic_transport.transport GET http://109.205.182.68:9200/agentic_state_memory/_doc/string31%3Astring%3Aapi%3Adefault [status:200 duration:0.073s]
+2026-01-21 14:36:36,091 INFO elastic_transport.transport PUT http://109.205.182.68:9200/agentic_state_memory/_doc/string31%3Astring%3Aapi%3Adefault?refresh=false [status:200 duration:0.089s]
+2026-01-21 14:36:43,471 INFO elastic_transport.transport GET http://109.205.182.68:9200/agentic_state_memory/_doc/string31%3Astring%3Aapi%3Adefault [status:200 duration:0.075s]
+2026-01-21 14:36:45,375 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-21 14:36:46,980 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-21 14:36:50,794 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-21 14:36:53,051 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-21 14:36:54,646 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-21 14:36:54,770 INFO elastic_transport.transport GET http://109.205.182.68:9200/agentic_state_memory/_doc/string31%3Astring%3Aapi%3Adefault [status:200 duration:0.084s]
+2026-01-21 14:36:54,870 INFO elastic_transport.transport PUT http://109.205.182.68:9200/agentic_state_memory/_doc/string31%3Astring%3Aapi%3Adefault?refresh=false [status:200 duration:0.098s]
+2026-01-21 14:37:06,326 INFO elastic_transport.transport GET http://109.205.182.68:9200/agentic_state_memory/_doc/string31%3Astring%3Aapi%3Adefault [status:200 duration:0.075s]
+2026-01-21 14:37:08,166 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-21 14:37:10,512 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-21 14:37:13,690 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-21 14:37:13,771 INFO elastic_transport.transport GET http://109.205.182.68:9200/agentic_state_memory/_doc/string31%3Astring%3Aapi%3Adefault [status:200 duration:0.076s]
+2026-01-21 14:37:13,870 INFO elastic_transport.transport PUT http://109.205.182.68:9200/agentic_state_memory/_doc/string31%3Astring%3Aapi%3Adefault?refresh=false [status:200 duration:0.099s]
+2026-01-21 14:37:57,247 INFO elastic_transport.transport GET http://109.205.182.68:9200/agentic_state_memory/_doc/string31%3Astring%3Aapi%3Adefault [status:200 duration:0.123s]
+2026-01-21 14:37:58,873 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-21 14:38:01,028 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-21 14:38:02,981 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-21 14:38:04,111 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-21 14:38:05,503 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-21 14:38:05,611 INFO elastic_transport.transport GET http://109.205.182.68:9200/agentic_state_memory/_doc/string31%3Astring%3Aapi%3Adefault [status:200 duration:0.075s]
+2026-01-21 14:38:05,710 INFO elastic_transport.transport PUT http://109.205.182.68:9200/agentic_state_memory/_doc/string31%3Astring%3Aapi%3Adefault?refresh=false [status:200 duration:0.097s]
+2026-01-21 14:38:32,391 INFO app.modules.knowledge_assistant.service Loaded RAG index from data/rag/index.pkl (chunks=17)
+2026-01-21 14:38:32,568 INFO elastic_transport.transport HEAD http://109.205.182.68:9200/agentic_state_memory [status:200 duration:0.164s]
+2026-01-21 14:40:14,824 INFO elastic_transport.transport GET http://109.205.182.68:9200/agentic_state_memory/_doc/string31%3Astring%3Aapi%3Adefault [status:200 duration:0.093s]
+2026-01-21 14:40:17,087 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-21 14:40:19,036 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-21 14:40:23,377 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-21 14:40:23,860 INFO elastic_transport.transport GET http://109.205.182.68:9200/agentic_state_memory/_doc/string31%3Astring%3Aapi%3Adefault [status:200 duration:0.074s]
+2026-01-21 14:40:23,976 INFO elastic_transport.transport PUT http://109.205.182.68:9200/agentic_state_memory/_doc/string31%3Astring%3Aapi%3Adefault?refresh=false [status:200 duration:0.115s]
+2026-01-21 14:40:38,191 INFO elastic_transport.transport GET http://109.205.182.68:9200/agentic_state_memory/_doc/string31%3Astring%3Aapi%3Adefault [status:200 duration:1.360s]
+2026-01-21 14:40:39,922 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-21 14:40:41,700 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-21 14:40:44,653 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-21 14:40:45,626 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-21 14:40:46,883 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-21 14:40:47,000 INFO elastic_transport.transport GET http://109.205.182.68:9200/agentic_state_memory/_doc/string31%3Astring%3Aapi%3Adefault [status:200 duration:0.072s]
+2026-01-21 14:40:57,012 INFO elastic_transport.transport PUT http://109.205.182.68:9200/agentic_state_memory/_doc/string31%3Astring%3Aapi%3Adefault?refresh=false [status:N/A duration:10.011s]
+2026-01-21 14:40:57,013 WARNING elastic_transport.node_pool Node <Urllib3HttpNode(http://109.205.182.68:9200)> has failed for 1 times in a row, putting on 1 second timeout
+2026-01-21 14:41:09,624 INFO app.modules.knowledge_assistant.service Loaded RAG index from data/rag/index.pkl (chunks=17)
+2026-01-21 14:41:09,799 INFO elastic_transport.transport HEAD http://109.205.182.68:9200/agentic_state_memory [status:200 duration:0.157s]
+2026-01-21 14:41:11,792 INFO elastic_transport.transport GET http://109.205.182.68:9200/agentic_state_memory/_doc/string31%3Astring%3Aapi%3Adefault [status:200 duration:0.086s]
+2026-01-21 14:41:13,811 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-21 14:41:15,827 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-21 14:41:18,840 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-21 14:41:19,753 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-21 14:41:21,081 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-21 14:41:21,188 INFO elastic_transport.transport GET http://109.205.182.68:9200/agentic_state_memory/_doc/string31%3Astring%3Aapi%3Adefault [status:200 duration:0.069s]
+2026-01-21 14:41:31,204 INFO elastic_transport.transport PUT http://109.205.182.68:9200/agentic_state_memory/_doc/string31%3Astring%3Aapi%3Adefault?refresh=false [status:N/A duration:10.015s]
+2026-01-21 14:41:31,204 WARNING elastic_transport.node_pool Node <Urllib3HttpNode(http://109.205.182.68:9200)> has failed for 1 times in a row, putting on 1 second timeout
+2026-01-21 14:41:36,240 INFO app.modules.knowledge_assistant.service Loaded RAG index from data/rag/index.pkl (chunks=17)
+2026-01-21 14:41:36,383 INFO elastic_transport.transport HEAD http://109.205.182.68:9200/agentic_state_memory [status:200 duration:0.132s]
+2026-01-21 14:41:38,158 INFO elastic_transport.transport GET http://109.205.182.68:9200/agentic_state_memory/_doc/string31%3Astring%3Aapi%3Adefault [status:200 duration:0.113s]
+2026-01-21 14:41:40,550 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-21 14:41:44,649 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-21 14:41:47,615 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-21 14:41:48,714 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-21 14:41:49,902 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-21 14:41:50,002 INFO elastic_transport.transport GET http://109.205.182.68:9200/agentic_state_memory/_doc/string31%3Astring%3Aapi%3Adefault [status:200 duration:0.068s]
+2026-01-21 14:42:05,007 INFO elastic_transport.transport PUT http://109.205.182.68:9200/agentic_state_memory/_doc/string31%3Astring%3Aapi%3Adefault?refresh=false [status:N/A duration:15.004s]
+2026-01-21 14:42:05,009 WARNING elastic_transport.node_pool Node <Urllib3HttpNode(http://109.205.182.68:9200)> has failed for 1 times in a row, putting on 1 second timeout
+2026-01-21 14:43:12,420 INFO app.modules.knowledge_assistant.service Loaded RAG index from data/rag/index.pkl (chunks=17)
+2026-01-21 14:43:12,703 INFO elastic_transport.transport HEAD http://109.205.182.68:9200/agentic_state_memory [status:200 duration:0.268s]
+2026-01-21 14:43:19,701 INFO elastic_transport.transport GET http://109.205.182.68:9200/agentic_state_memory/_doc/string3%3Astring%3Aapi%3Adefault [status:200 duration:0.072s]
+2026-01-21 14:43:21,409 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-21 14:43:25,113 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-21 14:43:28,062 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-21 14:43:29,400 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-21 14:43:30,433 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-21 14:43:30,542 INFO elastic_transport.transport GET http://109.205.182.68:9200/agentic_state_memory/_doc/string3%3Astring%3Aapi%3Adefault [status:200 duration:0.070s]
+2026-01-21 14:43:30,629 INFO elastic_transport.transport PUT http://109.205.182.68:9200/agentic_state_memory/_doc/string3%3Astring%3Aapi%3Adefault?refresh=false [status:200 duration:0.085s]
+2026-01-21 14:43:48,995 INFO elastic_transport.transport GET http://109.205.182.68:9200/agentic_state_memory/_doc/string3%3Astring%3Aapi%3Adefault [status:200 duration:0.095s]
+2026-01-21 14:43:50,476 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-21 14:43:54,281 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-21 14:43:57,148 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-21 14:43:57,232 INFO elastic_transport.transport GET http://109.205.182.68:9200/agentic_state_memory/_doc/string3%3Astring%3Aapi%3Adefault [status:200 duration:0.079s]
+2026-01-21 14:43:57,352 INFO elastic_transport.transport PUT http://109.205.182.68:9200/agentic_state_memory/_doc/string3%3Astring%3Aapi%3Adefault?refresh=false [status:200 duration:0.118s]
+2026-01-21 14:44:09,034 INFO elastic_transport.transport GET http://109.205.182.68:9200/agentic_state_memory/_doc/string3%3Astring%3Aapi%3Adefault [status:200 duration:0.089s]
+2026-01-21 14:44:10,973 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-21 14:44:15,576 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-21 14:44:22,376 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-21 14:44:23,575 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-21 14:44:25,005 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-21 14:44:25,117 INFO elastic_transport.transport GET http://109.205.182.68:9200/agentic_state_memory/_doc/string3%3Astring%3Aapi%3Adefault [status:200 duration:0.072s]
+2026-01-21 14:44:25,201 INFO elastic_transport.transport PUT http://109.205.182.68:9200/agentic_state_memory/_doc/string3%3Astring%3Aapi%3Adefault?refresh=false [status:200 duration:0.082s]
+2026-01-21 14:44:45,078 INFO elastic_transport.transport GET http://109.205.182.68:9200/agentic_state_memory/_doc/string3%3Astring%3Aapi%3Adefault [status:200 duration:0.096s]
+2026-01-21 14:44:46,854 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-21 14:44:49,274 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-21 14:44:53,263 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-21 14:44:53,433 INFO elastic_transport.transport GET http://109.205.182.68:9200/agentic_state_memory/_doc/string3%3Astring%3Aapi%3Adefault [status:200 duration:0.071s]
+2026-01-21 14:44:53,521 INFO elastic_transport.transport PUT http://109.205.182.68:9200/agentic_state_memory/_doc/string3%3Astring%3Aapi%3Adefault?refresh=false [status:200 duration:0.081s]
+2026-01-21 14:45:02,682 INFO elastic_transport.transport GET http://109.205.182.68:9200/agentic_state_memory/_doc/string3%3Astring%3Aapi%3Adefault [status:200 duration:0.239s]
+2026-01-21 14:45:04,380 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-21 14:45:05,973 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-21 14:45:08,311 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-21 14:45:09,547 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-21 14:45:10,661 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-21 14:45:10,771 INFO elastic_transport.transport GET http://109.205.182.68:9200/agentic_state_memory/_doc/string3%3Astring%3Aapi%3Adefault [status:200 duration:0.068s]
+2026-01-21 14:45:25,787 INFO elastic_transport.transport PUT http://109.205.182.68:9200/agentic_state_memory/_doc/string3%3Astring%3Aapi%3Adefault?refresh=false [status:N/A duration:15.016s]
+2026-01-21 14:45:25,788 WARNING elastic_transport.node_pool Node <Urllib3HttpNode(http://109.205.182.68:9200)> has failed for 1 times in a row, putting on 1 second timeout
+2026-01-21 14:46:21,694 INFO app.modules.knowledge_assistant.service Loaded RAG index from data/rag/index.pkl (chunks=17)
+2026-01-21 14:46:21,861 INFO elastic_transport.transport HEAD http://109.205.182.68:9200/agentic_state_memory [status:200 duration:0.153s]
+2026-01-21 14:46:24,036 INFO app.modules.knowledge_assistant.service Loaded RAG index from data/rag/index.pkl (chunks=17)
+2026-01-21 14:46:24,193 INFO elastic_transport.transport HEAD http://109.205.182.68:9200/agentic_state_memory [status:200 duration:0.142s]
+2026-01-21 14:46:25,872 INFO elastic_transport.transport GET http://109.205.182.68:9200/agentic_state_memory/_doc/string3%3Astring%3Aapi%3Adefault [status:200 duration:0.094s]
+2026-01-21 14:46:29,840 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-21 14:46:32,700 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-21 14:46:39,075 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-21 14:47:09,179 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-21 14:47:10,769 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-21 14:47:11,192 INFO elastic_transport.transport GET http://109.205.182.68:9200/agentic_state_memory/_doc/string3%3Astring%3Aapi%3Adefault [status:200 duration:0.176s]
+2026-01-21 14:47:26,204 INFO elastic_transport.transport PUT http://109.205.182.68:9200/agentic_state_memory/_doc/string3%3Astring%3Aapi%3Adefault?refresh=false [status:N/A duration:15.010s]
+2026-01-21 14:47:26,204 WARNING elastic_transport.node_pool Node <Urllib3HttpNode(http://109.205.182.68:9200)> has failed for 1 times in a row, putting on 1 second timeout
+2026-01-21 14:48:19,985 INFO app.modules.knowledge_assistant.service Loaded RAG index from data/rag/index.pkl (chunks=17)
+2026-01-21 14:48:20,140 INFO elastic_transport.transport HEAD http://109.205.182.68:9200/agentic_state_memory [status:200 duration:0.141s]
+2026-01-21 14:48:20,251 INFO elastic_transport.transport GET http://109.205.182.68:9200/agentic_state_memory/_doc/string3%3Astring%3Aapi%3Adefault [status:200 duration:0.075s]
+2026-01-21 14:48:22,227 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-21 14:48:24,215 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-21 14:48:27,283 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-21 14:48:28,507 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-21 14:48:31,520 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-21 14:48:31,625 INFO elastic_transport.transport GET http://109.205.182.68:9200/agentic_state_memory/_doc/string3%3Astring%3Aapi%3Adefault [status:200 duration:0.068s]
+2026-01-21 14:48:46,629 INFO elastic_transport.transport PUT http://109.205.182.68:9200/agentic_state_memory/_doc/string3%3Astring%3Aapi%3Adefault?refresh=false [status:N/A duration:15.002s]
+2026-01-21 14:48:46,629 WARNING elastic_transport.node_pool Node <Urllib3HttpNode(http://109.205.182.68:9200)> has failed for 1 times in a row, putting on 1 second timeout
+2026-01-21 14:48:47,914 INFO app.modules.knowledge_assistant.service Loaded RAG index from data/rag/index.pkl (chunks=17)
+2026-01-21 14:48:48,055 INFO elastic_transport.transport HEAD http://109.205.182.68:9200/agentic_state_memory [status:200 duration:0.129s]
+2026-01-21 14:48:53,599 INFO app.modules.knowledge_assistant.service Loaded RAG index from data/rag/index.pkl (chunks=17)
+2026-01-21 14:48:55,822 INFO elastic_transport.transport HEAD http://109.205.182.68:9200/agentic_state_memory [status:200 duration:2.212s]
+2026-01-21 14:52:01,511 INFO app.modules.knowledge_assistant.service Loaded RAG index from data/rag/index.pkl (chunks=17)
+2026-01-21 14:52:01,777 INFO elastic_transport.transport HEAD http://109.205.182.68:9200/agentic_state_memory [status:200 duration:0.251s]
+2026-01-21 14:52:04,087 INFO elastic_transport.transport GET http://109.205.182.68:9200/agentic_state_memory/_doc/string3%3Astring%3Aapi%3Adefault [status:200 duration:0.118s]
+2026-01-21 14:52:06,685 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-21 14:52:08,880 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-21 14:52:12,264 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-21 14:52:13,204 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-21 14:52:14,729 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-21 14:52:14,842 INFO elastic_transport.transport GET http://109.205.182.68:9200/agentic_state_memory/_doc/string3%3Astring%3Aapi%3Adefault [status:200 duration:0.075s]
+2026-01-21 14:52:45,032 INFO elastic_transport.transport PUT http://109.205.182.68:9200/agentic_state_memory/_doc/string3%3Astring%3Aapi%3Adefault?refresh=false [status:503 duration:30.189s]
+2026-01-21 14:52:45,033 WARNING elastic_transport.node_pool Node <Urllib3HttpNode(http://109.205.182.68:9200)> has failed for 1 times in a row, putting on 1 second timeout
+2026-01-21 14:52:45,033 WARNING elastic_transport.transport Retrying request after non-successful status 503 (attempt 0 of 3)
+2026-01-21 14:53:15,228 INFO elastic_transport.transport PUT http://109.205.182.68:9200/agentic_state_memory/_doc/string3%3Astring%3Aapi%3Adefault?refresh=false [status:503 duration:30.194s]
+2026-01-21 14:53:15,229 WARNING elastic_transport.node_pool Node <Urllib3HttpNode(http://109.205.182.68:9200)> has failed for 2 times in a row, putting on 2 second timeout
+2026-01-21 14:53:15,230 WARNING elastic_transport.transport Retrying request after non-successful status 503 (attempt 1 of 3)
+2026-01-21 14:53:15,231 INFO elastic_transport.node_pool Resurrected node <Urllib3HttpNode(http://109.205.182.68:9200)> (force=False)
+2026-01-21 14:53:45,335 INFO elastic_transport.transport PUT http://109.205.182.68:9200/agentic_state_memory/_doc/string3%3Astring%3Aapi%3Adefault?refresh=false [status:503 duration:30.103s]
+2026-01-21 14:53:45,336 WARNING elastic_transport.node_pool Node <Urllib3HttpNode(http://109.205.182.68:9200)> has failed for 3 times in a row, putting on 4 second timeout
+2026-01-21 14:53:45,336 WARNING elastic_transport.transport Retrying request after non-successful status 503 (attempt 2 of 3)
+2026-01-21 14:53:45,337 INFO elastic_transport.node_pool Resurrected node <Urllib3HttpNode(http://109.205.182.68:9200)> (force=False)
+2026-01-21 14:54:15,962 INFO elastic_transport.transport PUT http://109.205.182.68:9200/agentic_state_memory/_doc/string3%3Astring%3Aapi%3Adefault?refresh=false [status:503 duration:30.625s]
+2026-01-21 14:54:15,963 WARNING elastic_transport.node_pool Node <Urllib3HttpNode(http://109.205.182.68:9200)> has failed for 4 times in a row, putting on 8 second timeout
+2026-01-21 14:59:14,658 INFO app.modules.knowledge_assistant.service Loaded RAG index from data/rag/index.pkl (chunks=17)
+2026-01-21 14:59:18,748 INFO elastic_transport.transport HEAD http://localhost:9200/agentic_state_memory [status:N/A duration:4.079s]
+2026-01-21 14:59:18,749 WARNING elastic_transport.node_pool Node <Urllib3HttpNode(http://localhost:9200)> has failed for 1 times in a row, putting on 1 second timeout
+2026-01-21 14:59:18,749 WARNING elastic_transport.transport Retrying request after failure (attempt 0 of 3)
+Traceback (most recent call last):
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connection.py", line 204, in _new_conn
+    sock = connection.create_connection(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\util\connection.py", line 85, in create_connection
+    raise err
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\util\connection.py", line 73, in create_connection
+    sock.connect(sa)
+ConnectionRefusedError: [WinError 10061] No connection could be made because the target machine actively refused it
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\elastic_transport\_node\_http_urllib3.py", line 167, in perform_request
+    response = self.pool.urlopen(
+               ^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connectionpool.py", line 841, in urlopen
+    retries = retries.increment(
+              ^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\util\retry.py", line 449, in increment
+    raise reraise(type(error), error, _stacktrace)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\util\util.py", line 39, in reraise
+    raise value
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connectionpool.py", line 787, in urlopen
+    response = self._make_request(
+               ^^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connectionpool.py", line 493, in _make_request
+    conn.request(
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connection.py", line 500, in request
+    self.endheaders()
+  File "C:\Users\menna\AppData\Local\Programs\Python\Python311\Lib\http\client.py", line 1277, in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+  File "C:\Users\menna\AppData\Local\Programs\Python\Python311\Lib\http\client.py", line 1037, in _send_output
+    self.send(msg)
+  File "C:\Users\menna\AppData\Local\Programs\Python\Python311\Lib\http\client.py", line 975, in send
+    self.connect()
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connection.py", line 331, in connect
+    self.sock = self._new_conn()
+                ^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connection.py", line 219, in _new_conn
+    raise NewConnectionError(
+urllib3.exceptions.NewConnectionError: HTTPConnection(host='localhost', port=9200): Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\elastic_transport\_transport.py", line 342, in perform_request
+    resp = node.perform_request(
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\elastic_transport\_node\_http_urllib3.py", line 202, in perform_request
+    raise err from e
+elastic_transport.ConnectionError: Connection error caused by: NewConnectionError(HTTPConnection(host='localhost', port=9200): Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it)
+2026-01-21 14:59:22,872 INFO elastic_transport.transport HEAD http://localhost:9200/agentic_state_memory [status:N/A duration:4.075s]
+2026-01-21 14:59:22,872 WARNING elastic_transport.node_pool Node <Urllib3HttpNode(http://localhost:9200)> has failed for 2 times in a row, putting on 2 second timeout
+2026-01-21 14:59:22,873 WARNING elastic_transport.transport Retrying request after failure (attempt 1 of 3)
+Traceback (most recent call last):
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connection.py", line 204, in _new_conn
+    sock = connection.create_connection(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\util\connection.py", line 85, in create_connection
+    raise err
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\util\connection.py", line 73, in create_connection
+    sock.connect(sa)
+ConnectionRefusedError: [WinError 10061] No connection could be made because the target machine actively refused it
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\elastic_transport\_node\_http_urllib3.py", line 167, in perform_request
+    response = self.pool.urlopen(
+               ^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connectionpool.py", line 841, in urlopen
+    retries = retries.increment(
+              ^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\util\retry.py", line 449, in increment
+    raise reraise(type(error), error, _stacktrace)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\util\util.py", line 39, in reraise
+    raise value
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connectionpool.py", line 787, in urlopen
+    response = self._make_request(
+               ^^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connectionpool.py", line 493, in _make_request
+    conn.request(
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connection.py", line 500, in request
+    self.endheaders()
+  File "C:\Users\menna\AppData\Local\Programs\Python\Python311\Lib\http\client.py", line 1277, in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+  File "C:\Users\menna\AppData\Local\Programs\Python\Python311\Lib\http\client.py", line 1037, in _send_output
+    self.send(msg)
+  File "C:\Users\menna\AppData\Local\Programs\Python\Python311\Lib\http\client.py", line 975, in send
+    self.connect()
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connection.py", line 331, in connect
+    self.sock = self._new_conn()
+                ^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connection.py", line 219, in _new_conn
+    raise NewConnectionError(
+urllib3.exceptions.NewConnectionError: HTTPConnection(host='localhost', port=9200): Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\elastic_transport\_transport.py", line 342, in perform_request
+    resp = node.perform_request(
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\elastic_transport\_node\_http_urllib3.py", line 202, in perform_request
+    raise err from e
+elastic_transport.ConnectionError: Connection error caused by: NewConnectionError(HTTPConnection(host='localhost', port=9200): Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it)
+2026-01-21 14:59:22,874 INFO elastic_transport.node_pool Resurrected node <Urllib3HttpNode(http://localhost:9200)> (force=False)
+2026-01-21 14:59:26,957 INFO elastic_transport.transport HEAD http://localhost:9200/agentic_state_memory [status:N/A duration:4.083s]
+2026-01-21 14:59:26,957 WARNING elastic_transport.node_pool Node <Urllib3HttpNode(http://localhost:9200)> has failed for 3 times in a row, putting on 4 second timeout
+2026-01-21 14:59:26,957 WARNING elastic_transport.transport Retrying request after failure (attempt 2 of 3)
+Traceback (most recent call last):
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connection.py", line 204, in _new_conn
+    sock = connection.create_connection(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\util\connection.py", line 85, in create_connection
+    raise err
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\util\connection.py", line 73, in create_connection
+    sock.connect(sa)
+ConnectionRefusedError: [WinError 10061] No connection could be made because the target machine actively refused it
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\elastic_transport\_node\_http_urllib3.py", line 167, in perform_request
+    response = self.pool.urlopen(
+               ^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connectionpool.py", line 841, in urlopen
+    retries = retries.increment(
+              ^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\util\retry.py", line 449, in increment
+    raise reraise(type(error), error, _stacktrace)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\util\util.py", line 39, in reraise
+    raise value
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connectionpool.py", line 787, in urlopen
+    response = self._make_request(
+               ^^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connectionpool.py", line 493, in _make_request
+    conn.request(
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connection.py", line 500, in request
+    self.endheaders()
+  File "C:\Users\menna\AppData\Local\Programs\Python\Python311\Lib\http\client.py", line 1277, in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+  File "C:\Users\menna\AppData\Local\Programs\Python\Python311\Lib\http\client.py", line 1037, in _send_output
+    self.send(msg)
+  File "C:\Users\menna\AppData\Local\Programs\Python\Python311\Lib\http\client.py", line 975, in send
+    self.connect()
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connection.py", line 331, in connect
+    self.sock = self._new_conn()
+                ^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connection.py", line 219, in _new_conn
+    raise NewConnectionError(
+urllib3.exceptions.NewConnectionError: HTTPConnection(host='localhost', port=9200): Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\elastic_transport\_transport.py", line 342, in perform_request
+    resp = node.perform_request(
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\elastic_transport\_node\_http_urllib3.py", line 202, in perform_request
+    raise err from e
+elastic_transport.ConnectionError: Connection error caused by: NewConnectionError(HTTPConnection(host='localhost', port=9200): Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it)
+2026-01-21 14:59:26,960 INFO elastic_transport.node_pool Resurrected node <Urllib3HttpNode(http://localhost:9200)> (force=False)
+2026-01-21 14:59:31,029 INFO elastic_transport.transport HEAD http://localhost:9200/agentic_state_memory [status:N/A duration:4.069s]
+2026-01-21 14:59:31,030 WARNING elastic_transport.node_pool Node <Urllib3HttpNode(http://localhost:9200)> has failed for 4 times in a row, putting on 8 second timeout
+2026-01-21 14:59:45,271 INFO app.modules.knowledge_assistant.service Loaded RAG index from data/rag/index.pkl (chunks=17)
+2026-01-21 14:59:49,397 INFO elastic_transport.transport HEAD http://localhost:9200/agentic_state_memory [status:N/A duration:4.109s]
+2026-01-21 14:59:49,398 WARNING elastic_transport.node_pool Node <Urllib3HttpNode(http://localhost:9200)> has failed for 1 times in a row, putting on 1 second timeout
+2026-01-21 14:59:49,398 WARNING elastic_transport.transport Retrying request after failure (attempt 0 of 3)
+Traceback (most recent call last):
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connection.py", line 204, in _new_conn
+    sock = connection.create_connection(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\util\connection.py", line 85, in create_connection
+    raise err
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\util\connection.py", line 73, in create_connection
+    sock.connect(sa)
+ConnectionRefusedError: [WinError 10061] No connection could be made because the target machine actively refused it
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\elastic_transport\_node\_http_urllib3.py", line 167, in perform_request
+    response = self.pool.urlopen(
+               ^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connectionpool.py", line 841, in urlopen
+    retries = retries.increment(
+              ^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\util\retry.py", line 449, in increment
+    raise reraise(type(error), error, _stacktrace)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\util\util.py", line 39, in reraise
+    raise value
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connectionpool.py", line 787, in urlopen
+    response = self._make_request(
+               ^^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connectionpool.py", line 493, in _make_request
+    conn.request(
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connection.py", line 500, in request
+    self.endheaders()
+  File "C:\Users\menna\AppData\Local\Programs\Python\Python311\Lib\http\client.py", line 1277, in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+  File "C:\Users\menna\AppData\Local\Programs\Python\Python311\Lib\http\client.py", line 1037, in _send_output
+    self.send(msg)
+  File "C:\Users\menna\AppData\Local\Programs\Python\Python311\Lib\http\client.py", line 975, in send
+    self.connect()
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connection.py", line 331, in connect
+    self.sock = self._new_conn()
+                ^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connection.py", line 219, in _new_conn
+    raise NewConnectionError(
+urllib3.exceptions.NewConnectionError: HTTPConnection(host='localhost', port=9200): Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\elastic_transport\_transport.py", line 342, in perform_request
+    resp = node.perform_request(
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\elastic_transport\_node\_http_urllib3.py", line 202, in perform_request
+    raise err from e
+elastic_transport.ConnectionError: Connection error caused by: NewConnectionError(HTTPConnection(host='localhost', port=9200): Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it)
+2026-01-21 14:59:53,462 INFO elastic_transport.transport HEAD http://localhost:9200/agentic_state_memory [status:N/A duration:4.061s]
+2026-01-21 14:59:53,463 WARNING elastic_transport.node_pool Node <Urllib3HttpNode(http://localhost:9200)> has failed for 2 times in a row, putting on 2 second timeout
+2026-01-21 14:59:53,464 WARNING elastic_transport.transport Retrying request after failure (attempt 1 of 3)
+Traceback (most recent call last):
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connection.py", line 204, in _new_conn
+    sock = connection.create_connection(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\util\connection.py", line 85, in create_connection
+    raise err
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\util\connection.py", line 73, in create_connection
+    sock.connect(sa)
+ConnectionRefusedError: [WinError 10061] No connection could be made because the target machine actively refused it
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\elastic_transport\_node\_http_urllib3.py", line 167, in perform_request
+    response = self.pool.urlopen(
+               ^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connectionpool.py", line 841, in urlopen
+    retries = retries.increment(
+              ^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\util\retry.py", line 449, in increment
+    raise reraise(type(error), error, _stacktrace)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\util\util.py", line 39, in reraise
+    raise value
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connectionpool.py", line 787, in urlopen
+    response = self._make_request(
+               ^^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connectionpool.py", line 493, in _make_request
+    conn.request(
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connection.py", line 500, in request
+    self.endheaders()
+  File "C:\Users\menna\AppData\Local\Programs\Python\Python311\Lib\http\client.py", line 1277, in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+  File "C:\Users\menna\AppData\Local\Programs\Python\Python311\Lib\http\client.py", line 1037, in _send_output
+    self.send(msg)
+  File "C:\Users\menna\AppData\Local\Programs\Python\Python311\Lib\http\client.py", line 975, in send
+    self.connect()
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connection.py", line 331, in connect
+    self.sock = self._new_conn()
+                ^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connection.py", line 219, in _new_conn
+    raise NewConnectionError(
+urllib3.exceptions.NewConnectionError: HTTPConnection(host='localhost', port=9200): Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\elastic_transport\_transport.py", line 342, in perform_request
+    resp = node.perform_request(
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\elastic_transport\_node\_http_urllib3.py", line 202, in perform_request
+    raise err from e
+elastic_transport.ConnectionError: Connection error caused by: NewConnectionError(HTTPConnection(host='localhost', port=9200): Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it)
+2026-01-21 14:59:53,466 INFO elastic_transport.node_pool Resurrected node <Urllib3HttpNode(http://localhost:9200)> (force=False)
+2026-01-21 14:59:57,609 INFO elastic_transport.transport HEAD http://localhost:9200/agentic_state_memory [status:N/A duration:4.143s]
+2026-01-21 14:59:57,610 WARNING elastic_transport.node_pool Node <Urllib3HttpNode(http://localhost:9200)> has failed for 3 times in a row, putting on 4 second timeout
+2026-01-21 14:59:57,610 WARNING elastic_transport.transport Retrying request after failure (attempt 2 of 3)
+Traceback (most recent call last):
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connection.py", line 204, in _new_conn
+    sock = connection.create_connection(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\util\connection.py", line 85, in create_connection
+    raise err
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\util\connection.py", line 73, in create_connection
+    sock.connect(sa)
+ConnectionRefusedError: [WinError 10061] No connection could be made because the target machine actively refused it
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\elastic_transport\_node\_http_urllib3.py", line 167, in perform_request
+    response = self.pool.urlopen(
+               ^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connectionpool.py", line 841, in urlopen
+    retries = retries.increment(
+              ^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\util\retry.py", line 449, in increment
+    raise reraise(type(error), error, _stacktrace)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\util\util.py", line 39, in reraise
+    raise value
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connectionpool.py", line 787, in urlopen
+    response = self._make_request(
+               ^^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connectionpool.py", line 493, in _make_request
+    conn.request(
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connection.py", line 500, in request
+    self.endheaders()
+  File "C:\Users\menna\AppData\Local\Programs\Python\Python311\Lib\http\client.py", line 1277, in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+  File "C:\Users\menna\AppData\Local\Programs\Python\Python311\Lib\http\client.py", line 1037, in _send_output
+    self.send(msg)
+  File "C:\Users\menna\AppData\Local\Programs\Python\Python311\Lib\http\client.py", line 975, in send
+    self.connect()
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connection.py", line 331, in connect
+    self.sock = self._new_conn()
+                ^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connection.py", line 219, in _new_conn
+    raise NewConnectionError(
+urllib3.exceptions.NewConnectionError: HTTPConnection(host='localhost', port=9200): Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\elastic_transport\_transport.py", line 342, in perform_request
+    resp = node.perform_request(
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\elastic_transport\_node\_http_urllib3.py", line 202, in perform_request
+    raise err from e
+elastic_transport.ConnectionError: Connection error caused by: NewConnectionError(HTTPConnection(host='localhost', port=9200): Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it)
+2026-01-21 14:59:57,613 INFO elastic_transport.node_pool Resurrected node <Urllib3HttpNode(http://localhost:9200)> (force=False)
+2026-01-21 15:00:01,684 INFO elastic_transport.transport HEAD http://localhost:9200/agentic_state_memory [status:N/A duration:4.071s]
+2026-01-21 15:00:01,684 WARNING elastic_transport.node_pool Node <Urllib3HttpNode(http://localhost:9200)> has failed for 4 times in a row, putting on 8 second timeout
+2026-01-21 15:00:56,466 INFO app.modules.knowledge_assistant.service Loaded RAG index from data/rag/index.pkl (chunks=17)
+2026-01-21 15:01:00,555 INFO elastic_transport.transport HEAD http://localhost:9300/agentic_state_memory [status:N/A duration:4.077s]
+2026-01-21 15:01:00,556 WARNING elastic_transport.node_pool Node <Urllib3HttpNode(http://localhost:9300)> has failed for 1 times in a row, putting on 1 second timeout
+2026-01-21 15:01:00,556 WARNING elastic_transport.transport Retrying request after failure (attempt 0 of 3)
+Traceback (most recent call last):
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connection.py", line 204, in _new_conn
+    sock = connection.create_connection(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\util\connection.py", line 85, in create_connection
+    raise err
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\util\connection.py", line 73, in create_connection
+    sock.connect(sa)
+ConnectionRefusedError: [WinError 10061] No connection could be made because the target machine actively refused it
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\elastic_transport\_node\_http_urllib3.py", line 167, in perform_request
+    response = self.pool.urlopen(
+               ^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connectionpool.py", line 841, in urlopen
+    retries = retries.increment(
+              ^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\util\retry.py", line 449, in increment
+    raise reraise(type(error), error, _stacktrace)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\util\util.py", line 39, in reraise
+    raise value
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connectionpool.py", line 787, in urlopen
+    response = self._make_request(
+               ^^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connectionpool.py", line 493, in _make_request
+    conn.request(
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connection.py", line 500, in request
+    self.endheaders()
+  File "C:\Users\menna\AppData\Local\Programs\Python\Python311\Lib\http\client.py", line 1277, in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+  File "C:\Users\menna\AppData\Local\Programs\Python\Python311\Lib\http\client.py", line 1037, in _send_output
+    self.send(msg)
+  File "C:\Users\menna\AppData\Local\Programs\Python\Python311\Lib\http\client.py", line 975, in send
+    self.connect()
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connection.py", line 331, in connect
+    self.sock = self._new_conn()
+                ^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connection.py", line 219, in _new_conn
+    raise NewConnectionError(
+urllib3.exceptions.NewConnectionError: HTTPConnection(host='localhost', port=9300): Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\elastic_transport\_transport.py", line 342, in perform_request
+    resp = node.perform_request(
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\elastic_transport\_node\_http_urllib3.py", line 202, in perform_request
+    raise err from e
+elastic_transport.ConnectionError: Connection error caused by: NewConnectionError(HTTPConnection(host='localhost', port=9300): Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it)
+2026-01-21 15:01:04,641 INFO elastic_transport.transport HEAD http://localhost:9300/agentic_state_memory [status:N/A duration:4.081s]
+2026-01-21 15:01:04,642 WARNING elastic_transport.node_pool Node <Urllib3HttpNode(http://localhost:9300)> has failed for 2 times in a row, putting on 2 second timeout
+2026-01-21 15:01:04,642 WARNING elastic_transport.transport Retrying request after failure (attempt 1 of 3)
+Traceback (most recent call last):
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connection.py", line 204, in _new_conn
+    sock = connection.create_connection(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\util\connection.py", line 85, in create_connection
+    raise err
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\util\connection.py", line 73, in create_connection
+    sock.connect(sa)
+ConnectionRefusedError: [WinError 10061] No connection could be made because the target machine actively refused it
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\elastic_transport\_node\_http_urllib3.py", line 167, in perform_request
+    response = self.pool.urlopen(
+               ^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connectionpool.py", line 841, in urlopen
+    retries = retries.increment(
+              ^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\util\retry.py", line 449, in increment
+    raise reraise(type(error), error, _stacktrace)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\util\util.py", line 39, in reraise
+    raise value
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connectionpool.py", line 787, in urlopen
+    response = self._make_request(
+               ^^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connectionpool.py", line 493, in _make_request
+    conn.request(
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connection.py", line 500, in request
+    self.endheaders()
+  File "C:\Users\menna\AppData\Local\Programs\Python\Python311\Lib\http\client.py", line 1277, in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+  File "C:\Users\menna\AppData\Local\Programs\Python\Python311\Lib\http\client.py", line 1037, in _send_output
+    self.send(msg)
+  File "C:\Users\menna\AppData\Local\Programs\Python\Python311\Lib\http\client.py", line 975, in send
+    self.connect()
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connection.py", line 331, in connect
+    self.sock = self._new_conn()
+                ^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connection.py", line 219, in _new_conn
+    raise NewConnectionError(
+urllib3.exceptions.NewConnectionError: HTTPConnection(host='localhost', port=9300): Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\elastic_transport\_transport.py", line 342, in perform_request
+    resp = node.perform_request(
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\elastic_transport\_node\_http_urllib3.py", line 202, in perform_request
+    raise err from e
+elastic_transport.ConnectionError: Connection error caused by: NewConnectionError(HTTPConnection(host='localhost', port=9300): Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it)
+2026-01-21 15:01:04,644 INFO elastic_transport.node_pool Resurrected node <Urllib3HttpNode(http://localhost:9300)> (force=False)
+2026-01-21 15:01:08,771 INFO elastic_transport.transport HEAD http://localhost:9300/agentic_state_memory [status:N/A duration:4.126s]
+2026-01-21 15:01:08,771 WARNING elastic_transport.node_pool Node <Urllib3HttpNode(http://localhost:9300)> has failed for 3 times in a row, putting on 4 second timeout
+2026-01-21 15:01:08,771 WARNING elastic_transport.transport Retrying request after failure (attempt 2 of 3)
+Traceback (most recent call last):
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connection.py", line 204, in _new_conn
+    sock = connection.create_connection(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\util\connection.py", line 85, in create_connection
+    raise err
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\util\connection.py", line 73, in create_connection
+    sock.connect(sa)
+ConnectionRefusedError: [WinError 10061] No connection could be made because the target machine actively refused it
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\elastic_transport\_node\_http_urllib3.py", line 167, in perform_request
+    response = self.pool.urlopen(
+               ^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connectionpool.py", line 841, in urlopen
+    retries = retries.increment(
+              ^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\util\retry.py", line 449, in increment
+    raise reraise(type(error), error, _stacktrace)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\util\util.py", line 39, in reraise
+    raise value
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connectionpool.py", line 787, in urlopen
+    response = self._make_request(
+               ^^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connectionpool.py", line 493, in _make_request
+    conn.request(
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connection.py", line 500, in request
+    self.endheaders()
+  File "C:\Users\menna\AppData\Local\Programs\Python\Python311\Lib\http\client.py", line 1277, in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+  File "C:\Users\menna\AppData\Local\Programs\Python\Python311\Lib\http\client.py", line 1037, in _send_output
+    self.send(msg)
+  File "C:\Users\menna\AppData\Local\Programs\Python\Python311\Lib\http\client.py", line 975, in send
+    self.connect()
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connection.py", line 331, in connect
+    self.sock = self._new_conn()
+                ^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connection.py", line 219, in _new_conn
+    raise NewConnectionError(
+urllib3.exceptions.NewConnectionError: HTTPConnection(host='localhost', port=9300): Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\elastic_transport\_transport.py", line 342, in perform_request
+    resp = node.perform_request(
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\elastic_transport\_node\_http_urllib3.py", line 202, in perform_request
+    raise err from e
+elastic_transport.ConnectionError: Connection error caused by: NewConnectionError(HTTPConnection(host='localhost', port=9300): Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it)
+2026-01-21 15:01:08,773 INFO elastic_transport.node_pool Resurrected node <Urllib3HttpNode(http://localhost:9300)> (force=False)
+2026-01-21 15:01:12,858 INFO elastic_transport.transport HEAD http://localhost:9300/agentic_state_memory [status:N/A duration:4.085s]
+2026-01-21 15:01:12,859 WARNING elastic_transport.node_pool Node <Urllib3HttpNode(http://localhost:9300)> has failed for 4 times in a row, putting on 8 second timeout
+2026-01-21 15:01:57,673 INFO app.modules.knowledge_assistant.service Loaded RAG index from data/rag/index.pkl (chunks=17)
+2026-01-21 15:01:57,702 INFO elastic_transport.transport HEAD http://localhost:9200/agentic_state_memory [status:N/A duration:0.007s]
+2026-01-21 15:01:57,702 WARNING elastic_transport.node_pool Node <Urllib3HttpNode(http://localhost:9200)> has failed for 1 times in a row, putting on 1 second timeout
+2026-01-21 15:01:57,703 WARNING elastic_transport.transport Retrying request after failure (attempt 0 of 3)
+Traceback (most recent call last):
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connectionpool.py", line 787, in urlopen
+    response = self._make_request(
+               ^^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connectionpool.py", line 534, in _make_request
+    response = conn.getresponse()
+               ^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connection.py", line 571, in getresponse
+    httplib_response = super().getresponse()
+                       ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\menna\AppData\Local\Programs\Python\Python311\Lib\http\client.py", line 1374, in getresponse
+    response.begin()
+  File "C:\Users\menna\AppData\Local\Programs\Python\Python311\Lib\http\client.py", line 318, in begin
+    version, status, reason = self._read_status()
+                              ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\menna\AppData\Local\Programs\Python\Python311\Lib\http\client.py", line 287, in _read_status
+    raise RemoteDisconnected("Remote end closed connection without"
+http.client.RemoteDisconnected: Remote end closed connection without response
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\elastic_transport\_node\_http_urllib3.py", line 167, in perform_request
+    response = self.pool.urlopen(
+               ^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connectionpool.py", line 841, in urlopen
+    retries = retries.increment(
+              ^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\util\retry.py", line 449, in increment
+    raise reraise(type(error), error, _stacktrace)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\util\util.py", line 38, in reraise
+    raise value.with_traceback(tb)
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connectionpool.py", line 787, in urlopen
+    response = self._make_request(
+               ^^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connectionpool.py", line 534, in _make_request
+    response = conn.getresponse()
+               ^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connection.py", line 571, in getresponse
+    httplib_response = super().getresponse()
+                       ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\menna\AppData\Local\Programs\Python\Python311\Lib\http\client.py", line 1374, in getresponse
+    response.begin()
+  File "C:\Users\menna\AppData\Local\Programs\Python\Python311\Lib\http\client.py", line 318, in begin
+    version, status, reason = self._read_status()
+                              ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\menna\AppData\Local\Programs\Python\Python311\Lib\http\client.py", line 287, in _read_status
+    raise RemoteDisconnected("Remote end closed connection without"
+urllib3.exceptions.ProtocolError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\elastic_transport\_transport.py", line 342, in perform_request
+    resp = node.perform_request(
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\elastic_transport\_node\_http_urllib3.py", line 202, in perform_request
+    raise err from e
+elastic_transport.ConnectionError: Connection error caused by: ProtocolError(('Connection aborted.', RemoteDisconnected('Remote end closed connection without response')))
+2026-01-21 15:01:57,724 INFO elastic_transport.transport HEAD http://localhost:9200/agentic_state_memory [status:N/A duration:0.017s]
+2026-01-21 15:01:57,725 WARNING elastic_transport.node_pool Node <Urllib3HttpNode(http://localhost:9200)> has failed for 2 times in a row, putting on 2 second timeout
+2026-01-21 15:01:57,726 WARNING elastic_transport.transport Retrying request after failure (attempt 1 of 3)
+Traceback (most recent call last):
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connectionpool.py", line 787, in urlopen
+    response = self._make_request(
+               ^^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connectionpool.py", line 534, in _make_request
+    response = conn.getresponse()
+               ^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connection.py", line 571, in getresponse
+    httplib_response = super().getresponse()
+                       ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\menna\AppData\Local\Programs\Python\Python311\Lib\http\client.py", line 1374, in getresponse
+    response.begin()
+  File "C:\Users\menna\AppData\Local\Programs\Python\Python311\Lib\http\client.py", line 318, in begin
+    version, status, reason = self._read_status()
+                              ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\menna\AppData\Local\Programs\Python\Python311\Lib\http\client.py", line 279, in _read_status
+    line = str(self.fp.readline(_MAXLINE + 1), "iso-8859-1")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\menna\AppData\Local\Programs\Python\Python311\Lib\socket.py", line 705, in readinto
+    return self._sock.recv_into(b)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+ConnectionAbortedError: [WinError 10053] An established connection was aborted by the software in your host machine
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\elastic_transport\_node\_http_urllib3.py", line 167, in perform_request
+    response = self.pool.urlopen(
+               ^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connectionpool.py", line 841, in urlopen
+    retries = retries.increment(
+              ^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\util\retry.py", line 449, in increment
+    raise reraise(type(error), error, _stacktrace)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\util\util.py", line 38, in reraise
+    raise value.with_traceback(tb)
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connectionpool.py", line 787, in urlopen
+    response = self._make_request(
+               ^^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connectionpool.py", line 534, in _make_request
+    response = conn.getresponse()
+               ^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connection.py", line 571, in getresponse
+    httplib_response = super().getresponse()
+                       ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\menna\AppData\Local\Programs\Python\Python311\Lib\http\client.py", line 1374, in getresponse
+    response.begin()
+  File "C:\Users\menna\AppData\Local\Programs\Python\Python311\Lib\http\client.py", line 318, in begin
+    version, status, reason = self._read_status()
+                              ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\menna\AppData\Local\Programs\Python\Python311\Lib\http\client.py", line 279, in _read_status
+    line = str(self.fp.readline(_MAXLINE + 1), "iso-8859-1")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\menna\AppData\Local\Programs\Python\Python311\Lib\socket.py", line 705, in readinto
+    return self._sock.recv_into(b)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+urllib3.exceptions.ProtocolError: ('Connection aborted.', ConnectionAbortedError(10053, 'An established connection was aborted by the software in your host machine', None, 10053, None))
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\elastic_transport\_transport.py", line 342, in perform_request
+    resp = node.perform_request(
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\elastic_transport\_node\_http_urllib3.py", line 202, in perform_request
+    raise err from e
+elastic_transport.ConnectionError: Connection error caused by: ProtocolError(('Connection aborted.', ConnectionAbortedError(10053, 'An established connection was aborted by the software in your host machine', None, 10053, None)))
+2026-01-21 15:01:57,733 INFO elastic_transport.transport HEAD http://localhost:9200/agentic_state_memory [status:N/A duration:0.004s]
+2026-01-21 15:01:57,734 WARNING elastic_transport.node_pool Node <Urllib3HttpNode(http://localhost:9200)> has failed for 3 times in a row, putting on 4 second timeout
+2026-01-21 15:01:57,734 WARNING elastic_transport.transport Retrying request after failure (attempt 2 of 3)
+Traceback (most recent call last):
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connectionpool.py", line 787, in urlopen
+    response = self._make_request(
+               ^^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connectionpool.py", line 534, in _make_request
+    response = conn.getresponse()
+               ^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connection.py", line 571, in getresponse
+    httplib_response = super().getresponse()
+                       ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\menna\AppData\Local\Programs\Python\Python311\Lib\http\client.py", line 1374, in getresponse
+    response.begin()
+  File "C:\Users\menna\AppData\Local\Programs\Python\Python311\Lib\http\client.py", line 318, in begin
+    version, status, reason = self._read_status()
+                              ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\menna\AppData\Local\Programs\Python\Python311\Lib\http\client.py", line 287, in _read_status
+    raise RemoteDisconnected("Remote end closed connection without"
+http.client.RemoteDisconnected: Remote end closed connection without response
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\elastic_transport\_node\_http_urllib3.py", line 167, in perform_request
+    response = self.pool.urlopen(
+               ^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connectionpool.py", line 841, in urlopen
+    retries = retries.increment(
+              ^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\util\retry.py", line 449, in increment
+    raise reraise(type(error), error, _stacktrace)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\util\util.py", line 38, in reraise
+    raise value.with_traceback(tb)
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connectionpool.py", line 787, in urlopen
+    response = self._make_request(
+               ^^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connectionpool.py", line 534, in _make_request
+    response = conn.getresponse()
+               ^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connection.py", line 571, in getresponse
+    httplib_response = super().getresponse()
+                       ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\menna\AppData\Local\Programs\Python\Python311\Lib\http\client.py", line 1374, in getresponse
+    response.begin()
+  File "C:\Users\menna\AppData\Local\Programs\Python\Python311\Lib\http\client.py", line 318, in begin
+    version, status, reason = self._read_status()
+                              ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\menna\AppData\Local\Programs\Python\Python311\Lib\http\client.py", line 287, in _read_status
+    raise RemoteDisconnected("Remote end closed connection without"
+urllib3.exceptions.ProtocolError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\elastic_transport\_transport.py", line 342, in perform_request
+    resp = node.perform_request(
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\elastic_transport\_node\_http_urllib3.py", line 202, in perform_request
+    raise err from e
+elastic_transport.ConnectionError: Connection error caused by: ProtocolError(('Connection aborted.', RemoteDisconnected('Remote end closed connection without response')))
+2026-01-21 15:01:57,756 INFO elastic_transport.transport HEAD http://localhost:9200/agentic_state_memory [status:N/A duration:0.019s]
+2026-01-21 15:01:57,756 WARNING elastic_transport.node_pool Node <Urllib3HttpNode(http://localhost:9200)> has failed for 4 times in a row, putting on 8 second timeout
+2026-01-21 15:02:22,831 INFO app.modules.knowledge_assistant.service Loaded RAG index from data/rag/index.pkl (chunks=17)
+2026-01-21 15:02:22,874 INFO elastic_transport.transport HEAD http://localhost:9200/agentic_state_memory [status:200 duration:0.029s]
+2026-01-21 15:02:44,057 INFO elastic_transport.transport GET http://localhost:9200/agentic_state_memory/_doc/string%3Astring%3Aapi%3Adefault [status:200 duration:0.003s]
+2026-01-21 15:02:46,732 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-21 15:02:48,774 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-21 15:02:52,465 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-21 15:02:53,692 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-21 15:02:54,712 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-21 15:02:54,751 INFO elastic_transport.transport GET http://localhost:9200/agentic_state_memory/_doc/string%3Astring%3Aapi%3Adefault [status:200 duration:0.003s]
+2026-01-21 15:02:54,814 INFO elastic_transport.transport PUT http://localhost:9200/agentic_state_memory/_doc/string%3Astring%3Aapi%3Adefault?refresh=false [status:200 duration:0.062s]
+2026-01-21 15:03:34,231 INFO elastic_transport.transport GET http://localhost:9200/agentic_state_memory/_doc/string%3Astring%3Aapi%3Adefault [status:200 duration:0.024s]
+2026-01-21 15:03:36,126 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-21 15:03:38,641 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-21 15:03:42,330 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-21 15:03:42,336 INFO elastic_transport.transport GET http://localhost:9200/agentic_state_memory/_doc/string%3Astring%3Aapi%3Adefault [status:200 duration:0.003s]
+2026-01-21 15:03:42,472 INFO elastic_transport.transport PUT http://localhost:9200/agentic_state_memory/_doc/string%3Astring%3Aapi%3Adefault?refresh=false [status:200 duration:0.135s]
+2026-01-21 15:03:57,266 INFO elastic_transport.transport GET http://localhost:9200/agentic_state_memory/_doc/string%3Astring%3Aapi%3Adefault [status:200 duration:0.003s]
+2026-01-21 15:03:59,363 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-21 15:04:02,384 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-21 15:04:05,299 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-21 15:04:05,304 INFO elastic_transport.transport GET http://localhost:9200/agentic_state_memory/_doc/string%3Astring%3Aapi%3Adefault [status:200 duration:0.002s]
+2026-01-21 15:04:05,398 INFO elastic_transport.transport PUT http://localhost:9200/agentic_state_memory/_doc/string%3Astring%3Aapi%3Adefault?refresh=false [status:200 duration:0.093s]
+2026-01-21 15:04:08,732 INFO elastic_transport.transport GET http://localhost:9200/agentic_state_memory/_doc/string%3Astring%3Aapi%3Adefault [status:200 duration:0.004s]
+2026-01-21 15:04:11,017 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-21 15:04:13,155 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-21 15:04:16,227 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-21 15:04:17,149 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-21 15:04:18,520 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-21 15:04:18,556 INFO elastic_transport.transport GET http://localhost:9200/agentic_state_memory/_doc/string%3Astring%3Aapi%3Adefault [status:200 duration:0.003s]
+2026-01-21 15:04:18,642 INFO elastic_transport.transport PUT http://localhost:9200/agentic_state_memory/_doc/string%3Astring%3Aapi%3Adefault?refresh=false [status:200 duration:0.085s]
+2026-01-21 15:04:35,314 INFO elastic_transport.transport GET http://localhost:9200/agentic_state_memory/_doc/string%3Astring%3Aapi%3Adefault [status:200 duration:0.004s]
+2026-01-21 15:04:37,214 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-21 15:04:39,179 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-21 15:04:42,238 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-21 15:04:42,247 INFO elastic_transport.transport GET http://localhost:9200/agentic_state_memory/_doc/string%3Astring%3Aapi%3Adefault [status:200 duration:0.004s]
+2026-01-21 15:04:42,329 INFO elastic_transport.transport PUT http://localhost:9200/agentic_state_memory/_doc/string%3Astring%3Aapi%3Adefault?refresh=false [status:200 duration:0.081s]
+2026-01-21 15:05:40,303 INFO app.modules.knowledge_assistant.service Loaded RAG index from data/rag/index.pkl (chunks=17)
+2026-01-21 15:05:40,347 INFO elastic_transport.transport HEAD http://localhost:9200/agentic_state_memory [status:200 duration:0.028s]
+2026-01-21 15:05:58,799 INFO app.modules.knowledge_assistant.service Loaded RAG index from data/rag/index.pkl (chunks=17)
+2026-01-21 15:05:58,842 INFO elastic_transport.transport HEAD http://localhost:9200/agentic_state_memory [status:200 duration:0.029s]
+2026-01-21 15:06:04,440 INFO app.modules.knowledge_assistant.service Loaded RAG index from data/rag/index.pkl (chunks=17)
+2026-01-21 15:06:04,469 INFO elastic_transport.transport HEAD http://localhost:9200/agentic_state_memory [status:200 duration:0.016s]
+2026-01-21 15:06:16,029 INFO elastic_transport.transport GET http://localhost:9200/agentic_state_memory/_doc/string%3Astring%3Aapi%3Adefault [status:200 duration:0.002s]
+2026-01-21 15:06:18,747 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-21 15:06:21,368 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-21 15:06:24,370 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-21 15:06:25,323 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-21 15:06:26,452 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-21 15:06:26,498 INFO elastic_transport.transport GET http://localhost:9200/agentic_state_memory/_doc/string%3Astring%3Aapi%3Adefault [status:200 duration:0.003s]
+2026-01-21 15:06:26,629 INFO elastic_transport.transport PUT http://localhost:9200/agentic_state_memory/_doc/string%3Astring%3Aapi%3Adefault?refresh=false [status:200 duration:0.131s]
+2026-01-21 15:06:35,200 INFO elastic_transport.transport GET http://localhost:9200/agentic_state_memory/_doc/string%3Astring%3Aapi%3Adefault [status:200 duration:0.004s]
+2026-01-21 15:06:37,648 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-21 15:06:40,210 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-21 15:06:43,375 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-21 15:06:44,456 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-21 15:06:45,684 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-21 15:06:45,724 INFO elastic_transport.transport GET http://localhost:9200/agentic_state_memory/_doc/string%3Astring%3Aapi%3Adefault [status:200 duration:0.003s]
+2026-01-21 15:06:45,851 INFO elastic_transport.transport PUT http://localhost:9200/agentic_state_memory/_doc/string%3Astring%3Aapi%3Adefault?refresh=false [status:200 duration:0.126s]
+2026-01-21 15:07:24,909 INFO elastic_transport.transport GET http://localhost:9200/agentic_state_memory/_doc/string%3Astring%3Aapi%3Adefault [status:200 duration:0.003s]
+2026-01-21 15:07:27,108 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-21 15:07:29,059 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-21 15:07:35,018 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-21 15:07:36,097 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-21 15:07:37,674 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-21 15:07:37,722 INFO elastic_transport.transport GET http://localhost:9200/agentic_state_memory/_doc/string%3Astring%3Aapi%3Adefault [status:200 duration:0.004s]
+2026-01-21 15:07:37,841 INFO elastic_transport.transport PUT http://localhost:9200/agentic_state_memory/_doc/string%3Astring%3Aapi%3Adefault?refresh=false [status:200 duration:0.118s]
+2026-01-21 15:08:44,139 INFO app.modules.knowledge_assistant.service Loaded RAG index from data/rag/index.pkl (chunks=17)
+2026-01-21 15:08:44,181 INFO elastic_transport.transport HEAD http://localhost:9200/agentic_state_memory [status:200 duration:0.027s]
+2026-01-21 15:08:52,277 INFO app.modules.knowledge_assistant.service Loaded RAG index from data/rag/index.pkl (chunks=17)
+2026-01-21 15:08:52,301 INFO elastic_transport.transport HEAD http://localhost:9200/agentic_state_memory [status:200 duration:0.007s]
+2026-01-21 15:09:00,489 INFO app.modules.knowledge_assistant.service Loaded RAG index from data/rag/index.pkl (chunks=17)
+2026-01-21 15:09:00,524 INFO elastic_transport.transport HEAD http://localhost:9200/agentic_state_memory [status:200 duration:0.022s]
+2026-01-21 15:09:14,031 INFO app.modules.knowledge_assistant.service Loaded RAG index from data/rag/index.pkl (chunks=17)
+2026-01-21 15:09:14,055 INFO elastic_transport.transport HEAD http://localhost:9200/agentic_state_memory [status:200 duration:0.007s]
+2026-01-21 15:09:15,284 INFO app.modules.knowledge_assistant.service Loaded RAG index from data/rag/index.pkl (chunks=17)
+2026-01-21 15:09:15,302 INFO elastic_transport.transport HEAD http://localhost:9200/agentic_state_memory [status:200 duration:0.007s]

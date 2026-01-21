@@ -5,6 +5,7 @@ import os
 from typing import Callable, Dict, Any, List, Optional
 
 from pydantic import BaseModel, Field, ConfigDict
+import tempfile
 
 from app.core.time import utc_now_iso
 from app.llm.service import LLMService
@@ -15,12 +16,17 @@ from app.modules.knowledge_assistant.rag.index_store import RagIndex, load_index
 from app.modules.knowledge_assistant.rag.embeddings import EmbeddingService
 from app.modules.knowledge_assistant.rag.retriever import RagRetriever, RetrievedChunk
 from app.modules.knowledge_assistant.rag.build_index import build_rag_index
+from app.modules.knowledge_assistant.rag.remote_sources import (
+    download_docs_bundle_to_folder,
+    is_http_url,
+    upload_file_put,
+)
 
 logger = logging.getLogger(__name__)
 
 
 GEOINTIME_KA_SYSTEM_PROMPT = """
-You are the GeoInTime Knowledge Assistant module.
+You are the GeoInTime Knowledge Assistant module. your name is GeoAI.
 
 You are a RAG assistant:
 - You MUST answer using ONLY the provided Help Center context.
@@ -117,22 +123,85 @@ class KnowledgeAssistantRunner:
         else:
             logger.warning("RAG index not found at %s. Call /reindex to build it.", path)
 
-    def reindex(self) -> dict:
-        if not self._openai_client:
-            return {"ok": False, "message": "OpenAI client not configured (OPENAI_API_KEY missing). Cannot build embeddings index."}
+    def reindex(
+        self,
+        *,
+        docs_url: str | None = None,
+        index_url: str | None = None,
+        embedding_service: EmbeddingService | None = None,
+    ) -> dict:
+        """Rebuild the Help Center index.
 
-        emb = EmbeddingService(self._openai_client, model=self._settings.rag_embedding_model)
-        index = build_rag_index(
-            docs_dir=self._settings.helpcenter_docs_dir,
-            index_path=self._settings.rag_index_path,
-            embedding_model=self._settings.rag_embedding_model,
-            chunk_chars=self._settings.rag_chunk_chars,
-            overlap=self._settings.rag_chunk_overlap,
-            embedding_service=emb,
-        )
-        self._index = index
-        self._retriever = RagRetriever(index)
-        return {"ok": True, "chunks": len(index.chunks), "index_path": self._settings.rag_index_path}
+        Defaults:
+          - docs from settings.helpcenter_docs_dir
+          - index written to settings.rag_index_path
+
+        Overrides:
+          - if docs_url is provided (http/https), download a .zip (or .docx) into a temp folder
+          - if index_url is provided (http/https), build to a temp file then upload via HTTP PUT
+
+        `embedding_service` exists mainly for tests so we don't require OpenAI.
+        """
+        if embedding_service is None:
+            if not self._openai_client:
+                return {
+                    "ok": False,
+                    "message": "OpenAI client not configured (OPENAI_API_KEY missing). Cannot build embeddings index.",
+                }
+            embedding_service = EmbeddingService(self._openai_client, model=self._settings.rag_embedding_model)
+
+        # Resolve docs source
+        if docs_url and is_http_url(docs_url):
+            tmp_docs_ctx = tempfile.TemporaryDirectory(prefix="ka_docs_")
+            docs_dir = tmp_docs_ctx.name
+            try:
+                download_docs_bundle_to_folder(docs_url, docs_dir)
+            except Exception:
+                tmp_docs_ctx.cleanup()
+                raise
+        else:
+            tmp_docs_ctx = None
+            docs_dir = self._settings.helpcenter_docs_dir
+
+        # Resolve index target
+        if index_url and is_http_url(index_url):
+            tmp_index_ctx = tempfile.TemporaryDirectory(prefix="ka_index_")
+            index_path = os.path.join(tmp_index_ctx.name, "index.pkl")
+            upload_target = ("http_put", index_url)
+        else:
+            tmp_index_ctx = None
+            index_path = self._settings.rag_index_path
+            upload_target = None
+
+        try:
+            index = build_rag_index(
+                docs_dir=docs_dir,
+                index_path=index_path,
+                embedding_model=self._settings.rag_embedding_model,
+                chunk_chars=self._settings.rag_chunk_chars,
+                overlap=self._settings.rag_chunk_overlap,
+                embedding_service=embedding_service,
+            )
+
+            if upload_target:
+                _, put_url = upload_target
+                upload_file_put(index_path, put_url)
+
+            self._index = index
+            self._retriever = RagRetriever(index)
+
+            return {
+                "ok": True,
+                "chunks": len(index.chunks),
+                "docs_source": docs_url or docs_dir,
+                "index_path": (None if upload_target else index_path),
+                "index_url": (upload_target[1] if upload_target else None),
+            }
+        finally:
+            if tmp_docs_ctx is not None:
+                tmp_docs_ctx.cleanup()
+            if tmp_index_ctx is not None:
+                tmp_index_ctx.cleanup()
 
     def __call__(self, state: OrchestratorState) -> Dict[str, Any]:
         node = "knowledge_assistant"

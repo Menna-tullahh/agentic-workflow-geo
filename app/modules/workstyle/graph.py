@@ -16,7 +16,7 @@ from typing import Any, Dict
 
 
 WORKSTYLE_CLASSIFIER_PROMPT = """
-You are a Workstyle classifier for GeoInTime.
+You are a Workstyle classifier for GeoInTime. your name is GeoAI
 
 You must choose one:
 - workplan: fixed hours from-to, NOT allowed to cross midnight.
@@ -39,7 +39,7 @@ Return ONLY JSON:
 """.strip()
 
 
-WORKSTYLE_CONFIRMATION_PROMPT = """You are a confirmation interpreter for a workstyle wizard.
+WORKSTYLE_CONFIRMATION_PROMPT = """You are a confirmation interpreter for a workstyle wizard. your name is GeoAI
 
 Context:
 - The system previously proposed a workstyle type for the user: proposed_type.

@@ -49,4 +49,4 @@ class Settings(BaseSettings):
 
     es_api_key: str | None = Field(default=None, alias="ES_API_KEY")
     es_index: str = Field(default="agentic_state_memory", alias="ES_INDEX")
-    es_request_timeout_s: int = Field(default=10, alias="ES_REQUEST_TIMEOUT_S")
+    es_request_timeout_s: int = Field(default=60, alias="ES_REQUEST_TIMEOUT_S")

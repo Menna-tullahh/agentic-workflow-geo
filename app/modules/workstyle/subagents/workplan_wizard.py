@@ -63,11 +63,13 @@ class ExplicitMultiExtract(BaseModel):
     # Step 2
     workplan_name: Optional[str] = None
 
-    # Step 3
-    week_start_day: Optional[str] = None
-
-    # Step 4
+    # Step 3 (Working days + derived week start day)
     work_days: List[str] = Field(default_factory=list)
+
+    # Step 4 (Remote days)
+    remote_all_office: bool = False
+    remote_all_remote: bool = False
+    remote_days: List[str] = Field(default_factory=list)
 
     # Step 5 (optional)
     attendance_none: bool = False
@@ -75,19 +77,16 @@ class ExplicitMultiExtract(BaseModel):
     early_clock_in_minutes: Optional[int] = None
     auto_clock_out_time: Optional[str] = None
 
-    # Step 6 (optional)
+    # Step 6 (optional break settings: duration -> type -> start time)
     breaks_none: bool = False
-    breaks: List[BreakRule] = Field(default_factory=list)
+    break_duration_minutes: Optional[int] = None
+    break_type: Optional[str] = None
+    break_start_time: Optional[str] = None
 
     # Step 7 (optional)
-    remote_all_office: bool = False
-    remote_all_remote: bool = False
-    remote_days: List[str] = Field(default_factory=list)
-
-    # Step 8 (optional)
     is_default: Optional[bool] = None
 
-    # Step 9 (optional)
+    # Step 8 (optional)
     periodic_attendance: Optional[bool] = None
 
     # Global ops (optional; your step extractors already handle these)
@@ -106,19 +105,20 @@ CRITICAL RULE:
 Accepted labels/examples (case-insensitive):
 - office / office name: <value>
 - workplan name / plan name: <value>
-- week start / week start day: <weekday>
 - working days / work days: <list of weekdays>
+
+Remote vs office (only if explicitly labeled, e.g. "remote:", "remote days:", "all remote", "all office"):
+- remote_all_office, remote_all_remote, remote_days (list)
 
 Attendance buffers (only if explicitly labeled, e.g. "attendance buffers:", "clock in buffer:", "early clock in buffer:", "auto clock out:"):
 - If user explicitly says attendance buffers: none / no buffers => attendance_none=true
 - clock_in_late_minutes, early_clock_in_minutes, auto_clock_out_time
 
-Breaks (only if explicitly labeled, e.g. "break:", "breaks:", "paid break", "unpaid break"):
+Break settings (only if explicitly labeled, e.g. "break:", "break duration:", "break type:", "break start:"):
 - If user explicitly says breaks: none / no breaks => breaks_none=true
-- Otherwise parse break rules using paid/unpaid + duration or time range.
-
-Remote vs office (only if explicitly labeled, e.g. "remote:", "remote days:", "all remote", "all office"):
-- remote_all_office, remote_all_remote, remote_days (list), no_remote
+- break_duration_minutes (minutes)
+- break_type: paid|unpaid
+- break_start_time: HH:MM
 
 Other:
 - default workplan / default: yes|no
@@ -128,22 +128,28 @@ Return ONLY JSON matching the schema. No extra keys.
 """.strip()
 
 
-
 def normalize_weekday(text: str) -> Optional[Weekday]:
     t = (text or "").strip().lower()
     return _WEEKDAY_ALIASES.get(t)
 
 
 def extract_weekdays(text: str) -> List[Weekday]:
+    """
+    Extract weekdays preserving the first-seen order as much as possible.
+    """
     t = (text or "").lower()
     found: List[Weekday] = []
+
     for token in re.findall(r"[a-zA-Z]+", t):
         wd = normalize_weekday(token)
         if wd and wd not in found:
             found.append(wd)
+
+    # Backstop for substrings like "thurs" inside longer tokens
     for k, v in _WEEKDAY_ALIASES.items():
         if k in t and v not in found:
             found.append(v)
+
     return found
 
 
@@ -194,44 +200,17 @@ def parse_minutes(text: str) -> Optional[int]:
     return None
 
 
-class BreakRule(BaseModel):
-    model_config = ConfigDict(extra="forbid")
-
-    break_type: BreakType
-    duration_minutes: Optional[int] = None
-    start_time: Optional[str] = None
-    end_time: Optional[str] = None
-
-    @classmethod
-    def from_text(cls, text: str) -> Optional["BreakRule"]:
-        t = (text or "").lower()
-        btype: Optional[BreakType] = None
-        if "paid" in t:
-            btype = "paid"
-        if "unpaid" in t:
-            btype = "unpaid"
-        if btype is None:
-            return None
-
-        dur = parse_minutes(t)
-        if dur:
-            return cls(break_type=btype, duration_minutes=dur)
-
-        m = re.search(
-            r"\b([01]?\d|2[0-3]):([0-5]\d)\s*[-to]+\s*([01]?\d|2[0-3]):([0-5]\d)\b",
-            t,
-        )
-        if m:
-            start = f"{int(m.group(1)):02d}:{int(m.group(2)):02d}"
-            end = f"{int(m.group(3)):02d}:{int(m.group(4)):02d}"
-            return cls(break_type=btype, start_time=start, end_time=end)
-
-        # Type provided but neither duration nor range; keep but validator will enforce completion.
-        return cls(break_type=btype)
+def parse_break_type(text: str) -> Optional[BreakType]:
+    t = (text or "").lower()
+    if "paid" in t:
+        return "paid"
+    if "unpaid" in t:
+        return "unpaid"
+    return None
 
 
 # ----------------------------
-# Step extract models (1..9)
+# Step extract models (updated flow)
 # ----------------------------
 
 class Step1Extract(BaseModel):
@@ -249,15 +228,28 @@ class Step2Extract(BaseModel):
 
 
 class Step3Extract(BaseModel):
+    """
+    Step 3 = Working days.
+    Week start day is derived from the input (first weekday mentioned),
+    unless explicitly written as 'week start: <weekday>' in the SAME message.
+    """
     model_config = ConfigDict(extra="forbid")
+    work_days: List[str] = Field(default_factory=list)
     week_start_day: Optional[str] = None
     cancel: bool = False
     restart: bool = False
 
 
 class Step4Extract(BaseModel):
+    """
+    Step 4 = Remote days (subset of working days).
+    Office is default for non-remote working days.
+    """
     model_config = ConfigDict(extra="forbid")
-    work_days: List[str] = Field(default_factory=list)
+    answered: Optional[bool] = None
+    all_office: bool = False
+    all_remote: bool = False
+    remote_days: List[str] = Field(default_factory=list)
     cancel: bool = False
     restart: bool = False
 
@@ -273,44 +265,28 @@ class Step5Extract(BaseModel):
 
 
 class Step6Extract(BaseModel):
+    """
+    Step 6 = Break settings (optional) with 3 substeps:
+      1) duration_minutes
+      2) break_type (required if duration set)
+      3) start_time (optional)
+    """
     model_config = ConfigDict(extra="forbid")
-    answered: Optional[bool] = None
-    breaks: List[BreakRule] = Field(default_factory=list)
+    duration_minutes: Optional[int] = None
+    break_type: Optional[str] = None
+    start_time: Optional[str] = None
     cancel: bool = False
     restart: bool = False
-
-
-class RemoteDayEntry(BaseModel):
-    model_config = ConfigDict(extra="forbid")
-    day: str
-    remote: bool
 
 
 class Step7Extract(BaseModel):
-    model_config = ConfigDict(extra="forbid")
-    answered: Optional[bool] = None
-
-    # "all office" / "no remote"
-    all_office: bool = False
-
-    # "all remote"
-    all_remote: bool = False
-
-    # Days explicitly marked as remote (office is default for other working days)
-    remote_day_entries: List[RemoteDayEntry] = Field(default_factory=list)
-
-    cancel: bool = False
-    restart: bool = False
-
-
-class Step8Extract(BaseModel):
     model_config = ConfigDict(extra="forbid")
     is_default: Optional[bool] = None
     cancel: bool = False
     restart: bool = False
 
 
-class Step9Extract(BaseModel):
+class Step8Extract(BaseModel):
     model_config = ConfigDict(extra="forbid")
     periodic_attendance: Optional[bool] = None
     cancel: bool = False
@@ -318,7 +294,7 @@ class Step9Extract(BaseModel):
 
 
 # ----------------------------
-# Definition + validators
+# Skip intent
 # ----------------------------
 
 class SkipDecision(BaseModel):
@@ -341,12 +317,26 @@ Return ONLY JSON.
 """.strip()
 
 
+def _llm_extract(
+    llm: LLMService,
+    *,
+    system_prompt: str,
+    user_text: str,
+    model: type[BaseModel],
+) -> Optional[BaseModel]:
+    _, obj = llm.infer_structured(
+        system_prompt=system_prompt,
+        user_prompt=f"User text: {user_text}",
+        output_model=model,
+    )
+    return obj
+
+
 def is_skip_intent(llm: LLMService, text: str) -> bool:
     t = (text or "").strip().lower()
     if not t:
         return False
 
-    # quick safe lexical matches
     quick = {
         "skip", "skip it", "skip this", "use default", "use defaults", "default",
         "keep default", "leave default", "not needed", "no need", "ignore", "leave it",
@@ -355,7 +345,6 @@ def is_skip_intent(llm: LLMService, text: str) -> bool:
     if t in quick:
         return True
 
-    # LLM decision (avoids brittle deterministic matching)
     obj = _llm_extract(
         llm,
         system_prompt=SKIP_INTENT_PROMPT,
@@ -368,69 +357,82 @@ def is_skip_intent(llm: LLMService, text: str) -> bool:
     return False
 
 
+# ----------------------------
+# Wizard Definition + validators
+# ----------------------------
+
 def workplan_wizard_definition() -> WizardDefinition:
-    def validate_work_days(draft: Dict[str, Any]) -> List[str]:
+    def validate_work_days_and_week_start(draft: Dict[str, Any]) -> List[str]:
         days = draft.get("work_days") or []
         if not isinstance(days, list) or len(days) == 0:
             return ["work_days"]
-        # Ensure all are valid weekday literals
+
         for i, d in enumerate(days):
             if d not in _WEEKDAY_FULL:
                 return [f"work_days[{i}]"]
+
+        wsd = draft.get("week_start_day")
+        if wsd not in _WEEKDAY_FULL:
+            return ["week_start_day"]
+
         return []
 
-    def validate_breaks(draft: Dict[str, Any]) -> List[str]:
-        bs = (draft.get("break_settings") or {})
-        if not bs.get("answered"):
-            return ["break_settings.answered"]
-
-        rules = bs.get("breaks") or []
-        if not rules:
-            return []  # default "no breaks" is valid
-
-        missing: List[str] = []
-        for i, r in enumerate(rules):
-            if not isinstance(r, dict):
-                missing.append(f"break_settings.breaks[{i}]")
-                continue
-            if r.get("break_type") not in ("paid", "unpaid"):
-                missing.append(f"break_settings.breaks[{i}].break_type")
-            has_dur = r.get("duration_minutes") is not None
-            has_rng = bool(r.get("start_time")) and bool(r.get("end_time"))
-            if not (has_dur or has_rng):
-                missing.append(f"break_settings.breaks[{i}].duration_or_range")
-        return missing
-
-    def validate_day_modes(draft: Dict[str, Any]) -> List[str]:
-        work_days = draft.get("work_days") or []
+    def validate_remote_subset(draft: Dict[str, Any]) -> List[str]:
         dm = (draft.get("day_modes") or {})
         if not dm.get("answered"):
             return ["day_modes.answered"]
-        modes = (dm.get("modes") or {})
+
+        work_days: List[Weekday] = draft.get("work_days") or []
+        modes = dm.get("modes") or {}
         missing: List[str] = []
+
+        # Ensure every working day has a valid mode
         for d in work_days:
             if d not in modes:
                 missing.append(f"day_modes.modes.{d}")
             elif modes[d] not in ("office", "remote"):
                 missing.append(f"day_modes.modes.{d}")
+
+        # Ensure no extra days outside work_days
+        extras = [k for k in modes.keys() if k not in work_days]
+        for x in extras:
+            missing.append(f"day_modes.modes.{x}")
+
         return missing
 
-    def validate_week_start(draft: Dict[str, Any]) -> List[str]:
-        wsd = draft.get("week_start_day")
-        if wsd not in _WEEKDAY_FULL:
-            return ["week_start_day"]
+    def validate_break_settings(draft: Dict[str, Any]) -> List[str]:
+        bs = (draft.get("break_settings") or {})
+        if not bs.get("answered"):
+            return ["break_settings.answered"]
+
+        # optional step: if skipped, it's valid
+        if bs.get("skipped") is True:
+            return []
+
+        # If user started it, enforce duration -> type, start_time optional
+        dur = bs.get("duration_minutes")
+        btype = bs.get("break_type")
+
+        if dur is None:
+            return ["break_settings.duration_minutes"]
+        if btype not in ("paid", "unpaid"):
+            return ["break_settings.break_type"]
+
+        # start_time is optional
         return []
 
     steps = [
         StepDef(step=1, name="Office selection", required_slots=["office_name"]),
         StepDef(step=2, name="Workplan name", required_slots=["workplan_name"]),
-        StepDef(step=3, name="Week start day", required_slots=["week_start_day"], validator=validate_week_start),
-        StepDef(step=4, name="Work days", required_slots=["work_days"], validator=validate_work_days),
+        # Removed old Step 3. Week start is derived here.
+        StepDef(step=3, name="Work days", required_slots=["work_days", "week_start_day"], validator=validate_work_days_and_week_start),
+        # Remote step moved to be after work days
+        StepDef(step=4, name="Remote days", required_slots=["day_modes.answered"], validator=validate_remote_subset),
         StepDef(step=5, name="Attendance buffers", required_slots=["attendance_buffers.answered"]),
-        StepDef(step=6, name="Break settings", required_slots=["break_settings.answered"], validator=validate_breaks),
-        StepDef(step=7, name="Remote vs office", required_slots=["day_modes.answered"], validator=validate_day_modes),
-        StepDef(step=8, name="Default workplan", required_slots=["is_default"]),
-        StepDef(step=9, name="Periodic attendance", required_slots=["periodic_attendance"]),
+        # Break settings optional, now 3 substeps
+        StepDef(step=6, name="Break settings", required_slots=["break_settings.answered"], validator=validate_break_settings),
+        StepDef(step=7, name="Default workplan", required_slots=["is_default"]),
+        StepDef(step=8, name="Periodic attendance", required_slots=["periodic_attendance"]),
     ]
 
     return WizardDefinition(scenario=WIZARD_SCENARIO, steps=steps)
@@ -446,23 +448,8 @@ def ensure_workplan_wizard(memory: Dict[str, Any]) -> Tuple[Dict[str, Any], Wiza
 
 
 # ----------------------------
-# LLM + heuristics
+# Explicit multi-fill patch (explicit labels ONLY)
 # ----------------------------
-
-def _llm_extract(
-    llm: LLMService,
-    *,
-    system_prompt: str,
-    user_text: str,
-    model: type[BaseModel],
-) -> Optional[BaseModel]:
-    llm_res, obj = llm.infer_structured(
-        system_prompt=system_prompt,
-        user_prompt=f"User text: {user_text}",
-        output_model=model,
-    )
-    return obj
-
 
 def _explicit_multi_patch(llm: LLMService, *, user_text: str, draft: Dict[str, Any]) -> Tuple[ExplicitMultiExtract, Dict[str, Any]]:
     obj = _llm_extract(
@@ -475,21 +462,13 @@ def _explicit_multi_patch(llm: LLMService, *, user_text: str, draft: Dict[str, A
 
     patch: Dict[str, Any] = {}
 
-    # Step 1
     if ex.office_name:
         patch["office_name"] = ex.office_name.strip()
 
-    # Step 2 — ONLY if explicitly labeled (prompt enforces that)
     if ex.workplan_name:
         patch["workplan_name"] = ex.workplan_name.strip()
 
-    # Step 3
-    if ex.week_start_day:
-        wd = normalize_weekday(ex.week_start_day)
-        if wd:
-            patch["week_start_day"] = wd
-
-    # Step 4
+    # Working days explicitly labeled
     if ex.work_days:
         days: List[Weekday] = []
         for d in ex.work_days:
@@ -498,39 +477,11 @@ def _explicit_multi_patch(llm: LLMService, *, user_text: str, draft: Dict[str, A
                 days.append(wd)
         if days:
             patch["work_days"] = days
+            # derive week start from first working day
+            patch["week_start_day"] = days[0]
 
-    # Step 5 (optional) — only if explicitly labeled
-    if ex.attendance_none or any(x is not None for x in [ex.clock_in_late_minutes, ex.early_clock_in_minutes, ex.auto_clock_out_time]):
-        ab: Dict[str, Any] = {"answered": True}
-
-        if ex.attendance_none:
-            ab["clock_in_late_minutes"] = None
-            ab["early_clock_in_minutes"] = None
-            # your default:
-            ab["auto_clock_out_time"] = "23:59"
-        else:
-            if ex.clock_in_late_minutes is not None:
-                ab["clock_in_late_minutes"] = int(ex.clock_in_late_minutes)
-            if ex.early_clock_in_minutes is not None:
-                ab["early_clock_in_minutes"] = int(ex.early_clock_in_minutes)
-            if ex.auto_clock_out_time:
-                ab["auto_clock_out_time"] = parse_time_hhmm(ex.auto_clock_out_time) or ex.auto_clock_out_time
-            # ensure default clock out if they set other buffers but omitted clock out
-            ab.setdefault("auto_clock_out_time", "23:59")
-
-        patch["attendance_buffers"] = ab
-
-    # Step 6 (optional) — only if explicitly labeled
-    if ex.breaks_none or ex.breaks:
-        if ex.breaks_none:
-            patch["break_settings"] = {"answered": True, "breaks": []}
-        else:
-            patch["break_settings"] = {"answered": True, "breaks": [b.model_dump() for b in ex.breaks]}
-
-    # Step 7 (optional) — only if explicitly labeled
-    # Needs work_days to build full modes map (office default)
+    # Remote explicitly labeled (only safe if we already have work_days)
     if ex.remote_all_office or ex.remote_all_remote or ex.remote_days:
-        # prefer newly extracted work_days, otherwise current draft
         work_days: List[Weekday] = patch.get("work_days") or (draft.get("work_days") or [])
         if work_days:
             modes_map: Dict[Weekday, DayMode] = {d: "office" for d in work_days}
@@ -538,7 +489,6 @@ def _explicit_multi_patch(llm: LLMService, *, user_text: str, draft: Dict[str, A
                 for d in work_days:
                     modes_map[d] = "remote"
             elif not ex.remote_all_office:
-                # specific remote days
                 rd: List[Weekday] = []
                 for d in ex.remote_days:
                     wd = normalize_weekday(d)
@@ -550,16 +500,59 @@ def _explicit_multi_patch(llm: LLMService, *, user_text: str, draft: Dict[str, A
 
             patch["day_modes"] = {"answered": True, "modes": modes_map}
 
-    # Step 8 (optional)
+    # Attendance buffers explicitly labeled
+    if ex.attendance_none or any(x is not None for x in [ex.clock_in_late_minutes, ex.early_clock_in_minutes, ex.auto_clock_out_time]):
+        ab: Dict[str, Any] = {"answered": True}
+
+        if ex.attendance_none:
+            ab["clock_in_late_minutes"] = None
+            ab["early_clock_in_minutes"] = None
+            ab["auto_clock_out_time"] = None
+        else:
+            if ex.clock_in_late_minutes is not None:
+                ab["clock_in_late_minutes"] = int(ex.clock_in_late_minutes)
+            if ex.early_clock_in_minutes is not None:
+                ab["early_clock_in_minutes"] = int(ex.early_clock_in_minutes)
+            if ex.auto_clock_out_time:
+                ab["auto_clock_out_time"] = parse_time_hhmm(ex.auto_clock_out_time) or ex.auto_clock_out_time
+            ab.setdefault("auto_clock_out_time", None)
+
+        patch["attendance_buffers"] = ab
+
+    # Break settings explicitly labeled
+    if ex.breaks_none or ex.break_duration_minutes is not None or ex.break_type or ex.break_start_time:
+        if ex.breaks_none:
+            patch["break_settings"] = {"answered": True, "skipped": True}
+        else:
+            bs: Dict[str, Any] = {"answered": False, "skipped": False}
+            if ex.break_duration_minutes is not None:
+                bs["duration_minutes"] = int(ex.break_duration_minutes)
+            if ex.break_type:
+                bt = parse_break_type(ex.break_type)
+                if bt:
+                    bs["break_type"] = bt
+            if ex.break_start_time:
+                tm = parse_time_hhmm(ex.break_start_time) or ex.break_start_time
+                bs["start_time"] = tm
+
+            # Mark answered only if:
+            # - duration is present AND break_type is present; start_time optional
+            if bs.get("duration_minutes") is not None and bs.get("break_type") in ("paid", "unpaid"):
+                bs["answered"] = True
+            patch["break_settings"] = bs
+
     if ex.is_default is not None:
         patch["is_default"] = bool(ex.is_default)
 
-    # Step 9 (optional)
     if ex.periodic_attendance is not None:
         patch["periodic_attendance"] = bool(ex.periodic_attendance)
 
     return ex, patch
 
+
+# ----------------------------
+# Heuristic extractors
+# ----------------------------
 
 def _heuristic_step1(text: str) -> Step1Extract:
     t = (text or "").strip()
@@ -603,23 +596,11 @@ def _heuristic_step2(text: str) -> Step2Extract:
 
 
 def _heuristic_step3(text: str) -> Step3Extract:
-    lower = (text or "").lower()
-    cancel = "cancel" in lower or "stop" in lower
-    restart = "restart" in lower or "start over" in lower
-
-    m = re.search(r"\b(week\s*start(\s*day)?)\b\s*[:=]?\s*([a-zA-Z]+)", lower)
-    if m:
-        return Step3Extract(week_start_day=m.group(4), cancel=cancel, restart=restart)
-
-    # If user just wrote a weekday, treat it as week start.
-    wds = extract_weekdays(lower)
-    if len(wds) == 1:
-        return Step3Extract(week_start_day=wds[0], cancel=cancel, restart=restart)
-
-    return Step3Extract(week_start_day=None, cancel=cancel, restart=restart)
-
-
-def _heuristic_step4(text: str) -> Step4Extract:
+    """
+    Working days + week start derived from the same input.
+    - If user explicitly writes "week start: <weekday>" prefer it.
+    - Otherwise week_start_day = first weekday mentioned in the working days list.
+    """
     lower = (text or "").lower()
     cancel = "cancel" in lower or "stop" in lower
     restart = "restart" in lower or "start over" in lower
@@ -632,7 +613,41 @@ def _heuristic_step4(text: str) -> Step4Extract:
             if wd and wd not in days:
                 days.append(wd)
 
-    return Step4Extract(work_days=[d for d in days], cancel=cancel, restart=restart)
+    explicit_week_start: Optional[str] = None
+    m = re.search(r"\b(week\s*start(\s*day)?)\b\s*[:=]?\s*([a-zA-Z]+)", lower)
+    if m:
+        explicit_week_start = m.group(4)
+
+    wsd: Optional[str] = None
+    if explicit_week_start:
+        wd = normalize_weekday(explicit_week_start)
+        if wd:
+            wsd = wd
+    if wsd is None and days:
+        wsd = days[0]
+
+    return Step3Extract(
+        work_days=[d for d in days],
+        week_start_day=wsd,
+        cancel=cancel,
+        restart=restart,
+    )
+
+
+def _heuristic_step4(text: str) -> Step4Extract:
+    lower = (text or "").lower()
+    cancel = "cancel" in lower or "stop" in lower
+    restart = "restart" in lower or "start over" in lower
+
+    if "all office" in lower or "no remote" in lower or "none remote" in lower or "office only" in lower:
+        return Step4Extract(answered=True, all_office=True, cancel=cancel, restart=restart)
+
+    if "all remote" in lower or "remote only" in lower:
+        return Step4Extract(answered=True, all_remote=True, cancel=cancel, restart=restart)
+
+    remote_days = extract_weekdays(lower)
+    answered = True if remote_days else None
+    return Step4Extract(answered=answered, remote_days=[d for d in remote_days], cancel=cancel, restart=restart)
 
 
 def _heuristic_step5(text: str) -> Step5Extract:
@@ -671,50 +686,31 @@ def _heuristic_step6(text: str) -> Step6Extract:
     cancel = "cancel" in lower or "stop" in lower
     restart = "restart" in lower or "start over" in lower
 
-    rules: List[BreakRule] = []
-    for chunk in re.split(r"[;\n]", text or ""):
-        rule = BreakRule.from_text(chunk)
-        if rule:
-            rules.append(rule)
-
-    answered = True if rules else None
-    return Step6Extract(answered=answered, breaks=rules, cancel=cancel, restart=restart)
+    dur = parse_minutes(lower)
+    btype = parse_break_type(lower)
+    st = parse_time_hhmm(lower)
+    return Step6Extract(duration_minutes=dur, break_type=btype, start_time=st, cancel=cancel, restart=restart)
 
 
 def _heuristic_step7(text: str) -> Step7Extract:
     lower = (text or "").lower()
     cancel = "cancel" in lower or "stop" in lower
     restart = "restart" in lower or "start over" in lower
-
-    if "all office" in lower or "no remote" in lower or "none remote" in lower or "office only" in lower:
-        return Step7Extract(answered=True, all_office=True, cancel=cancel, restart=restart)
-
-    if "all remote" in lower or "remote only" in lower:
-        return Step7Extract(answered=True, all_remote=True, cancel=cancel, restart=restart)
-
-    # interpret listed weekdays as "remote days"
-    remote_days = extract_weekdays(lower)
-    entries = [RemoteDayEntry(day=d, remote=True) for d in remote_days] if remote_days else []
-    answered = True if entries else None
-    return Step7Extract(answered=answered, remote_day_entries=entries, cancel=cancel, restart=restart)
+    return Step7Extract(is_default=parse_bool_from_text(lower), cancel=cancel, restart=restart)
 
 
 def _heuristic_step8(text: str) -> Step8Extract:
     lower = (text or "").lower()
     cancel = "cancel" in lower or "stop" in lower
     restart = "restart" in lower or "start over" in lower
-    return Step8Extract(is_default=parse_bool_from_text(lower), cancel=cancel, restart=restart)
+    return Step8Extract(periodic_attendance=parse_bool_from_text(lower), cancel=cancel, restart=restart)
 
 
-def _heuristic_step9(text: str) -> Step9Extract:
-    lower = (text or "").lower()
-    cancel = "cancel" in lower or "stop" in lower
-    restart = "restart" in lower or "start over" in lower
-    return Step9Extract(periodic_attendance=parse_bool_from_text(lower), cancel=cancel, restart=restart)
-
+# ----------------------------
+# Step system prompts
+# ----------------------------
 
 def _step_system_prompt(step: int) -> str:
-    # Strict: return ONLY JSON; do not invent fields.
     if step == 1:
         return (
             "You are extracting Step 1 for a workplan wizard.\n"
@@ -734,18 +730,26 @@ def _step_system_prompt(step: int) -> str:
     if step == 3:
         return (
             "You are extracting Step 3 for a workplan wizard.\n"
-            "Step 3 is ONLY the week start day.\n"
-            "Extract: week_start_day (weekday name).\n"
-            "Do NOT extract working days here.\n"
+            "Step 3 is working days.\n"
+            "Extract: work_days (list of weekday names).\n"
+            "Also extract week_start_day ONLY if explicitly provided as 'week start: <weekday>'.\n"
+            "If week_start_day is not explicit, leave it null (the app will derive it from work_days).\n"
             "Also detect: cancel (boolean), restart (boolean).\n"
             "Return ONLY JSON matching the schema."
         )
     if step == 4:
         return (
             "You are extracting Step 4 for a workplan wizard.\n"
-            "Step 4 is ONLY the working days (at least one).\n"
-            "Extract: work_days (list of weekday names).\n"
-            "Do NOT extract week_start_day here.\n"
+            "Step 4 asks which working days are REMOTE (others are office).\n"
+            "User can reply:\n"
+            "- 'no remote' / 'all office'\n"
+            "- 'all remote'\n"
+            "- a list of weekdays to mark as remote\n"
+            "Extract:\n"
+            "- all_office (boolean)\n"
+            "- all_remote (boolean)\n"
+            "- remote_days (list of weekday names)\n"
+            "Set answered=true if any of the above is clearly provided.\n"
             "Also detect: cancel (boolean), restart (boolean).\n"
             "Return ONLY JSON matching the schema."
         )
@@ -765,44 +769,62 @@ def _step_system_prompt(step: int) -> str:
     if step == 6:
         return (
             "You are extracting Step 6 for a workplan wizard.\n"
-            "Step 6 is break settings. The user must provide at least one break rule.\n"
-            "Extract breaks as a list. Each break must include:\n"
+            "Step 6 is break settings with possible fields:\n"
+            "- duration_minutes (int minutes)\n"
             "- break_type: paid|unpaid\n"
-            "- either duration_minutes OR start_time+end_time\n"
-            "Set answered=true only if at least one break rule is present.\n"
+            "- start_time: HH:MM 24h\n"
+            "Only extract what the user actually provided.\n"
             "Also detect: cancel (boolean), restart (boolean).\n"
             "Return ONLY JSON matching the schema."
         )
     if step == 7:
         return (
             "You are extracting Step 7 for a workplan wizard.\n"
-            "Step 7 is remote vs office.\n"
-            "Rules:\n"
-            "- Office is the default for all working days.\n"
-            "- User may set some days as remote.\n"
-            "Extract one of:\n"
-            "- all_office (true) if user wants no remote days\n"
-            "- all_remote (true) if all working days are remote\n"
-            "- remote_day_entries: list of {day: <weekday>, remote: true} for specific remote days\n"
-            "Set answered=true only if user clearly chose one of the above.\n"
-            "Also detect: cancel (boolean), restart (boolean).\n"
+            "Extract: is_default (boolean).\n"
+            "Also detect cancel/restart.\n"
             "Return ONLY JSON matching the schema."
         )
     if step == 8:
         return (
             "You are extracting Step 8 for a workplan wizard.\n"
-            "Extract: is_default (boolean).\n"
-            "Also detect cancel/restart.\n"
-            "Return ONLY JSON matching the schema."
-        )
-    if step == 9:
-        return (
-            "You are extracting Step 9 for a workplan wizard.\n"
             "Extract: periodic_attendance (boolean).\n"
             "Also detect cancel/restart.\n"
             "Return ONLY JSON matching the schema."
         )
     return "Return ONLY JSON matching the schema."
+
+
+# ----------------------------
+# Step extraction + patch application
+# ----------------------------
+
+def _derive_week_start_from_work_days(days: List[Weekday]) -> Optional[Weekday]:
+    return days[0] if days else None
+
+
+def _current_break_substep(draft: Dict[str, Any]) -> int:
+    """
+    Returns:
+      1 => need duration
+      2 => need type (if duration exists)
+      3 => optional start time prompt (after type)
+      0 => complete or skipped
+    """
+    bs = draft.get("break_settings") or {}
+    if bs.get("answered") is True:
+        return 0
+    if bs.get("skipped") is True:
+        return 0
+
+    dur = bs.get("duration_minutes")
+    btype = bs.get("break_type")
+
+    if dur is None:
+        return 1
+    if btype not in ("paid", "unpaid"):
+        return 2
+    # start_time optional; we ask once
+    return 3
 
 
 def _extract_for_step(
@@ -812,9 +834,10 @@ def _extract_for_step(
     user_text: str,
     draft: Dict[str, Any],
 ) -> Tuple[BaseModel, Dict[str, Any]]:
+    # Step 1
     if step == 1:
         if is_skip_intent(llm, user_text):
-            return Step1Extract(), {} 
+            return Step1Extract(), {}
         obj = _llm_extract(llm, system_prompt=_step_system_prompt(1), user_text=user_text, model=Step1Extract)
         ex = obj if isinstance(obj, Step1Extract) else _heuristic_step1(user_text)
         patch: Dict[str, Any] = {}
@@ -822,9 +845,10 @@ def _extract_for_step(
             patch["office_name"] = ex.office_name
         return ex, patch
 
+    # Step 2
     if step == 2:
         if is_skip_intent(llm, user_text):
-            return Step2Extract(), {} 
+            return Step2Extract(), {}
         obj = _llm_extract(llm, system_prompt=_step_system_prompt(2), user_text=user_text, model=Step2Extract)
         ex = obj if isinstance(obj, Step2Extract) else _heuristic_step2(user_text)
         patch: Dict[str, Any] = {}
@@ -832,24 +856,13 @@ def _extract_for_step(
             patch["workplan_name"] = ex.workplan_name
         return ex, patch
 
+    # Step 3 (working days + derive week_start_day)
     if step == 3:
         if is_skip_intent(llm, user_text):
-            return Step3Extract(), {} 
+            return Step3Extract(), {}
+
         obj = _llm_extract(llm, system_prompt=_step_system_prompt(3), user_text=user_text, model=Step3Extract)
         ex = obj if isinstance(obj, Step3Extract) else _heuristic_step3(user_text)
-        patch: Dict[str, Any] = {}
-        if ex.week_start_day:
-            wd = normalize_weekday(ex.week_start_day) or (ex.week_start_day if ex.week_start_day in _WEEKDAY_FULL else None)
-            if wd and wd in _WEEKDAY_FULL:
-                patch["week_start_day"] = wd
-        return ex, patch
-
-    if step == 4:
-        if is_skip_intent(llm, user_text):
-            return Step4Extract(), {} 
-        obj = _llm_extract(llm, system_prompt=_step_system_prompt(4), user_text=user_text, model=Step4Extract)
-        ex = obj if isinstance(obj, Step4Extract) else _heuristic_step4(user_text)
-        patch: Dict[str, Any] = {}
 
         days: List[Weekday] = []
         for d in ex.work_days or []:
@@ -857,10 +870,66 @@ def _extract_for_step(
             if wd and wd not in days:
                 days.append(wd)
 
+        patch: Dict[str, Any] = {}
         if days:
             patch["work_days"] = days
+
+        # If week_start_day explicitly provided, trust it; else derive from first work day.
+        explicit_wsd: Optional[Weekday] = None
+        if ex.week_start_day:
+            explicit_wsd = normalize_weekday(ex.week_start_day)  # type: ignore[arg-type]
+
+        derived = explicit_wsd or _derive_week_start_from_work_days(days)
+        if derived:
+            patch["week_start_day"] = derived
+
         return ex, patch
 
+    # Step 4 (remote days subset of work days)
+    if step == 4:
+        work_days: List[Weekday] = draft.get("work_days") or []
+
+        if is_skip_intent(llm, user_text):
+            modes_map = {d: "office" for d in work_days}
+            return Step4Extract(answered=True, all_office=True), {"day_modes": {"answered": True, "modes": modes_map}}
+
+        obj = _llm_extract(llm, system_prompt=_step_system_prompt(4), user_text=user_text, model=Step4Extract)
+        ex = obj if isinstance(obj, Step4Extract) else _heuristic_step4(user_text)
+
+        if not work_days:
+            return ex, {}
+
+        modes_map: Dict[Weekday, DayMode] = {d: "office" for d in work_days}
+
+        if ex.all_remote:
+            for d in work_days:
+                modes_map[d] = "remote"
+            return ex, {"day_modes": {"answered": True, "modes": modes_map}}
+
+        if ex.all_office:
+            return ex, {"day_modes": {"answered": True, "modes": modes_map}}
+
+        # Listed remote days
+        remote_days: List[Weekday] = []
+        for d in ex.remote_days or []:
+            wd = normalize_weekday(d)
+            if wd and wd not in remote_days:
+                remote_days.append(wd)
+
+        # Apply ONLY if subset; if includes invalid days, we keep patch empty so wizard re-asks with validation message.
+        invalid = [d for d in remote_days if d not in work_days]
+        if invalid:
+            return ex, {}  # validator + prompt will handle messaging
+
+        for d in remote_days:
+            modes_map[d] = "remote"
+
+        if ex.answered or remote_days:
+            return ex, {"day_modes": {"answered": True, "modes": modes_map}}
+
+        return ex, {}
+
+    # Step 5 (attendance buffers)
     if step == 5:
         if is_skip_intent(llm, user_text):
             return Step5Extract(answered=True), {
@@ -868,9 +937,10 @@ def _extract_for_step(
                     "answered": True,
                     "clock_in_late_minutes": None,
                     "early_clock_in_minutes": None,
-                    "auto_clock_out_time": "23:59",
+                    "auto_clock_out_time": None,
                 }
             }
+
         obj = _llm_extract(llm, system_prompt=_step_system_prompt(5), user_text=user_text, model=Step5Extract)
         ex = obj if isinstance(obj, Step5Extract) else _heuristic_step5(user_text)
 
@@ -880,7 +950,6 @@ def _extract_for_step(
             or "no buffers" in lower
             or "no attendance buffer" in lower
             or "no attendance buffers" in lower
-            or lower == "skip"
         )
 
         ab: Dict[str, Any] = {"answered": False}
@@ -895,153 +964,84 @@ def _extract_for_step(
             tm = parse_time_hhmm(ex.auto_clock_out_time) or ex.auto_clock_out_time
             ab["auto_clock_out_time"] = tm
 
-        # mark answered if any value present
         if any(k in ab for k in ["clock_in_late_minutes", "early_clock_in_minutes", "auto_clock_out_time"]):
             ab["answered"] = True
 
+        # default auto clock out if they set buffers but omitted it
+        if ab.get("answered") and "auto_clock_out_time" not in ab:
+            ab["auto_clock_out_time"] = None
+
         return ex, {"attendance_buffers": ab}
 
+    # Step 6 (break settings: duration -> type -> start time)
     if step == 6:
-        if is_skip_intent(llm, user_text):
-            return Step6Extract(answered=True), {"break_settings": {"answered": True, "breaks": []}}
+        # full break settings step optional
+        if is_skip_intent(llm, user_text) or ("no break" in (user_text or "").lower()) or ("no breaks" in (user_text or "").lower()):
+            return Step6Extract(), {"break_settings": {"answered": True, "skipped": True}}
+
         obj = _llm_extract(llm, system_prompt=_step_system_prompt(6), user_text=user_text, model=Step6Extract)
         ex = obj if isinstance(obj, Step6Extract) else _heuristic_step6(user_text)
 
-        bs: Dict[str, Any] = {"answered": False, "breaks": []}
+        bs: Dict[str, Any] = draft.get("break_settings") or {"answered": False, "skipped": False}
 
-        # Enforce "must supply at least one break rule" by only setting answered if rules exist
-        if ex.breaks:
+        # Allow the user to provide multiple fields in one message.
+        if ex.duration_minutes is not None:
+            bs["duration_minutes"] = int(ex.duration_minutes)
+
+        if ex.break_type:
+            bt = parse_break_type(ex.break_type)
+            if bt:
+                bs["break_type"] = bt
+
+        if ex.start_time:
+            tm = parse_time_hhmm(ex.start_time) or ex.start_time
+            bs["start_time"] = tm
+
+        # Substep completion rules:
+        # - If duration is set, break_type becomes required
+        # - start_time is optional (we ask once; user can skip)
+        sub = _current_break_substep({"break_settings": bs})
+        if sub == 0:
             bs["answered"] = True
-            bs["breaks"] = [b.model_dump() for b in ex.breaks]
+        elif sub == 3:
+            # We allow "skip" to finish without start time
+            if is_skip_intent(llm, user_text) or ("skip" in (user_text or "").lower()):
+                bs["answered"] = True
+
+        # If duration+type are present, we can mark answered even if start_time missing
+        if bs.get("duration_minutes") is not None and bs.get("break_type") in ("paid", "unpaid"):
+            # do not force start_time
+            if sub != 1 and sub != 2:
+                bs["answered"] = True
 
         return ex, {"break_settings": bs}
 
+    # Step 7 (default)
     if step == 7:
         if is_skip_intent(llm, user_text):
-            work_days = draft.get("work_days") or []
-            modes_map = {d: "office" for d in work_days}
-            return Step7Extract(answered=True, all_office=True), {
-                "day_modes": {"answered": True, "modes": modes_map}
-            }
+            return Step7Extract(is_default=False, cancel=False, restart=False), {"is_default": False}
         obj = _llm_extract(llm, system_prompt=_step_system_prompt(7), user_text=user_text, model=Step7Extract)
         ex = obj if isinstance(obj, Step7Extract) else _heuristic_step7(user_text)
-
-        work_days: List[Weekday] = draft.get("work_days") or []
-        # If Step 4 not filled yet (shouldn't happen in normal flow), we cannot compute modes.
-        if not work_days:
-            # Return no patch; validator will keep wizard blocked and prompt user properly.
-            return ex, {}
-
-        # Office is default
-        modes_map: Dict[Weekday, DayMode] = {d: "office" for d in work_days}
-
-        if ex.all_remote:
-            for d in work_days:
-                modes_map[d] = "remote"
-            patch = {
-                "day_modes": {
-                    "answered": True,
-                    "modes": modes_map,
-                }
-            }
-            return ex, patch
-
-        if ex.all_office:
-            # already default office
-            patch = {
-                "day_modes": {
-                    "answered": True,
-                    "modes": modes_map,
-                }
-            }
-            return ex, patch
-
-        # Specific remote days
-        remote_days: List[Weekday] = []
-        for entry in ex.remote_day_entries or []:
-            wd = normalize_weekday(entry.day)
-            if wd and wd not in remote_days:
-                remote_days.append(wd)
-
-        # If user attempted to specify remote days, apply only those that are in work_days
-        for d in remote_days:
-            if d in modes_map:
-                modes_map[d] = "remote"
-
-        # Step requires answered=true only if user clearly made a choice.
-        # Here: all_remote/all_office OR at least 1 remote day specified.
-        if ex.answered or (len(remote_days) > 0):
-            patch = {
-                "day_modes": {
-                    "answered": True,
-                    "modes": modes_map,
-                }
-            }
-            return ex, patch
-
-        # unclear -> no patch, wizard will re-ask step 7
-        return ex, {}
-
-
-    if step == 8:
-        if is_skip_intent(llm, user_text):
-            return Step8Extract(is_default=False, cancel=False, restart=False), {"is_default": False}
-        obj = _llm_extract(llm, system_prompt=_step_system_prompt(8), user_text=user_text, model=Step8Extract)
-        ex = obj if isinstance(obj, Step8Extract) else _heuristic_step8(user_text)
         patch: Dict[str, Any] = {}
         b = parse_bool_from_text(user_text)
         if b is not None:
             patch["is_default"] = b
         return ex, patch
 
-
-    if step == 9:
+    # Step 8 (periodic)
+    if step == 8:
         if is_skip_intent(llm, user_text):
-            return Step9Extract(periodic_attendance=False, cancel=False, restart=False), {"periodic_attendance": False}
-    obj = _llm_extract(llm, system_prompt=_step_system_prompt(9), user_text=user_text, model=Step9Extract)
-    ex = obj if isinstance(obj, Step9Extract) else _heuristic_step9(user_text)
-    patch: Dict[str, Any] = {}
-    b = parse_bool_from_text(user_text)
-    if b is not None:
-        patch["periodic_attendance"] = b
-    return ex, patch
+            return Step8Extract(periodic_attendance=False, cancel=False, restart=False), {"periodic_attendance": False}
+        obj = _llm_extract(llm, system_prompt=_step_system_prompt(8), user_text=user_text, model=Step8Extract)
+        ex = obj if isinstance(obj, Step8Extract) else _heuristic_step8(user_text)
+        patch: Dict[str, Any] = {}
+        b = parse_bool_from_text(user_text)
+        if b is not None:
+            patch["periodic_attendance"] = b
+        return ex, patch
 
+    return Step1Extract(), {}
 
-def _apply_day_modes_office_default(wizard: WizardState) -> None:
-    """
-    Step 7 rule:
-    - All working days are OFFICE by default.
-    - User can override specific days to REMOTE or choose all remote / all office.
-    """
-    rs = wizard.draft.get("remote_selection") or {}
-    if not rs or not rs.get("answered"):
-        return
-
-    work_days: List[Weekday] = wizard.draft.get("work_days") or []
-    if not work_days:
-        return
-
-    modes_map: Dict[Weekday, DayMode] = {d: "office" for d in work_days}
-
-    if rs.get("all_remote"):
-        for d in work_days:
-            modes_map[d] = "remote"
-    elif rs.get("all_office"):
-        # already default office
-        pass
-    else:
-        remote_days: List[Weekday] = rs.get("remote_days") or []
-        for d in remote_days:
-            if d in modes_map:
-                modes_map[d] = "remote"
-
-    wizard.draft["day_modes"] = {
-        "answered": True,
-        "modes": modes_map,
-    }
-
-    # Remove interim field so draft stays clean
-    wizard.draft.pop("remote_selection", None)
 
 def apply_user_text(llm: LLMService, *, wizard: WizardState, user_text: str) -> WizardState:
     """
@@ -1060,7 +1060,6 @@ def apply_user_text(llm: LLMService, *, wizard: WizardState, user_text: str) -> 
     # 1) Global explicit multi-fill (safe: explicit labels only)
     multi_ex, multi_patch = _explicit_multi_patch(llm, user_text=user_text, draft=wizard.draft)
 
-    # Allow global cancel/restart if you want (optional; your step extractors already detect these)
     if getattr(multi_ex, "cancel", False) is True:
         wizard.status = "cancelled"
         return wizard
@@ -1085,7 +1084,6 @@ def apply_user_text(llm: LLMService, *, wizard: WizardState, user_text: str) -> 
                 draft=wizard.draft,
             )
 
-            # Global restart/cancel from step extractor
             if getattr(ex, "cancel", False) is True:
                 wizard.status = "cancelled"
                 return wizard
@@ -1101,6 +1099,7 @@ def apply_user_text(llm: LLMService, *, wizard: WizardState, user_text: str) -> 
     # 3) Advance — this will skip any steps already satisfied by multi_patch
     wizard = advance_until_blocked(wizard=wizard, definition=definition)
     return wizard
+
 
 # ----------------------------
 # Prompts / summaries
@@ -1118,35 +1117,46 @@ def wizard_prompt(wizard: WizardState) -> str:
 
     if step == 1:
         return (
-            "Step 1/9 — Select office\n"
+            "Step 1/8 — Select office\n"
             "Provide the office name.\n"
             "Example: Cairo HQ"
         )
 
     if step == 2:
         return (
-            "Step 2/9 — Workplan name\n"
+            "Step 2/8 — Workplan name\n"
             "Provide the workplan name.\n"
             "Example: Engineering Standard Plan"
         )
 
     if step == 3:
         return (
-            "Step 3/9 — Week start day\n"
-            "Provide the week start day (one weekday).\n"
-            "Example: Saturday"
+            "Step 3/8 — Working days\n"
+            "Provide the working days (at least one weekday).\n"
+            "The week start day will be derived from your input (the first day you mention),\n"
+            "unless you explicitly write: week start: <weekday>\n\n"
+            "Examples:\n"
+            "- Sat Sun Mon Tue Wed\n"
+            "- Week start: Saturday; Working days: Sat Sun Mon Tue Wed"
         )
 
     if step == 4:
+        work_days = d.get("work_days") or []
+        days_txt = ", ".join(_WEEKDAY_FULL.get(x, x) for x in work_days) if work_days else "(no working days set yet)"
         return (
-            "Step 4/9 — Working days\n"
-            "Provide the working days (at least one weekday).\n"
-            "Example: Sun Mon Tue Wed Thu"
+            "Step 4/8 — Remote days\n"
+            "Which of the working days are REMOTE? All other working days will be OFFICE.\n\n"
+            f"Working days: {days_txt}\n\n"
+            "Reply with one of:\n"
+            "- 'no remote' (all office)\n"
+            "- 'all remote'\n"
+            "- list remote days\n"
+            "Important: You must not include days outside the working days."
         )
 
     if step == 5:
         return (
-            "Step 5/9 — Attendance buffers\n"
+            "Step 5/8 — Attendance buffers\n"
             "Provide any of the following (or explicitly say 'no buffers'):\n"
             "- Clock-in buffer (late minutes)\n"
             "- Early clock-in buffer (minutes)\n"
@@ -1159,41 +1169,37 @@ def wizard_prompt(wizard: WizardState) -> str:
         )
 
     if step == 6:
+        bs = d.get("break_settings") or {}
+        if bs.get("answered") is True or bs.get("skipped") is True:
+            # In practice advance_until_blocked should not leave us here, but keep safe.
+            return "Step 6/8 — Break settings completed."
+
+        sub = _current_break_substep(d)
+        if sub == 1:
+            return (
+                "Step 6/8 — Break settings (optional)\n"
+                "Enter break duration (e.g. '30 minutes' or '1 hour'), or type 'skip' for no breaks."
+            )
+        if sub == 2:
+            return (
+                "Step 6/8 — Break settings\n"
+                "You entered a break duration. Now enter the break type: 'paid' or 'unpaid'."
+            )
+        # sub == 3
         return (
-            "Step 6/9 — Break settings\n"
-            "You must define at least one break.\n"
-            "Each break must have:\n"
-            "- Type: paid or unpaid\n"
-            "- Either duration OR time range\n\n"
-            "Examples:\n"
-            "- Paid 30 minutes\n"
-            "- Unpaid 13:00-14:00\n"
-            "You can provide multiple breaks separated by ';'."
+            "Step 6/8 — Break settings\n"
+            "Optional: enter break start time (e.g. '13:00' or '1pm'), or type 'skip' to continue without a start time."
         )
 
     if step == 7:
-        work_days = d.get("work_days") or []
-        days_txt = ", ".join(_WEEKDAY_FULL.get(x, x) for x in work_days) if work_days else "(no working days set yet)"
         return (
-            "Step 7/9 — Remote vs office\n"
-            "By default, all selected working days are OFFICE.\n"
-            "If you want remote work, specify which working days are remote.\n\n"
-            f"Working days: {days_txt}\n\n"
-            "Reply with one of:\n"
-            "- 'no remote' (all office)\n"
-            "- 'all remote'\n"
-            "- list remote days, e.g. 'Remote days: Tue Thu'"
-        )
-
-    if step == 8:
-        return (
-            "Step 8/9 — Default workplan\n"
+            "Step 7/8 — Default workplan\n"
             "Set this as the default workplan for new employees?\n"
             "Reply 'yes' or 'no'."
         )
 
     return (
-        "Step 9/9 — Periodic attendance\n"
+        "Step 8/8 — Periodic attendance\n"
         "Enable periodic attendance?\n"
         "If enabled, employees receive 3 random notifications and must reply to confirm they are working.\n"
         "Reply 'yes' or 'no'."
@@ -1211,6 +1217,15 @@ def summarize_draft(draft: Dict[str, Any]) -> str:
     wdays = draft.get("work_days") or []
     lines.append("Working days: " + (", ".join(_WEEKDAY_FULL.get(d, d) for d in wdays) if wdays else "-"))
 
+    dm = draft.get("day_modes") or {}
+    modes = dm.get("modes") or {}
+    if dm.get("answered") and modes:
+        lines.append("Remote vs office:")
+        for d in wdays:
+            lines.append(f"- {_WEEKDAY_FULL.get(d, d)}: {modes.get(d) or '-'}")
+    else:
+        lines.append("Remote vs office: -")
+
     ab = draft.get("attendance_buffers") or {}
     if ab.get("answered"):
         lines.append("Attendance buffers:")
@@ -1225,33 +1240,18 @@ def summarize_draft(draft: Dict[str, Any]) -> str:
         lines.append("Attendance buffers: -")
 
     bs = draft.get("break_settings") or {}
-    if bs.get("answered"):
-        rules = bs.get("breaks") or []
-        if not rules:
-            lines.append("Breaks: -")
-        else:
-            lines.append("Breaks:")
-            for r in rules:
-                if not isinstance(r, dict):
-                    continue
-                btype = r.get("break_type")
-                if r.get("duration_minutes") is not None:
-                    lines.append(f"- {btype} {r.get('duration_minutes')} min")
-                elif r.get("start_time") and r.get("end_time"):
-                    lines.append(f"- {btype} {r.get('start_time')}-{r.get('end_time')}")
-                else:
-                    lines.append(f"- {btype}")
+    if bs.get("answered") and bs.get("skipped") is True:
+        lines.append("Break: -")
+    elif bs.get("answered"):
+        dur = bs.get("duration_minutes")
+        btype = bs.get("break_type")
+        st = bs.get("start_time")
+        lines.append("Break:")
+        lines.append(f"- Duration: {dur if dur is not None else '-'} min")
+        lines.append(f"- Type: {btype or '-'}")
+        lines.append(f"- Start time: {st or '-'}")
     else:
-        lines.append("Breaks: -")
-
-    dm = draft.get("day_modes") or {}
-    modes = dm.get("modes") or {}
-    if dm.get("answered") and modes:
-        lines.append("Remote vs office:")
-        for d in draft.get("work_days") or []:
-            lines.append(f"- {_WEEKDAY_FULL.get(d, d)}: {modes.get(d) or '-'}")
-    else:
-        lines.append("Remote vs office: -")
+        lines.append("Break: -")
 
     if draft.get("is_default") is not None:
         lines.append(f"Default workplan: {bool(draft.get('is_default'))}")
@@ -1272,7 +1272,6 @@ def next_prompt_and_missing(wizard: WizardState) -> Tuple[str, List[str]]:
     missing: List[str] = []
     if st and wizard.status in {"in_progress", "not_started"}:
         missing = step_missing(wizard.draft, st)
-        # If the validator has additional missing, ensure they appear too (defensive)
         if st.validator:
             extra = st.validator(wizard.draft) or []
             for x in extra:

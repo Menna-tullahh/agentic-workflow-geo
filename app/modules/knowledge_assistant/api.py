@@ -13,6 +13,30 @@ class ModuleExecuteRequest(BaseModel):
     locale: str = "en-US"
 
 
+class ReindexRequest(BaseModel):
+    """Request body for rebuilding the Help Center RAG index.
+
+    By default, the server uses:
+      - HELPCENTER_DOCS_DIR for docs
+      - RAG_INDEX_PATH for the on-disk index
+
+    If you provide URLs, the server will:
+      - download docs from `docs_url` (a .zip of .docx files OR a single .docx)
+      - build the index to a temporary file
+      - if `index_url` is provided, upload via HTTP PUT (typical presigned URL)
+        otherwise it will write to RAG_INDEX_PATH
+    """
+
+    docs_url: str | None = Field(
+        default=None,
+        description="HTTP(S) URL of a .zip containing .docx docs, or a single .docx URL",
+    )
+    index_url: str | None = Field(
+        default=None,
+        description="HTTP(S) URL to upload the built index to (PUT). Typically a presigned URL",
+    )
+
+
 def router(prefix: str = "/v1/modules/knowledge-assistant") -> APIRouter:
     r = APIRouter(prefix=prefix, tags=["module:knowledge_assistant"])
 
@@ -33,7 +57,7 @@ def router(prefix: str = "/v1/modules/knowledge-assistant") -> APIRouter:
         return state
 
     @r.post("/reindex")
-    def reindex(request: Request) -> dict:
+    def reindex(payload: ReindexRequest, request: Request) -> dict:
         """
         Rebuild help-center RAG index from .docx docs.
         NOTE: In production, protect this endpoint (admin-only).
@@ -44,7 +68,7 @@ def router(prefix: str = "/v1/modules/knowledge-assistant") -> APIRouter:
         runner = registry.get("knowledge_assistant")
 
         if hasattr(runner, "reindex"):
-            return runner.reindex()  # type: ignore[attr-defined]
+            return runner.reindex(docs_url=payload.docs_url, index_url=payload.index_url)  # type: ignore[attr-defined]
         return {"ok": False, "message": "Runner does not support reindex. Ensure service exposes reindex()."}
 
     return r
