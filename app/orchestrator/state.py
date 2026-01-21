@@ -8,7 +8,6 @@ from app.core.ids import new_request_id, new_trace_id
 from app.core.time import utc_now_iso
 from app.orchestrator.contracts import (
     AuditEvent,
-    ApprovalsState,
     RequestContext,
     ValidationReport,
     ToolAccessPolicy,
@@ -26,7 +25,6 @@ class OrchestratorState(TypedDict, total=False):
     normalized_message: str
     context: Dict[str, Any]
 
-    approvals: Dict[str, Any]
     tool_policy: Dict[str, Any]
 
     # DEPRECATED: client-provided confirmation input (replaced by state_memory)
@@ -70,31 +68,30 @@ def audit_event(node: str, event_type: str, payload: Dict[str, Any], severity: s
 def build_initial_state(
     *,
     message: str,
-    org_id: str,
+    employer_id: str,
     user_id: str,
     role: str,
     timezone: str,
     locale: str,
-    approval_granted: bool,
     workstyle_confirmation: Optional[dict] = None,
     thread_id: Optional[str] = None,
     state_memory: Optional[dict] = None,
 ) -> OrchestratorState:
     ctx = RequestContext(
-        org_id=org_id,
+        employer_id=employer_id,
         user_id=user_id,
         role=role,
         timezone=timezone,
         locale=locale,
     ).model_dump()
 
-    approvals = ApprovalsState(
-        required=False,
-        granted=approval_granted,
-        granted_by=user_id if approval_granted else None,
-        granted_at=utc_now_iso() if approval_granted else None,
-        reason="API request flag (placeholder)",
-    ).model_dump()
+    # approvals = ApprovalsState(
+    #     required=False,
+    #     granted=False,
+    #     granted_by=user_id,  
+    #     granted_at=utc_now_iso(),
+    #     reason="API request flag (placeholder)",
+    # ).model_dump()
 
     vr = ValidationReport(ok=True, issues=[]).model_dump()
     tool_policy = ToolAccessPolicy(mode="read_only", allowed_tools=["llm"]).model_dump()
@@ -105,12 +102,11 @@ def build_initial_state(
         thread_id=thread_id or "",
         raw_message=message,
         context=ctx,
-        approvals=approvals,
         tool_policy=tool_policy,
         workstyle_confirmation=workstyle_confirmation or {},
         state_memory=state_memory or {},
         validation_report=vr,
         audit_log=[
-            audit_event("api", "request_received", {"org_id": org_id, "user_id": user_id, "role": role})
+            audit_event("api", "request_received", {"employer_id": employer_id, "user_id": user_id, "role": role})
         ],
     )

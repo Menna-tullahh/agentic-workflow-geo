@@ -75,7 +75,7 @@ def routing_node(state: OrchestratorState, llm: LLMService, module_registry) -> 
     text = state_get(state, "normalized_message") or ""
 
     ctx = state_get(state, "context") or {}
-    org_id = str(ctx.get("org_id") or "")
+    employer_id = str(ctx.get("employer_id") or "")
     user_id = str(ctx.get("user_id") or "")
 
     # --- Wizard-aware routing context (LLM decides help-center vs wizard answer) ---
@@ -113,7 +113,7 @@ def routing_node(state: OrchestratorState, llm: LLMService, module_registry) -> 
 
     user_prompt = (
         f"{wizard_ctx}"
-        f"Org: {org_id}\nUser: {user_id}\n"
+        f"Employer: {employer_id}\nUser: {user_id}\n"
         f"User message:\n{text}"
     )
 

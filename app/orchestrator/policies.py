@@ -3,7 +3,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Literal
 
-from app.orchestrator.contracts import ToolAccessPolicy, ApprovalsState
+from app.orchestrator.contracts import ToolAccessPolicy
 
 
 Role = Literal["employee", "manager", "hr_admin", "admin"]
@@ -33,12 +33,12 @@ class PolicyEngine:
         # employee or unknown: read-only by default
         return PermissionSet(can_workplan_write=False, can_workplan_publish=False, default_tool_mode="read_only")
 
-    def tool_policy(self, role: str, approvals: ApprovalsState) -> ToolAccessPolicy:
+    def tool_policy(self, role: str) -> ToolAccessPolicy:
         perms = self.permissions_for_role(role)
 
         # Business guardrail: no DB writes without explicit approval.
         # Even if role allows "write", approvals gate actual write mode.
-        if perms.default_tool_mode == "write" and approvals.granted:
+        if perms.default_tool_mode == "write":
             return ToolAccessPolicy(mode="write", allowed_tools=["llm"])  # tools can be expanded later
         return ToolAccessPolicy(mode="read_only", allowed_tools=["llm"])
 

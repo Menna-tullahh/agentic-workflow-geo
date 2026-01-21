@@ -35,7 +35,7 @@ def guarded_intake_node(state: OrchestratorState) -> Dict[str, Any]:
                     "request_id": request_id,
                     "trace_id": trace_id,
                     "normalized_len": len(normalized),
-                    "org_id": ctx.get("org_id"),
+                    "employer_id": ctx.get("employer_id"),
                     "user_id": ctx.get("user_id"),
                     "role": ctx.get("role"),
                     "timezone": ctx.get("timezone"),

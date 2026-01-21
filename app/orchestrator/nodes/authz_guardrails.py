@@ -21,9 +21,9 @@ def authz_guardrails_node(state: OrchestratorState, policy: PolicyEngine) -> Dic
     ctx = state_get(state, "context") or {}
     role = (ctx.get("role") or "").strip()
 
-    approvals = state_get(state, "approvals") or {}
+    # approvals = state_get(state, "approvals") or {}
     perms = policy.permissions_for_role(role)
-    tool_policy = policy.tool_policy(role, approvals=policy_approvals_from_dict(approvals)).model_dump()
+    tool_policy = policy.tool_policy(role).model_dump()
 
     normalized = state_get(state, "normalized_message") or ""
 
@@ -59,7 +59,6 @@ def authz_guardrails_node(state: OrchestratorState, policy: PolicyEngine) -> Dic
                 "can_workplan_write": perms.can_workplan_write,
                 "can_workplan_publish": perms.can_workplan_publish,
                 "tool_policy": tool_policy,
-                "approvals": approvals,
             },
         )
     ]
@@ -79,7 +78,7 @@ def authz_guardrails_node(state: OrchestratorState, policy: PolicyEngine) -> Dic
     }
 
 
-def policy_approvals_from_dict(d: dict) -> "policy_approvals_from_dict.__annotations__":  # type: ignore
-    # Minimal, isolated conversion helper to keep node SRP clean.
-    from app.orchestrator.contracts import ApprovalsState
-    return ApprovalsState.model_validate(d)
+# def policy_approvals_from_dict(d: dict) -> "policy_approvals_from_dict.__annotations__":  # type: ignore
+#     # Minimal, isolated conversion helper to keep node SRP clean.
+#     from app.orchestrator.contracts import ApprovalsState
+#     return ApprovalsState.model_validate(d)

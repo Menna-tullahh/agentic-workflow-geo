@@ -20,15 +20,13 @@ WorkstyleType = Literal["workplan", "shift"]
 class OrchestrateRequest(BaseModel):
     message: str = Field(..., min_length=1)
 
-    org_id: str = Field(..., min_length=1)
+    employer_id: str = Field(..., min_length=1)
     user_id: str = Field(..., min_length=1)
     role: str = Field(..., min_length=1)
 
     timezone: str = Field(default="Africa/Cairo")
     locale: str = Field(default="en-US")
 
-    # Approval placeholder (still exists)
-    approval_granted: bool = Field(default=False)
 
     # Thread identity (state memory)
     # In production, prefer an explicit conversation_id per chat thread.

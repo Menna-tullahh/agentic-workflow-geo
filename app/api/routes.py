@@ -18,7 +18,7 @@ def orchestrate(req: OrchestrateRequest, request: Request) -> OrchestrateRespons
     graph = build_orchestrator(settings, module_registry)
 
     thread_id = memory_mgr.build_thread_id(
-        org_id=req.org_id,
+        employer_id=req.employer_id,
         user_id=req.user_id,
         channel=req.channel,
         conversation_id=req.conversation_id,
@@ -35,12 +35,11 @@ def orchestrate(req: OrchestrateRequest, request: Request) -> OrchestrateRespons
 
     initial_state = build_initial_state(
         message=req.message,
-        org_id=req.org_id,
+        employer_id=req.employer_id,
         user_id=req.user_id,
         role=req.role,
         timezone=req.timezone,
         locale=req.locale,
-        approval_granted=req.approval_granted,
         workstyle_confirmation=None,
         thread_id=thread_id,
         state_memory=state_memory,

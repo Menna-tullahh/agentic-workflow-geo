@@ -45,14 +45,14 @@ class ValidationReport(BaseModel):
     issues: List[ValidationIssue] = Field(default_factory=list)
 
 
-class ApprovalsState(BaseModel):
-    model_config = ConfigDict(extra="forbid")
+# class ApprovalsState(BaseModel):
+#     model_config = ConfigDict(extra="forbid")
 
-    required: bool = False
-    granted: bool = False
-    granted_by: Optional[str] = None
-    granted_at: Optional[str] = None
-    reason: Optional[str] = None
+#     required: bool = False
+#     granted: bool = False
+#     granted_by: Optional[str] = None
+#     granted_at: Optional[str] = None
+#     reason: Optional[str] = None
 
 
 class ToolAccessPolicy(BaseModel):
@@ -139,7 +139,7 @@ class ErrorResponse(BaseModel):
 class RequestContext(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
-    org_id: str
+    employer_id: str
     user_id: str
     role: str
     timezone: str

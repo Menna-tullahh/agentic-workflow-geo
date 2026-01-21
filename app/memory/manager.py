@@ -17,13 +17,13 @@ class StateMemoryManager:
     def build_thread_id(
         self,
         *,
-        org_id: str,
+        employer_id: str,
         user_id: str,
         channel: str,
         conversation_id: str,
     ) -> str:
         return ThreadKey(
-            org_id=org_id,
+            employer_id=employer_id,
             user_id=user_id,
             channel=channel,
             conversation_id=conversation_id,

@@ -15,12 +15,11 @@ class WorkstyleConfirmationInput(BaseModel):
 
 class ModuleExecuteRequest(BaseModel):
     message: str = Field(..., min_length=1)
-    org_id: str
+    employer_id: str
     user_id: str
     role: str
     timezone: str = "Africa/Cairo"
     locale: str = "en-US"
-    approval_granted: bool = False
     workstyle_confirmation: Optional[WorkstyleConfirmationInput] = None
 
 
@@ -33,7 +32,7 @@ def router(prefix: str = "/v1/modules/workstyle") -> APIRouter:
         memory_mgr: StateMemoryManager = request.app.state.state_memory_manager
 
         thread_id = memory_mgr.build_thread_id(
-            org_id=payload.org_id,
+            employer_id=payload.employer_id,
             user_id=payload.user_id,
             channel="module:workstyle",
             conversation_id="default",
@@ -49,12 +48,11 @@ def router(prefix: str = "/v1/modules/workstyle") -> APIRouter:
 
         state = build_initial_state(
             message=payload.message,
-            org_id=payload.org_id,
+            employer_id=payload.employer_id,
             user_id=payload.user_id,
             role=payload.role,
             timezone=payload.timezone,
             locale=payload.locale,
-            approval_granted=payload.approval_granted,
             workstyle_confirmation=None,
             thread_id=thread_id,
             state_memory=state_memory,
