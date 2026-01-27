@@ -145,7 +145,7 @@ def _ensure_office_selected(
     draft: Dict[str, Any],
     user_text: str,
     offices: List[Dict[str, str]],
-    llm_extract,  # <-- inject YOUR existing LLM JSON extractor here
+    llm_extract,  
     min_similarity_score: float = 0.72,
 ) -> Dict[str, Any]:
     """

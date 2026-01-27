@@ -4641,3 +4641,21 @@ elastic_transport.ConnectionTimeout: Connection timeout caused by: ReadTimeoutEr
 2026-01-27 16:32:22,019 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
 2026-01-27 16:32:22,050 INFO elastic_transport.transport GET http://localhost:9200/agentic_state_memory/_doc/tesssssddssttdttt%3Astring%3Aapi%3Adefault [status:200 duration:0.002s]
 2026-01-27 16:32:22,101 INFO elastic_transport.transport PUT http://localhost:9200/agentic_state_memory/_doc/tesssssddssttdttt%3Astring%3Aapi%3Adefault?refresh=false [status:200 duration:0.051s]
+2026-01-27 17:18:24,024 INFO app.modules.knowledge_assistant.service Loaded RAG index from data/rag/index.pkl (chunks=17)
+2026-01-27 17:18:24,050 INFO elastic_transport.transport HEAD http://localhost:9200/agentic_state_memory [status:200 duration:0.012s]
+2026-01-27 17:18:25,101 INFO elastic_transport.transport GET http://localhost:9200/agentic_state_memory/_doc/tesssssssddssttdttt%3Astring%3Aapi%3Adefault [status:404 duration:0.002s]
+2026-01-27 17:18:27,617 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-27 17:18:29,727 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-27 17:18:29,762 INFO elastic_transport.transport GET http://localhost:9200/agentic_state_memory/_doc/tesssssssddssttdttt%3Astring%3Aapi%3Adefault [status:404 duration:0.001s]
+2026-01-27 17:18:29,848 INFO elastic_transport.transport PUT http://localhost:9200/agentic_state_memory/_doc/tesssssssddssttdttt%3Astring%3Aapi%3Adefault?refresh=false [status:201 duration:0.086s]
+2026-01-27 17:18:41,832 INFO elastic_transport.transport GET http://localhost:9200/agentic_state_memory/_doc/tessssssssddssttdttt%3Astring%3Aapi%3Adefault [status:404 duration:0.002s]
+2026-01-27 17:18:45,205 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-27 17:18:47,210 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-27 17:18:47,215 INFO elastic_transport.transport GET http://localhost:9200/agentic_state_memory/_doc/tessssssssddssttdttt%3Astring%3Aapi%3Adefault [status:404 duration:0.002s]
+2026-01-27 17:18:47,297 INFO elastic_transport.transport PUT http://localhost:9200/agentic_state_memory/_doc/tessssssssddssttdttt%3Astring%3Aapi%3Adefault?refresh=false [status:201 duration:0.081s]
+2026-01-27 17:19:00,452 INFO elastic_transport.transport GET http://localhost:9200/agentic_state_memory/_doc/tessssssssddssttdttt%3Astring%3Aapi%3Adefault [status:200 duration:0.003s]
+2026-01-27 17:19:00,457 INFO elastic_transport.transport GET http://localhost:9200/agentic_state_memory/_doc/tessssssssddssttdttt%3Astring%3Aapi%3Adefault [status:200 duration:0.002s]
+2026-01-27 17:19:00,509 INFO elastic_transport.transport PUT http://localhost:9200/agentic_state_memory/_doc/tessssssssddssttdttt%3Astring%3Aapi%3Adefault?refresh=false [status:200 duration:0.050s]
+2026-01-27 17:19:08,096 INFO elastic_transport.transport GET http://localhost:9200/agentic_state_memory/_doc/tessssssssddssttdttt%3Astring%3Aapi%3Adefault [status:200 duration:0.003s]
+2026-01-27 17:19:08,100 INFO elastic_transport.transport GET http://localhost:9200/agentic_state_memory/_doc/tessssssssddssttdttt%3Astring%3Aapi%3Adefault [status:200 duration:0.002s]
+2026-01-27 17:19:08,178 INFO elastic_transport.transport PUT http://localhost:9200/agentic_state_memory/_doc/tessssssssddssttdttt%3Astring%3Aapi%3Adefault?refresh=false [status:200 duration:0.077s]

@@ -9,8 +9,10 @@ from app.orchestrator.contracts import ErrorResponse
 from app.orchestrator.state import OrchestratorState, audit_event, state_get
 
 
-_publish_hint = re.compile(r"\bpublish\b", re.IGNORECASE)
-_workplan_hint = re.compile(r"\bworkplan\b|\bplan\b", re.IGNORECASE)
+# "publish" removed بالكامل (no publish in this project).
+_workplan_hint = re.compile(r"\bworkplan\b|\bwork plan\b|\bplan\b", re.IGNORECASE)
+_shift_hint = re.compile(r"\bshift\b", re.IGNORECASE)
+
 _create_hint = re.compile(r"\bcreate\b|\bmake\b|\bgenerate\b", re.IGNORECASE)
 _update_hint = re.compile(r"\bupdate\b|\bedit\b|\bmodify\b", re.IGNORECASE)
 
@@ -21,32 +23,27 @@ def authz_guardrails_node(state: OrchestratorState, policy: PolicyEngine) -> Dic
     ctx = state_get(state, "context") or {}
     role = (ctx.get("role") or "").strip()
 
-    # approvals = state_get(state, "approvals") or {}
     perms = policy.permissions_for_role(role)
     tool_policy = policy.tool_policy(role).model_dump()
 
     normalized = state_get(state, "normalized_message") or ""
 
-    # “Early block” heuristic: only blocks very explicit forbidden actions.
-    # This avoids relying on free-form text for general routing, but still catches obvious violations.
+    # Early-block heuristic: only block very explicit forbidden actions.
     explicit_workplan = bool(_workplan_hint.search(normalized))
-    explicit_publish = bool(_publish_hint.search(normalized))
+    explicit_shift = bool(_shift_hint.search(normalized))
+    explicit_workstyle = explicit_workplan or explicit_shift
+
     explicit_create_update = bool(_create_hint.search(normalized) or _update_hint.search(normalized))
 
     blocked = False
     error = None
-    if explicit_workplan and explicit_publish and not perms.can_workplan_publish:
+
+    # Block only when it's clearly a create/update request on workstyle.
+    if explicit_workstyle and explicit_create_update and not perms.can_workstyle_write:
         blocked = True
         error = ErrorResponse(
             code="forbidden",
-            message="You are not permitted to publish workplans with your current role.",
-            details={"role": role, "timestamp": utc_now_iso()},
-        ).model_dump()
-    elif explicit_workplan and explicit_create_update and not perms.can_workplan_write:
-        blocked = True
-        error = ErrorResponse(
-            code="forbidden",
-            message="You are not permitted to create or update workplans with your current role.",
+            message="Access denied: your role is not permitted to create or update workplans or shifts.",
             details={"role": role, "timestamp": utc_now_iso()},
         ).model_dump()
 
@@ -56,8 +53,7 @@ def authz_guardrails_node(state: OrchestratorState, policy: PolicyEngine) -> Dic
             "permissions_computed",
             {
                 "role": role,
-                "can_workplan_write": perms.can_workplan_write,
-                "can_workplan_publish": perms.can_workplan_publish,
+                "can_workstyle_write": perms.can_workstyle_write,
                 "tool_policy": tool_policy,
             },
         )
@@ -76,9 +72,3 @@ def authz_guardrails_node(state: OrchestratorState, policy: PolicyEngine) -> Dic
         "tool_policy": tool_policy,
         "audit_log": events,
     }
-
-
-# def policy_approvals_from_dict(d: dict) -> "policy_approvals_from_dict.__annotations__":  # type: ignore
-#     # Minimal, isolated conversion helper to keep node SRP clean.
-#     from app.orchestrator.contracts import ApprovalsState
-#     return ApprovalsState.model_validate(d)
