@@ -4,12 +4,18 @@ import re
 from typing import Any, Dict, List, Literal, Optional, Tuple
 
 from pydantic import BaseModel, ConfigDict, Field
+from requests import request
 
 from app.llm.service import LLMService
 from app.memory.manager import is_affirmative, is_negative
 from app.memory.merge import deep_merge
 from app.memory.wizard import WizardState, ensure_wizard, get_wizard, set_wizard
 from app.memory.wizard_engine import StepDef, WizardDefinition, advance_until_blocked, step_missing
+
+from app.integrations.workplan.client import WorkplanApiClient
+from app.integrations.workplan.payload_builder import build_create_workplan_payload
+
+
 
 
 Weekday = Literal["mon", "tue", "wed", "thu", "fri", "sat", "sun"]
@@ -48,6 +54,27 @@ _WEEKDAY_FULL: Dict[Weekday, str] = {
     "sat": "Saturday",
     "sun": "Sunday",
 }
+
+
+def _create_workplan_from_wizard(
+    *,
+    draft: dict,
+    bearer_token: str | None,
+    settings,
+) -> dict:
+    payload = build_create_workplan_payload(draft)
+
+    client = WorkplanApiClient(
+        base_url=settings.workplan_api_base_url,
+        client_id="GEMPR_ADMIN_WEB_PORTAL",
+        timeout_seconds=10,
+        max_retries=3,
+    )
+
+    return client.create_workplan(
+        payload=payload,
+        bearer_token=bearer_token,
+    )
 
 
 class ExplicitMultiExtract(BaseModel):
@@ -1287,10 +1314,46 @@ def handle_workplan_wizard(
 
     # Confirmation step (final)
     if wiz.status == "awaiting_confirmation":
-        if is_affirmative(user_text) or (user_text or "").strip().lower() == "confirm":
-            wiz.status = "completed"
-            memory = set_wizard(memory, wiz)
-            return memory, wiz, "Confirmed. Workplan draft accepted and ready to be created.", []
+        if is_affirmative(user_text) or user_text.strip().lower() == "confirm":
+            try:
+                jwt_claims = getattr(request.state, "jwt_claims", {}) or {}
+                bearer = request.headers.get("Authorization")
+                token = bearer.replace("Bearer ", "") if bearer else None
+                result = _create_workplan_from_wizard(
+                    draft=wiz.draft,
+                    bearer_token=token,
+                    settings=request.app.state.settings,
+                )
+
+                wiz.status = "completed"
+                wiz.draft["created_workplan"] = {
+                    "id": result.get("id"),
+                    "raw_response": result,
+                }
+
+                memory = set_wizard(memory, wiz)
+
+                return (
+                    memory,
+                    wiz,
+                    "✅ Workplan created successfully.",
+                    [],
+                )
+
+            except Exception as exc:
+                wiz.status = "in_progress"
+                memory = set_wizard(memory, wiz)
+
+                return (
+                    memory,
+                    wiz,
+                    f"❌ Failed to create workplan: {exc}",
+                    [],
+                )
+
+            # wiz.status = "completed"
+            # memory = set_wizard(memory, wiz)
+            # return memory, wiz, "Confirmed. Workplan draft accepted and ready to be created.", []
         if is_negative(user_text):
             wiz.status = "cancelled"
             memory = set_wizard(memory, wiz)

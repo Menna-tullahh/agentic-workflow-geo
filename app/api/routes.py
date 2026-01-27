@@ -1,16 +1,20 @@
-from fastapi import APIRouter, Request
+from fastapi import APIRouter, Request, Depends
 from app.api.schemas import OrchestrateRequest, OrchestrateResponse
 from app.orchestrator.graph import build_orchestrator
 from app.orchestrator.state import build_initial_state, state_get
 from app.orchestrator.audit_sink import FileAuditSink
 from app.memory.manager import StateMemoryManager
 from app.orchestrator.wizard_view import build_wizard_progress_view  # NEW
+from app.security.jwt_auth import require_jwt_for_orchestrate
 
 router = APIRouter(prefix="/v1", tags=["orchestrator"])
 
 
 @router.post("/orchestrate", response_model=OrchestrateResponse)
-def orchestrate(req: OrchestrateRequest, request: Request) -> OrchestrateResponse:
+def orchestrate(req: OrchestrateRequest, request: Request,
+                _claims: dict = Depends(require_jwt_for_orchestrate)
+
+                ) -> OrchestrateResponse:
     settings = request.app.state.settings
     module_registry = request.app.state.module_registry
     memory_mgr: StateMemoryManager = request.app.state.state_memory_manager

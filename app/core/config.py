@@ -48,5 +48,31 @@ class Settings(BaseSettings):
     es_password: str | None = Field(default=None, alias="ES_PASSWORD")
 
     es_api_key: str | None = Field(default=None, alias="ES_API_KEY")
-    es_index: str = Field(default="agentic_state_memory", alias="ES_INDEX")
+    es_index: str = Field(default="agentic_wizard_memory", alias="ES_INDEX")
     es_request_timeout_s: int = Field(default=60, alias="ES_REQUEST_TIMEOUT_S")
+    
+    # Authentication / JWT
+    auth_enabled: bool = Field(default=False, alias="AUTH_ENABLED")
+
+    # Optional: bearer token can be an "encrypted wrapper" around the real JWT.
+    # If token starts with TOKEN_PRE_ENCRYPTION_KEY and ends with TOKEN_POST_ENCRYPTION_KEY,
+    # we strip the wrappers and Base64-decode the middle to recover the underlying JWT.
+    # If the wrappers are not present, the token is treated as a normal JWT.
+    token_pre_encryption_key: str = Field(default="", alias="TOKEN_PRE_ENCRYPTION_KEY")
+    token_post_encryption_key: str = Field(default="", alias="TOKEN_POST_ENCRYPTION_KEY")
+
+    # Supported algorithms typically: HS512 (shared secret) or RS256 (public key verify)
+    jwt_algorithm: str = Field(default="HS512", alias="JWT_ALGORITHM")
+    jwt_secret: str | None = Field(default=None, alias="JWT_SECRET")
+    jwt_public_key: str | None = Field(default=None, alias="JWT_PUBLIC_KEY")
+
+    jwt_issuer: str | None = Field(default=None, alias="JWT_ISSUER")
+    jwt_audience: str | None = Field(default=None, alias="JWT_AUDIENCE")
+    jwt_leeway_seconds: int = Field(default=0, alias="JWT_LEEWAY_SECONDS")
+
+    jwt_enforce_request_match: bool = Field(default=True, alias="JWT_ENFORCE_REQUEST_MATCH")
+
+    workplan_api_base_url: str = Field(
+    default="https://109.205.182.70:8760",
+    alias="WORKPLAN_API_BASE_URL",
+    )
