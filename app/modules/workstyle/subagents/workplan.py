@@ -37,15 +37,21 @@ def make_workplan_subagent_node(llm: LLMService) -> Callable[[OrchestratorState]
 
         ctx = state.get("context") or {}
         authorization = ((ctx.get("auth") or {}).get("authorization")) 
-        workplan_api_base_url = ((ctx.get("integrations") or {}).get("workplan_api_base_url"))
+
+        integrations = (ctx.get("integrations") or {})
+        workplan_api_base_url = integrations.get("workplan_api_base_url")
+        workplan_offices_path = integrations.get("workplan_offices_path")
+        office_match_min_ratio = integrations.get("office_match_min_ratio")
 
         next_memory, wiz, prompt, missing = handle_workplan_wizard(
             llm,
             memory=state_memory,
             user_text=user_text,
             authorization=authorization,
-            workplan_api_base_url=workplan_api_base_url,
+            workplan_api_base_url=workplan_api_base_url
         )
+
+
 
         # Wizard completed -> create (stub) and persist created payload.
         if wiz.status == "completed":

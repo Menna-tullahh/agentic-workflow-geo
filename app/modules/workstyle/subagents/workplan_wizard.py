@@ -12,10 +12,15 @@ from app.memory.manager import is_affirmative, is_negative
 from app.memory.merge import deep_merge
 from app.memory.wizard import WizardState, ensure_wizard, get_wizard, set_wizard
 from app.memory.wizard_engine import StepDef, WizardDefinition, advance_until_blocked, step_missing
+from app.integrations.workplan.office_matching import best_office_match
 
 from app.integrations.workplan.client import WorkplanApiClient
 from app.integrations.workplan.payload_builder import build_create_workplan_payload
 
+
+from difflib import SequenceMatcher
+
+from pydantic import BaseModel, Field
 
 
 
@@ -56,6 +61,10 @@ _WEEKDAY_FULL: Dict[Weekday, str] = {
     "sun": "Sunday",
 }
 
+def _bearer_token_from_authorization(authorization: str | None) -> str | None:
+    auth = (authorization or "").strip()
+    return auth.removeprefix("Bearer ").strip() or None
+
 
 def _create_workplan_from_wizard(
     *,
@@ -75,6 +84,193 @@ def _create_workplan_from_wizard(
         payload=payload,
         bearer_token=bearer_token,
     )
+
+
+
+# -------------------------
+# LLM extraction contracts
+# -------------------------
+
+class OfficeIntentExtract(BaseModel):
+    """What office the user is referring to (if any)."""
+    mentioned_office_name: Optional[str] = Field(
+        default=None,
+        description="Office name the user is referring to (as text). Null if not provided."
+    )
+
+
+class OfficeConfirmExtract(BaseModel):
+    """Whether the user is confirming a suggested office."""
+    is_confirm: Optional[bool] = Field(
+        default=None,
+        description="True if user confirms/accepts suggestion, False if user rejects, null if unclear."
+    )
+
+
+def _norm(s: str) -> str:
+    return " ".join((s or "").strip().casefold().split())
+
+
+def _best_similarity_match(
+    query: str,
+    offices: List[Dict[str, str]],
+    *,
+    min_score: float = 0.72,
+) -> Tuple[Optional[Dict[str, str]], float]:
+    """Returns (best_office_dict, score). If score < min_score -> (None, score)."""
+    q = _norm(query)
+    if not q or not offices:
+        return None, 0.0
+
+    best: Optional[Dict[str, str]] = None
+    best_score = 0.0
+    for o in offices:
+        name = _norm(o.get("name", ""))
+        if not name:
+            continue
+        score = SequenceMatcher(None, q, name).ratio()
+        if score > best_score:
+            best_score = score
+            best = o
+
+    if best is None:
+        return None, 0.0
+    if best_score < min_score:
+        return None, best_score
+    return best, best_score
+
+
+def _ensure_office_selected(
+    *,
+    draft: Dict[str, Any],
+    user_text: str,
+    offices: List[Dict[str, str]],
+    llm_extract,  # <-- inject YOUR existing LLM JSON extractor here
+    min_similarity_score: float = 0.72,
+) -> Dict[str, Any]:
+    """
+    Step-1 office resolver.
+
+    Inputs:
+      - draft: wizard draft dict
+      - user_text: latest user message
+      - offices: list of {"id": "...", "name": "..."} fetched from API
+      - llm_extract: callable like: llm_extract(model_cls, system_prompt, user_prompt) -> model_instance
+          (Keep this minimal by adapting to your current LLM service in ONE place.)
+
+    Output:
+      - updated draft with one of these outcomes:
+        A) exact match:
+            draft["office_id"], draft["office_name"] set
+            confirmation flags cleared
+        B) suggestion needs confirmation:
+            draft["office_needs_confirmation"] = True
+            draft["office_candidate"] = {"id","name","score"}
+            (no office_id yet)
+        C) no match:
+            draft["office_no_match"] = <the requested office string>
+            draft["office_options"] = offices (for UI / user selection)
+            (no office_id)
+    """
+
+     # Always store latest options for the user (helps when "no match" happens)
+    draft["office_options"] = offices
+
+ 
+    # -------------------------
+    # If we are waiting for confirmation, interpret yes/no via LLM
+    # -------------------------
+    if draft.get("office_needs_confirmation") is True and draft.get("office_candidate"):
+        cand = draft["office_candidate"]
+        sys = (
+            "You detect whether the user is confirming an office suggestion.\n"
+            "Return is_confirm=true if user accepts (yes/okay/sure/confirm), "
+            "false if user rejects (no/not this/another), null if unclear."
+        )
+        usr = f"Suggested office: {cand.get('name')}\nUser message: {user_text}"
+        confirm = llm_extract(OfficeConfirmExtract, sys, usr)
+        if not isinstance(confirm, OfficeConfirmExtract):
+            return draft
+
+        if confirm.is_confirm is True:
+            # accept candidate
+            draft["office_id"] = cand["id"]
+            draft["office_name"] = cand["name"]
+            # clear flags
+            draft.pop("office_needs_confirmation", None)
+            draft.pop("office_candidate", None)
+            draft.pop("office_no_match", None)
+            return draft
+
+        if confirm.is_confirm is False:
+            # reject candidate: clear candidate, keep user in step 1
+            draft.pop("office_needs_confirmation", None)
+            draft.pop("office_candidate", None)
+            # allow user to choose from list (or type again)
+            draft["office_no_match"] = (draft.get("office_name") or "").strip() or None
+            draft["office_id"] = None
+            draft["office_name"] = None
+            return draft
+
+        # unclear: keep waiting for confirmation (no deterministic reply here)
+        return draft
+
+    # -------------------------
+    # Otherwise, extract intended office name from the message via LLM
+    # -------------------------
+    sys = (
+        "Extract the office name the user is referring to.\n"
+        "If the user did not provide an office name, return null."
+    )
+    office_names = [o.get("name", "") for o in offices if o.get("name")]
+    usr = (
+        f"Known offices: {office_names}\n\n"
+        f"User message: {user_text}\n\n"
+        "Return the office name mentioned by the user (as text)."
+    )
+    intent = llm_extract(OfficeIntentExtract, sys, usr)
+    if not isinstance(intent, OfficeIntentExtract):
+        return draft
+    requested = (intent.mentioned_office_name or "").strip()
+
+    if not requested:
+        # No office provided; keep draft unchanged (wizard will re-ask via its normal prompt)
+        return draft
+
+    # -------------------------
+    # Try exact match (normalized)
+    # -------------------------
+    req_norm = _norm(requested)
+    for o in offices:
+        if _norm(o.get("name", "")) == req_norm:
+            draft["office_id"] = o["id"]
+            draft["office_name"] = o["name"]
+            draft.pop("office_needs_confirmation", None)
+            draft.pop("office_candidate", None)
+            draft.pop("office_no_match", None)
+            return draft
+
+    # -------------------------
+    # No exact match -> propose best similar (needs confirmation)
+    # -------------------------
+    best, score = _best_similarity_match(requested, offices, min_score=min_similarity_score)
+    if best:
+        draft["office_id"] = None
+        draft["office_name"] = requested  # keep what user said
+        draft["office_needs_confirmation"] = True
+        draft["office_candidate"] = {"id": best["id"], "name": best["name"], "score": score}
+        draft.pop("office_no_match", None)
+        return draft
+
+    # -------------------------
+    # No similar match -> expose list for explicit choice
+    # -------------------------
+    draft["office_id"] = None
+    draft["office_name"] = None
+    draft["office_no_match"] = requested
+    draft.pop("office_needs_confirmation", None)
+    draft.pop("office_candidate", None)
+    return draft
 
 
 class ExplicitMultiExtract(BaseModel):
@@ -449,7 +645,7 @@ def workplan_wizard_definition() -> WizardDefinition:
         return []
 
     steps = [
-        StepDef(step=1, name="Office selection", required_slots=["office_name"]),
+        StepDef(step=1, name="Office selection", required_slots=["office_id", "office_name"]),
         StepDef(step=2, name="Workplan name", required_slots=["workplan_name"]),
         # Removed old Step 3. Week start is derived here.
         StepDef(step=3, name="Work days", required_slots=["work_days", "week_start_day"], validator=validate_work_days_and_week_start),
@@ -1299,6 +1495,7 @@ def next_prompt_and_missing(wizard: WizardState) -> Tuple[str, List[str]]:
     missing: List[str] = []
     if st and wizard.status in {"in_progress", "not_started"}:
         missing = step_missing(wizard.draft, st)
+
         if st.validator:
             extra = st.validator(wizard.draft) or []
             for x in extra:
@@ -1325,7 +1522,7 @@ def handle_workplan_wizard(
                 # jwt_claims = getattr(request.state, "jwt_claims", {}) or {}
                 auth = (authorization or "").strip()
                 token = auth.removeprefix("Bearer ").strip() or None
-                print(token)
+                
                 if not workplan_api_base_url:
                     raise RuntimeError("Missing workplan_api_base_url in orchestrator context")
 
@@ -1374,8 +1571,59 @@ def handle_workplan_wizard(
         memory = set_wizard(memory, wiz)
         return memory, wiz, prompt, missing
 
-    # Normal flow
+    # Normal flow 
     wiz = apply_user_text(llm, wizard=wiz, user_text=user_text)
+
+
+    # Step 1 resolver hook
+    if wiz.status in {"in_progress", "not_started"} and (
+        wiz.step == 1
+        or wiz.draft.get("office_needs_confirmation") is True
+        or wiz.draft.get("office_no_match")
+    ):
+        token = _bearer_token_from_authorization(authorization)
+
+        if not workplan_api_base_url:
+            memory = set_wizard(memory, wiz)
+            return (
+                memory,
+                wiz,
+                "Workplan API base URL is not configured; cannot retrieve offices.",
+                ["office_id"],
+            )
+
+        try:
+            client = WorkplanApiClient(
+                base_url=workplan_api_base_url,
+                client_id="GEMPR_ADMIN_WEB_PORTAL",
+                timeout_seconds=10,
+                max_retries=3,
+            )
+            office_objs = client.list_offices(bearer_token=token)
+            office_dicts = [{"id": o.id, "name": o.name} for o in office_objs]
+
+            office_llm_extract = lambda model_cls, system_prompt, user_prompt: _llm_extract(
+                llm,
+                system_prompt=system_prompt,
+                user_text=user_prompt,
+                model=model_cls,
+            )
+
+            wiz.draft = _ensure_office_selected(
+                draft=wiz.draft,
+                user_text=user_text,
+                offices=office_dicts,
+                llm_extract=office_llm_extract,
+            )
+
+
+
+            # This can unblock step 1
+            wiz = advance_until_blocked(wizard=wiz, definition=workplan_wizard_definition())
+
+        except Exception as exc:
+            wiz.draft["office_api_error"] = str(exc)
+
 
     if wiz.status == "cancelled":
         memory = set_wizard(memory, wiz)

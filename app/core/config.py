@@ -76,3 +76,15 @@ class Settings(BaseSettings):
     default="https://109.205.182.70:8760",
     alias="WORKPLAN_API_BASE_URL",
     )
+
+    workplan_offices_path: str = Field(
+        default="/employer/api/v1/office",
+        alias="WORKPLAN_OFFICES_PATH",
+    )
+
+    # Office fuzzy matching
+    # - 1.0 means exact match
+    office_match_min_ratio: float = Field(
+        default=0.80,
+        alias="OFFICE_MATCH_MIN_RATIO",
+    )

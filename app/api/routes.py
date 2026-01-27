@@ -50,6 +50,8 @@ def orchestrate(req: OrchestrateRequest, request: Request,
         workstyle_confirmation=None,
         thread_id=thread_id,
         state_memory=state_memory,
+        workplan_offices_path=settings.workplan_offices_path,
+        office_match_min_ratio=settings.office_match_min_ratio,
     )
     final_state = graph.invoke(initial_state)
 

@@ -1,12 +1,21 @@
 from __future__ import annotations
 
 import time
+from dataclasses import dataclass
+from typing import Any, Dict, List, Optional
+
 import requests
-from typing import Any, Dict, Optional
 
 
 class WorkplanApiError(RuntimeError):
     pass
+
+
+@dataclass(frozen=True)
+class Office:
+    """Minimal office record used by the wizard."""
+    id: str
+    name: str
 
 
 class WorkplanApiClient:
@@ -31,22 +40,12 @@ class WorkplanApiClient:
         payload: Dict[str, Any],
         bearer_token: Optional[str],
     ) -> Dict[str, Any]:
-        """
-        Calls POST /data/api/v1/work-plan
-
-        Retries on:
-        - network errors
-        - 5xx responses
-
-        Raises:
-        - WorkplanApiError on final failure
-        """
         url = f"{self._base_url}/employer/api/v1/work-plan"
 
         headers = {
             "Content-Type": "application/json",
             "clientid": self._client_id,
-            "accept-language" : "en",
+            "accept-language": "en",
         }
 
         if bearer_token:
@@ -56,9 +55,6 @@ class WorkplanApiClient:
 
         for attempt in range(1, self._max_retries + 1):
             try:
-                print("payload: ", payload)
-                print("url: ", url)
-                print("headers: ", headers)
                 resp = requests.post(
                     url,
                     json=payload,
@@ -66,13 +62,11 @@ class WorkplanApiClient:
                     timeout=self._timeout,
                 )
 
-                # Retry only on 5xx
                 if 500 <= resp.status_code < 600:
                     raise WorkplanApiError(
                         f"Workplan API 5xx error ({resp.status_code}): {resp.text}"
                     )
 
-                # Hard failure on 4xx
                 if resp.status_code >= 400:
                     raise WorkplanApiError(
                         f"Workplan API error ({resp.status_code}): {resp.text}"
@@ -87,3 +81,64 @@ class WorkplanApiClient:
                 time.sleep(self._backoff * attempt)
 
         raise WorkplanApiError(f"Failed to create workplan after retries: {last_exc}")
+
+    def list_offices(
+        self,
+        *,
+        bearer_token: Optional[str],
+    ) -> List[Office]:
+        """Retrieve employer offices.
+
+        Expected shape (example you provided):
+            {"content": {"data": [{"id": "...", "name": "..."}, ...]}}
+        """
+        url = f"{self._base_url}/employer/api/v1/employer/office/abstracted"
+    
+        headers = {
+            "accept": "application/json",
+            "clientid": self._client_id,
+            "accept-language": "en",
+        }
+        if bearer_token:
+            headers["Authorization"] = f"{bearer_token}"
+
+        last_exc: Exception | None = None
+
+        for attempt in range(1, self._max_retries + 1):
+            try:
+                resp = requests.get(url, headers=headers, timeout=self._timeout)
+
+                if 500 <= resp.status_code < 600:
+                    raise WorkplanApiError(
+                        f"Workplan API 5xx error ({resp.status_code}): {resp.text}"
+                    )
+                if resp.status_code >= 400:
+                    raise WorkplanApiError(
+                        f"Workplan API error ({resp.status_code}): {resp.text}"
+                    )
+
+                payload = resp.json() if resp.content else {}
+                raw_list = (
+                    (payload.get("content") or {}).get("data")
+                    or payload.get("data")
+                    or payload.get("offices")
+                    or []
+                )
+
+                offices: List[Office] = []
+                for item in raw_list:
+                    if not isinstance(item, dict):
+                        continue
+                    oid = str(item.get("id") or "").strip()
+                    name = str(item.get("name") or "").strip()
+                    if oid and name:
+                        offices.append(Office(id=oid, name=name))
+                return offices
+
+            except (requests.RequestException, WorkplanApiError) as exc:
+                last_exc = exc
+                if attempt >= self._max_retries:
+                    break
+                time.sleep(self._backoff * attempt)
+
+        raise WorkplanApiError(f"Failed to list offices after retries: {last_exc}")

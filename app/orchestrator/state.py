@@ -78,6 +78,8 @@ def build_initial_state(
     workstyle_confirmation: Optional[dict] = None,
     thread_id: Optional[str] = None,
     state_memory: Optional[dict] = None,
+    workplan_offices_path: Optional[str] = None,
+    office_match_min_ratio: Optional[float] = None,
 ) -> OrchestratorState:
     ctx = RequestContext(
         employer_id=employer_id,
@@ -89,8 +91,11 @@ def build_initial_state(
 
 
     ctx["auth"] = {"authorization": authorization}
-    ctx["integrations"] = {"workplan_api_base_url": workplan_api_base_url}
-
+    ctx["integrations"] = {
+        "workplan_api_base_url": workplan_api_base_url,
+        "workplan_offices_path": workplan_offices_path,
+        "office_match_min_ratio": office_match_min_ratio,
+    }
     # approvals = ApprovalsState(
     #     required=False,
     #     granted=False,

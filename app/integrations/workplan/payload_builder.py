@@ -84,7 +84,7 @@ def build_create_workplan_payload(draft: Dict[str, Any]) -> Dict[str, Any]:
         "earlyClockIn": early_clock_in or 0,
 
         "employerId": None,
-        "officeId": draft["office_name"],
+        "officeId": draft["office_id"],
         "planName": draft["workplan_name"],
 
         "isClockInAllowedOnWeekendAndHolidays": True,

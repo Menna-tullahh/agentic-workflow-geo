@@ -253,6 +253,8 @@ async def ws_orchestrate(websocket: WebSocket) -> None:
                 workstyle_confirmation=None,
                 thread_id=thread_id,
                 state_memory=state_memory,
+                workplan_offices_path=settings.workplan_offices_path,
+                office_match_min_ratio=settings.office_match_min_ratio,
             )
 
             # Run orchestrator
