@@ -36,6 +36,7 @@ def orchestrate(req: OrchestrateRequest, request: Request,
     #         "workstyle.confirmation",
     #         req.workstyle_confirmation.model_dump(),
     #     )
+    authorization = request.headers.get("Authorization")
 
     initial_state = build_initial_state(
         message=req.message,
@@ -44,6 +45,8 @@ def orchestrate(req: OrchestrateRequest, request: Request,
         role=req.role,
         timezone=req.timezone,
         locale=req.locale,
+        authorization=authorization,
+        workplan_api_base_url=settings.workplan_api_base_url,
         workstyle_confirmation=None,
         thread_id=thread_id,
         state_memory=state_memory,

@@ -73,6 +73,8 @@ def build_initial_state(
     role: str,
     timezone: str,
     locale: str,
+    authorization: Optional[str] = None,
+    workplan_api_base_url: Optional[str] = None,
     workstyle_confirmation: Optional[dict] = None,
     thread_id: Optional[str] = None,
     state_memory: Optional[dict] = None,
@@ -84,6 +86,10 @@ def build_initial_state(
         timezone=timezone,
         locale=locale,
     ).model_dump()
+
+
+    ctx["auth"] = {"authorization": authorization}
+    ctx["integrations"] = {"workplan_api_base_url": workplan_api_base_url}
 
     # approvals = ApprovalsState(
     #     required=False,

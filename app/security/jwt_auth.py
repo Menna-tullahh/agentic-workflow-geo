@@ -103,6 +103,7 @@ def require_jwt(
     # Decrypt wrapper token -> raw JWT BEFORE verifying
     try:
         raw_jwt = decrypt_bearer_token(settings, credentials.credentials)
+        print("raw jwt: ", raw_jwt)
     except TokenDecryptError:
         # Avoid leaking internal error details.
         raise AuthError("Invalid token")

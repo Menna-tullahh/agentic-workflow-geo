@@ -35,10 +35,16 @@ def make_workplan_subagent_node(llm: LLMService) -> Callable[[OrchestratorState]
 
         state_memory = state.get("state_memory") or {}
 
+        ctx = state.get("context") or {}
+        authorization = ((ctx.get("auth") or {}).get("authorization")) 
+        workplan_api_base_url = ((ctx.get("integrations") or {}).get("workplan_api_base_url"))
+
         next_memory, wiz, prompt, missing = handle_workplan_wizard(
             llm,
             memory=state_memory,
             user_text=user_text,
+            authorization=authorization,
+            workplan_api_base_url=workplan_api_base_url,
         )
 
         # Wizard completed -> create (stub) and persist created payload.

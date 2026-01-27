@@ -4,8 +4,9 @@ import re
 from typing import Any, Dict, List, Literal, Optional, Tuple
 
 from pydantic import BaseModel, ConfigDict, Field
-from requests import request
+# from requests import request
 
+import json
 from app.llm.service import LLMService
 from app.memory.manager import is_affirmative, is_negative
 from app.memory.merge import deep_merge
@@ -60,12 +61,11 @@ def _create_workplan_from_wizard(
     *,
     draft: dict,
     bearer_token: str | None,
-    settings,
+    workplan_api_base_url: str,
 ) -> dict:
     payload = build_create_workplan_payload(draft)
-
     client = WorkplanApiClient(
-        base_url=settings.workplan_api_base_url,
+        base_url=workplan_api_base_url,
         client_id="GEMPR_ADMIN_WEB_PORTAL",
         timeout_seconds=10,
         max_retries=3,
@@ -1308,22 +1308,33 @@ def next_prompt_and_missing(wizard: WizardState) -> Tuple[str, List[str]]:
 
 
 def handle_workplan_wizard(
-    llm: LLMService, *, memory: Dict[str, Any], user_text: str
+    llm: LLMService,
+    *,
+    memory: Dict[str, Any],
+    user_text: str,
+    authorization: str | None,
+    workplan_api_base_url: str | None,
 ) -> Tuple[Dict[str, Any], WizardState, str, List[str]]:
+
     memory, wiz = ensure_workplan_wizard(memory)
 
     # Confirmation step (final)
     if wiz.status == "awaiting_confirmation":
         if is_affirmative(user_text) or user_text.strip().lower() == "confirm":
             try:
-                jwt_claims = getattr(request.state, "jwt_claims", {}) or {}
-                bearer = request.headers.get("Authorization")
-                token = bearer.replace("Bearer ", "") if bearer else None
+                # jwt_claims = getattr(request.state, "jwt_claims", {}) or {}
+                auth = (authorization or "").strip()
+                token = auth.removeprefix("Bearer ").strip() or None
+                print(token)
+                if not workplan_api_base_url:
+                    raise RuntimeError("Missing workplan_api_base_url in orchestrator context")
+
                 result = _create_workplan_from_wizard(
                     draft=wiz.draft,
                     bearer_token=token,
-                    settings=request.app.state.settings,
+                    workplan_api_base_url=workplan_api_base_url,
                 )
+                print(result)
 
                 wiz.status = "completed"
                 wiz.draft["created_workplan"] = {
@@ -1347,7 +1358,7 @@ def handle_workplan_wizard(
                 return (
                     memory,
                     wiz,
-                    f"❌ Failed to create workplan: {exc}",
+                    f"Failed to create workplan: {exc}",
                     [],
                 )
 

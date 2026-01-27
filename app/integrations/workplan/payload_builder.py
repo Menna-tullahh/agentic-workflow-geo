@@ -57,9 +57,9 @@ def build_create_workplan_payload(draft: Dict[str, Any]) -> Dict[str, Any]:
 
     # ---------------- breaks ----------------
     if breaks.get("skipped") or not breaks.get("answered"):
-        break_duration = 0
-        break_type = "PAID"
-        break_time = "00:00"
+        break_duration = None
+        break_type = None
+        break_time = None
     else:
         break_duration = breaks.get("duration_minutes") or 0
         break_type = "PAID" if breaks.get("break_type") == "paid" else "UNPAID"

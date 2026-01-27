@@ -41,20 +41,24 @@ class WorkplanApiClient:
         Raises:
         - WorkplanApiError on final failure
         """
-        url = f"{self._base_url}/data/api/v1/work-plan"
+        url = f"{self._base_url}/employer/api/v1/work-plan"
 
         headers = {
             "Content-Type": "application/json",
             "clientid": self._client_id,
+            "accept-language" : "en",
         }
 
         if bearer_token:
-            headers["Authorization"] = f"Bearer {bearer_token}"
+            headers["Authorization"] = f"{bearer_token}"
 
         last_exc: Exception | None = None
 
         for attempt in range(1, self._max_retries + 1):
             try:
+                print("payload: ", payload)
+                print("url: ", url)
+                print("headers: ", headers)
                 resp = requests.post(
                     url,
                     json=payload,

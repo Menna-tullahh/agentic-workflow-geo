@@ -3429,3 +3429,544 @@ elastic_transport.ConnectionTimeout: Connection timeout caused by: ReadTimeoutEr
 2026-01-27 09:43:14,140 INFO elastic_transport.transport PUT http://109.205.182.68:9200/agentic_state_memory/_doc/string100%3Astring%3Aapi%3Adefault?refresh=false [status:503 duration:30.109s]
 2026-01-27 09:43:14,142 WARNING elastic_transport.node_pool Node <Urllib3HttpNode(http://109.205.182.68:9200)> has failed for 1 times in a row, putting on 1 second timeout
 2026-01-27 09:43:14,143 WARNING elastic_transport.transport Retrying request after non-successful status 503 (attempt 0 of 3)
+2026-01-27 11:23:05,469 INFO app.modules.knowledge_assistant.service Loaded RAG index from data/rag/index.pkl (chunks=17)
+2026-01-27 11:23:05,912 INFO elastic_transport.transport HEAD http://109.205.182.68:9200/agentic_state_memory [status:200 duration:0.426s]
+2026-01-27 11:24:10,141 INFO app.modules.knowledge_assistant.service Loaded RAG index from data/rag/index.pkl (chunks=17)
+2026-01-27 11:24:10,398 INFO elastic_transport.transport HEAD http://109.205.182.68:9200/agentic_state_memory [status:200 duration:0.243s]
+2026-01-27 11:24:14,687 INFO elastic_transport.transport GET http://109.205.182.68:9200/agentic_state_memory/_doc/string321%3Astring%3Aapi%3Adefault [status:404 duration:0.176s]
+2026-01-27 11:24:18,586 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-27 11:24:21,152 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-27 11:24:21,279 INFO elastic_transport.transport GET http://109.205.182.68:9200/agentic_state_memory/_doc/string321%3Astring%3Aapi%3Adefault [status:404 duration:0.090s]
+2026-01-27 11:24:21,530 INFO elastic_transport.transport PUT http://109.205.182.68:9200/agentic_state_memory/_doc/string321%3Astring%3Aapi%3Adefault?refresh=false [status:201 duration:0.250s]
+2026-01-27 11:24:31,804 INFO elastic_transport.transport GET http://109.205.182.68:9200/agentic_state_memory/_doc/string321%3Astring%3Aapi%3Adefault [status:200 duration:0.158s]
+2026-01-27 11:24:34,514 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-27 11:24:36,830 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-27 11:24:38,956 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-27 11:24:40,994 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-27 11:24:42,854 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-27 11:24:43,023 INFO elastic_transport.transport GET http://109.205.182.68:9200/agentic_state_memory/_doc/string321%3Astring%3Aapi%3Adefault [status:200 duration:0.135s]
+2026-01-27 11:24:43,134 INFO elastic_transport.transport PUT http://109.205.182.68:9200/agentic_state_memory/_doc/string321%3Astring%3Aapi%3Adefault?refresh=false [status:200 duration:0.109s]
+2026-01-27 11:24:50,110 INFO elastic_transport.transport GET http://109.205.182.68:9200/agentic_state_memory/_doc/string321%3Astring%3Aapi%3Adefault [status:200 duration:0.080s]
+2026-01-27 11:24:53,278 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-27 11:24:55,839 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-27 11:24:59,105 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-27 11:24:59,204 INFO elastic_transport.transport GET http://109.205.182.68:9200/agentic_state_memory/_doc/string321%3Astring%3Aapi%3Adefault [status:200 duration:0.096s]
+2026-01-27 11:25:29,367 INFO elastic_transport.transport PUT http://109.205.182.68:9200/agentic_state_memory/_doc/string321%3Astring%3Aapi%3Adefault?refresh=false [status:503 duration:30.163s]
+2026-01-27 11:25:29,367 WARNING elastic_transport.node_pool Node <Urllib3HttpNode(http://109.205.182.68:9200)> has failed for 1 times in a row, putting on 1 second timeout
+2026-01-27 11:25:29,368 WARNING elastic_transport.transport Retrying request after non-successful status 503 (attempt 0 of 3)
+2026-01-27 11:25:59,660 INFO elastic_transport.transport PUT http://109.205.182.68:9200/agentic_state_memory/_doc/string321%3Astring%3Aapi%3Adefault?refresh=false [status:503 duration:30.291s]
+2026-01-27 11:25:59,660 WARNING elastic_transport.node_pool Node <Urllib3HttpNode(http://109.205.182.68:9200)> has failed for 2 times in a row, putting on 2 second timeout
+2026-01-27 11:25:59,661 WARNING elastic_transport.transport Retrying request after non-successful status 503 (attempt 1 of 3)
+2026-01-27 11:25:59,661 INFO elastic_transport.node_pool Resurrected node <Urllib3HttpNode(http://109.205.182.68:9200)> (force=False)
+2026-01-27 11:26:29,930 INFO elastic_transport.transport PUT http://109.205.182.68:9200/agentic_state_memory/_doc/string321%3Astring%3Aapi%3Adefault?refresh=false [status:503 duration:30.269s]
+2026-01-27 11:26:29,931 WARNING elastic_transport.node_pool Node <Urllib3HttpNode(http://109.205.182.68:9200)> has failed for 3 times in a row, putting on 4 second timeout
+2026-01-27 11:26:29,931 WARNING elastic_transport.transport Retrying request after non-successful status 503 (attempt 2 of 3)
+2026-01-27 11:26:29,931 INFO elastic_transport.node_pool Resurrected node <Urllib3HttpNode(http://109.205.182.68:9200)> (force=False)
+2026-01-27 11:27:10,424 INFO app.modules.knowledge_assistant.service Loaded RAG index from data/rag/index.pkl (chunks=17)
+2026-01-27 11:27:10,674 INFO elastic_transport.transport HEAD http://109.205.182.68:9200/agentic_state_memory [status:200 duration:0.237s]
+2026-01-27 11:27:13,100 INFO elastic_transport.transport GET http://109.205.182.68:9200/agentic_state_memory/_doc/string321%3Astring%3Aapi%3Adefault [status:200 duration:0.151s]
+2026-01-27 11:27:15,202 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-27 11:27:17,427 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-27 11:27:20,749 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-27 11:27:20,918 INFO elastic_transport.transport GET http://109.205.182.68:9200/agentic_state_memory/_doc/string321%3Astring%3Aapi%3Adefault [status:200 duration:0.137s]
+2026-01-27 11:27:21,068 INFO elastic_transport.transport PUT http://109.205.182.68:9200/agentic_state_memory/_doc/string321%3Astring%3Aapi%3Adefault?refresh=false [status:200 duration:0.148s]
+2026-01-27 11:27:40,967 INFO elastic_transport.transport GET http://109.205.182.68:9200/agentic_state_memory/_doc/string321%3Astring%3Aapi%3Adefault [status:200 duration:0.115s]
+2026-01-27 11:27:42,685 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-27 11:27:44,604 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-27 11:27:47,627 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-27 11:27:48,639 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-27 11:27:49,586 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-27 11:27:49,759 INFO elastic_transport.transport GET http://109.205.182.68:9200/agentic_state_memory/_doc/string321%3Astring%3Aapi%3Adefault [status:200 duration:0.135s]
+2026-01-27 11:27:49,963 INFO elastic_transport.transport PUT http://109.205.182.68:9200/agentic_state_memory/_doc/string321%3Astring%3Aapi%3Adefault?refresh=false [status:200 duration:0.202s]
+2026-01-27 11:28:02,064 INFO elastic_transport.transport GET http://109.205.182.68:9200/agentic_state_memory/_doc/string321%3Astring%3Aapi%3Adefault [status:200 duration:0.772s]
+2026-01-27 11:28:04,550 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-27 11:28:06,654 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-27 11:28:10,334 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-27 11:28:10,442 INFO elastic_transport.transport GET http://109.205.182.68:9200/agentic_state_memory/_doc/string321%3Astring%3Aapi%3Adefault [status:200 duration:0.104s]
+2026-01-27 11:28:40,626 INFO elastic_transport.transport PUT http://109.205.182.68:9200/agentic_state_memory/_doc/string321%3Astring%3Aapi%3Adefault?refresh=false [status:503 duration:30.183s]
+2026-01-27 11:28:40,627 WARNING elastic_transport.node_pool Node <Urllib3HttpNode(http://109.205.182.68:9200)> has failed for 1 times in a row, putting on 1 second timeout
+2026-01-27 11:28:40,628 WARNING elastic_transport.transport Retrying request after non-successful status 503 (attempt 0 of 3)
+2026-01-27 11:29:10,753 INFO elastic_transport.transport PUT http://109.205.182.68:9200/agentic_state_memory/_doc/string321%3Astring%3Aapi%3Adefault?refresh=false [status:503 duration:30.125s]
+2026-01-27 11:29:10,754 WARNING elastic_transport.node_pool Node <Urllib3HttpNode(http://109.205.182.68:9200)> has failed for 2 times in a row, putting on 2 second timeout
+2026-01-27 11:29:10,755 WARNING elastic_transport.transport Retrying request after non-successful status 503 (attempt 1 of 3)
+2026-01-27 11:29:10,755 INFO elastic_transport.node_pool Resurrected node <Urllib3HttpNode(http://109.205.182.68:9200)> (force=False)
+2026-01-27 11:30:32,030 INFO app.modules.knowledge_assistant.service Loaded RAG index from data/rag/index.pkl (chunks=17)
+2026-01-27 11:30:32,063 INFO elastic_transport.transport HEAD http://localhost:9200/agentic_state_memory [status:200 duration:0.021s]
+2026-01-27 11:30:43,484 INFO elastic_transport.transport GET http://localhost:9200/agentic_state_memory/_doc/string321%3Astring%3Aapi%3Adefault [status:404 duration:0.002s]
+2026-01-27 11:30:45,574 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-27 11:30:47,752 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-27 11:30:47,789 INFO elastic_transport.transport GET http://localhost:9200/agentic_state_memory/_doc/string321%3Astring%3Aapi%3Adefault [status:404 duration:0.003s]
+2026-01-27 11:30:47,846 INFO elastic_transport.transport PUT http://localhost:9200/agentic_state_memory/_doc/string321%3Astring%3Aapi%3Adefault?refresh=false [status:201 duration:0.057s]
+2026-01-27 11:30:54,513 INFO elastic_transport.transport GET http://localhost:9200/agentic_state_memory/_doc/string321%3Astring%3Aapi%3Adefault [status:200 duration:0.011s]
+2026-01-27 11:30:56,223 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-27 11:30:57,630 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-27 11:31:00,154 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-27 11:31:01,619 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-27 11:31:02,539 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-27 11:31:02,578 INFO elastic_transport.transport GET http://localhost:9200/agentic_state_memory/_doc/string321%3Astring%3Aapi%3Adefault [status:200 duration:0.004s]
+2026-01-27 11:31:02,632 INFO elastic_transport.transport PUT http://localhost:9200/agentic_state_memory/_doc/string321%3Astring%3Aapi%3Adefault?refresh=false [status:200 duration:0.053s]
+2026-01-27 11:31:27,317 INFO elastic_transport.transport GET http://localhost:9200/agentic_state_memory/_doc/string321%3Astring%3Aapi%3Adefault [status:200 duration:0.003s]
+2026-01-27 11:31:31,125 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-27 11:31:34,294 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-27 11:31:38,010 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-27 11:31:38,030 INFO elastic_transport.transport GET http://localhost:9200/agentic_state_memory/_doc/string321%3Astring%3Aapi%3Adefault [status:200 duration:0.003s]
+2026-01-27 11:31:38,128 INFO elastic_transport.transport PUT http://localhost:9200/agentic_state_memory/_doc/string321%3Astring%3Aapi%3Adefault?refresh=false [status:200 duration:0.097s]
+2026-01-27 11:32:04,980 INFO app.modules.knowledge_assistant.service Loaded RAG index from data/rag/index.pkl (chunks=17)
+2026-01-27 11:32:05,013 INFO elastic_transport.transport HEAD http://localhost:9200/agentic_state_memory [status:200 duration:0.023s]
+2026-01-27 11:32:07,550 INFO app.modules.knowledge_assistant.service Loaded RAG index from data/rag/index.pkl (chunks=17)
+2026-01-27 11:32:07,591 INFO elastic_transport.transport HEAD http://localhost:9200/agentic_state_memory [status:200 duration:0.030s]
+2026-01-27 11:32:19,202 INFO elastic_transport.transport GET http://localhost:9200/agentic_state_memory/_doc/string3211%3Astring%3Aapi%3Adefault [status:404 duration:0.003s]
+2026-01-27 11:32:21,432 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-27 11:32:24,430 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-27 11:32:24,473 INFO elastic_transport.transport GET http://localhost:9200/agentic_state_memory/_doc/string3211%3Astring%3Aapi%3Adefault [status:404 duration:0.004s]
+2026-01-27 11:32:24,522 INFO elastic_transport.transport PUT http://localhost:9200/agentic_state_memory/_doc/string3211%3Astring%3Aapi%3Adefault?refresh=false [status:201 duration:0.048s]
+2026-01-27 11:32:30,451 INFO elastic_transport.transport GET http://localhost:9200/agentic_state_memory/_doc/string3211%3Astring%3Aapi%3Adefault [status:200 duration:0.003s]
+2026-01-27 11:32:32,368 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-27 11:32:33,739 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-27 11:32:36,260 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-27 11:32:37,084 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-27 11:32:38,480 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-27 11:32:38,518 INFO elastic_transport.transport GET http://localhost:9200/agentic_state_memory/_doc/string3211%3Astring%3Aapi%3Adefault [status:200 duration:0.003s]
+2026-01-27 11:32:38,618 INFO elastic_transport.transport PUT http://localhost:9200/agentic_state_memory/_doc/string3211%3Astring%3Aapi%3Adefault?refresh=false [status:200 duration:0.100s]
+2026-01-27 11:32:50,563 INFO elastic_transport.transport GET http://localhost:9200/agentic_state_memory/_doc/string3211%3Astring%3Aapi%3Adefault [status:200 duration:0.003s]
+2026-01-27 11:32:52,766 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-27 11:32:54,843 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-27 11:32:57,679 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-27 11:32:57,708 INFO elastic_transport.transport GET http://localhost:9200/agentic_state_memory/_doc/string3211%3Astring%3Aapi%3Adefault [status:200 duration:0.003s]
+2026-01-27 11:32:57,761 INFO elastic_transport.transport PUT http://localhost:9200/agentic_state_memory/_doc/string3211%3Astring%3Aapi%3Adefault?refresh=false [status:200 duration:0.053s]
+2026-01-27 11:33:35,544 INFO elastic_transport.transport GET http://localhost:9200/agentic_state_memory/_doc/string3211%3Astring%3Aapi%3Adefault [status:200 duration:0.002s]
+2026-01-27 11:33:37,612 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-27 11:33:40,012 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-27 11:33:44,410 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-27 11:33:45,873 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-27 11:33:47,010 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-27 11:33:47,052 INFO elastic_transport.transport GET http://localhost:9200/agentic_state_memory/_doc/string3211%3Astring%3Aapi%3Adefault [status:200 duration:0.005s]
+2026-01-27 11:33:47,117 INFO elastic_transport.transport PUT http://localhost:9200/agentic_state_memory/_doc/string3211%3Astring%3Aapi%3Adefault?refresh=false [status:200 duration:0.064s]
+2026-01-27 11:36:54,361 INFO app.modules.knowledge_assistant.service Loaded RAG index from data/rag/index.pkl (chunks=17)
+2026-01-27 11:36:54,390 INFO elastic_transport.transport HEAD http://localhost:9200/agentic_state_memory [status:200 duration:0.015s]
+2026-01-27 11:37:02,279 INFO elastic_transport.transport GET http://localhost:9200/agentic_state_memory/_doc/string32111%3Astring%3Aapi%3Adefault [status:404 duration:0.002s]
+2026-01-27 11:37:04,774 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-27 11:37:07,003 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-27 11:37:07,043 INFO elastic_transport.transport GET http://localhost:9200/agentic_state_memory/_doc/string32111%3Astring%3Aapi%3Adefault [status:404 duration:0.003s]
+2026-01-27 11:37:07,105 INFO elastic_transport.transport PUT http://localhost:9200/agentic_state_memory/_doc/string32111%3Astring%3Aapi%3Adefault?refresh=false [status:201 duration:0.062s]
+2026-01-27 11:37:10,980 INFO elastic_transport.transport GET http://localhost:9200/agentic_state_memory/_doc/string32111%3Astring%3Aapi%3Adefault [status:200 duration:0.003s]
+2026-01-27 11:37:12,957 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-27 11:37:14,840 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-27 11:37:18,171 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-27 11:37:19,641 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-27 11:37:20,881 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-27 11:37:20,914 INFO elastic_transport.transport GET http://localhost:9200/agentic_state_memory/_doc/string32111%3Astring%3Aapi%3Adefault [status:200 duration:0.002s]
+2026-01-27 11:37:20,969 INFO elastic_transport.transport PUT http://localhost:9200/agentic_state_memory/_doc/string32111%3Astring%3Aapi%3Adefault?refresh=false [status:200 duration:0.053s]
+2026-01-27 11:37:25,789 INFO elastic_transport.transport GET http://localhost:9200/agentic_state_memory/_doc/string32111%3Astring%3Aapi%3Adefault [status:200 duration:0.002s]
+2026-01-27 11:37:27,619 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-27 11:37:29,430 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-27 11:37:32,180 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-27 11:37:32,186 INFO elastic_transport.transport GET http://localhost:9200/agentic_state_memory/_doc/string32111%3Astring%3Aapi%3Adefault [status:200 duration:0.003s]
+2026-01-27 11:37:32,236 INFO elastic_transport.transport PUT http://localhost:9200/agentic_state_memory/_doc/string32111%3Astring%3Aapi%3Adefault?refresh=false [status:200 duration:0.050s]
+2026-01-27 11:37:44,581 INFO elastic_transport.transport GET http://localhost:9200/agentic_state_memory/_doc/string32111%3Astring%3Aapi%3Adefault [status:200 duration:0.003s]
+2026-01-27 11:37:46,036 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-27 11:37:47,930 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-27 11:37:50,965 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-27 11:37:50,969 INFO elastic_transport.transport GET http://localhost:9200/agentic_state_memory/_doc/string32111%3Astring%3Aapi%3Adefault [status:200 duration:0.003s]
+2026-01-27 11:37:51,023 INFO elastic_transport.transport PUT http://localhost:9200/agentic_state_memory/_doc/string32111%3Astring%3Aapi%3Adefault?refresh=false [status:200 duration:0.053s]
+2026-01-27 11:39:38,693 INFO elastic_transport.transport GET http://localhost:9200/agentic_state_memory/_doc/string32111%3Astring%3Aapi%3Adefault [status:200 duration:0.003s]
+2026-01-27 11:39:40,956 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-27 11:39:44,766 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-27 11:39:44,774 INFO elastic_transport.transport GET http://localhost:9200/agentic_state_memory/_doc/string32111%3Astring%3Aapi%3Adefault [status:200 duration:0.003s]
+2026-01-27 11:39:44,869 INFO elastic_transport.transport PUT http://localhost:9200/agentic_state_memory/_doc/string32111%3Astring%3Aapi%3Adefault?refresh=false [status:200 duration:0.095s]
+2026-01-27 11:41:13,766 INFO app.modules.knowledge_assistant.service Loaded RAG index from data/rag/index.pkl (chunks=17)
+2026-01-27 11:41:13,802 INFO elastic_transport.transport HEAD http://localhost:9200/agentic_state_memory [status:200 duration:0.024s]
+2026-01-27 11:41:40,607 INFO app.modules.knowledge_assistant.service Loaded RAG index from data/rag/index.pkl (chunks=17)
+2026-01-27 11:41:40,644 INFO elastic_transport.transport HEAD http://localhost:9200/agentic_state_memory [status:200 duration:0.023s]
+2026-01-27 11:41:51,625 INFO app.modules.knowledge_assistant.service Loaded RAG index from data/rag/index.pkl (chunks=17)
+2026-01-27 11:41:51,646 INFO elastic_transport.transport HEAD http://localhost:9200/agentic_state_memory [status:200 duration:0.006s]
+2026-01-27 11:42:02,924 INFO app.modules.knowledge_assistant.service Loaded RAG index from data/rag/index.pkl (chunks=17)
+2026-01-27 11:42:02,948 INFO elastic_transport.transport HEAD http://localhost:9200/agentic_state_memory [status:200 duration:0.009s]
+2026-01-27 11:42:18,739 INFO elastic_transport.transport GET http://localhost:9200/agentic_state_memory/_doc/string32111%3Astring%3Aapi%3Adefault [status:200 duration:0.003s]
+2026-01-27 11:42:21,658 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-27 11:42:24,203 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-27 11:42:27,559 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-27 11:42:27,600 INFO elastic_transport.transport GET http://localhost:9200/agentic_state_memory/_doc/string32111%3Astring%3Aapi%3Adefault [status:200 duration:0.003s]
+2026-01-27 11:42:27,663 INFO elastic_transport.transport PUT http://localhost:9200/agentic_state_memory/_doc/string32111%3Astring%3Aapi%3Adefault?refresh=false [status:200 duration:0.063s]
+2026-01-27 11:42:30,980 INFO elastic_transport.transport GET http://localhost:9200/agentic_state_memory/_doc/string32111%3Astring%3Aapi%3Adefault [status:200 duration:0.003s]
+2026-01-27 11:42:33,044 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-27 11:42:35,980 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-27 11:42:36,010 INFO elastic_transport.transport GET http://localhost:9200/agentic_state_memory/_doc/string32111%3Astring%3Aapi%3Adefault [status:200 duration:0.003s]
+2026-01-27 11:42:36,129 INFO elastic_transport.transport PUT http://localhost:9200/agentic_state_memory/_doc/string32111%3Astring%3Aapi%3Adefault?refresh=false [status:200 duration:0.094s]
+2026-01-27 11:43:16,155 INFO app.modules.knowledge_assistant.service Loaded RAG index from data/rag/index.pkl (chunks=17)
+2026-01-27 11:43:16,199 INFO elastic_transport.transport HEAD http://localhost:9200/agentic_state_memory [status:200 duration:0.031s]
+2026-01-27 11:43:30,346 INFO app.modules.knowledge_assistant.service Loaded RAG index from data/rag/index.pkl (chunks=17)
+2026-01-27 11:43:30,364 INFO elastic_transport.transport HEAD http://localhost:9200/agentic_state_memory [status:200 duration:0.005s]
+2026-01-27 11:43:43,390 INFO app.modules.knowledge_assistant.service Loaded RAG index from data/rag/index.pkl (chunks=17)
+2026-01-27 11:43:43,429 INFO elastic_transport.transport HEAD http://localhost:9200/agentic_state_memory [status:200 duration:0.025s]
+2026-01-27 11:43:44,308 INFO elastic_transport.transport GET http://localhost:9200/agentic_state_memory/_doc/string32111%3Astring%3Aapi%3Adefault [status:200 duration:0.002s]
+2026-01-27 11:43:48,693 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-27 11:43:52,110 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-27 11:43:55,088 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-27 11:43:55,138 INFO elastic_transport.transport GET http://localhost:9200/agentic_state_memory/_doc/string32111%3Astring%3Aapi%3Adefault [status:200 duration:0.004s]
+2026-01-27 11:43:55,198 INFO elastic_transport.transport PUT http://localhost:9200/agentic_state_memory/_doc/string32111%3Astring%3Aapi%3Adefault?refresh=false [status:200 duration:0.060s]
+2026-01-27 11:43:57,775 INFO elastic_transport.transport GET http://localhost:9200/agentic_state_memory/_doc/string32111%3Astring%3Aapi%3Adefault [status:200 duration:0.003s]
+2026-01-27 11:43:59,823 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-27 11:44:01,642 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-27 11:44:01,671 INFO elastic_transport.transport GET http://localhost:9200/agentic_state_memory/_doc/string32111%3Astring%3Aapi%3Adefault [status:200 duration:0.003s]
+2026-01-27 11:44:01,782 INFO elastic_transport.transport PUT http://localhost:9200/agentic_state_memory/_doc/string32111%3Astring%3Aapi%3Adefault?refresh=false [status:200 duration:0.109s]
+2026-01-27 11:44:12,272 INFO app.modules.knowledge_assistant.service Loaded RAG index from data/rag/index.pkl (chunks=17)
+2026-01-27 11:44:12,312 INFO elastic_transport.transport HEAD http://localhost:9200/agentic_state_memory [status:200 duration:0.028s]
+2026-01-27 11:46:01,897 INFO app.modules.knowledge_assistant.service Loaded RAG index from data/rag/index.pkl (chunks=17)
+2026-01-27 11:46:01,927 INFO elastic_transport.transport HEAD http://localhost:9200/agentic_state_memory [status:200 duration:0.019s]
+2026-01-27 11:46:08,322 INFO app.modules.knowledge_assistant.service Loaded RAG index from data/rag/index.pkl (chunks=17)
+2026-01-27 11:46:08,352 INFO elastic_transport.transport HEAD http://localhost:9200/agentic_state_memory [status:200 duration:0.016s]
+2026-01-27 11:46:14,345 INFO app.modules.knowledge_assistant.service Loaded RAG index from data/rag/index.pkl (chunks=17)
+2026-01-27 11:46:14,371 INFO elastic_transport.transport HEAD http://localhost:9200/agentic_state_memory [status:200 duration:0.015s]
+2026-01-27 11:47:18,483 INFO app.modules.knowledge_assistant.service Loaded RAG index from data/rag/index.pkl (chunks=17)
+2026-01-27 11:47:18,519 INFO elastic_transport.transport HEAD http://localhost:9200/agentic_state_memory [status:200 duration:0.025s]
+2026-01-27 11:47:24,354 INFO app.modules.knowledge_assistant.service Loaded RAG index from data/rag/index.pkl (chunks=17)
+2026-01-27 11:47:24,387 INFO elastic_transport.transport HEAD http://localhost:9200/agentic_state_memory [status:200 duration:0.023s]
+2026-01-27 11:48:16,635 INFO app.modules.knowledge_assistant.service Loaded RAG index from data/rag/index.pkl (chunks=17)
+2026-01-27 11:48:16,670 INFO elastic_transport.transport HEAD http://localhost:9200/agentic_state_memory [status:200 duration:0.024s]
+2026-01-27 11:49:30,012 INFO app.modules.knowledge_assistant.service Loaded RAG index from data/rag/index.pkl (chunks=17)
+2026-01-27 11:49:30,039 INFO elastic_transport.transport HEAD http://localhost:9200/agentic_state_memory [status:200 duration:0.014s]
+2026-01-27 11:49:37,488 INFO app.modules.knowledge_assistant.service Loaded RAG index from data/rag/index.pkl (chunks=17)
+2026-01-27 11:49:37,527 INFO elastic_transport.transport HEAD http://localhost:9200/agentic_state_memory [status:200 duration:0.025s]
+2026-01-27 11:49:38,748 INFO app.modules.knowledge_assistant.service Loaded RAG index from data/rag/index.pkl (chunks=17)
+2026-01-27 11:49:38,777 INFO elastic_transport.transport HEAD http://localhost:9200/agentic_state_memory [status:200 duration:0.015s]
+2026-01-27 11:49:41,829 INFO app.modules.knowledge_assistant.service Loaded RAG index from data/rag/index.pkl (chunks=17)
+2026-01-27 11:49:41,864 INFO elastic_transport.transport HEAD http://localhost:9200/agentic_state_memory [status:200 duration:0.024s]
+2026-01-27 11:49:49,642 INFO elastic_transport.transport GET http://localhost:9200/agentic_state_memory/_doc/string32111%3Astring%3Aapi%3Adefault [status:200 duration:0.003s]
+2026-01-27 11:49:57,343 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-27 11:49:59,371 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-27 11:50:24,776 INFO app.modules.knowledge_assistant.service Loaded RAG index from data/rag/index.pkl (chunks=17)
+2026-01-27 11:50:24,816 INFO elastic_transport.transport HEAD http://localhost:9200/agentic_state_memory [status:200 duration:0.025s]
+2026-01-27 11:50:56,249 INFO app.modules.knowledge_assistant.service Loaded RAG index from data/rag/index.pkl (chunks=17)
+2026-01-27 11:50:56,282 INFO elastic_transport.transport HEAD http://localhost:9200/agentic_state_memory [status:200 duration:0.021s]
+2026-01-27 11:51:05,199 INFO app.modules.knowledge_assistant.service Loaded RAG index from data/rag/index.pkl (chunks=17)
+2026-01-27 11:51:05,236 INFO elastic_transport.transport HEAD http://localhost:9200/agentic_state_memory [status:200 duration:0.026s]
+2026-01-27 11:51:13,896 INFO elastic_transport.transport GET http://localhost:9200/agentic_state_memory/_doc/string32111%3Astring%3Aapi%3Adefault [status:200 duration:0.003s]
+2026-01-27 11:51:19,268 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-27 11:51:21,721 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-27 11:51:24,943 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-27 11:51:24,975 INFO elastic_transport.transport GET http://localhost:9200/agentic_state_memory/_doc/string32111%3Astring%3Aapi%3Adefault [status:200 duration:0.002s]
+2026-01-27 11:51:25,039 INFO elastic_transport.transport PUT http://localhost:9200/agentic_state_memory/_doc/string32111%3Astring%3Aapi%3Adefault?refresh=false [status:200 duration:0.063s]
+2026-01-27 11:51:29,199 INFO elastic_transport.transport GET http://localhost:9200/agentic_state_memory/_doc/string32111%3Astring%3Aapi%3Adefault [status:200 duration:0.003s]
+2026-01-27 11:51:31,217 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-27 11:51:32,994 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-27 11:51:33,023 INFO elastic_transport.transport GET http://localhost:9200/agentic_state_memory/_doc/string32111%3Astring%3Aapi%3Adefault [status:200 duration:0.003s]
+2026-01-27 11:51:33,071 INFO elastic_transport.transport PUT http://localhost:9200/agentic_state_memory/_doc/string32111%3Astring%3Aapi%3Adefault?refresh=false [status:200 duration:0.048s]
+2026-01-27 11:52:10,112 INFO app.modules.knowledge_assistant.service Loaded RAG index from data/rag/index.pkl (chunks=17)
+2026-01-27 11:52:10,146 INFO elastic_transport.transport HEAD http://localhost:9200/agentic_state_memory [status:200 duration:0.020s]
+2026-01-27 11:52:31,362 INFO app.modules.knowledge_assistant.service Loaded RAG index from data/rag/index.pkl (chunks=17)
+2026-01-27 11:52:31,404 INFO elastic_transport.transport HEAD http://localhost:9200/agentic_state_memory [status:200 duration:0.028s]
+2026-01-27 11:53:15,155 INFO app.modules.knowledge_assistant.service Loaded RAG index from data/rag/index.pkl (chunks=17)
+2026-01-27 11:53:15,171 INFO elastic_transport.transport HEAD http://localhost:9200/agentic_state_memory [status:200 duration:0.006s]
+2026-01-27 11:57:54,194 INFO app.modules.knowledge_assistant.service Loaded RAG index from data/rag/index.pkl (chunks=17)
+2026-01-27 11:57:54,210 INFO elastic_transport.transport HEAD http://localhost:9200/agentic_state_memory [status:200 duration:0.007s]
+2026-01-27 11:58:02,338 INFO app.modules.knowledge_assistant.service Loaded RAG index from data/rag/index.pkl (chunks=17)
+2026-01-27 11:58:02,354 INFO elastic_transport.transport HEAD http://localhost:9200/agentic_state_memory [status:200 duration:0.005s]
+2026-01-27 11:58:06,491 INFO app.modules.knowledge_assistant.service Loaded RAG index from data/rag/index.pkl (chunks=17)
+2026-01-27 11:58:06,527 INFO elastic_transport.transport HEAD http://localhost:9200/agentic_state_memory [status:200 duration:0.024s]
+2026-01-27 11:58:28,755 INFO app.modules.knowledge_assistant.service Loaded RAG index from data/rag/index.pkl (chunks=17)
+2026-01-27 11:58:28,776 INFO elastic_transport.transport HEAD http://localhost:9200/agentic_state_memory [status:200 duration:0.007s]
+2026-01-27 11:58:29,932 INFO app.modules.knowledge_assistant.service Loaded RAG index from data/rag/index.pkl (chunks=17)
+2026-01-27 11:58:29,964 INFO elastic_transport.transport HEAD http://localhost:9200/agentic_state_memory [status:200 duration:0.021s]
+2026-01-27 11:58:32,422 INFO app.modules.knowledge_assistant.service Loaded RAG index from data/rag/index.pkl (chunks=17)
+2026-01-27 11:58:32,439 INFO elastic_transport.transport HEAD http://localhost:9200/agentic_state_memory [status:200 duration:0.006s]
+2026-01-27 11:58:43,089 INFO app.modules.knowledge_assistant.service Loaded RAG index from data/rag/index.pkl (chunks=17)
+2026-01-27 11:58:43,123 INFO elastic_transport.transport HEAD http://localhost:9200/agentic_state_memory [status:200 duration:0.020s]
+2026-01-27 11:59:11,857 INFO app.modules.knowledge_assistant.service Loaded RAG index from data/rag/index.pkl (chunks=17)
+2026-01-27 11:59:11,894 INFO elastic_transport.transport HEAD http://localhost:9200/agentic_state_memory [status:200 duration:0.027s]
+2026-01-27 11:59:12,980 INFO app.modules.knowledge_assistant.service Loaded RAG index from data/rag/index.pkl (chunks=17)
+2026-01-27 11:59:13,006 INFO elastic_transport.transport HEAD http://localhost:9200/agentic_state_memory [status:200 duration:0.016s]
+2026-01-27 11:59:14,428 INFO app.modules.knowledge_assistant.service Loaded RAG index from data/rag/index.pkl (chunks=17)
+2026-01-27 11:59:14,460 INFO elastic_transport.transport HEAD http://localhost:9200/agentic_state_memory [status:200 duration:0.018s]
+2026-01-27 11:59:38,517 INFO app.modules.knowledge_assistant.service Loaded RAG index from data/rag/index.pkl (chunks=17)
+2026-01-27 11:59:38,533 INFO elastic_transport.transport HEAD http://localhost:9200/agentic_state_memory [status:200 duration:0.006s]
+2026-01-27 11:59:40,847 INFO app.modules.knowledge_assistant.service Loaded RAG index from data/rag/index.pkl (chunks=17)
+2026-01-27 11:59:40,876 INFO elastic_transport.transport HEAD http://localhost:9200/agentic_state_memory [status:200 duration:0.016s]
+2026-01-27 11:59:56,079 INFO app.modules.knowledge_assistant.service Loaded RAG index from data/rag/index.pkl (chunks=17)
+2026-01-27 11:59:56,108 INFO elastic_transport.transport HEAD http://localhost:9200/agentic_state_memory [status:200 duration:0.015s]
+2026-01-27 12:00:10,079 INFO app.modules.knowledge_assistant.service Loaded RAG index from data/rag/index.pkl (chunks=17)
+2026-01-27 12:00:10,114 INFO elastic_transport.transport HEAD http://localhost:9200/agentic_state_memory [status:200 duration:0.024s]
+2026-01-27 12:00:11,653 INFO app.modules.knowledge_assistant.service Loaded RAG index from data/rag/index.pkl (chunks=17)
+2026-01-27 12:00:11,687 INFO elastic_transport.transport HEAD http://localhost:9200/agentic_state_memory [status:200 duration:0.023s]
+2026-01-27 12:00:15,981 INFO app.modules.knowledge_assistant.service Loaded RAG index from data/rag/index.pkl (chunks=17)
+2026-01-27 12:00:16,015 INFO elastic_transport.transport HEAD http://localhost:9200/agentic_state_memory [status:200 duration:0.025s]
+2026-01-27 12:00:19,623 INFO app.modules.knowledge_assistant.service Loaded RAG index from data/rag/index.pkl (chunks=17)
+2026-01-27 12:00:19,641 INFO elastic_transport.transport HEAD http://localhost:9200/agentic_state_memory [status:200 duration:0.006s]
+2026-01-27 12:00:29,439 INFO app.modules.knowledge_assistant.service Loaded RAG index from data/rag/index.pkl (chunks=17)
+2026-01-27 12:00:29,480 INFO elastic_transport.transport HEAD http://localhost:9200/agentic_state_memory [status:200 duration:0.027s]
+2026-01-27 12:01:10,482 INFO app.modules.knowledge_assistant.service Loaded RAG index from data/rag/index.pkl (chunks=17)
+2026-01-27 12:01:10,518 INFO elastic_transport.transport HEAD http://localhost:9200/agentic_state_memory [status:200 duration:0.025s]
+2026-01-27 12:01:24,210 INFO app.modules.knowledge_assistant.service Loaded RAG index from data/rag/index.pkl (chunks=17)
+2026-01-27 12:01:24,227 INFO elastic_transport.transport HEAD http://localhost:9200/agentic_state_memory [status:200 duration:0.005s]
+2026-01-27 12:01:25,861 INFO app.modules.knowledge_assistant.service Loaded RAG index from data/rag/index.pkl (chunks=17)
+2026-01-27 12:01:25,881 INFO elastic_transport.transport HEAD http://localhost:9200/agentic_state_memory [status:200 duration:0.007s]
+2026-01-27 12:01:43,389 INFO app.modules.knowledge_assistant.service Loaded RAG index from data/rag/index.pkl (chunks=17)
+2026-01-27 12:01:43,426 INFO elastic_transport.transport HEAD http://localhost:9200/agentic_state_memory [status:200 duration:0.025s]
+2026-01-27 12:01:46,935 INFO app.modules.knowledge_assistant.service Loaded RAG index from data/rag/index.pkl (chunks=17)
+2026-01-27 12:01:46,955 INFO elastic_transport.transport HEAD http://localhost:9200/agentic_state_memory [status:200 duration:0.006s]
+2026-01-27 12:01:52,496 INFO elastic_transport.transport GET http://localhost:9200/agentic_state_memory/_doc/string32111%3Astring%3Aapi%3Adefault [status:200 duration:0.004s]
+2026-01-27 12:01:55,022 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-27 12:01:57,294 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-27 12:02:00,535 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-27 12:02:00,565 INFO elastic_transport.transport GET http://localhost:9200/agentic_state_memory/_doc/string32111%3Astring%3Aapi%3Adefault [status:200 duration:0.002s]
+2026-01-27 12:02:00,624 INFO elastic_transport.transport PUT http://localhost:9200/agentic_state_memory/_doc/string32111%3Astring%3Aapi%3Adefault?refresh=false [status:200 duration:0.058s]
+2026-01-27 12:02:05,510 INFO elastic_transport.transport GET http://localhost:9200/agentic_state_memory/_doc/string32111%3Astring%3Aapi%3Adefault [status:200 duration:0.003s]
+2026-01-27 12:02:07,679 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-27 12:02:09,465 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-27 12:02:09,498 INFO elastic_transport.transport GET http://localhost:9200/agentic_state_memory/_doc/string32111%3Astring%3Aapi%3Adefault [status:200 duration:0.002s]
+2026-01-27 12:02:09,554 INFO elastic_transport.transport PUT http://localhost:9200/agentic_state_memory/_doc/string32111%3Astring%3Aapi%3Adefault?refresh=false [status:200 duration:0.055s]
+2026-01-27 12:02:26,454 INFO app.modules.knowledge_assistant.service Loaded RAG index from data/rag/index.pkl (chunks=17)
+2026-01-27 12:02:26,490 INFO elastic_transport.transport HEAD http://localhost:9200/agentic_state_memory [status:200 duration:0.024s]
+2026-01-27 12:02:31,674 INFO app.modules.knowledge_assistant.service Loaded RAG index from data/rag/index.pkl (chunks=17)
+2026-01-27 12:02:31,713 INFO elastic_transport.transport HEAD http://localhost:9200/agentic_state_memory [status:200 duration:0.027s]
+2026-01-27 12:02:43,752 INFO app.modules.knowledge_assistant.service Loaded RAG index from data/rag/index.pkl (chunks=17)
+2026-01-27 12:02:43,788 INFO elastic_transport.transport HEAD http://localhost:9200/agentic_state_memory [status:200 duration:0.025s]
+2026-01-27 12:02:48,199 INFO elastic_transport.transport GET http://localhost:9200/agentic_state_memory/_doc/string32111%3Astring%3Aapi%3Adefault [status:200 duration:0.003s]
+2026-01-27 12:02:50,389 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-27 12:02:53,605 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-27 12:02:57,850 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-27 12:02:57,889 INFO elastic_transport.transport GET http://localhost:9200/agentic_state_memory/_doc/string32111%3Astring%3Aapi%3Adefault [status:200 duration:0.002s]
+2026-01-27 12:02:57,941 INFO elastic_transport.transport PUT http://localhost:9200/agentic_state_memory/_doc/string32111%3Astring%3Aapi%3Adefault?refresh=false [status:200 duration:0.051s]
+2026-01-27 12:05:03,390 INFO elastic_transport.transport GET http://localhost:9200/agentic_state_memory/_doc/string32111%3Astring%3Aapi%3Adefault [status:200 duration:0.002s]
+2026-01-27 12:05:06,134 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-27 12:05:08,458 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-27 12:05:08,491 INFO elastic_transport.transport GET http://localhost:9200/agentic_state_memory/_doc/string32111%3Astring%3Aapi%3Adefault [status:200 duration:0.002s]
+2026-01-27 12:05:08,553 INFO elastic_transport.transport PUT http://localhost:9200/agentic_state_memory/_doc/string32111%3Astring%3Aapi%3Adefault?refresh=false [status:200 duration:0.060s]
+2026-01-27 12:06:31,470 INFO app.modules.knowledge_assistant.service Loaded RAG index from data/rag/index.pkl (chunks=17)
+2026-01-27 12:06:31,497 INFO elastic_transport.transport HEAD http://localhost:9200/agentic_state_memory [status:200 duration:0.016s]
+2026-01-27 12:06:46,462 INFO app.modules.knowledge_assistant.service Loaded RAG index from data/rag/index.pkl (chunks=17)
+2026-01-27 12:06:46,494 INFO elastic_transport.transport HEAD http://localhost:9200/agentic_state_memory [status:200 duration:0.020s]
+2026-01-27 12:06:59,365 INFO app.modules.knowledge_assistant.service Loaded RAG index from data/rag/index.pkl (chunks=17)
+2026-01-27 12:06:59,393 INFO elastic_transport.transport HEAD http://localhost:9200/agentic_state_memory [status:200 duration:0.018s]
+2026-01-27 12:07:09,489 INFO app.modules.knowledge_assistant.service Loaded RAG index from data/rag/index.pkl (chunks=17)
+2026-01-27 12:07:09,524 INFO elastic_transport.transport HEAD http://localhost:9200/agentic_state_memory [status:200 duration:0.023s]
+2026-01-27 12:07:13,013 INFO app.modules.knowledge_assistant.service Loaded RAG index from data/rag/index.pkl (chunks=17)
+2026-01-27 12:07:13,045 INFO elastic_transport.transport HEAD http://localhost:9200/agentic_state_memory [status:200 duration:0.018s]
+2026-01-27 12:07:14,355 INFO app.modules.knowledge_assistant.service Loaded RAG index from data/rag/index.pkl (chunks=17)
+2026-01-27 12:07:14,393 INFO elastic_transport.transport HEAD http://localhost:9200/agentic_state_memory [status:200 duration:0.026s]
+2026-01-27 12:07:14,522 INFO elastic_transport.transport GET http://localhost:9200/agentic_state_memory/_doc/string32111%3Astring%3Aapi%3Adefault [status:200 duration:0.002s]
+2026-01-27 12:07:17,917 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-27 12:07:21,012 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-27 12:07:24,557 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-27 12:07:24,601 INFO elastic_transport.transport GET http://localhost:9200/agentic_state_memory/_doc/string32111%3Astring%3Aapi%3Adefault [status:200 duration:0.002s]
+2026-01-27 12:07:24,663 INFO elastic_transport.transport PUT http://localhost:9200/agentic_state_memory/_doc/string32111%3Astring%3Aapi%3Adefault?refresh=false [status:200 duration:0.062s]
+2026-01-27 12:07:35,627 INFO elastic_transport.transport GET http://localhost:9200/agentic_state_memory/_doc/string32111%3Astring%3Aapi%3Adefault [status:200 duration:0.002s]
+2026-01-27 12:07:37,837 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-27 12:07:39,888 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-27 12:07:42,275 INFO elastic_transport.transport GET http://localhost:9200/agentic_state_memory/_doc/string32111%3Astring%3Aapi%3Adefault [status:200 duration:0.003s]
+2026-01-27 12:07:42,406 INFO elastic_transport.transport PUT http://localhost:9200/agentic_state_memory/_doc/string32111%3Astring%3Aapi%3Adefault?refresh=false [status:200 duration:0.129s]
+2026-01-27 12:11:56,050 INFO elastic_transport.transport GET http://localhost:9200/agentic_state_memory/_doc/string32111%3Astring%3Aapi%3Adefault [status:200 duration:0.003s]
+2026-01-27 12:11:59,078 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-27 12:12:00,563 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-27 12:12:03,127 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-27 12:12:03,132 INFO elastic_transport.transport GET http://localhost:9200/agentic_state_memory/_doc/string32111%3Astring%3Aapi%3Adefault [status:200 duration:0.002s]
+2026-01-27 12:12:03,224 INFO elastic_transport.transport PUT http://localhost:9200/agentic_state_memory/_doc/string32111%3Astring%3Aapi%3Adefault?refresh=false [status:200 duration:0.090s]
+2026-01-27 12:12:06,189 INFO elastic_transport.transport GET http://localhost:9200/agentic_state_memory/_doc/string32111%3Astring%3Aapi%3Adefault [status:200 duration:0.002s]
+2026-01-27 12:12:08,151 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-27 12:12:10,007 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-27 12:12:12,489 INFO elastic_transport.transport GET http://localhost:9200/agentic_state_memory/_doc/string32111%3Astring%3Aapi%3Adefault [status:200 duration:0.002s]
+2026-01-27 12:12:12,612 INFO elastic_transport.transport PUT http://localhost:9200/agentic_state_memory/_doc/string32111%3Astring%3Aapi%3Adefault?refresh=false [status:200 duration:0.123s]
+2026-01-27 12:21:13,402 INFO app.modules.knowledge_assistant.service Loaded RAG index from data/rag/index.pkl (chunks=17)
+2026-01-27 12:21:13,428 INFO elastic_transport.transport HEAD http://localhost:9200/agentic_state_memory [status:200 duration:0.010s]
+2026-01-27 12:21:16,653 INFO elastic_transport.transport GET http://localhost:9200/agentic_state_memory/_doc/string32111%3Astring%3Aapi%3Adefault [status:200 duration:0.002s]
+2026-01-27 12:21:18,965 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-27 12:21:21,674 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-27 12:21:24,165 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-27 12:21:24,203 INFO elastic_transport.transport GET http://localhost:9200/agentic_state_memory/_doc/string32111%3Astring%3Aapi%3Adefault [status:200 duration:0.002s]
+2026-01-27 12:21:24,292 INFO elastic_transport.transport PUT http://localhost:9200/agentic_state_memory/_doc/string32111%3Astring%3Aapi%3Adefault?refresh=false [status:200 duration:0.088s]
+2026-01-27 12:21:25,967 INFO elastic_transport.transport GET http://localhost:9200/agentic_state_memory/_doc/string32111%3Astring%3Aapi%3Adefault [status:200 duration:0.003s]
+2026-01-27 12:21:28,127 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-27 12:21:29,979 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-27 12:21:34,276 INFO elastic_transport.transport GET http://localhost:9200/agentic_state_memory/_doc/string32111%3Astring%3Aapi%3Adefault [status:200 duration:0.002s]
+2026-01-27 12:21:34,374 INFO elastic_transport.transport PUT http://localhost:9200/agentic_state_memory/_doc/string32111%3Astring%3Aapi%3Adefault?refresh=false [status:200 duration:0.096s]
+2026-01-27 12:22:03,820 INFO elastic_transport.transport GET http://localhost:9200/agentic_state_memory/_doc/string32111%3Astring%3Aapi%3Adefault [status:200 duration:0.003s]
+2026-01-27 12:22:07,206 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-27 12:22:09,214 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-27 12:22:11,562 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-27 12:22:11,567 INFO elastic_transport.transport GET http://localhost:9200/agentic_state_memory/_doc/string32111%3Astring%3Aapi%3Adefault [status:200 duration:0.002s]
+2026-01-27 12:22:11,652 INFO elastic_transport.transport PUT http://localhost:9200/agentic_state_memory/_doc/string32111%3Astring%3Aapi%3Adefault?refresh=false [status:200 duration:0.083s]
+2026-01-27 12:22:13,816 INFO elastic_transport.transport GET http://localhost:9200/agentic_state_memory/_doc/string32111%3Astring%3Aapi%3Adefault [status:200 duration:0.004s]
+2026-01-27 12:22:15,518 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-27 12:22:17,016 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-27 12:22:20,975 INFO elastic_transport.transport GET http://localhost:9200/agentic_state_memory/_doc/string32111%3Astring%3Aapi%3Adefault [status:200 duration:0.002s]
+2026-01-27 12:22:21,061 INFO elastic_transport.transport PUT http://localhost:9200/agentic_state_memory/_doc/string32111%3Astring%3Aapi%3Adefault?refresh=false [status:200 duration:0.084s]
+2026-01-27 12:24:30,899 INFO app.modules.knowledge_assistant.service Loaded RAG index from data/rag/index.pkl (chunks=17)
+2026-01-27 12:24:30,920 INFO elastic_transport.transport HEAD http://localhost:9200/agentic_state_memory [status:200 duration:0.007s]
+2026-01-27 12:24:45,269 INFO app.modules.knowledge_assistant.service Loaded RAG index from data/rag/index.pkl (chunks=17)
+2026-01-27 12:24:45,313 INFO elastic_transport.transport HEAD http://localhost:9200/agentic_state_memory [status:200 duration:0.030s]
+2026-01-27 12:25:04,776 INFO app.modules.knowledge_assistant.service Loaded RAG index from data/rag/index.pkl (chunks=17)
+2026-01-27 12:25:04,816 INFO elastic_transport.transport HEAD http://localhost:9200/agentic_state_memory [status:200 duration:0.025s]
+2026-01-27 12:25:07,206 INFO app.modules.knowledge_assistant.service Loaded RAG index from data/rag/index.pkl (chunks=17)
+2026-01-27 12:25:07,239 INFO elastic_transport.transport HEAD http://localhost:9200/agentic_state_memory [status:200 duration:0.020s]
+2026-01-27 12:25:08,534 INFO app.modules.knowledge_assistant.service Loaded RAG index from data/rag/index.pkl (chunks=17)
+2026-01-27 12:25:08,554 INFO elastic_transport.transport HEAD http://localhost:9200/agentic_state_memory [status:200 duration:0.005s]
+2026-01-27 12:25:28,433 INFO elastic_transport.transport GET http://localhost:9200/agentic_state_memory/_doc/string32111%3Astring%3Aapi%3Adefault [status:200 duration:0.002s]
+2026-01-27 12:25:31,885 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-27 12:25:34,037 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-27 12:25:39,061 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-27 12:25:39,102 INFO elastic_transport.transport GET http://localhost:9200/agentic_state_memory/_doc/string32111%3Astring%3Aapi%3Adefault [status:200 duration:0.003s]
+2026-01-27 12:25:39,193 INFO elastic_transport.transport PUT http://localhost:9200/agentic_state_memory/_doc/string32111%3Astring%3Aapi%3Adefault?refresh=false [status:200 duration:0.091s]
+2026-01-27 12:25:40,928 INFO elastic_transport.transport GET http://localhost:9200/agentic_state_memory/_doc/string32111%3Astring%3Aapi%3Adefault [status:200 duration:0.003s]
+2026-01-27 12:25:43,249 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-27 12:25:45,812 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-27 12:25:49,172 INFO elastic_transport.transport GET http://localhost:9200/agentic_state_memory/_doc/string32111%3Astring%3Aapi%3Adefault [status:200 duration:0.003s]
+2026-01-27 12:25:49,228 INFO elastic_transport.transport PUT http://localhost:9200/agentic_state_memory/_doc/string32111%3Astring%3Aapi%3Adefault?refresh=false [status:200 duration:0.055s]
+2026-01-27 12:26:28,998 INFO app.modules.knowledge_assistant.service Loaded RAG index from data/rag/index.pkl (chunks=17)
+2026-01-27 12:26:29,016 INFO elastic_transport.transport HEAD http://localhost:9200/agentic_state_memory [status:200 duration:0.005s]
+2026-01-27 12:26:34,097 INFO app.modules.knowledge_assistant.service Loaded RAG index from data/rag/index.pkl (chunks=17)
+2026-01-27 12:26:34,115 INFO elastic_transport.transport HEAD http://localhost:9200/agentic_state_memory [status:200 duration:0.005s]
+2026-01-27 12:26:40,092 INFO app.modules.knowledge_assistant.service Loaded RAG index from data/rag/index.pkl (chunks=17)
+2026-01-27 12:26:40,132 INFO elastic_transport.transport HEAD http://localhost:9200/agentic_state_memory [status:200 duration:0.027s]
+2026-01-27 12:26:43,566 INFO app.modules.knowledge_assistant.service Loaded RAG index from data/rag/index.pkl (chunks=17)
+2026-01-27 12:26:43,595 INFO elastic_transport.transport HEAD http://localhost:9200/agentic_state_memory [status:200 duration:0.016s]
+2026-01-27 12:26:45,368 INFO app.modules.knowledge_assistant.service Loaded RAG index from data/rag/index.pkl (chunks=17)
+2026-01-27 12:26:45,388 INFO elastic_transport.transport HEAD http://localhost:9200/agentic_state_memory [status:200 duration:0.006s]
+2026-01-27 12:26:48,039 INFO app.modules.knowledge_assistant.service Loaded RAG index from data/rag/index.pkl (chunks=17)
+2026-01-27 12:26:48,056 INFO elastic_transport.transport HEAD http://localhost:9200/agentic_state_memory [status:200 duration:0.006s]
+2026-01-27 12:26:51,733 INFO app.modules.knowledge_assistant.service Loaded RAG index from data/rag/index.pkl (chunks=17)
+2026-01-27 12:26:51,753 INFO elastic_transport.transport HEAD http://localhost:9200/agentic_state_memory [status:200 duration:0.005s]
+2026-01-27 12:26:54,670 INFO app.modules.knowledge_assistant.service Loaded RAG index from data/rag/index.pkl (chunks=17)
+2026-01-27 12:26:54,710 INFO elastic_transport.transport HEAD http://localhost:9200/agentic_state_memory [status:200 duration:0.027s]
+2026-01-27 12:26:59,761 INFO app.modules.knowledge_assistant.service Loaded RAG index from data/rag/index.pkl (chunks=17)
+2026-01-27 12:26:59,800 INFO elastic_transport.transport HEAD http://localhost:9200/agentic_state_memory [status:200 duration:0.024s]
+2026-01-27 12:27:19,899 INFO app.modules.knowledge_assistant.service Loaded RAG index from data/rag/index.pkl (chunks=17)
+2026-01-27 12:27:19,928 INFO elastic_transport.transport HEAD http://localhost:9200/agentic_state_memory [status:200 duration:0.016s]
+2026-01-27 12:27:21,037 INFO elastic_transport.transport GET http://localhost:9200/agentic_state_memory/_doc/string32111%3Astring%3Aapi%3Adefault [status:200 duration:0.003s]
+2026-01-27 12:27:23,909 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-27 12:27:27,546 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-27 12:27:30,190 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-27 12:27:30,228 INFO elastic_transport.transport GET http://localhost:9200/agentic_state_memory/_doc/string32111%3Astring%3Aapi%3Adefault [status:200 duration:0.002s]
+2026-01-27 12:27:30,320 INFO elastic_transport.transport PUT http://localhost:9200/agentic_state_memory/_doc/string32111%3Astring%3Aapi%3Adefault?refresh=false [status:200 duration:0.091s]
+2026-01-27 12:27:39,897 INFO elastic_transport.transport GET http://localhost:9200/agentic_state_memory/_doc/string32111%3Astring%3Aapi%3Adefault [status:200 duration:0.002s]
+2026-01-27 12:27:44,270 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-27 12:27:46,842 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-27 12:27:52,177 INFO elastic_transport.transport GET http://localhost:9200/agentic_state_memory/_doc/string32111%3Astring%3Aapi%3Adefault [status:200 duration:0.002s]
+2026-01-27 12:27:52,238 INFO elastic_transport.transport PUT http://localhost:9200/agentic_state_memory/_doc/string32111%3Astring%3Aapi%3Adefault?refresh=false [status:200 duration:0.060s]
+2026-01-27 12:28:34,586 INFO app.modules.knowledge_assistant.service Loaded RAG index from data/rag/index.pkl (chunks=17)
+2026-01-27 12:28:34,621 INFO elastic_transport.transport HEAD http://localhost:9200/agentic_state_memory [status:200 duration:0.020s]
+2026-01-27 12:28:36,728 INFO app.modules.knowledge_assistant.service Loaded RAG index from data/rag/index.pkl (chunks=17)
+2026-01-27 12:28:36,747 INFO elastic_transport.transport HEAD http://localhost:9200/agentic_state_memory [status:200 duration:0.008s]
+2026-01-27 12:28:38,853 INFO app.modules.knowledge_assistant.service Loaded RAG index from data/rag/index.pkl (chunks=17)
+2026-01-27 12:28:38,896 INFO elastic_transport.transport HEAD http://localhost:9200/agentic_state_memory [status:200 duration:0.029s]
+2026-01-27 12:28:44,047 INFO elastic_transport.transport GET http://localhost:9200/agentic_state_memory/_doc/string32111%3Astring%3Aapi%3Adefault [status:200 duration:0.002s]
+2026-01-27 12:28:46,360 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-27 12:28:51,061 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-27 12:28:54,312 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-27 12:28:54,350 INFO elastic_transport.transport GET http://localhost:9200/agentic_state_memory/_doc/string32111%3Astring%3Aapi%3Adefault [status:200 duration:0.002s]
+2026-01-27 12:28:54,428 INFO elastic_transport.transport PUT http://localhost:9200/agentic_state_memory/_doc/string32111%3Astring%3Aapi%3Adefault?refresh=false [status:200 duration:0.078s]
+2026-01-27 12:28:55,404 INFO elastic_transport.transport GET http://localhost:9200/agentic_state_memory/_doc/string32111%3Astring%3Aapi%3Adefault [status:200 duration:0.002s]
+2026-01-27 12:28:57,713 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-27 12:28:59,380 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-27 12:29:04,373 INFO elastic_transport.transport GET http://localhost:9200/agentic_state_memory/_doc/string32111%3Astring%3Aapi%3Adefault [status:200 duration:0.002s]
+2026-01-27 12:29:04,454 INFO elastic_transport.transport PUT http://localhost:9200/agentic_state_memory/_doc/string32111%3Astring%3Aapi%3Adefault?refresh=false [status:200 duration:0.080s]
+2026-01-27 12:44:46,457 INFO app.modules.knowledge_assistant.service Loaded RAG index from data/rag/index.pkl (chunks=17)
+2026-01-27 12:44:46,480 INFO elastic_transport.transport HEAD http://localhost:9200/agentic_state_memory [status:200 duration:0.008s]
+2026-01-27 12:44:50,817 INFO app.modules.knowledge_assistant.service Loaded RAG index from data/rag/index.pkl (chunks=17)
+2026-01-27 12:44:50,856 INFO elastic_transport.transport HEAD http://localhost:9200/agentic_state_memory [status:200 duration:0.025s]
+2026-01-27 12:44:52,438 INFO app.modules.knowledge_assistant.service Loaded RAG index from data/rag/index.pkl (chunks=17)
+2026-01-27 12:44:52,455 INFO elastic_transport.transport HEAD http://localhost:9200/agentic_state_memory [status:200 duration:0.006s]
+2026-01-27 12:46:30,236 INFO elastic_transport.transport GET http://localhost:9200/agentic_state_memory/_doc/string32111%3Astring%3Aapi%3Adefault [status:200 duration:0.002s]
+2026-01-27 12:46:32,843 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-27 12:46:34,910 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-27 12:46:37,911 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-27 12:46:37,953 INFO elastic_transport.transport GET http://localhost:9200/agentic_state_memory/_doc/string32111%3Astring%3Aapi%3Adefault [status:200 duration:0.004s]
+2026-01-27 12:46:38,047 INFO elastic_transport.transport PUT http://localhost:9200/agentic_state_memory/_doc/string32111%3Astring%3Aapi%3Adefault?refresh=false [status:200 duration:0.093s]
+2026-01-27 12:48:00,892 INFO elastic_transport.transport GET http://localhost:9200/agentic_state_memory/_doc/string3000%3Astring%3Aapi%3Adefault [status:404 duration:0.003s]
+2026-01-27 12:48:07,032 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-27 12:48:09,200 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-27 12:48:09,236 INFO elastic_transport.transport GET http://localhost:9200/agentic_state_memory/_doc/string3000%3Astring%3Aapi%3Adefault [status:404 duration:0.003s]
+2026-01-27 12:48:09,327 INFO elastic_transport.transport PUT http://localhost:9200/agentic_state_memory/_doc/string3000%3Astring%3Aapi%3Adefault?refresh=false [status:201 duration:0.091s]
+2026-01-27 12:48:11,806 INFO elastic_transport.transport GET http://localhost:9200/agentic_state_memory/_doc/string3000%3Astring%3Aapi%3Adefault [status:200 duration:0.003s]
+2026-01-27 12:48:13,640 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-27 12:48:14,994 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-27 12:48:18,219 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-27 12:48:19,440 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-27 12:48:20,969 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-27 12:48:21,012 INFO elastic_transport.transport GET http://localhost:9200/agentic_state_memory/_doc/string3000%3Astring%3Aapi%3Adefault [status:200 duration:0.003s]
+2026-01-27 12:48:21,064 INFO elastic_transport.transport PUT http://localhost:9200/agentic_state_memory/_doc/string3000%3Astring%3Aapi%3Adefault?refresh=false [status:200 duration:0.050s]
+2026-01-27 12:48:27,149 INFO elastic_transport.transport GET http://localhost:9200/agentic_state_memory/_doc/string3000%3Astring%3Aapi%3Adefault [status:200 duration:0.002s]
+2026-01-27 12:48:29,241 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-27 12:48:31,038 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-27 12:48:34,007 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-27 12:48:34,011 INFO elastic_transport.transport GET http://localhost:9200/agentic_state_memory/_doc/string3000%3Astring%3Aapi%3Adefault [status:200 duration:0.002s]
+2026-01-27 12:48:34,060 INFO elastic_transport.transport PUT http://localhost:9200/agentic_state_memory/_doc/string3000%3Astring%3Aapi%3Adefault?refresh=false [status:200 duration:0.048s]
+2026-01-27 12:48:47,319 INFO elastic_transport.transport GET http://localhost:9200/agentic_state_memory/_doc/string3000%3Astring%3Aapi%3Adefault [status:200 duration:0.003s]
+2026-01-27 12:48:49,438 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-27 12:48:51,285 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-27 12:48:55,848 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-27 12:48:55,853 INFO elastic_transport.transport GET http://localhost:9200/agentic_state_memory/_doc/string3000%3Astring%3Aapi%3Adefault [status:200 duration:0.002s]
+2026-01-27 12:48:55,934 INFO elastic_transport.transport PUT http://localhost:9200/agentic_state_memory/_doc/string3000%3Astring%3Aapi%3Adefault?refresh=false [status:200 duration:0.080s]
+2026-01-27 12:49:05,762 INFO elastic_transport.transport GET http://localhost:9200/agentic_state_memory/_doc/string3000%3Astring%3Aapi%3Adefault [status:200 duration:0.002s]
+2026-01-27 12:49:08,532 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-27 12:49:10,525 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-27 12:49:14,927 INFO elastic_transport.transport GET http://localhost:9200/agentic_state_memory/_doc/string3000%3Astring%3Aapi%3Adefault [status:200 duration:0.002s]
+2026-01-27 12:49:15,012 INFO elastic_transport.transport PUT http://localhost:9200/agentic_state_memory/_doc/string3000%3Astring%3Aapi%3Adefault?refresh=false [status:200 duration:0.083s]
+2026-01-27 12:53:34,707 INFO app.modules.knowledge_assistant.service Loaded RAG index from data/rag/index.pkl (chunks=17)
+2026-01-27 12:53:34,746 INFO elastic_transport.transport HEAD http://localhost:9200/agentic_state_memory [status:200 duration:0.027s]
+2026-01-27 12:53:53,162 INFO app.modules.knowledge_assistant.service Loaded RAG index from data/rag/index.pkl (chunks=17)
+2026-01-27 12:53:53,189 INFO elastic_transport.transport HEAD http://localhost:9200/agentic_state_memory [status:200 duration:0.015s]
+2026-01-27 12:53:56,247 INFO app.modules.knowledge_assistant.service Loaded RAG index from data/rag/index.pkl (chunks=17)
+2026-01-27 12:53:56,275 INFO elastic_transport.transport HEAD http://localhost:9200/agentic_state_memory [status:200 duration:0.015s]
+2026-01-27 12:54:00,663 INFO elastic_transport.transport GET http://localhost:9200/agentic_state_memory/_doc/string3000%3Astring%3Aapi%3Adefault [status:200 duration:0.002s]
+2026-01-27 12:54:02,898 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-27 12:54:05,261 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-27 12:54:08,221 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-27 12:54:08,262 INFO elastic_transport.transport GET http://localhost:9200/agentic_state_memory/_doc/string3000%3Astring%3Aapi%3Adefault [status:200 duration:0.003s]
+2026-01-27 12:54:08,314 INFO elastic_transport.transport PUT http://localhost:9200/agentic_state_memory/_doc/string3000%3Astring%3Aapi%3Adefault?refresh=false [status:200 duration:0.053s]
+2026-01-27 12:54:12,964 INFO elastic_transport.transport GET http://localhost:9200/agentic_state_memory/_doc/string3000%3Astring%3Aapi%3Adefault [status:200 duration:0.002s]
+2026-01-27 12:54:14,575 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-27 12:54:16,617 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-27 12:54:20,125 INFO elastic_transport.transport GET http://localhost:9200/agentic_state_memory/_doc/string3000%3Astring%3Aapi%3Adefault [status:200 duration:0.001s]
+2026-01-27 12:54:20,202 INFO elastic_transport.transport PUT http://localhost:9200/agentic_state_memory/_doc/string3000%3Astring%3Aapi%3Adefault?refresh=false [status:200 duration:0.076s]
+2026-01-27 12:57:15,246 INFO app.modules.knowledge_assistant.service Loaded RAG index from data/rag/index.pkl (chunks=17)
+2026-01-27 12:57:15,268 INFO elastic_transport.transport HEAD http://localhost:9200/agentic_state_memory [status:200 duration:0.007s]
+2026-01-27 12:57:18,390 INFO app.modules.knowledge_assistant.service Loaded RAG index from data/rag/index.pkl (chunks=17)
+2026-01-27 12:57:18,418 INFO elastic_transport.transport HEAD http://localhost:9200/agentic_state_memory [status:200 duration:0.016s]
+2026-01-27 12:57:26,349 INFO app.modules.knowledge_assistant.service Loaded RAG index from data/rag/index.pkl (chunks=17)
+2026-01-27 12:57:26,386 INFO elastic_transport.transport HEAD http://localhost:9200/agentic_state_memory [status:200 duration:0.022s]
+2026-01-27 12:57:33,831 INFO elastic_transport.transport GET http://localhost:9200/agentic_state_memory/_doc/string3001%3Astring%3Aapi%3Adefault [status:404 duration:0.001s]
+2026-01-27 12:57:37,525 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-27 12:57:39,942 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-27 12:57:39,988 INFO elastic_transport.transport GET http://localhost:9200/agentic_state_memory/_doc/string3001%3Astring%3Aapi%3Adefault [status:404 duration:0.003s]
+2026-01-27 12:57:40,037 INFO elastic_transport.transport PUT http://localhost:9200/agentic_state_memory/_doc/string3001%3Astring%3Aapi%3Adefault?refresh=false [status:201 duration:0.049s]
+2026-01-27 12:57:42,535 INFO elastic_transport.transport GET http://localhost:9200/agentic_state_memory/_doc/string3001%3Astring%3Aapi%3Adefault [status:200 duration:0.003s]
+2026-01-27 12:57:44,707 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-27 12:57:47,075 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-27 12:57:49,429 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-27 12:57:50,343 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-27 12:57:51,626 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-27 12:57:51,659 INFO elastic_transport.transport GET http://localhost:9200/agentic_state_memory/_doc/string3001%3Astring%3Aapi%3Adefault [status:200 duration:0.002s]
+2026-01-27 12:57:51,769 INFO elastic_transport.transport PUT http://localhost:9200/agentic_state_memory/_doc/string3001%3Astring%3Aapi%3Adefault?refresh=false [status:200 duration:0.109s]
+2026-01-27 12:57:53,161 INFO elastic_transport.transport GET http://localhost:9200/agentic_state_memory/_doc/string3001%3Astring%3Aapi%3Adefault [status:200 duration:0.003s]
+2026-01-27 12:57:56,187 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-27 12:57:58,219 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-27 12:58:01,595 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-27 12:58:01,644 INFO elastic_transport.transport GET http://localhost:9200/agentic_state_memory/_doc/string3001%3Astring%3Aapi%3Adefault [status:200 duration:0.003s]
+2026-01-27 12:58:01,726 INFO elastic_transport.transport PUT http://localhost:9200/agentic_state_memory/_doc/string3001%3Astring%3Aapi%3Adefault?refresh=false [status:200 duration:0.081s]
+2026-01-27 12:58:03,809 INFO elastic_transport.transport GET http://localhost:9200/agentic_state_memory/_doc/string3001%3Astring%3Aapi%3Adefault [status:200 duration:0.002s]
+2026-01-27 12:58:06,029 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-27 12:58:08,813 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-27 12:58:11,625 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-27 12:58:11,631 INFO elastic_transport.transport GET http://localhost:9200/agentic_state_memory/_doc/string3001%3Astring%3Aapi%3Adefault [status:200 duration:0.002s]
+2026-01-27 12:58:11,711 INFO elastic_transport.transport PUT http://localhost:9200/agentic_state_memory/_doc/string3001%3Astring%3Aapi%3Adefault?refresh=false [status:200 duration:0.079s]
+2026-01-27 12:58:12,860 INFO elastic_transport.transport GET http://localhost:9200/agentic_state_memory/_doc/string3001%3Astring%3Aapi%3Adefault [status:200 duration:0.002s]
+2026-01-27 12:58:15,145 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-27 12:58:17,179 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-27 12:58:21,242 INFO elastic_transport.transport GET http://localhost:9200/agentic_state_memory/_doc/string3001%3Astring%3Aapi%3Adefault [status:200 duration:0.003s]
+2026-01-27 12:58:21,338 INFO elastic_transport.transport PUT http://localhost:9200/agentic_state_memory/_doc/string3001%3Astring%3Aapi%3Adefault?refresh=false [status:200 duration:0.096s]
+2026-01-27 12:59:36,215 INFO elastic_transport.transport GET http://localhost:9200/agentic_state_memory/_doc/string3003%3Astring%3Aapi%3Adefault [status:404 duration:0.002s]
+2026-01-27 12:59:39,255 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-27 12:59:41,501 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-27 12:59:41,505 INFO elastic_transport.transport GET http://localhost:9200/agentic_state_memory/_doc/string3003%3Astring%3Aapi%3Adefault [status:404 duration:0.002s]
+2026-01-27 12:59:41,565 INFO elastic_transport.transport PUT http://localhost:9200/agentic_state_memory/_doc/string3003%3Astring%3Aapi%3Adefault?refresh=false [status:201 duration:0.059s]
+2026-01-27 12:59:45,379 INFO elastic_transport.transport GET http://localhost:9200/agentic_state_memory/_doc/string3001%3Astring%3Aapi%3Adefault [status:200 duration:0.004s]
+2026-01-27 12:59:47,697 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-27 12:59:50,218 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-27 12:59:54,106 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-27 12:59:54,112 INFO elastic_transport.transport GET http://localhost:9200/agentic_state_memory/_doc/string3001%3Astring%3Aapi%3Adefault [status:200 duration:0.001s]
+2026-01-27 12:59:54,194 INFO elastic_transport.transport PUT http://localhost:9200/agentic_state_memory/_doc/string3001%3Astring%3Aapi%3Adefault?refresh=false [status:200 duration:0.082s]
+2026-01-27 12:59:57,796 INFO elastic_transport.transport GET http://localhost:9200/agentic_state_memory/_doc/string3001%3Astring%3Aapi%3Adefault [status:200 duration:0.004s]
+2026-01-27 12:59:59,822 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-27 13:00:01,918 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-01-27 13:00:02,771 INFO elastic_transport.transport GET http://localhost:9200/agentic_state_memory/_doc/string3001%3Astring%3Aapi%3Adefault [status:200 duration:0.001s]
+2026-01-27 13:00:03,085 INFO elastic_transport.transport PUT http://localhost:9200/agentic_state_memory/_doc/string3001%3Astring%3Aapi%3Adefault?refresh=false [status:200 duration:0.312s]
