@@ -10,6 +10,7 @@ from app.orchestrator.contracts import ToolAccessPolicy
 Role = Literal["employer", "hr", "accountant", "product_manager"]
 
 
+
 @dataclass(frozen=True)
 class PermissionSet:
     """
