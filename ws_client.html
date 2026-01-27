@@ -1,0 +1,78 @@
+<!doctype html>
+<html>
+  <body>
+    <div style="margin-bottom:8px;">
+      <input id="token" placeholder="Bearer token (paste here)" style="width:520px;" />
+      <button onclick="connect()">Connect</button>
+      <button onclick="disconnect()">Disconnect</button>
+    </div>
+
+    <div style="margin-bottom:8px;">
+      <input id="msg" placeholder="Type..." style="width:420px;" />
+      <button onclick="send()">Send</button>
+    </div>
+
+    <pre id="log" style="white-space:pre-wrap;"></pre>
+
+    <script>
+      const log = (x) => {
+        document.getElementById("log").textContent += x + "\n";
+      };
+
+      let ws = null;
+
+      function connect() {
+        const token = document.getElementById("token").value.trim();
+        if (!token) {
+          log("ERROR: token is required");
+          return;
+        }
+
+        // If you pasted "Bearer xxxx", strip "Bearer " and keep raw token
+        const rawToken = token.toLowerCase().startsWith("bearer ")
+          ? token.slice(7).trim()
+          : token;
+
+        // Browser WebSocket can't set Authorization header,
+        // so pass token via query param (requires backend to read it).
+        const url = `ws://localhost:8008/v1/ws/orchestrate?access_token=${encodeURIComponent(rawToken)}`;
+
+        ws = new WebSocket(url);
+
+        ws.onopen = () => log("WS connected");
+        ws.onmessage = (ev) => log("RECV: " + ev.data);
+        ws.onclose = (ev) => log(`WS closed (code=${ev.code} reason=${ev.reason || ""})`);
+        ws.onerror = () => log("WS error");
+      }
+
+      function disconnect() {
+        if (ws) {
+          ws.close();
+          ws = null;
+          log("WS disconnected");
+        }
+      }
+
+      function send() {
+        if (!ws || ws.readyState !== WebSocket.OPEN) {
+          log("ERROR: WS is not connected");
+          return;
+        }
+
+        const message = document.getElementById("msg").value;
+
+        // Send the same payload shape you use for OrchestrateRequest
+        ws.send(JSON.stringify({
+          message,
+          employer_id: "org1",
+          user_id: "user1",
+          role: "admin",
+          timezone: "Africa/Cairo",
+          locale: "en",
+          channel: "web",
+          conversation_id: "conv-123"
+        }));
+      }
+    </script>
+  </body>
+</html>

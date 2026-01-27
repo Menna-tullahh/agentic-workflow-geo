@@ -11,6 +11,7 @@ from app.memory.manager import StateMemoryManager
 
 from app.modules.knowledge_assistant import build_runner as build_ka_runner, router as ka_router
 from app.modules.workstyle import build_runner as build_ws_runner, router as wp_router
+from app.api.ws import router as ws_router
 
 def create_app() -> FastAPI:
     settings = Settings()
@@ -49,6 +50,7 @@ def create_app() -> FastAPI:
     # Module endpoints
     app.include_router(ka_router(prefix="/v1/modules/knowledge-assistant"))
     app.include_router(wp_router(prefix="/v1/modules/workstyle"))
+    app.include_router(ws_router)
 
     return app
 
