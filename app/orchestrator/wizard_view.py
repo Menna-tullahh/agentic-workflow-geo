@@ -12,7 +12,7 @@ def _definition_for_scenario(scenario: str):
     Keep imports local to avoid module import side effects at startup.
     """
     if scenario == "workplan.create":
-        from app.modules.workstyle.subagents.workplan_wizard import workplan_wizard_definition
+        from app.modules.workstyle.subagents.workplan.workplan_wizard import workplan_wizard_definition
         return workplan_wizard_definition()
     return None
 

@@ -3,12 +3,12 @@ from __future__ import annotations
 from langgraph.graph import StateGraph, START, END
 
 from app.llm.service import LLMService
+from app.modules.workstyle.subagents.workplan.workplan_node import make_workplan_subagent_node
 from app.orchestrator.contracts import WorkstyleDecision, WorkstyleCommand
 from app.orchestrator.state import OrchestratorState, audit_event
 from app.memory.merge import deep_merge
 from app.orchestrator.state import state_get
 
-from app.modules.workstyle.subagents.workplan import make_workplan_subagent_node
 from app.modules.workstyle.subagents.shift import shift_subagent_node
 from app.modules.workstyle.contracts import WorkstyleConfirmationDecision
 

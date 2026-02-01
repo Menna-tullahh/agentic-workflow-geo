@@ -8,7 +8,7 @@ from app.memory.merge import deep_merge
 from app.orchestrator.contracts import ResultEnvelope, WorkstyleCommand
 from app.orchestrator.state import OrchestratorState, audit_event
 
-from app.modules.workstyle.subagents.workplan_wizard import handle_workplan_wizard
+from app.modules.workstyle.subagents.workplan.workplan_wizard import handle_workplan_wizard
 
 
 def _create_workplan_stub(*, draft: Dict[str, Any]) -> Dict[str, Any]:
@@ -40,8 +40,8 @@ def make_workplan_subagent_node(llm: LLMService) -> Callable[[OrchestratorState]
 
         integrations = (ctx.get("integrations") or {})
         workplan_api_base_url = integrations.get("workplan_api_base_url")
-        workplan_offices_path = integrations.get("workplan_offices_path")
-        office_match_min_ratio = integrations.get("office_match_min_ratio")
+        # workplan_offices_path = integrations.get("workplan_offices_path")
+        # office_match_min_ratio = integrations.get("office_match_min_ratio")
 
         next_memory, wiz, prompt, missing = handle_workplan_wizard(
             llm,
