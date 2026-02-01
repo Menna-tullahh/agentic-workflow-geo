@@ -20,6 +20,7 @@ from app.integrations.workplan.payload_builder import build_create_workplan_payl
 from pydantic import BaseModel, Field
 
 from app.modules.workstyle.subagents.workplan.contracts import Step1Extract, Step2Extract, Step3Extract, Step4Extract, Step5Extract, Step6Extract, Step7Extract, Step8Extract
+from app.modules.workstyle.subagents.workplan.edit_process import _clear_step_fields, _llm_parse_edit_request
 from app.modules.workstyle.subagents.workplan.heuristic_extractors import _heuristic_step1, _heuristic_step2, _heuristic_step3, _heuristic_step4, _heuristic_step5, _heuristic_step6, _heuristic_step7, _heuristic_step8
 from app.modules.workstyle.subagents.workplan.llm_extract import _explicit_multi_patch, _llm_extract, is_skip_intent
 from app.modules.workstyle.subagents.workplan.step1.utils import _ensure_office_selected
@@ -463,10 +464,6 @@ def _extract_for_step(
 
 
 
-
-
-
-
 def handle_workplan_wizard(
     llm: LLMService,
     *,
@@ -478,6 +475,38 @@ def handle_workplan_wizard(
 
     memory, wiz = ensure_workplan_wizard(memory)
 
+    edit_llm_extract = lambda model_cls, system_prompt, user_prompt: _llm_extract(
+        llm,
+        system_prompt=system_prompt,
+        user_text=user_prompt,
+        model=model_cls,
+    )
+
+    edit = _llm_parse_edit_request(
+        llm_extract=edit_llm_extract,
+        user_text=user_text,
+        current_step=wiz.step,
+    )
+
+    if edit:
+        target_step, remainder = edit
+
+        wiz.status = "in_progress"
+        wiz.step = target_step
+        _clear_step_fields(wiz.draft, target_step)
+
+        memory = set_wizard(memory, wiz)
+
+        # If user didn't include replacement value, prompt that step immediately
+        if not remainder:
+            prompt = wizard_prompt(wiz)
+            definition = workplan_wizard_definition()
+            st = definition.step_def(wiz.step)
+            missing = step_missing(wiz.draft, st) if st else []
+            return memory, wiz, prompt, missing
+
+        # If they included a new value, treat it as the "user_text" for that step
+        user_text = remainder
     # Confirmation step (final)
     if wiz.status == "awaiting_confirmation":
         if is_affirmative(user_text) or user_text.strip().lower() == "confirm":
@@ -507,7 +536,7 @@ def handle_workplan_wizard(
                 return (
                     memory,
                     wiz,
-                    "✅ Workplan created successfully.",
+                    "Workplan created successfully.",
                     [],
                 )
 
@@ -564,7 +593,7 @@ def handle_workplan_wizard(
             office_objs = client.list_offices(bearer_token=token)
             office_dicts = [{"id": o.id, "name": o.name} for o in office_objs]
             
-            # ✅ NEW: if employer has 0 offices, handoff to Add Office agent
+            # if employer has 0 offices, handoff to Add Office agent
             if not office_dicts:
                 wiz.draft["handoff_agent"] = "add_office"
                 wiz.draft["handoff_reason"] = "zero_offices"

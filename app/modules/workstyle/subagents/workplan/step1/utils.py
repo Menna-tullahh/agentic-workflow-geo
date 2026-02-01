@@ -127,18 +127,22 @@ def _ensure_office_selected(
     # Otherwise, extract intended office name from the message via LLM
     # -------------------------
     sys = (
-     "You extract an office name from the user's message.\n"
-    "Rules:\n"
-    "- Treat ANY short word or phrase as a valid office name if it could be the user's answer.\n"
-    "- It does NOT need to match a known list.\n"
-    "- Return null ONLY if clearly not an office answer.\n\n"
-    "Examples:\n"
-    "User: cairoHQ -> mentioned_office_name: 'cairoHQ'\n"
-    "User: Cairo HQ -> mentioned_office_name: 'Cairo HQ'\n"
-    "User: the office name is Cairo HQ -> mentioned_office_name: 'Cairo HQ'\n"
-    "User: hi -> mentioned_office_name: null\n"
-    "User: what is a workplan? -> mentioned_office_name: null\n"
+        "You extract an office name from the user's message.\n"
+        "Context: The user is currently answering Step 1 (Select office).\n"
+        "Rules:\n"
+        "- Default behavior: return the user's message text as the office name.\n"
+        "- Accept numbers and units too (e.g., '10 hours', '3', '1.5', '09:00'). They are valid office names here.\n"
+        "- Return null ONLY if the message is clearly not an answer, e.g. greeting/question, or a control command.\n"
+        "- Control commands that must return null: skip, cancel, stop, exit, quit, back, restart, help, yes, no.\n\n"
+        "Examples:\n"
+        "User: 10 hours -> mentioned_office_name: '10 hours'\n"
+        "User: 3 -> mentioned_office_name: '3'\n"
+        "User: cairoHQ -> mentioned_office_name: 'cairoHQ'\n"
+        "User: hi -> mentioned_office_name: null\n"
+        "User: what is a workplan? -> mentioned_office_name: null\n"
+        "User: cancel -> mentioned_office_name: null\n"
     )
+
     office_names = [o.get("name", "") for o in offices if o.get("name")]
     print("OFFICE:", office_names)
     print("user_text: ", user_text)
