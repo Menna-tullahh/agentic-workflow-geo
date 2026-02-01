@@ -73,6 +73,14 @@ def _ensure_office_selected(
             (no office_id)
     """
     
+    if not offices:
+        draft.data["handoff_agent"] = "add_office"
+        draft.data["handoff_reason"] = "zero_offices"
+        draft.response_text = (
+            "No offices exist for this employer yet.\n"
+            "Let’s add the first office now."
+        )
+        return draft
      # Always store latest options for the user (helps when "no match" happens)
     draft["office_options"] = offices
     print(draft)

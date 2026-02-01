@@ -563,6 +563,19 @@ def handle_workplan_wizard(
             )
             office_objs = client.list_offices(bearer_token=token)
             office_dicts = [{"id": o.id, "name": o.name} for o in office_objs]
+            
+            # ✅ NEW: if employer has 0 offices, handoff to Add Office agent
+            if not office_dicts:
+                wiz.draft["handoff_agent"] = "add_office"
+                wiz.draft["handoff_reason"] = "zero_offices"
+                memory = set_wizard(memory, wiz)
+                return (
+                    memory,
+                    wiz,
+                    "No offices exist for this employer yet. Routing you to the Add Office agent.",
+                    [],
+                )
+
             office_llm_extract = lambda model_cls, system_prompt, user_prompt: _llm_extract(
                 llm,
                 system_prompt=system_prompt,
@@ -585,6 +598,12 @@ def handle_workplan_wizard(
             # This can unblock step 1
             definition = workplan_wizard_definition()
             wiz = advance_until_blocked(wizard=wiz, definition=definition)
+
+            # If step 1 triggered a handoff, stop wizard here
+            if wiz.draft.get("handoff_agent") == "add_office":
+                memory = set_wizard(memory, wiz)
+                # We return a response, but routing to add_office will happen in workstyle dispatcher (next section)
+                return memory, wiz, wiz.draft.get("response_text") or "Let’s add an office.", ["office_id"]
 
             # IMPORTANT: If office selection now requires user action (confirm or choose),
             # return the specialized step-1 prompt immediately (do not fall through to the generic prompt).

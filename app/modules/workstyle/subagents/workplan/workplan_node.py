@@ -5,10 +5,12 @@ from typing import Any, Callable, Dict, Tuple
 
 from app.llm.service import LLMService
 from app.memory.merge import deep_merge
+from app.memory.wizard import set_wizard
 from app.orchestrator.contracts import ResultEnvelope, WorkstyleCommand
 from app.orchestrator.state import OrchestratorState, audit_event
 
 from app.modules.workstyle.subagents.workplan.workplan_wizard import handle_workplan_wizard
+from app.modules.workstyle.subagents.add_office.agent import handle_add_office_agent
 
 
 def _create_workplan_stub(*, draft: Dict[str, Any]) -> Dict[str, Any]:
@@ -50,6 +52,74 @@ def make_workplan_subagent_node(llm: LLMService) -> Callable[[OrchestratorState]
             authorization=authorization,
             workplan_api_base_url=workplan_api_base_url
         )
+
+        if wiz.draft.get("handoff_agent") == "add_office":
+            next_memory, add_prompt, add_missing, done, created = handle_add_office_agent(
+                memory=next_memory,
+                user_text=user_text,
+            )
+
+            # ✅ If still in Add Office flow, keep routing there
+            if not done:
+                result = ResultEnvelope(
+                    ok=True,
+                    message="add_office_required",
+                    data={
+                        "wizard": wiz.model_dump(),
+                        "missing": add_missing,
+                    },
+                ).model_dump()
+
+                return {
+                    "result": result,
+                    "response_text": add_prompt,
+                    "state_memory": next_memory,
+                    "audit_log": [
+                        audit_event(node, "handoff_to_add_office", {"reason": wiz.draft.get("handoff_reason")})
+                    ],
+                }
+
+            # ✅ Add Office finished: write created office into workplan wizard draft
+            if created:
+                wiz.draft["office_id"] = created.get("id")
+                wiz.draft["office_name"] = created.get("name") or created.get("id")
+
+            # ✅ Clear handoff flags so we don't re-enter Add Office
+            wiz.draft.pop("handoff_agent", None)
+            wiz.draft.pop("handoff_reason", None)
+
+            # ✅ (Optional but recommended) clear add-office session state in memory
+            next_memory.pop("add_office_state", None)
+
+            # Persist wizard changes
+            next_memory = set_wizard(next_memory, wiz)
+
+            # Resume workplan wizard immediately in the same request
+            next_memory, wiz, prompt, missing = handle_workplan_wizard(
+                llm,
+                memory=next_memory,
+                user_text="",  # nothing new; we just resumed with updated draft
+                authorization=authorization,
+                workplan_api_base_url=workplan_api_base_url,
+            )
+
+            result = ResultEnvelope(
+                ok=True,
+                message="workplan_wizard",
+                data={
+                    "wizard": wiz.model_dump(),
+                    "missing": missing,
+                },
+            ).model_dump()
+
+            return {
+                "result": result,
+                "response_text": prompt,
+                "state_memory": next_memory,
+                "audit_log": [
+                    audit_event(node, "resume_workplan_after_add_office", {"office": created}),
+                ],
+            }
 
 
 
