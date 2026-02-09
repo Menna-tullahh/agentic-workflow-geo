@@ -83,11 +83,15 @@ class Step6Extract(BaseModel):
       3) start_time (optional)
     """
     model_config = ConfigDict(extra="forbid")
+
+    no_break: Optional[bool] = None
+
     duration_minutes: Optional[int] = None
     break_type: Optional[str] = None
     start_time: Optional[str] = None
     cancel: bool = False
     restart: bool = False
+
 
 
 class Step7Extract(BaseModel):

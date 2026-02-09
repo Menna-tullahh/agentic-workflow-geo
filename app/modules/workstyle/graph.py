@@ -8,6 +8,7 @@ from app.orchestrator.contracts import WorkstyleDecision, WorkstyleCommand
 from app.orchestrator.state import OrchestratorState, audit_event
 from app.memory.merge import deep_merge
 from app.orchestrator.state import state_get
+from app.core.i18n import lang_from_context, t
 
 from app.modules.workstyle.subagents.shift import shift_subagent_node
 from app.modules.workstyle.contracts import WorkstyleConfirmationDecision
@@ -46,10 +47,9 @@ Context:
 - The user is responding with free text.
 
 Your job:
-- Decide if the user confirms proceeding, cancels, or overrides the type.
+- Decide if the user confirms proceeding, or overrides the type.
 - The user may respond with:
   - explicit confirmation (e.g., "yes", "confirm", "ok", "go ahead")
-  - explicit cancellation ("cancel", "stop" only)
   - direct type selection (e.g., "workplan", "shift") -> this should confirm and set chosen_type accordingly
   - ambiguous text -> needs_clarification true
   - a help/documentation question -> is_help_question true
@@ -57,8 +57,7 @@ Your job:
 Rules:
 - If user clearly indicates "workplan" or "shift", treat it as confirmed and set chosen_type accordingly.
 - If user clearly confirms without selecting type, set confirmed true and chosen_type null.
-- If user clearly cancels, set cancelled true.
-- If user message is a help question, set is_help_question true and do not confirm/cancel.
+- If user message is a help question, set is_help_question true and do not confirm.
 - If unclear, set needs_clarification true.
 
 IMPORTANT:
@@ -134,6 +133,7 @@ def build_graph(llm: LLMService):
         node = "workstyle.confirm_gate"
 
         state_memory = state_get(state, "state_memory") or {}
+        lang = lang_from_context(state_get(state, "context") or {})
         user_text = (state_get(state, "normalized_message") or "").strip()
 
         wiz = (state_memory.get("wizard") or {})
@@ -190,13 +190,7 @@ def build_graph(llm: LLMService):
             )
             return {
                 "state_memory": next_memory,
-                "response_text": (
-                    f"It is detected that you chose to create **{proposed_type}**.\n"
-                    "The options are:\n"
-                    "- workplan: fixed hours from-to, not allowed to cross midnight.\n"
-                    "- shift: flexible working hours; can be at midnight.\n"
-                    "Reply with **workplan** or **shift** to choose, or say **confirm** to proceed."
-                ),
+                "response_text": t("workstyle.confirmation_requested", lang=lang, proposed_type=proposed_type),
                 "next_workstyle_node": "__end__",
                 "audit_log": [audit_event(node, "confirmation_requested", {"proposed_type": proposed_type})],
             }
@@ -225,10 +219,7 @@ def build_graph(llm: LLMService):
 
         if decision is None:
             return {
-                "response_text": (
-                    f"It is detected that you chose to create **{proposed_type}**.\n"
-                    "Reply with **workplan** or **shift** to choose, or say **confirm** to proceed."
-                ),
+                "response_text": t("workstyle.confirmation_requested", lang=lang, proposed_type=proposed_type),
                 "next_workstyle_node": "__end__",
                 "audit_log": events + [audit_event(node, "confirmation_parse_failed_reprompt", {})],
             }
@@ -246,7 +237,7 @@ def build_graph(llm: LLMService):
             )
             return {
                 "state_memory": next_memory,
-                "response_text": "Okay — cancelled.",
+                "response_text": t("workstyle.cancelled", lang=lang),
                 "next_workstyle_node": "__end__",
                 "audit_log": events + [audit_event(node, "confirmation_cancelled", {})],
             }
@@ -276,10 +267,7 @@ def build_graph(llm: LLMService):
 
         # unclear => keep pending and re-ask
         return {
-            "response_text": (
-                f"It is detected that you chose to create **{proposed_type}**.\n"
-                "Reply with **workplan** or **shift** to choose, or say **confirm** to proceed."
-            ),
+            "response_text": t("workstyle.confirmation_requested", lang=lang, proposed_type=proposed_type),
             "next_workstyle_node": "__end__",
             "audit_log": events + [audit_event(node, "confirmation_needs_clarification_reprompt", {})],
         }

@@ -11,6 +11,7 @@ from app.orchestrator.state import OrchestratorState, audit_event
 
 from app.modules.workstyle.subagents.workplan.workplan_wizard import handle_workplan_wizard
 from app.modules.workstyle.subagents.add_office.agent import handle_add_office_agent
+from app.core.i18n import lang_from_context, t
 
 
 def _create_workplan_stub(*, draft: Dict[str, Any]) -> Dict[str, Any]:
@@ -38,6 +39,7 @@ def make_workplan_subagent_node(llm: LLMService) -> Callable[[OrchestratorState]
         state_memory = state.get("state_memory") or {}
 
         ctx = state.get("context") or {}
+        lang = lang_from_context(ctx)
         authorization = ((ctx.get("auth") or {}).get("authorization")) 
 
         integrations = (ctx.get("integrations") or {})
@@ -50,13 +52,15 @@ def make_workplan_subagent_node(llm: LLMService) -> Callable[[OrchestratorState]
             memory=state_memory,
             user_text=user_text,
             authorization=authorization,
-            workplan_api_base_url=workplan_api_base_url
+            workplan_api_base_url=workplan_api_base_url,
+            lang=lang,
         )
 
         if wiz.draft.get("handoff_agent") == "add_office":
             next_memory, add_prompt, add_missing, done, created = handle_add_office_agent(
                 memory=next_memory,
                 user_text=user_text,
+                lang=lang,
             )
 
             # ✅ If still in Add Office flow, keep routing there
@@ -101,6 +105,7 @@ def make_workplan_subagent_node(llm: LLMService) -> Callable[[OrchestratorState]
                 user_text="",  # nothing new; we just resumed with updated draft
                 authorization=authorization,
                 workplan_api_base_url=workplan_api_base_url,
+                lang=lang,
             )
 
             result = ResultEnvelope(
@@ -138,7 +143,7 @@ def make_workplan_subagent_node(llm: LLMService) -> Callable[[OrchestratorState]
 
             return {
                 "result": result,
-                "response_text": "Workplan created. You can create another one by saying 'create a workplan'.",
+                "response_text": t("workplan.created", lang=lang),
                 "state_memory": next_memory,
                 "audit_log": [
                     audit_event(node, "wizard_completed", {"scenario": wiz.scenario, "step": wiz.step}),
@@ -147,14 +152,14 @@ def make_workplan_subagent_node(llm: LLMService) -> Callable[[OrchestratorState]
             }
 
         # Wizard cancelled
-        if wiz.status == "cancelled":
-            result = ResultEnvelope(ok=True, message="workplan_wizard_cancelled", data={}).model_dump()
-            return {
-                "result": result,
-                "response_text": prompt,
-                "state_memory": next_memory,
-                "audit_log": [audit_event(node, "wizard_cancelled", {"scenario": wiz.scenario})],
-            }
+        # if wiz.status == "cancelled":
+        #     result = ResultEnvelope(ok=True, message="workplan_wizard_cancelled", data={}).model_dump()
+        #     return {
+        #         "result": result,
+        #         "response_text": prompt,
+        #         "state_memory": next_memory,
+        #         "audit_log": [audit_event(node, "wizard_cancelled", {"scenario": wiz.scenario})],
+        #     }
 
         # Awaiting confirmation or still in progress
         msg = "workplan_wizard_confirmation_required" if wiz.status == "awaiting_confirmation" else "workplan_wizard_in_progress"
