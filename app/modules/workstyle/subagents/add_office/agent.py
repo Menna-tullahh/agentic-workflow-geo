@@ -3,8 +3,6 @@ from __future__ import annotations
 import re
 from typing import Any, Dict, List, Optional, Tuple
 
-from app.core.i18n import t
-
 
 _DONE_WORDS = {"done", "finish", "finished", "complete", "completed", "confirm", "created", "ok"}
 
@@ -55,7 +53,6 @@ def handle_add_office_agent(
     *,
     memory: Dict[str, Any],
     user_text: str,
-    lang: str = "en",
 ) -> Tuple[Dict[str, Any], str, List[str], bool, Optional[Dict[str, Any]]]:
     """
     One-step placeholder:
@@ -68,7 +65,11 @@ def handle_add_office_agent(
     if not done:
         return (
             memory,
-            t("add_office.prompt", lang=lang),
+            (
+                "Add Office (placeholder)\n"
+                "When you finish adding the office externally, reply **done** (or **confirm**).\n"
+                "Optional: include the office name, e.g. `done office: Cairo HQ`."
+            ),
             [],
             False,
             None,
@@ -79,7 +80,7 @@ def handle_add_office_agent(
 
     return (
         memory,
-        t("add_office.done", lang=lang, office_name=name),
+        f"Add Office marked as done. Returning to Workplan wizard with office **{name}**.",
         [],
         True,
         created,

@@ -71,3 +71,9 @@ class OrchestrateResponse(BaseModel):
     error: Optional[Dict[str, Any]] = None
 
 
+class TranscribeResponse(BaseModel):
+    """Response for /v1/voice/transcribe."""
+    text: str
+    language: Optional[str] = None
+
+

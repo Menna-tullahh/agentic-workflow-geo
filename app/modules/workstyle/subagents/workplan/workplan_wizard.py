@@ -23,12 +23,10 @@ from app.modules.workstyle.subagents.workplan.contracts import Step1Extract, Ste
 from app.modules.workstyle.subagents.workplan.edit_process import _clear_step_fields, _llm_parse_edit_request
 from app.modules.workstyle.subagents.workplan.heuristic_extractors import _heuristic_step1, _heuristic_step2, _heuristic_step3, _heuristic_step4, _heuristic_step5, _heuristic_step6, _heuristic_step7, _heuristic_step8
 from app.modules.workstyle.subagents.workplan.llm_extract import _explicit_multi_patch, _llm_extract, is_skip_intent
-from app.modules.workstyle.subagents.workplan.models import FinalConfirmExtract
 from app.modules.workstyle.subagents.workplan.step1.utils import _ensure_office_selected
 from app.modules.workstyle.subagents.workplan.steps_prompt import _step_system_prompt
 from app.modules.workstyle.subagents.workplan.utils import  _WEEKDAY_FULL, WIZARD_SCENARIO, DayMode, Weekday, _current_break_substep, normalize_weekday, parse_bool_from_text, parse_break_type, parse_time_hhmm, _bearer_token_from_authorization
 from app.modules.workstyle.subagents.workplan.wizard_request_prompt import wizard_prompt
-from app.core.i18n import t
 
 
 def _create_workplan_from_wizard(
@@ -154,7 +152,7 @@ def ensure_workplan_wizard(memory: Dict[str, Any]) -> Tuple[Dict[str, Any], Wiza
 
 
 
-def next_prompt_and_missing(wizard: WizardState, *, lang: str) -> Tuple[str, List[str]]:
+def next_prompt_and_missing(wizard: WizardState) -> Tuple[str, List[str]]:
     definition = workplan_wizard_definition()
     st = definition.step_def(wizard.step)
     missing: List[str] = []
@@ -166,7 +164,7 @@ def next_prompt_and_missing(wizard: WizardState, *, lang: str) -> Tuple[str, Lis
             for x in extra:
                 if x not in missing:
                     missing.append(x)
-    return wizard_prompt(wizard, lang=lang), missing
+    return wizard_prompt(wizard), missing
 
 
 def apply_user_text(llm: LLMService, *, wizard: WizardState, user_text: str) -> WizardState:
@@ -210,9 +208,9 @@ def apply_user_text(llm: LLMService, *, wizard: WizardState, user_text: str) -> 
                 draft=wizard.draft,
             )
 
-            # if getattr(ex, "cancel", False) is True:
-            #     wizard.status = "cancelled"
-            #     return wizard
+            if getattr(ex, "cancel", False) is True:
+                wizard.status = "cancelled"
+                return wizard
             if getattr(ex, "restart", False) is True:
                 wizard.step = 1
                 wizard.status = "in_progress"
@@ -398,10 +396,6 @@ def _extract_for_step(
         obj = _llm_extract(llm, system_prompt=_step_system_prompt(6), user_text=user_text, model=Step6Extract)
         ex = obj if isinstance(obj, Step6Extract) else _heuristic_step6(user_text)
 
-        # ✅ NEW: if LLM understood "no break" (e.g., "لا"), finish the step immediately
-        if ex.no_break is True:
-            return ex, {"break_settings": {"answered": True, "skipped": True}}
-
         bs: Dict[str, Any] = draft.get("break_settings") or {"answered": False, "skipped": False}
 
         # Allow the user to provide multiple fields in one message.
@@ -417,88 +411,47 @@ def _extract_for_step(
             tm = parse_time_hhmm(ex.start_time) or ex.start_time
             bs["start_time"] = tm
 
-        # Substep completion rules...
+        # Substep completion rules:
+        # - If duration is set, break_type becomes required
+        # - start_time is optional (we ask once; user can skip)
         sub = _current_break_substep({"break_settings": bs})
         if sub == 0:
             bs["answered"] = True
         elif sub == 3:
+            # We allow "skip" to finish without start time
             if is_skip_intent(llm, user_text) or ("skip" in (user_text or "").lower()):
                 bs["answered"] = True
 
+        # If duration+type are present, we can mark answered even if start_time missing
         if bs.get("duration_minutes") is not None and bs.get("break_type") in ("paid", "unpaid"):
+            # do not force start_time
             if sub != 1 and sub != 2:
                 bs["answered"] = True
 
         return ex, {"break_settings": bs}
 
-
     # Step 7 (default)
     if step == 7:
         if is_skip_intent(llm, user_text):
             return Step7Extract(is_default=False, cancel=False, restart=False), {"is_default": False}
-
         obj = _llm_extract(llm, system_prompt=_step_system_prompt(7), user_text=user_text, model=Step7Extract)
         ex = obj if isinstance(obj, Step7Extract) else _heuristic_step7(user_text)
-
         patch: Dict[str, Any] = {}
-
-        # Prefer LLM-parsed boolean (works for Arabic like "لا")
-        if ex.is_default is not None:
-            patch["is_default"] = bool(ex.is_default)
-            return ex, patch
-
-        # Fallback only if LLM didn't decide
         b = parse_bool_from_text(user_text)
         if b is not None:
             patch["is_default"] = b
-
         return ex, patch
 
     # Step 8 (periodic)
     if step == 8:
         if is_skip_intent(llm, user_text):
             return Step8Extract(periodic_attendance=False, cancel=False, restart=False), {"periodic_attendance": False}
-
         obj = _llm_extract(llm, system_prompt=_step_system_prompt(8), user_text=user_text, model=Step8Extract)
         ex = obj if isinstance(obj, Step8Extract) else _heuristic_step8(user_text)
-
         patch: Dict[str, Any] = {}
-
-        # Prefer LLM-parsed boolean (works for Arabic like "لا")
-        if ex.periodic_attendance is not None:
-            patch["periodic_attendance"] = bool(ex.periodic_attendance)
-            return ex, patch
-
-        # Fallback only if LLM didn't decide
         b = parse_bool_from_text(user_text)
         if b is not None:
             patch["periodic_attendance"] = b
-
-        return ex, patch
-
-    if step == 9:
-        obj = _llm_extract(
-            llm,
-            system_prompt=_step_system_prompt(9),
-            user_text=user_text,
-            model=FinalConfirmExtract,
-        )
-        ex = obj if isinstance(obj, FinalConfirmExtract) else FinalConfirmExtract()
-
-        # Always honor cancel/restart if model detects them
-        if ex.cancel:
-            return ex, {"cancel": True}
-        if ex.restart:
-            return ex, {"restart": True}
-
-        patch: dict[str, object] = {}
-
-        # ✅ Prefer LLM decision (works for Arabic: "تمام", "موافق", "لا", ...)
-        if ex.confirm is not None:
-            patch["confirm"] = bool(ex.confirm)
-            return ex, patch
-
-        # If not a confirm/cancel, treat as "user wants edits" (no patch)
         return ex, patch
 
     return Step1Extract(), {}
@@ -518,7 +471,6 @@ def handle_workplan_wizard(
     user_text: str,
     authorization: str | None,
     workplan_api_base_url: str | None,
-    lang: str = "en",
 ) -> Tuple[Dict[str, Any], WizardState, str, List[str]]:
 
     memory, wiz = ensure_workplan_wizard(memory)
@@ -547,7 +499,7 @@ def handle_workplan_wizard(
 
         # If user didn't include replacement value, prompt that step immediately
         if not remainder:
-            prompt = wizard_prompt(wiz, lang=lang)
+            prompt = wizard_prompt(wiz)
             definition = workplan_wizard_definition()
             st = definition.step_def(wiz.step)
             missing = step_missing(wiz.draft, st) if st else []
@@ -556,36 +508,13 @@ def handle_workplan_wizard(
         # If they included a new value, treat it as the "user_text" for that step
         user_text = remainder
     # Confirmation step (final)
-        # Confirmation step (final)
     if wiz.status == "awaiting_confirmation":
-        ex = _llm_extract(
-            llm,
-            system_prompt=_step_system_prompt(9),
-            user_text=user_text,
-            model=FinalConfirmExtract,
-        )
-        if not isinstance(ex, FinalConfirmExtract):
-            ex = FinalConfirmExtract()
-
-        # honor cancel/restart
-        if ex.cancel:
-            wiz.status = "cancelled"
-            memory = set_wizard(memory, wiz)
-            return memory, wiz, "Understood. I cancelled the workplan wizard.", []
-
-        if ex.restart:
-            wiz.status = "in_progress"
-            wiz.step = 1
-            wiz.draft = {}  # or keep draft if you prefer
-            memory = set_wizard(memory, wiz)
-            return memory, wiz, wizard_prompt(wiz), ["office_id"]
-
-        # ✅ LLM-driven confirmation (Arabic works)
-        if ex.confirm is True:
+        if is_affirmative(user_text) or user_text.strip().lower() == "confirm":
             try:
+                # jwt_claims = getattr(request.state, "jwt_claims", {}) or {}
                 auth = (authorization or "").strip()
                 token = auth.removeprefix("Bearer ").strip() or None
-
+                
                 if not workplan_api_base_url:
                     raise RuntimeError("Missing workplan_api_base_url in orchestrator context")
 
@@ -594,6 +523,7 @@ def handle_workplan_wizard(
                     bearer_token=token,
                     workplan_api_base_url=workplan_api_base_url,
                 )
+                print(result)
 
                 wiz.status = "completed"
                 wiz.draft["created_workplan"] = {
@@ -602,24 +532,36 @@ def handle_workplan_wizard(
                 }
 
                 memory = set_wizard(memory, wiz)
-                return memory, wiz, "Workplan created successfully.", []
+
+                return (
+                    memory,
+                    wiz,
+                    "Workplan created successfully.",
+                    [],
+                )
 
             except Exception as exc:
                 wiz.status = "in_progress"
                 memory = set_wizard(memory, wiz)
-                return memory, wiz, f"Failed to create workplan: {exc}", []
 
-        # If user rejected (Arabic "لا" etc.) treat as cancel
-        if ex.confirm is False:
+                return (
+                    memory,
+                    wiz,
+                    f"Failed to create workplan: {exc}",
+                    [],
+                )
+
+            # wiz.status = "completed"
+            # memory = set_wizard(memory, wiz)
+            # return memory, wiz, "Confirmed. Workplan draft accepted and ready to be created.", []
+        if is_negative(user_text):
             wiz.status = "cancelled"
             memory = set_wizard(memory, wiz)
             return memory, wiz, "Understood. I cancelled the workplan wizard.", []
 
-        # confirm=null => edits/unclear: re-prompt draft
-        prompt = wizard_prompt(wiz)
+        prompt, missing = next_prompt_and_missing(wiz)
         memory = set_wizard(memory, wiz)
-        return memory, wiz, prompt, []
-
+        return memory, wiz, prompt, missing
 
     # Normal flow 
     wiz = apply_user_text(llm, wizard=wiz, user_text=user_text)
@@ -634,10 +576,12 @@ def handle_workplan_wizard(
 
         if not workplan_api_base_url:
             memory = set_wizard(memory, wiz)
-            msg = (
-                "لم يتم إعداد عنوان Workplan API؛ لا يمكن جلب المكاتب." if lang == "ar" else "Workplan API base URL is not configured; cannot retrieve offices."
+            return (
+                memory,
+                wiz,
+                "Workplan API base URL is not configured; cannot retrieve offices.",
+                ["office_id"],
             )
-            return (memory, wiz, msg, ["office_id"])
 
         try:
             client = WorkplanApiClient(
@@ -654,10 +598,12 @@ def handle_workplan_wizard(
                 wiz.draft["handoff_agent"] = "add_office"
                 wiz.draft["handoff_reason"] = "zero_offices"
                 memory = set_wizard(memory, wiz)
-                msg = (
-                    "لا توجد مكاتب لهذا صاحب العمل حتى الآن. سيتم تحويلك إلى وكيل إضافة مكتب." if lang == "ar" else "No offices exist for this employer yet. Routing you to the Add Office agent."
+                return (
+                    memory,
+                    wiz,
+                    "No offices exist for this employer yet. Routing you to the Add Office agent.",
+                    [],
                 )
-                return (memory, wiz, msg, [])
 
             office_llm_extract = lambda model_cls, system_prompt, user_prompt: _llm_extract(
                 llm,
@@ -707,20 +653,20 @@ def handle_workplan_wizard(
                     """
                     
 
-                    return memory, wiz, wizard_prompt(wiz, lang=lang), missing
+                    return memory, wiz, wizard_prompt(wiz), missing
 
         except Exception as exc:
             wiz.draft["office_api_error"] = str(exc)
 
 
-    # if wiz.status == "cancelled":
-    #     memory = set_wizard(memory, wiz)
-    #     return (
-    #         memory,
-    #         wiz,
-    #         "Understood. I cancelled the workplan wizard. If you want to start again, say 'create a workplan'.",
-    #         [],
-    #     )
+    if wiz.status == "cancelled":
+        memory = set_wizard(memory, wiz)
+        return (
+            memory,
+            wiz,
+            "Understood. I cancelled the workplan wizard. If you want to start again, say 'create a workplan'.",
+            [],
+        )
 
     # If all required slots are satisfied, switch to final confirmation
     definition = workplan_wizard_definition()
@@ -730,8 +676,8 @@ def handle_workplan_wizard(
 
     if wiz.status == "awaiting_confirmation":
         memory = set_wizard(memory, wiz)
-        return memory, wiz, wizard_prompt(wiz, lang=lang), []
+        return memory, wiz, wizard_prompt(wiz), []
 
-    prompt, missing = next_prompt_and_missing(wiz, lang=lang)
+    prompt, missing = next_prompt_and_missing(wiz)
     memory = set_wizard(memory, wiz)
     return memory, wiz, prompt, missing

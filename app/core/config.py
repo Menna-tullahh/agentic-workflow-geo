@@ -31,6 +31,9 @@ class Settings(BaseSettings):
     openai_model: str = Field(default="gpt-4o-mini", alias="OPENAI_MODEL")
     openai_prefer_responses_parse: bool = Field(default=True, alias="OPENAI_PREFER_RESPONSES_PARSE")
 
+    # OpenAI Speech-to-Text (voice input)
+    openai_stt_model: str = Field(default="gpt-4o-mini-transcribe", alias="OPENAI_STT_MODEL")
+
 
     helpcenter_docs_dir: str = Field(default="data/help_center", alias="HELPCENTER_DOCS_DIR")
     rag_index_path: str = Field(default="data/rag/index.pkl", alias="RAG_INDEX_PATH")

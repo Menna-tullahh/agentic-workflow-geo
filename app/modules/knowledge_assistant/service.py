@@ -11,7 +11,6 @@ from app.core.time import utc_now_iso
 from app.llm.service import LLMService
 from app.orchestrator.contracts import ResultEnvelope
 from app.orchestrator.state import OrchestratorState, audit_event
-from app.core.i18n import lang_from_context, llm_domain_terms_instruction, t
 
 from app.modules.knowledge_assistant.rag.index_store import RagIndex, load_index
 from app.modules.knowledge_assistant.rag.embeddings import EmbeddingService
@@ -65,7 +64,7 @@ class RagAnswerContext(BaseModel):
     sources: List[dict] = Field(default_factory=list)
 
 
-def _build_user_prompt(user_text: str, retrieved: List[RetrievedChunk], *, lang: str) -> str:
+def _build_user_prompt(user_text: str, retrieved: List[RetrievedChunk]) -> str:
     # Provide compact context with citations
     ctx_blocks: List[str] = []
     for i, ch in enumerate(retrieved, start=1):
@@ -77,8 +76,6 @@ def _build_user_prompt(user_text: str, retrieved: List[RetrievedChunk], *, lang:
     if not context_text:
         context_text = "(no context retrieved)"
 
-    language_line = "Arabic" if lang == "ar" else "English"
-
     return f"""
 User message:
 {user_text}
@@ -89,9 +86,6 @@ Help Center context (use ONLY this to answer):
 Task:
 - Answer the user using only the context above.
 - If insufficient context, say you cannot find this in the Help Center and ask a clarifying question.
-
-Language:
-- Write the field `response_text` in {language_line}.
 
 Output JSON:
 {{"response_text": "...", "confidence": 0.0}}
@@ -216,11 +210,13 @@ class KnowledgeAssistantRunner:
             return {"audit_log": [audit_event(node, "skipped_due_to_error", {}, severity="warning")]}
 
         user_text = (state.get("normalized_message") or state.get("raw_message") or "").strip()
-        lang = lang_from_context(state.get("context") or {})
 
         # If index missing, degrade gracefully
         if not self._retriever or not self._openai_client:
-            response_text = t("ka.no_index", lang=lang)
+            response_text = (
+                "Hi. I can help with GeoInTime tasks using the Help Center, but my Help Center index is not available yet. "
+                "Please ask an admin to run the reindex endpoint, then try again."
+            )
             result = ResultEnvelope(ok=True, message="knowledge_assistant_no_index", data={"indexed": False}).model_dump()
             return {
                 "result": result,
@@ -241,19 +237,10 @@ class KnowledgeAssistantRunner:
         )
 
         # Build prompt
-        user_prompt = _build_user_prompt(user_text, retrieved, lang=lang)
-
-        # Ensure the LLM produces response_text in the preferred language.
-
-        lang_hint = "Arabic" if lang == "ar" else "English"
-        sys_prompt = (
-            GEOINTIME_KA_SYSTEM_PROMPT
-            + f"\n\nWrite `response_text` in {lang_hint}."
-            + llm_domain_terms_instruction(lang=lang)
-        )
+        user_prompt = _build_user_prompt(user_text, retrieved)
 
         llm_res, parsed = self._llm.infer_structured(
-            system_prompt=sys_prompt,
+            system_prompt=GEOINTIME_KA_SYSTEM_PROMPT,
             user_prompt=user_prompt,
             output_model=KnowledgeAssistantResponse,
         )
@@ -285,7 +272,10 @@ class KnowledgeAssistantRunner:
 
         # If parse failed, safe fallback
         if parsed is None:
-            response_text = t("ka.parse_failed", lang=lang)
+            response_text = (
+                "I can help with GeoInTime using the Help Center, but I couldn’t format the response reliably. "
+                "Please re-try your question."
+            )
             result = ResultEnvelope(ok=True, message="knowledge_assistant_parse_failed", data={"fallback_used": True}).model_dump()
             events.append(audit_event(node, "fallback_used", {"reason": llm_res.error or "parse_failed"}, severity="warning"))
             return {"result": result, "response_text": response_text, "audit_log": events}

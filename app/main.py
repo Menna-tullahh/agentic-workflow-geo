@@ -12,6 +12,7 @@ from app.memory.manager import StateMemoryManager
 from app.modules.knowledge_assistant import build_runner as build_ka_runner, router as ka_router
 from app.modules.workstyle import build_runner as build_ws_runner, router as wp_router
 from app.api.ws import router as ws_router
+from app.api.voice import router as voice_router
 
 def create_app() -> FastAPI:
     settings = Settings()
@@ -46,6 +47,9 @@ def create_app() -> FastAPI:
 
     # Orchestrator endpoints
     app.include_router(orchestrator_router)
+
+    # Voice endpoints (speech-to-text)
+    app.include_router(voice_router)
 
     # Module endpoints
     app.include_router(ka_router(prefix="/v1/modules/knowledge-assistant"))
