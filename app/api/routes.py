@@ -13,7 +13,6 @@ router = APIRouter(prefix="/v1", tags=["orchestrator"])
 @router.post("/orchestrate", response_model=OrchestrateResponse)
 def orchestrate(req: OrchestrateRequest, request: Request,
                 _claims: dict = Depends(require_jwt_for_orchestrate)
-
                 ) -> OrchestrateResponse:
     settings = request.app.state.settings
     module_registry = request.app.state.module_registry

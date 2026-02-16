@@ -7707,3 +7707,80 @@ elastic_transport.ConnectionError: Connection error caused by: NewConnectionErro
 2026-02-09 18:57:11,482 INFO httpx HTTP Request: POST https://api.openai.com/v1/audio/transcriptions "HTTP/1.1 400 Bad Request"
 2026-02-09 18:57:11,483 WARNING app.llm.audio STT verbose_json failed; retrying as text. err=Error code: 400 - {'error': {'message': "response_format 'verbose_json' is not compatible with model 'gpt-4o-mini-transcribe-api-ev3'. Use 'json' or 'text' instead.", 'type': 'invalid_request_error', 'param': 'response_format', 'code': 'unsupported_value'}}
 2026-02-09 18:57:15,432 INFO httpx HTTP Request: POST https://api.openai.com/v1/audio/transcriptions "HTTP/1.1 200 OK"
+2026-02-16 21:48:41,211 INFO app.modules.knowledge_assistant.service Loaded RAG index from data/rag/index.pkl (chunks=17)
+2026-02-16 21:48:41,503 INFO elastic_transport.transport HEAD http://109.205.182.68:9229/geointime_cluster [status:404 duration:0.237s]
+2026-02-16 21:48:42,166 INFO elastic_transport.transport PUT http://109.205.182.68:9229/geointime_cluster [status:200 duration:0.662s]
+2026-02-16 21:48:42,167 INFO app.memory.elasticsearch_store Created Elasticsearch index for state memory: geointime_cluster
+2026-02-16 21:49:21,341 INFO elastic_transport.transport GET http://109.205.182.68:9229/geointime_cluster/_doc/string%3Astring%3Aapi%3Adefault [status:404 duration:0.127s]
+2026-02-16 21:49:25,578 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-02-16 21:49:28,592 INFO httpx HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-02-16 21:49:31,189 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-02-16 21:49:31,324 INFO elastic_transport.transport GET http://109.205.182.68:9229/geointime_cluster/_doc/string%3Astring%3Aapi%3Adefault [status:404 duration:0.064s]
+2026-02-16 21:49:31,505 INFO elastic_transport.transport PUT http://109.205.182.68:9229/geointime_cluster/_doc/string%3Astring%3Aapi%3Adefault?refresh=false [status:201 duration:0.181s]
+2026-02-16 21:49:49,778 INFO elastic_transport.transport GET http://109.205.182.68:9229/geointime_cluster/_doc/string%3Astring%3Aapi%3Adefault [status:200 duration:0.118s]
+2026-02-16 21:49:49,861 INFO elastic_transport.transport GET http://109.205.182.68:9229/geointime_cluster/_doc/string%3Astring%3Aapi%3Adefault [status:200 duration:0.083s]
+2026-02-16 21:49:49,942 INFO elastic_transport.transport PUT http://109.205.182.68:9229/geointime_cluster/_doc/string%3Astring%3Aapi%3Adefault?refresh=false [status:200 duration:0.079s]
+2026-02-16 21:50:02,729 INFO elastic_transport.transport GET http://109.205.182.68:9229/geointime_cluster/_doc/string%3Astring%3Aapi%3Adefault [status:200 duration:0.083s]
+2026-02-16 21:50:05,412 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-02-16 21:50:08,101 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-02-16 21:50:08,227 INFO elastic_transport.transport GET http://109.205.182.68:9229/geointime_cluster/_doc/string%3Astring%3Aapi%3Adefault [status:200 duration:0.083s]
+2026-02-16 21:50:08,612 INFO elastic_transport.transport PUT http://109.205.182.68:9229/geointime_cluster/_doc/string%3Astring%3Aapi%3Adefault?refresh=false [status:200 duration:0.384s]
+2026-02-16 21:50:18,858 INFO elastic_transport.transport GET http://109.205.182.68:9229/geointime_cluster/_doc/string%3Astring%3Aapi%3Adefault [status:200 duration:0.209s]
+2026-02-16 21:50:20,692 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-02-16 21:50:23,491 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-02-16 21:50:25,756 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-02-16 21:50:28,323 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-02-16 21:50:29,174 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-02-16 21:50:30,121 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-02-16 21:50:30,259 INFO elastic_transport.transport GET http://109.205.182.68:9229/geointime_cluster/_doc/string%3Astring%3Aapi%3Adefault [status:200 duration:0.083s]
+2026-02-16 21:50:30,557 INFO elastic_transport.transport PUT http://109.205.182.68:9229/geointime_cluster/_doc/string%3Astring%3Aapi%3Adefault?refresh=false [status:200 duration:0.296s]
+2026-02-16 21:52:06,302 INFO elastic_transport.transport GET http://109.205.182.68:9229/geointime_cluster/_doc/strinewefg%3Astring%3Aapi%3Adefault [status:404 duration:0.068s]
+2026-02-16 21:52:09,102 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-02-16 21:52:11,856 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-02-16 21:52:11,965 INFO elastic_transport.transport GET http://109.205.182.68:9229/geointime_cluster/_doc/strinewefg%3Astring%3Aapi%3Adefault [status:404 duration:0.060s]
+2026-02-16 21:52:12,066 INFO elastic_transport.transport PUT http://109.205.182.68:9229/geointime_cluster/_doc/strinewefg%3Astring%3Aapi%3Adefault?refresh=false [status:201 duration:0.100s]
+2026-02-16 21:52:14,199 INFO elastic_transport.transport GET http://109.205.182.68:9229/geointime_cluster/_doc/strinewefg%3Astring%3Aapi%3Adefault [status:200 duration:0.083s]
+2026-02-16 21:52:16,866 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-02-16 21:52:17,875 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-02-16 21:52:18,834 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-02-16 21:52:20,981 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-02-16 21:52:22,203 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-02-16 21:52:22,999 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-02-16 21:52:24,447 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-02-16 21:52:24,567 INFO elastic_transport.transport GET http://109.205.182.68:9229/geointime_cluster/_doc/strinewefg%3Astring%3Aapi%3Adefault [status:200 duration:0.070s]
+2026-02-16 21:52:24,780 INFO elastic_transport.transport PUT http://109.205.182.68:9229/geointime_cluster/_doc/strinewefg%3Astring%3Aapi%3Adefault?refresh=false [status:200 duration:0.213s]
+2026-02-16 21:53:02,086 INFO app.modules.knowledge_assistant.service Loaded RAG index from data/rag/index.pkl (chunks=17)
+2026-02-16 21:53:02,274 INFO elastic_transport.transport HEAD http://109.205.182.68:9229/geointime_cluster [status:200 duration:0.176s]
+2026-02-16 21:53:10,146 INFO elastic_transport.transport GET http://109.205.182.68:9229/geointime_cluster/_doc/strinewefg%3Astring%3Aapi%3Adefault [status:200 duration:0.200s]
+2026-02-16 21:53:12,178 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-02-16 21:53:14,255 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-02-16 21:53:15,657 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-02-16 21:53:18,278 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-02-16 21:53:19,094 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-02-16 21:53:21,144 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-02-16 21:53:22,374 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-02-16 21:53:22,493 INFO elastic_transport.transport GET http://109.205.182.68:9229/geointime_cluster/_doc/strinewefg%3Astring%3Aapi%3Adefault [status:200 duration:0.085s]
+2026-02-16 21:53:22,751 INFO elastic_transport.transport PUT http://109.205.182.68:9229/geointime_cluster/_doc/strinewefg%3Astring%3Aapi%3Adefault?refresh=false [status:200 duration:0.258s]
+2026-02-16 21:53:26,897 INFO elastic_transport.transport GET http://109.205.182.68:9229/geointime_cluster/_doc/strinewefg%3Astring%3Aapi%3Adefault [status:200 duration:0.079s]
+2026-02-16 21:53:28,426 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-02-16 21:53:30,048 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-02-16 21:53:34,177 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-02-16 21:53:35,916 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-02-16 21:53:36,025 INFO elastic_transport.transport GET http://109.205.182.68:9229/geointime_cluster/_doc/strinewefg%3Astring%3Aapi%3Adefault [status:200 duration:0.073s]
+2026-02-16 21:53:36,105 INFO elastic_transport.transport PUT http://109.205.182.68:9229/geointime_cluster/_doc/strinewefg%3Astring%3Aapi%3Adefault?refresh=false [status:200 duration:0.079s]
+2026-02-16 21:53:45,370 INFO elastic_transport.transport GET http://109.205.182.68:9229/geointime_cluster/_doc/strinewefg%3Astring%3Aapi%3Adefault [status:200 duration:0.082s]
+2026-02-16 21:53:47,369 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-02-16 21:53:49,603 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-02-16 21:53:51,234 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-02-16 21:53:53,668 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-02-16 21:53:53,967 INFO elastic_transport.transport GET http://109.205.182.68:9229/geointime_cluster/_doc/strinewefg%3Astring%3Aapi%3Adefault [status:200 duration:0.299s]
+2026-02-16 21:53:54,202 INFO elastic_transport.transport PUT http://109.205.182.68:9229/geointime_cluster/_doc/strinewefg%3Astring%3Aapi%3Adefault?refresh=false [status:200 duration:0.234s]
+2026-02-16 21:54:13,405 INFO elastic_transport.transport GET http://109.205.182.68:9229/geointime_cluster/_doc/strinewefg%3Astring%3Aapi%3Adefault [status:200 duration:0.525s]
+2026-02-16 21:54:15,883 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-02-16 21:54:17,766 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-02-16 21:54:19,172 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-02-16 21:54:22,677 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-02-16 21:54:23,904 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-02-16 21:54:24,948 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-02-16 21:54:25,076 INFO elastic_transport.transport GET http://109.205.182.68:9229/geointime_cluster/_doc/strinewefg%3Astring%3Aapi%3Adefault [status:200 duration:0.097s]
+2026-02-16 21:54:25,150 INFO elastic_transport.transport PUT http://109.205.182.68:9229/geointime_cluster/_doc/strinewefg%3Astring%3Aapi%3Adefault?refresh=false [status:200 duration:0.073s]
