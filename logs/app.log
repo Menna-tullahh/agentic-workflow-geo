@@ -8586,3 +8586,5 @@ elastic_transport.ConnectionError: Connection error caused by: NewConnectionErro
 2026-02-21 18:10:15,837 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
 2026-02-21 18:10:17,069 INFO elastic_transport.transport GET http://109.205.182.68:9229/geointime_cluster/_doc/mennatest123123123312323%3Astring%3Aapi%3Adefault [status:200 duration:0.075s]
 2026-02-21 18:10:17,156 INFO elastic_transport.transport PUT http://109.205.182.68:9229/geointime_cluster/_doc/mennatest123123123312323%3Astring%3Aapi%3Adefault?refresh=false [status:200 duration:0.085s]
+2026-02-21 20:56:55,045 INFO app.modules.knowledge_assistant.service Loaded RAG index from data/rag/index.pkl (chunks=17)
+2026-02-21 20:56:55,204 INFO elastic_transport.transport HEAD http://109.205.182.68:9229/geointime_cluster [status:200 duration:0.142s]

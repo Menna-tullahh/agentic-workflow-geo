@@ -3,12 +3,9 @@ from __future__ import annotations
 import re
 from typing import Any, Dict, List, Literal, Optional, Tuple
 
-from pydantic import BaseModel, ConfigDict, Field
-# from requests import request
-
 import json
 from app.llm.service import LLMService
-from app.memory.manager import is_affirmative, is_negative
+from app.memory.manager import is_affirmative
 from app.memory.merge import deep_merge
 from app.memory.wizard import WizardState, ensure_wizard, get_wizard, set_wizard
 from app.memory.wizard_engine import StepDef, WizardDefinition, advance_until_blocked, step_missing
@@ -17,7 +14,7 @@ from app.integrations.workplan.office_matching import best_office_match
 from app.integrations.workplan.client import WorkplanApiClient
 from app.integrations.workplan.payload_builder import build_create_workplan_payload
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel
 
 from app.modules.workstyle.subagents.workplan.contracts import Step1Extract, Step2Extract, Step3Extract, Step4Extract, Step5Extract, Step6Extract, Step7Extract, Step8Extract
 from app.modules.workstyle.subagents.workplan.edit_process import _clear_step_fields, _llm_parse_edit_request
@@ -184,14 +181,14 @@ def apply_user_text(llm: LLMService, *, wizard: WizardState, user_text: str) -> 
     # 1) Global explicit multi-fill (safe: explicit labels only)
     multi_ex, multi_patch = _explicit_multi_patch(llm, user_text=user_text, draft=wizard.draft)
 
-    if getattr(multi_ex, "cancel", False) is True:
-        wizard.status = "cancelled"
-        return wizard
-    if getattr(multi_ex, "restart", False) is True:
-        wizard.step = 1
-        wizard.status = "in_progress"
-        wizard.draft = {}
-        return wizard
+    # if getattr(multi_ex, "cancel", False) is True:
+    #     wizard.status = "cancelled"
+    #     return wizard
+    # if getattr(multi_ex, "restart", False) is True:
+    #     wizard.step = 1
+    #     wizard.status = "in_progress"
+    #     wizard.draft = {}
+    #     return wizard
 
     if multi_patch:
         wizard.draft = deep_merge(wizard.draft, multi_patch)
@@ -208,14 +205,14 @@ def apply_user_text(llm: LLMService, *, wizard: WizardState, user_text: str) -> 
                 draft=wizard.draft,
             )
 
-            if getattr(ex, "cancel", False) is True:
-                wizard.status = "cancelled"
-                return wizard
-            if getattr(ex, "restart", False) is True:
-                wizard.step = 1
-                wizard.status = "in_progress"
-                wizard.draft = {}
-                return wizard
+            # if getattr(ex, "cancel", False) is True:
+            #     wizard.status = "cancelled"
+            #     return wizard
+            # if getattr(ex, "restart", False) is True:
+            #     wizard.step = 1
+            #     wizard.status = "in_progress"
+            #     wizard.draft = {}
+            #     return wizard
 
             if patch:
                 wizard.draft = deep_merge(wizard.draft, patch)
@@ -433,7 +430,7 @@ def _extract_for_step(
     # Step 7 (default)
     if step == 7:
         if is_skip_intent(llm, user_text):
-            return Step7Extract(is_default=False, cancel=False, restart=False), {"is_default": False}
+            return Step7Extract(is_default=False), {"is_default": False}
         obj = _llm_extract(llm, system_prompt=_step_system_prompt(7), user_text=user_text, model=Step7Extract)
         ex = obj if isinstance(obj, Step7Extract) else _heuristic_step7(user_text)
         patch: Dict[str, Any] = {}
@@ -445,7 +442,7 @@ def _extract_for_step(
     # Step 8 (periodic)
     if step == 8:
         if is_skip_intent(llm, user_text):
-            return Step8Extract(periodic_attendance=False, cancel=False, restart=False), {"periodic_attendance": False}
+            return Step8Extract(periodic_attendance=False), {"periodic_attendance": False}
         obj = _llm_extract(llm, system_prompt=_step_system_prompt(8), user_text=user_text, model=Step8Extract)
         ex = obj if isinstance(obj, Step8Extract) else _heuristic_step8(user_text)
         patch: Dict[str, Any] = {}
@@ -554,10 +551,10 @@ def handle_workplan_wizard(
             # wiz.status = "completed"
             # memory = set_wizard(memory, wiz)
             # return memory, wiz, "Confirmed. Workplan draft accepted and ready to be created.", []
-        if is_negative(user_text):
-            wiz.status = "cancelled"
-            memory = set_wizard(memory, wiz)
-            return memory, wiz, "Understood. I cancelled the workplan wizard.", []
+        # if is_negative(user_text):
+        #     wiz.status = "cancelled"
+        #     memory = set_wizard(memory, wiz)
+        #     return memory, wiz, "Understood. I cancelled the workplan wizard.", []
 
         prompt, missing = next_prompt_and_missing(wiz)
         memory = set_wizard(memory, wiz)
@@ -659,14 +656,14 @@ def handle_workplan_wizard(
             wiz.draft["office_api_error"] = str(exc)
 
 
-    if wiz.status == "cancelled":
-        memory = set_wizard(memory, wiz)
-        return (
-            memory,
-            wiz,
-            "Understood. I cancelled the workplan wizard. If you want to start again, say 'create a workplan'.",
-            [],
-        )
+    # if wiz.status == "cancelled":
+    #     memory = set_wizard(memory, wiz)
+    #     return (
+    #         memory,
+    #         wiz,
+    #         "Understood. I cancelled the workplan wizard. If you want to start again, say 'create a workplan'.",
+    #         [],
+    #     )
 
     # If all required slots are satisfied, switch to final confirmation
     definition = workplan_wizard_definition()

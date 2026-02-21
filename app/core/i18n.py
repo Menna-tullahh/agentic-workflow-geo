@@ -32,10 +32,7 @@ _STRINGS: dict[str, dict[str, str]] = {
             "اكتب **workplan** أو **shift** للاختيار، أو اكتب **confirm** للمتابعة."
         ),
     },
-    "workstyle.cancelled": {
-        "en": "Okay — cancelled.",
-        "ar": "حسنًا — تم الإلغاء.",
-    },
+
 
     # --- Knowledge assistant fallbacks ---
     "ka.no_index": {

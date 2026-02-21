@@ -4,7 +4,6 @@ def _step_system_prompt(step: int) -> str:
             "You are extracting Step 1 for a shift wizard.\n"
             "Step 1 is ONLY shift name.\n"
             "Extract: shift_name (string).\n"
-            "Also detect: cancel (boolean), restart (boolean).\n"
             "Return ONLY JSON matching the schema."
         )
     if step == 2:
@@ -17,7 +16,6 @@ def _step_system_prompt(step: int) -> str:
             "- monthly\n"
             "Extract: recurring_choice.\n"
             "This choice may be anything indicating one time, one_time, once, weekly, each week, every week, monthly, each month, every month and so on.\n"
-            "Also detect: cancel, restart.\n"
             "Return ONLY JSON matching the schema."
         )
     if step == 3:
@@ -43,7 +41,6 @@ def _step_system_prompt(step: int) -> str:
             "- if the user's response is unclear, take the exact string as office name.\n"
             "Step 1 is ONLY office selection.\n"
             "Extract: office_name (string).\n"
-            "Also detect: cancel (boolean), restart (boolean).\n"
             "Return ONLY JSON matching the schema."
         )
     if step == 6:
@@ -57,7 +54,6 @@ def _step_system_prompt(step: int) -> str:
             "- If the user's response is unclear, take the exact string as team_name.\n"
             "Step 6 is ONLY team selection.\n"
             "Extract: team_name (string).\n"
-            "Also detect: cancel (boolean), restart (boolean).\n"
             "Return ONLY JSON matching the schema."
         )
     if step == 7:
@@ -93,7 +89,6 @@ def _step_system_prompt(step: int) -> str:
             "- confirm=true if user confirms\n"
             "- publish=true if user wants publish\n"
             "- save_draft=true if user wants draft\n"
-            "Also detect cancel/restart.\n"
             "Return ONLY JSON matching the schema."
         )
     return "Return ONLY JSON matching the schema."

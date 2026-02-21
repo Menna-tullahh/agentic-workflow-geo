@@ -81,8 +81,8 @@ def extract_weekdays(text: str) -> List[Weekday]:
 def parse_bool_from_text(text: str) -> Optional[bool]:
     if is_affirmative(text):
         return True
-    if is_negative(text):
-        return False
+    # if is_negative(text):
+    #     return False
     t = (text or "").strip().lower()
     if t in {"true", "on", "enabled", "enable"}:
         return True

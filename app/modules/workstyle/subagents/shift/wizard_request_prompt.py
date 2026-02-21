@@ -15,7 +15,6 @@ def wizard_prompt(wizard: WizardState) -> str:
             "Reply with:\n"
             "- 'confirm publish' to publish\n"
             "- 'confirm draft' to save as draft\n"
-            "- 'no' to cancel\n\n"
             + summarize_draft(d)
         )
 

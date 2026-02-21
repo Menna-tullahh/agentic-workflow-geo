@@ -258,14 +258,14 @@ def apply_user_text(llm: LLMService, *, wizard: WizardState, user_text: str) -> 
 
         if missing_now:
             ex, patch = _extract_for_step(llm, step=wizard.step, user_text=user_text, draft=wizard.draft)
-            if ex and getattr(ex, "cancel", False) is True:
-                wizard.status = "cancelled"
-                return wizard
-            if ex and getattr(ex, "restart", False) is True:
-                wizard.step = 1
-                wizard.status = "in_progress"
-                wizard.draft = {}
-                return wizard
+            # if ex and getattr(ex, "cancel", False) is True:
+            #     wizard.status = "cancelled"
+            #     return wizard
+            # if ex and getattr(ex, "restart", False) is True:
+            #     wizard.step = 1
+            #     wizard.status = "in_progress"
+            #     wizard.draft = {}
+            #     return wizard
             if patch:
                 wizard.draft = deep_merge(wizard.draft, patch)
 
@@ -324,10 +324,10 @@ def handle_shift_wizard(
     if wiz.status == "awaiting_confirmation":
         ex = _llm_extract(llm, system_prompt=_step_system_prompt(10), user_text=user_text, model=Step10Extract)
 
-        if (ex and ex.cancel) or is_negative(user_text):
-            wiz.status = "cancelled"
-            memory = set_wizard(memory, wiz)
-            return memory, wiz, "Understood. I cancelled the shift wizard.", []
+        # if (ex and ex.cancel) or is_negative(user_text):
+        #     wiz.status = "cancelled"
+        #     memory = set_wizard(memory, wiz)
+        #     return memory, wiz, "Understood. I cancelled the shift wizard.", []
 
         if ex and ex.restart:
             wiz.step = 1
@@ -466,7 +466,7 @@ def handle_shift_wizard(
             no_match_key="team_no_match",
             llm_extract=llm_extract_adapter,
         )
-        
+
         if wiz.draft.get("team_id") and not wiz.draft.get("team_name"):
             tid = str(wiz.draft["team_id"])
             match = next((t for t in team_dicts if str(t.get("id")) == tid), None)

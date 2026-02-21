@@ -27,15 +27,11 @@ class OfficeConfirmExtract(BaseModel):
 class Step1Extract(BaseModel):
     model_config = ConfigDict(extra="forbid")
     office_name: Optional[str] = None
-    cancel: bool = False
-    restart: bool = False
 
 
 class Step2Extract(BaseModel):
     model_config = ConfigDict(extra="forbid")
     workplan_name: Optional[str] = None
-    cancel: bool = False
-    restart: bool = False
 
 
 class Step3Extract(BaseModel):
@@ -47,8 +43,7 @@ class Step3Extract(BaseModel):
     model_config = ConfigDict(extra="forbid")
     work_days: List[str] = Field(default_factory=list)
     week_start_day: Optional[str] = None
-    cancel: bool = False
-    restart: bool = False
+    
 
 
 class Step4Extract(BaseModel):
@@ -61,8 +56,7 @@ class Step4Extract(BaseModel):
     all_office: bool = False
     all_remote: bool = False
     remote_days: List[str] = Field(default_factory=list)
-    cancel: bool = False
-    restart: bool = False
+
 
 
 class Step5Extract(BaseModel):
@@ -71,8 +65,6 @@ class Step5Extract(BaseModel):
     clock_in_late_minutes: Optional[int] = None
     early_clock_in_minutes: Optional[int] = None
     auto_clock_out_time: Optional[str] = None
-    cancel: bool = False
-    restart: bool = False
 
 
 class Step6Extract(BaseModel):
@@ -86,22 +78,19 @@ class Step6Extract(BaseModel):
     duration_minutes: Optional[int] = None
     break_type: Optional[str] = None
     start_time: Optional[str] = None
-    cancel: bool = False
-    restart: bool = False
+ 
 
 
 class Step7Extract(BaseModel):
     model_config = ConfigDict(extra="forbid")
     is_default: Optional[bool] = None
-    cancel: bool = False
-    restart: bool = False
+
 
 
 class Step8Extract(BaseModel):
     model_config = ConfigDict(extra="forbid")
     periodic_attendance: Optional[bool] = None
-    cancel: bool = False
-    restart: bool = False
+
 
 
 
@@ -152,9 +141,7 @@ class ExplicitMultiExtract(BaseModel):
     # Step 8 (optional)
     periodic_attendance: Optional[bool] = None
 
-    # Global ops (optional; your step extractors already handle these)
-    cancel: bool = False
-    restart: bool = False
+
 
 
 

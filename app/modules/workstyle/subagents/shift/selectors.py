@@ -93,7 +93,7 @@ def _ensure_named_item_selected(
         "Rules:\n"
         "- Return the user's intended name as mentioned_name.\n"
         "- Return null ONLY if clearly not an answer.\n"
-        "- Control commands to treat as null: skip, cancel, back, restart, help, yes, no.\n"
+        "- Control commands to treat as null: skip, back, help, yes, no.\n"
         "Return ONLY JSON."
     )
     usr = f"User message: {user_text}"

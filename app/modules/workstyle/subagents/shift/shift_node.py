@@ -55,14 +55,14 @@ def make_shift_subagent_node(llm: LLMService) -> Callable[[OrchestratorState], D
             }
 
         # Cancelled
-        if wiz.status == "cancelled":
-            result = ResultEnvelope(ok=True, message="shift_wizard_cancelled", data={}).model_dump()
-            return {
-                "result": result,
-                "response_text": prompt,
-                "state_memory": next_memory,
-                "audit_log": [audit_event(node, "wizard_cancelled", {"scenario": wiz.scenario})],
-            }
+        # if wiz.status == "cancelled":
+        #     result = ResultEnvelope(ok=True, message="shift_wizard_cancelled", data={}).model_dump()
+        #     return {
+        #         "result": result,
+        #         "response_text": prompt,
+        #         "state_memory": next_memory,
+        #         "audit_log": [audit_event(node, "wizard_cancelled", {"scenario": wiz.scenario})],
+        #     }
 
         # In progress / awaiting confirmation
         msg = "shift_wizard_confirmation_required" if wiz.status == "awaiting_confirmation" else "shift_wizard_in_progress"

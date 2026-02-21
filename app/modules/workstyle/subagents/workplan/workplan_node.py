@@ -147,14 +147,14 @@ def make_workplan_subagent_node(llm: LLMService) -> Callable[[OrchestratorState]
             }
 
         # Wizard cancelled
-        if wiz.status == "cancelled":
-            result = ResultEnvelope(ok=True, message="workplan_wizard_cancelled", data={}).model_dump()
-            return {
-                "result": result,
-                "response_text": prompt,
-                "state_memory": next_memory,
-                "audit_log": [audit_event(node, "wizard_cancelled", {"scenario": wiz.scenario})],
-            }
+        # if wiz.status == "cancelled":
+        #     result = ResultEnvelope(ok=True, message="workplan_wizard_cancelled", data={}).model_dump()
+        #     return {
+        #         "result": result,
+        #         "response_text": prompt,
+        #         "state_memory": next_memory,
+        #         "audit_log": [audit_event(node, "wizard_cancelled", {"scenario": wiz.scenario})],
+        #     }
 
         # Awaiting confirmation or still in progress
         msg = "workplan_wizard_confirmation_required" if wiz.status == "awaiting_confirmation" else "workplan_wizard_in_progress"

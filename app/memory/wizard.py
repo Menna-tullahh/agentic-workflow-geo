@@ -12,7 +12,6 @@ WizardStatus = Literal[
     "in_progress",
     "awaiting_confirmation",
     "completed",
-    "cancelled",
 ]
 
 
@@ -55,6 +54,6 @@ def set_wizard(memory: Dict[str, Any], wizard: WizardState) -> Dict[str, Any]:
 def ensure_wizard(memory: Dict[str, Any], *, scenario: str) -> Dict[str, Any]:
     """Ensure memory contains a wizard state for the given scenario."""
     w = get_wizard(memory)
-    if w is None or w.scenario != scenario or w.status in ("completed", "cancelled"):
+    if w is None or w.scenario != scenario or w.status in ("completed"):
         w = WizardState(scenario=scenario, step=1, status="in_progress", draft={})
     return set_wizard(memory, w)

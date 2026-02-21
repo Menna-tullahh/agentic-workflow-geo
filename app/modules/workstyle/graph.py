@@ -46,10 +46,9 @@ Context:
 - The user is responding with free text.
 
 Your job:
-- Decide if the user confirms proceeding, cancels, or overrides the type.
+- Decide if the user confirms proceeding, or overrides the type.
 - The user may respond with:
   - explicit confirmation (e.g., "yes", "confirm", "ok", "go ahead")
-  - explicit cancellation ("cancel", "stop" only)
   - direct type selection (e.g., "workplan", "shift") -> this should confirm and set chosen_type accordingly
   - ambiguous text -> needs_clarification true
   - a help/documentation question -> is_help_question true
@@ -57,8 +56,7 @@ Your job:
 Rules:
 - If user clearly indicates "workplan" or "shift", treat it as confirmed and set chosen_type accordingly.
 - If user clearly confirms without selecting type, set confirmed true and chosen_type null.
-- If user clearly cancels, set cancelled true.
-- If user message is a help question, set is_help_question true and do not confirm/cancel.
+- If user message is a help question, set is_help_question true and do not confirm.
 - If unclear, set needs_clarification true.
 
 IMPORTANT:
@@ -244,17 +242,17 @@ def build_graph(llm: LLMService):
                 "audit_log": events + [audit_event(node, "help_question_not_consumed", {})],
             }
 
-        if decision.cancelled:
-            next_memory = deep_merge(
-                state_memory,
-                {"workstyle": {"pending_confirmation": False, "confirmation": {"confirmed": False}, "chosen_type": None}},
-            )
-            return {
-                "state_memory": next_memory,
-                "response_text": "Okay — cancelled.",
-                "next_workstyle_node": "__end__",
-                "audit_log": events + [audit_event(node, "confirmation_cancelled", {})],
-            }
+        # if decision.cancelled:
+        #     next_memory = deep_merge(
+        #         state_memory,
+        #         {"workstyle": {"pending_confirmation": False, "confirmation": {"confirmed": False}, "chosen_type": None}},
+        #     )
+        #     return {
+        #         "state_memory": next_memory,
+        #         "response_text": "Okay — cancelled.",
+        #         "next_workstyle_node": "__end__",
+        #         "audit_log": events + [audit_event(node, "confirmation_cancelled", {})],
+        #     }
 
         if decision.confirmed:
             final_type = decision.chosen_type or proposed_type

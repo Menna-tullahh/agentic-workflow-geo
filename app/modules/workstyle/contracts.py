@@ -9,9 +9,6 @@ class WorkstyleConfirmationDecision(BaseModel):
     # True => proceed to chosen_type (or proposed_type if chosen_type is None)
     confirmed: bool = False
 
-    # True => user does NOT want to continue (cancel / no)
-    cancelled: bool = False
-
     # Optional override: user explicitly indicated workplan or shift
     chosen_type: Optional[WorkstyleType] = None
 

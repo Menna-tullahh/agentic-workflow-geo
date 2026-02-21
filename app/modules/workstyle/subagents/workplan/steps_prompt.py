@@ -13,7 +13,6 @@ def _step_system_prompt(step: int) -> str:
             "- if the user's response is unclear, take the exact string as office name.\n"
             "Step 1 is ONLY office selection.\n"
             "Extract: office_name (string).\n"
-            "Also detect: cancel (boolean), restart (boolean).\n"
             "Return ONLY JSON matching the schema."
         )
     if step == 2:
@@ -21,7 +20,6 @@ def _step_system_prompt(step: int) -> str:
             "You are extracting Step 2 for a workplan wizard.\n"
             "Step 2 is ONLY workplan name.\n"
             "Extract: workplan_name (string).\n"
-            "Also detect: cancel (boolean), restart (boolean).\n"
             "Return ONLY JSON matching the schema."
         )
     if step == 3:
@@ -31,7 +29,6 @@ def _step_system_prompt(step: int) -> str:
             "Extract: work_days (list of weekday names).\n"
             "Also extract week_start_day ONLY if explicitly provided as 'week start: <weekday>'.\n"
             "If week_start_day is not explicit, leave it null (the app will derive it from work_days).\n"
-            "Also detect: cancel (boolean), restart (boolean).\n"
             "Return ONLY JSON matching the schema."
         )
     if step == 4:
@@ -47,7 +44,6 @@ def _step_system_prompt(step: int) -> str:
             "- all_remote (boolean)\n"
             "- remote_days (list of weekday names)\n"
             "Set answered=true if any of the above is clearly provided.\n"
-            "Also detect: cancel (boolean), restart (boolean).\n"
             "Return ONLY JSON matching the schema."
         )
     if step == 5:
@@ -60,7 +56,6 @@ def _step_system_prompt(step: int) -> str:
             "- auto_clock_out_time (HH:MM 24h)\n"
             "Set answered=true if the user provided at least one value.\n"
             "If user explicitly says they want no buffers, set answered=true with no values.\n"
-            "Also detect: cancel (boolean), restart (boolean).\n"
             "Return ONLY JSON matching the schema."
         )
     if step == 6:
@@ -71,21 +66,18 @@ def _step_system_prompt(step: int) -> str:
             "- break_type: paid|unpaid\n"
             "- start_time: HH:MM 24h\n"
             "Only extract what the user actually provided.\n"
-            "Also detect: cancel (boolean), restart (boolean).\n"
             "Return ONLY JSON matching the schema."
         )
     if step == 7:
         return (
             "You are extracting Step 7 for a workplan wizard.\n"
             "Extract: is_default (boolean).\n"
-            "Also detect cancel/restart.\n"
             "Return ONLY JSON matching the schema."
         )
     if step == 8:
         return (
             "You are extracting Step 8 for a workplan wizard.\n"
             "Extract: periodic_attendance (boolean).\n"
-            "Also detect cancel/restart.\n"
             "Return ONLY JSON matching the schema."
         )
     return "Return ONLY JSON matching the schema."
