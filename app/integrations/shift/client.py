@@ -22,6 +22,10 @@ class Employee:
     id: str
     name: str
 
+@dataclass(frozen=True)
+class EmployeeShiftRaw:
+    raw: Dict[str, Any]
+
 
 class ShiftApiClient:
     def __init__(
@@ -70,6 +74,17 @@ class ShiftApiClient:
             if eid and name:
                 out.append(Employee(id=eid, name=name))
         return out
+    
+    def list_employee_shifts(self, *, bearer_token: Optional[str], employee_id: str) -> List[EmployeeShiftRaw]:
+        url = f"{self._shift_base_url}/shift/api/v1/shift/get-employee-shifts"
+        payload = self._get_json(url=url, bearer_token=bearer_token, params={"employeeId": employee_id})
+
+        raw_list = ((payload.get("content") or {}).get("data")) or []
+        if not isinstance(raw_list, list):
+            return []
+        return [EmployeeShiftRaw(raw=x) for x in raw_list if isinstance(x, dict)]
+
+
 
     def create_shift(self, *, payload: Dict[str, Any], bearer_token: Optional[str]) -> Dict[str, Any]:
         url = f"{self._shift_base_url}/shift/api/v1/shift"

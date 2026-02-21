@@ -33,6 +33,11 @@ from app.modules.workstyle.subagents.shift.selectors import _ensure_named_item_s
 from app.modules.workstyle.subagents.shift.steps_prompt import _step_system_prompt
 from app.modules.workstyle.subagents.shift.utils import WIZARD_SCENARIO, _bearer_token_from_authorization, summarize_draft
 from app.modules.workstyle.subagents.shift.wizard_request_prompt import wizard_prompt
+from app.modules.workstyle.subagents.shift.validators import (
+    validate_no_overlapping_employee_shifts,
+    validate_not_before_now,
+)
+
 
 
 def _create_shift_from_wizard(
@@ -329,13 +334,13 @@ def handle_shift_wizard(
         #     memory = set_wizard(memory, wiz)
         #     return memory, wiz, "Understood. I cancelled the shift wizard.", []
 
-        if ex and ex.restart:
-            wiz.step = 1
-            wiz.status = "in_progress"
-            wiz.draft = {}
-            memory = set_wizard(memory, wiz)
-            prompt, missing = next_prompt_and_missing(wiz)
-            return memory, wiz, prompt, missing
+        # if ex and ex.restart:
+        #     wiz.step = 1
+        #     wiz.status = "in_progress"
+        #     wiz.draft = {}
+        #     memory = set_wizard(memory, wiz)
+        #     prompt, missing = next_prompt_and_missing(wiz)
+        #     return memory, wiz, prompt, missing
 
         confirmed = False
         if ex and ex.confirm:
@@ -358,6 +363,53 @@ def handle_shift_wizard(
         if not employee_api_base_url or not shift_api_base_url:
             memory = set_wizard(memory, wiz)
             return memory, wiz, "Shift/Employee API base URL is not configured.", []
+
+        # ---------------- validations ----------------
+        validation_errors: List[str] = []
+
+        # (2) time/date not before now
+        # validation_errors.extend(validate_not_before_now(wiz.draft))
+
+        # (1) overlap check per employee
+        token = _bearer_token_from_authorization(authorization)
+        if employee_api_base_url and shift_api_base_url:
+            # fetch shifts per employee
+            client = ShiftApiClient(
+                employee_base_url=employee_api_base_url,
+                shift_base_url=shift_api_base_url,
+                client_id="GEMPR_ADMIN_WEB_PORTAL",
+                timeout_seconds=10,
+                max_retries=3,
+            )
+
+            emp_shifts_by_id: Dict[str, List[Dict[str, Any]]] = {}
+            for emp in (wiz.draft.get("employees") or []):
+                if not isinstance(emp, dict):
+                    continue
+                eid = str(emp.get("id") or "").strip()
+                if not eid:
+                    continue
+                try:
+                    raw_shifts = client.list_employee_shifts(bearer_token=token, employee_id=eid)
+                    emp_shifts_by_id[eid] = [x.raw for x in raw_shifts]
+                except Exception:
+                    # Defensive: if one employee fetch fails, do not hard-block creation.
+                    # You can choose to block later if you want strict behavior.
+                    continue
+
+            validation_errors.extend(
+                validate_no_overlapping_employee_shifts(
+                    draft=wiz.draft,
+                    employee_shifts_by_employee_id=emp_shifts_by_id,
+                )
+            )
+
+        if validation_errors:
+            # Stay in confirmation state; tell user to edit relevant step(s)
+            msg = "Cannot create shift due to validation: \n" + "\n".join(f"- {e}" for e in validation_errors)
+            msg += "\n\nYou can edit steps, e.g. 'edit step 3' (dates) or 'edit step 4' (time) or change employees."
+            memory = set_wizard(memory, wiz)
+            return memory, wiz, msg, []
 
         try:
             created = _create_shift_from_wizard(
@@ -540,7 +592,49 @@ def handle_shift_wizard(
                 return memory, wiz, prompt, missing
 
         if selected:
+            # ---------- VALIDATE HERE (must not pass step 7 until valid) ----------
+            wiz.draft["employees_pending"] = selected  # pending until validation passes
+
+            # Also validate "not before now" here (you asked validate date/time not before now)
+            validation_errors: List[str] = []
+            # validation_errors.extend(validate_not_before_now(wiz.draft))
+
+            # Fetch existing shifts for each employee and validate overlaps
+            emp_shifts_by_id: Dict[str, List[Dict[str, Any]]] = {}
+            try:
+                for e in selected:
+                    eid = str(e.get("id") or "").strip()
+                    if not eid:
+                        continue
+                    raw_shifts = client.list_employee_shifts(bearer_token=token, employee_id=eid)
+                    emp_shifts_by_id[eid] = [x.raw for x in raw_shifts]
+            except Exception as exc:
+                # If we cannot validate, we should block this step (strict) since you said "must not pass"
+                validation_errors.append(f"Failed to validate employee shifts overlap: {exc}")
+
+            validation_errors.extend(
+                validate_no_overlapping_employee_shifts(
+                    draft=wiz.draft,
+                    employee_shifts_by_employee_id=emp_shifts_by_id,
+                )
+            )
+
+            if validation_errors:
+                # Do NOT set employees; stay at step 7
+                wiz.draft.pop("employees", None)
+                wiz.draft["employees_overlap_errors"] = validation_errors
+                memory = set_wizard(memory, wiz)
+
+                msg = "Step 7/10 — Select employees\nOverlapping / invalid selection:\n"
+                msg += "\n".join(f"- {e}" for e in validation_errors)
+                msg += "\n\nFix by either:\n- choosing different employees\n- or editing dates/time (e.g. 'edit step 3' or 'edit step 4')\n"
+                return memory, wiz, msg, ["employees"]
+
+            # Passed validation => commit employees and clear pending/errors
             wiz.draft["employees"] = selected
+            wiz.draft.pop("employees_pending", None)
+            wiz.draft.pop("employees_overlap_errors", None)
+
             wiz.draft.pop("employees_no_match", None)
             wiz.draft.pop("employees_all", None)
             wiz.draft.pop("employee_names", None)

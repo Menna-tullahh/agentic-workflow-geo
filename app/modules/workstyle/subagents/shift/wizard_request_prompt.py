@@ -111,6 +111,15 @@ def wizard_prompt(wizard: WizardState) -> str:
                 "You can also reply 'all' to select all employees."
             )
 
+        errs = d.get("employees_overlap_errors") or []
+        if errs:
+            return (
+                "Step 7/10 — Select employees\n"
+                "Your selection failed validation:\n\n"
+                + "\n".join(f"- {e}" for e in errs)
+                + "\n\nChoose different employees, or edit step 3/4."
+            )
+
         return (
             "Step 7/10 — Select employees\n"
             "Type employee names (comma-separated), or reply 'all'.\n"
@@ -127,3 +136,5 @@ def wizard_prompt(wizard: WizardState) -> str:
         "Step 9/10 — Break duration (optional)\n"
         "Provide break duration in minutes (e.g. 30), or type 'skip'."
     )
+
+    
