@@ -3,7 +3,8 @@ from __future__ import annotations
 from typing import Any, Dict, Optional
 
 from fastapi import Depends, HTTPException, Request
-from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
+# from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
+from fastapi.security import APIKeyHeader
 
 from app.core.config import Settings
 from app.api.schemas import OrchestrateRequest
@@ -11,12 +12,12 @@ from app.security.token_decrypt import TokenDecryptError, decrypt_bearer_token
 from jose import JWTError, jwt
 
 
-_bearer = HTTPBearer(auto_error=False)
+_auth_header = APIKeyHeader(name="Authorization", auto_error=False)
 
 
 class AuthError(HTTPException):
     def __init__(self, message: str = "Unauthorized") -> None:
-        super().__init__(status_code=401, detail=message, headers={"WWW-Authenticate": "Bearer"})
+        super().__init__(status_code=401, detail=message,headers={"WWW-Authenticate": "Authorization"})
 
 import base64
 
@@ -87,7 +88,7 @@ def _maybe_match(value_from_req: Optional[str], value_from_claim: Optional[Any])
 
 def require_jwt(
     request: Request,
-    credentials: HTTPAuthorizationCredentials | None = Depends(_bearer),
+    token: str | None = Depends(_auth_header),
 ) -> Dict[str, Any]:
     """
     FastAPI dependency: validates JWT and stores claims on request.state.
@@ -96,14 +97,12 @@ def require_jwt(
     if not settings.auth_enabled:
         request.state.jwt_claims = None
         return {}
-
-    if credentials is None or credentials.scheme.lower() != "bearer":
-        raise AuthError("Missing Authorization Bearer token")
+    if not token:
+        raise AuthError("Missing Authorization token")
 
     # Decrypt wrapper token -> raw JWT BEFORE verifying
     try:
-        raw_jwt = decrypt_bearer_token(settings, credentials.credentials)
-        print("raw jwt: ", raw_jwt)
+        raw_jwt = decrypt_bearer_token(settings, token.strip())
     except TokenDecryptError:
         # Avoid leaking internal error details.
         raise AuthError("Invalid token")

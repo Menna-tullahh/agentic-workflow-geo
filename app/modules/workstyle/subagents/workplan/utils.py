@@ -46,10 +46,13 @@ _WEEKDAY_FULL: Dict[Weekday, str] = {
     "sun": "Sunday",
 }
 
-
-def _bearer_token_from_authorization(authorization: str | None) -> str | None:
+def _token_from_authorization(authorization: str | None) -> str | None:
+    """
+    Return the Authorization value exactly as provided by the client.
+    No 'Bearer ' prefix stripping or injection.
+    """
     auth = (authorization or "").strip()
-    return auth.removeprefix("Bearer ").strip() or None
+    return auth or None
 
 
 

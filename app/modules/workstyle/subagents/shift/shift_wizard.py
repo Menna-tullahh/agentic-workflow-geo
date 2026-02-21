@@ -31,7 +31,7 @@ from app.modules.workstyle.subagents.shift.edit_process import _clear_step_field
 from app.modules.workstyle.subagents.shift.llm_extract import _llm_extract, is_skip_intent
 from app.modules.workstyle.subagents.shift.selectors import _ensure_named_item_selected
 from app.modules.workstyle.subagents.shift.steps_prompt import _step_system_prompt
-from app.modules.workstyle.subagents.shift.utils import WIZARD_SCENARIO, _bearer_token_from_authorization, summarize_draft
+from app.modules.workstyle.subagents.shift.utils import WIZARD_SCENARIO, _token_from_authorization, summarize_draft
 from app.modules.workstyle.subagents.shift.wizard_request_prompt import wizard_prompt
 from app.modules.workstyle.subagents.shift.validators import (
     validate_no_overlapping_employee_shifts,
@@ -359,7 +359,7 @@ def handle_shift_wizard(
         if ex and ex.save_draft and not ex.publish:
             draft_mode = True
 
-        token = _bearer_token_from_authorization(authorization)
+        token = _token_from_authorization(authorization)
         if not employee_api_base_url or not shift_api_base_url:
             memory = set_wizard(memory, wiz)
             return memory, wiz, "Shift/Employee API base URL is not configured.", []
@@ -371,7 +371,7 @@ def handle_shift_wizard(
         # validation_errors.extend(validate_not_before_now(wiz.draft))
 
         # (1) overlap check per employee
-        token = _bearer_token_from_authorization(authorization)
+        token = _token_from_authorization(authorization)
         if employee_api_base_url and shift_api_base_url:
             # fetch shifts per employee
             client = ShiftApiClient(
@@ -446,7 +446,7 @@ def handle_shift_wizard(
             memory = set_wizard(memory, wiz)
             return memory, wiz, "Workplan API base URL is not configured; cannot retrieve offices.", ["office_id"]
 
-        token = _bearer_token_from_authorization(authorization)
+        token = _token_from_authorization(authorization)
         client = WorkplanApiClient(
             base_url=workplan_api_base_url,
             client_id="GEMPR_ADMIN_WEB_PORTAL",
@@ -495,7 +495,7 @@ def handle_shift_wizard(
             memory = set_wizard(memory, wiz)
             return memory, wiz, "Employee API base URL is not configured; cannot retrieve teams.", ["team_id"]
 
-        token = _bearer_token_from_authorization(authorization)
+        token = _token_from_authorization(authorization)
         client = ShiftApiClient(
             employee_base_url=employee_api_base_url,
             shift_base_url=shift_api_base_url,
@@ -550,7 +550,7 @@ def handle_shift_wizard(
             memory = set_wizard(memory, wiz)
             return memory, wiz, "Employee API base URL is not configured; cannot retrieve employees.", ["employees"]
 
-        token = _bearer_token_from_authorization(authorization)
+        token = _token_from_authorization(authorization)
         client = ShiftApiClient(
             employee_base_url=employee_api_base_url,
             shift_base_url=shift_api_base_url,

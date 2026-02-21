@@ -16,13 +16,14 @@ from app.integrations.workplan.payload_builder import build_create_workplan_payl
 
 from pydantic import BaseModel
 
+from app.modules.workstyle.subagents.shift.utils import _token_from_authorization
 from app.modules.workstyle.subagents.workplan.contracts import Step1Extract, Step2Extract, Step3Extract, Step4Extract, Step5Extract, Step6Extract, Step7Extract, Step8Extract
 from app.modules.workstyle.subagents.workplan.edit_process import _clear_step_fields, _llm_parse_edit_request
 from app.modules.workstyle.subagents.workplan.heuristic_extractors import _heuristic_step1, _heuristic_step2, _heuristic_step3, _heuristic_step4, _heuristic_step5, _heuristic_step6, _heuristic_step7, _heuristic_step8
 from app.modules.workstyle.subagents.workplan.llm_extract import _explicit_multi_patch, _llm_extract, is_skip_intent
 from app.modules.workstyle.subagents.workplan.step1.utils import _ensure_office_selected
 from app.modules.workstyle.subagents.workplan.steps_prompt import _step_system_prompt
-from app.modules.workstyle.subagents.workplan.utils import  _WEEKDAY_FULL, WIZARD_SCENARIO, DayMode, Weekday, _current_break_substep, normalize_weekday, parse_bool_from_text, parse_break_type, parse_time_hhmm, _bearer_token_from_authorization
+from app.modules.workstyle.subagents.workplan.utils import  _WEEKDAY_FULL, WIZARD_SCENARIO, DayMode, Weekday, _current_break_substep, normalize_weekday, parse_bool_from_text, parse_break_type, parse_time_hhmm, _token_from_authorization
 from app.modules.workstyle.subagents.workplan.wizard_request_prompt import wizard_prompt
 
 
@@ -569,7 +570,7 @@ def handle_workplan_wizard(
         or wiz.draft.get("office_needs_confirmation") is True
         or wiz.draft.get("office_no_match")
     ):
-        token = _bearer_token_from_authorization(authorization)
+        token = _token_from_authorization(authorization)
 
         if not workplan_api_base_url:
             memory = set_wizard(memory, wiz)
