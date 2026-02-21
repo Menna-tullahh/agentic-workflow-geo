@@ -85,8 +85,7 @@ def routing_node(state: OrchestratorState, llm: LLMService, module_registry) -> 
 
     wizard_active = bool(
         wiz.get("status") in {"in_progress", "awaiting_confirmation"}
-        # Future-proof: wizard scenarios are expected to be namespaced by module.
-        and str(wiz.get("scenario") or "").split(".")[0] in {"workstyle", "workplan"}
+        and str(wiz.get("scenario") or "").split(".")[0] in {"workstyle", "workplan", "shift"}
     )
     pending_confirmation = bool(workstyle_mem.get("pending_confirmation"))
 

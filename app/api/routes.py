@@ -51,6 +51,8 @@ def orchestrate(req: OrchestrateRequest, request: Request,
         state_memory=state_memory,
         workplan_offices_path=settings.workplan_offices_path,
         office_match_min_ratio=settings.office_match_min_ratio,
+        employee_api_base_url=getattr(settings, "employee_api_base_url", None),
+        shift_api_base_url=getattr(settings, "shift_api_base_url", None),
     )
     final_state = graph.invoke(initial_state)
 

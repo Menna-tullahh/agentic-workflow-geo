@@ -91,3 +91,12 @@ class Settings(BaseSettings):
         default=0.80,
         alias="OFFICE_MATCH_MIN_RATIO",
     )
+
+    employee_api_base_url: str = Field(
+        default="https://stagingdev.geointime.com",
+        alias="EMPLOYEE_API_BASE_URL",
+    )
+    shift_api_base_url: str = Field(
+        default="https://stagingdev.geointime.com",
+        alias="SHIFT_API_BASE_URL",
+    )

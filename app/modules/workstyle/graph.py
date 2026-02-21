@@ -9,7 +9,7 @@ from app.orchestrator.state import OrchestratorState, audit_event
 from app.memory.merge import deep_merge
 from app.orchestrator.state import state_get
 
-from app.modules.workstyle.subagents.shift import shift_subagent_node
+from app.modules.workstyle.subagents.shift import make_shift_subagent_node
 from app.modules.workstyle.contracts import WorkstyleConfirmationDecision
 
 from typing import Any, Dict
@@ -75,6 +75,7 @@ def build_graph(llm: LLMService):
 
     # Subagents that need the module LLM instance are created as closures.
     workplan_subagent_node = make_workplan_subagent_node(llm)
+    shift_subagent_node = make_shift_subagent_node(llm)
 
     def classify_workstyle(state: OrchestratorState) -> dict:
         node = "workstyle.classify"
@@ -140,25 +141,29 @@ def build_graph(llm: LLMService):
         wiz_status = wiz.get("status")
         wiz_scenario = str(wiz.get("scenario") or "")
 
-        if wiz_status in {"in_progress", "awaiting_confirmation"} and wiz_scenario == "workplan.create":
-            # Ensure workstyle state is consistent (optional but recommended)
+        if wiz_status in {"in_progress", "awaiting_confirmation"} and wiz_scenario in {"workplan.create", "shift.create"}:
+            chosen = "workplan" if wiz_scenario == "workplan.create" else "shift"
+
             next_memory = deep_merge(
                 state_memory,
                 {
                     "workstyle": {
                         "pending_confirmation": False,
                         "confirmation": {"confirmed": True},
-                        "chosen_type": "workplan",
-                        "decision": {"workstyle_type": "workplan"},
+                        "chosen_type": chosen,
+                        "decision": {"workstyle_type": chosen},
                     }
                 },
             )
+
+            next_node = "workstyle.workplan_subagent" if chosen == "workplan" else "workstyle.shift_subagent"
+
             return {
                 "state_memory": next_memory,
-                "next_workstyle_node": "workstyle.workplan_subagent",
+                "next_workstyle_node": next_node,
                 "audit_log": [audit_event(node, "wizard_active_short_circuit", {"scenario": wiz_scenario})],
             }
-        
+
         workstyle_mem = state_memory.get("workstyle") or {}
 
         # If already confirmed earlier, route directly.
