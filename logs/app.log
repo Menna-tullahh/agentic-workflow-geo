@@ -8588,3 +8588,64 @@ elastic_transport.ConnectionError: Connection error caused by: NewConnectionErro
 2026-02-21 18:10:17,156 INFO elastic_transport.transport PUT http://109.205.182.68:9229/geointime_cluster/_doc/mennatest123123123312323%3Astring%3Aapi%3Adefault?refresh=false [status:200 duration:0.085s]
 2026-02-21 20:56:55,045 INFO app.modules.knowledge_assistant.service Loaded RAG index from data/rag/index.pkl (chunks=17)
 2026-02-21 20:56:55,204 INFO elastic_transport.transport HEAD http://109.205.182.68:9229/geointime_cluster [status:200 duration:0.142s]
+2026-02-21 20:59:36,713 INFO app.modules.knowledge_assistant.service Loaded RAG index from data/rag/index.pkl (chunks=17)
+2026-02-21 20:59:36,967 INFO elastic_transport.transport HEAD http://109.205.182.68:9229/geointime_cluster [status:200 duration:0.237s]
+2026-02-21 20:59:38,135 INFO elastic_transport.transport GET http://109.205.182.68:9229/geointime_cluster/_doc/mennatest123123123312323%3Astring%3Aapi%3Adefault [status:200 duration:0.090s]
+2026-02-21 20:59:40,520 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-02-21 20:59:42,820 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-02-21 20:59:45,042 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-02-21 20:59:46,568 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-02-21 20:59:46,677 INFO elastic_transport.transport GET http://109.205.182.68:9229/geointime_cluster/_doc/mennatest123123123312323%3Astring%3Aapi%3Adefault [status:200 duration:0.074s]
+2026-02-21 20:59:46,761 INFO elastic_transport.transport PUT http://109.205.182.68:9229/geointime_cluster/_doc/mennatest123123123312323%3Astring%3Aapi%3Adefault?refresh=false [status:200 duration:0.081s]
+2026-02-21 20:59:54,183 INFO elastic_transport.transport GET http://109.205.182.68:9229/geointime_cluster/_doc/mennatest123123123312323123%3Astring%3Aapi%3Adefault [status:404 duration:0.086s]
+2026-02-21 20:59:56,297 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-02-21 20:59:57,634 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-02-21 20:59:57,711 INFO elastic_transport.transport GET http://109.205.182.68:9229/geointime_cluster/_doc/mennatest123123123312323123%3Astring%3Aapi%3Adefault [status:404 duration:0.070s]
+2026-02-21 20:59:57,788 INFO elastic_transport.transport PUT http://109.205.182.68:9229/geointime_cluster/_doc/mennatest123123123312323123%3Astring%3Aapi%3Adefault?refresh=false [status:201 duration:0.076s]
+2026-02-21 21:08:56,267 INFO app.modules.knowledge_assistant.service Loaded RAG index from data/rag/index.pkl (chunks=17)
+2026-02-21 21:08:56,562 INFO elastic_transport.transport HEAD http://109.205.182.68:9229/geointime_cluster [status:200 duration:0.280s]
+2026-02-21 21:10:09,454 INFO app.modules.knowledge_assistant.service Loaded RAG index from data/rag/index.pkl (chunks=17)
+2026-02-21 21:10:09,612 INFO elastic_transport.transport HEAD http://109.205.182.68:9229/geointime_cluster [status:200 duration:0.144s]
+2026-02-21 21:10:47,891 INFO app.modules.knowledge_assistant.service Loaded RAG index from data/rag/index.pkl (chunks=17)
+2026-02-21 21:10:48,069 INFO elastic_transport.transport HEAD http://109.205.182.68:9229/geointime_cluster [status:200 duration:0.163s]
+2026-02-21 21:12:26,744 INFO app.modules.knowledge_assistant.service Loaded RAG index from data/rag/index.pkl (chunks=17)
+2026-02-21 21:12:26,905 INFO elastic_transport.transport HEAD http://109.205.182.68:9229/geointime_cluster [status:200 duration:0.145s]
+2026-02-21 21:12:59,902 INFO app.modules.knowledge_assistant.service Loaded RAG index from data/rag/index.pkl (chunks=17)
+2026-02-21 21:13:00,070 INFO elastic_transport.transport HEAD http://109.205.182.68:9229/geointime_cluster [status:200 duration:0.154s]
+2026-02-21 21:13:51,130 INFO app.modules.knowledge_assistant.service Loaded RAG index from data/rag/index.pkl (chunks=17)
+2026-02-21 21:13:51,283 INFO elastic_transport.transport HEAD http://109.205.182.68:9229/geointime_cluster [status:200 duration:0.140s]
+2026-02-21 21:13:59,392 INFO app.modules.knowledge_assistant.service Loaded RAG index from data/rag/index.pkl (chunks=17)
+2026-02-21 21:13:59,580 INFO elastic_transport.transport HEAD http://109.205.182.68:9229/geointime_cluster [status:200 duration:0.171s]
+2026-02-21 21:14:16,400 INFO elastic_transport.transport GET http://109.205.182.68:9229/geointime_cluster/_doc/mennatest123123123312123323123%3Astring%3Aapi%3Adefault [status:404 duration:0.068s]
+2026-02-21 21:14:19,231 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-02-21 21:14:21,283 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-02-21 21:14:21,487 INFO elastic_transport.transport GET http://109.205.182.68:9229/geointime_cluster/_doc/mennatest123123123312123323123%3Astring%3Aapi%3Adefault [status:404 duration:0.167s]
+2026-02-21 21:14:21,596 INFO elastic_transport.transport PUT http://109.205.182.68:9229/geointime_cluster/_doc/mennatest123123123312123323123%3Astring%3Aapi%3Adefault?refresh=false [status:201 duration:0.108s]
+2026-02-21 21:14:30,293 INFO elastic_transport.transport GET http://109.205.182.68:9229/geointime_cluster/_doc/mennatest123123123312123323123%3Astring%3Aapi%3Adefault [status:200 duration:0.071s]
+2026-02-21 21:14:32,570 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-02-21 21:14:33,966 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-02-21 21:14:35,988 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-02-21 21:14:39,422 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-02-21 21:14:40,232 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-02-21 21:14:41,759 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-02-21 21:14:41,864 INFO elastic_transport.transport GET http://109.205.182.68:9229/geointime_cluster/_doc/mennatest123123123312123323123%3Astring%3Aapi%3Adefault [status:200 duration:0.070s]
+2026-02-21 21:14:42,259 INFO elastic_transport.transport PUT http://109.205.182.68:9229/geointime_cluster/_doc/mennatest123123123312123323123%3Astring%3Aapi%3Adefault?refresh=false [status:200 duration:0.394s]
+2026-02-21 21:14:58,835 INFO elastic_transport.transport GET http://109.205.182.68:9229/geointime_cluster/_doc/mennatest123123123123312123323123%3Astring%3Aapi%3Adefault [status:404 duration:0.098s]
+2026-02-21 21:15:00,907 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-02-21 21:15:03,312 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-02-21 21:15:03,388 INFO elastic_transport.transport GET http://109.205.182.68:9229/geointime_cluster/_doc/mennatest123123123123312123323123%3Astring%3Aapi%3Adefault [status:404 duration:0.071s]
+2026-02-21 21:15:03,464 INFO elastic_transport.transport PUT http://109.205.182.68:9229/geointime_cluster/_doc/mennatest123123123123312123323123%3Astring%3Aapi%3Adefault?refresh=false [status:201 duration:0.076s]
+2026-02-21 21:15:25,670 INFO elastic_transport.transport GET http://109.205.182.68:9229/geointime_cluster/_doc/mennatest123123123123312123323123%3Astring%3Aapi%3Adefault [status:200 duration:0.074s]
+2026-02-21 21:15:27,233 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-02-21 21:15:28,801 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-02-21 21:15:28,896 INFO elastic_transport.transport GET http://109.205.182.68:9229/geointime_cluster/_doc/mennatest123123123123312123323123%3Astring%3Aapi%3Adefault [status:200 duration:0.068s]
+2026-02-21 21:15:29,064 INFO elastic_transport.transport PUT http://109.205.182.68:9229/geointime_cluster/_doc/mennatest123123123123312123323123%3Astring%3Aapi%3Adefault?refresh=false [status:200 duration:0.167s]
+2026-02-21 21:15:40,136 INFO elastic_transport.transport GET http://109.205.182.68:9229/geointime_cluster/_doc/mennatest123123123123312123323123%3Astring%3Aapi%3Adefault [status:200 duration:0.269s]
+2026-02-21 21:15:41,785 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-02-21 21:15:43,306 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-02-21 21:15:44,842 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-02-21 21:15:46,889 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-02-21 21:15:47,911 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-02-21 21:15:49,052 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-02-21 21:15:49,124 INFO elastic_transport.transport GET http://109.205.182.68:9229/geointime_cluster/_doc/mennatest123123123123312123323123%3Astring%3Aapi%3Adefault [status:200 duration:0.070s]
+2026-02-21 21:15:49,212 INFO elastic_transport.transport PUT http://109.205.182.68:9229/geointime_cluster/_doc/mennatest123123123123312123323123%3Astring%3Aapi%3Adefault?refresh=false [status:200 duration:0.086s]

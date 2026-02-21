@@ -45,6 +45,15 @@ def make_workplan_subagent_node(llm: LLMService) -> Callable[[OrchestratorState]
         # workplan_offices_path = integrations.get("workplan_offices_path")
         # office_match_min_ratio = integrations.get("office_match_min_ratio")
 
+        workstyle_mem = state_memory.get("workstyle") or {}
+        if workstyle_mem.get("just_confirmed") is True:
+            # Do not let the confirmation message fill wizard steps.
+            user_text = ""
+
+            # Clear the flag immediately
+            state_memory = deep_merge(state_memory, {"workstyle": {"just_confirmed": False}})
+
+
         next_memory, wiz, prompt, missing = handle_workplan_wizard(
             llm,
             memory=state_memory,

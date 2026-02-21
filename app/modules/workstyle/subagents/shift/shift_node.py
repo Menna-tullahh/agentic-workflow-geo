@@ -28,6 +28,13 @@ def make_shift_subagent_node(llm: LLMService) -> Callable[[OrchestratorState], D
         employee_api_base_url = integrations.get("employee_api_base_url")
         shift_api_base_url = integrations.get("shift_api_base_url")
 
+
+        workstyle_mem = state_memory.get("workstyle") or {}
+        if workstyle_mem.get("just_confirmed") is True:
+            user_text = ""
+            state_memory = deep_merge(state_memory, {"workstyle": {"just_confirmed": False}})
+
+
         next_memory, wiz, prompt, missing = handle_shift_wizard(
             llm,
             memory=state_memory,

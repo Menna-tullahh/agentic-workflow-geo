@@ -38,7 +38,6 @@ Return ONLY JSON:
 }
 """.strip()
 
-
 WORKSTYLE_CONFIRMATION_PROMPT = """You are a confirmation interpreter for a workstyle wizard. your name is GeoAI
 
 Context:
@@ -46,27 +45,29 @@ Context:
 - The user is responding with free text.
 
 Your job:
-- Decide if the user confirms proceeding, or overrides the type.
+- Decide if the user confirms proceeding and/or selects the type explicitly.
 - The user may respond with:
   - explicit confirmation (e.g., "yes", "confirm", "ok", "go ahead")
-  - direct type selection (e.g., "workplan", "shift") -> this should confirm and set chosen_type accordingly
-  - ambiguous text -> needs_clarification true
-  - a help/documentation question -> is_help_question true
+  - explicit type selection (e.g., "workplan", "shift")
+  - type + style words:
+      - "fixed workplan" => confirmed=true, chosen_type="workplan"
+      - "flexible shift" => confirmed=true, chosen_type="shift"
+      - "flexible workplan" still means workplan if they explicitly say workplan
+      - "fixed shift" still means shift if they explicitly say shift
+  - combined answers (e.g., "yes flexible shift", "ok fixed workplan") => confirmed=true, chosen_type accordingly
+  - ambiguous/unrelated text => needs_clarification=true
+  - a help/documentation question => is_help_question=true (do not confirm)
 
 Rules:
 - If user clearly indicates "workplan" or "shift", treat it as confirmed and set chosen_type accordingly.
-- If user clearly confirms without selecting type, set confirmed true and chosen_type null.
-- If user message is a help question, set is_help_question true and do not confirm.
-- If unclear, set needs_clarification true.
+- If user says "fixed" without a type, interpret as workplan ONLY if they also mention workplan; otherwise needs_clarification.
+- If user says "flexible" without a type, interpret as shift ONLY if they also mention shift; otherwise needs_clarification.
+- If user clearly confirms without selecting type, set confirmed=true and chosen_type=null.
+- If the message is a help question, set is_help_question=true and do not confirm.
+- Do NOT treat arbitrary text (like office names, plan names, schedules) as confirmation.
 
-IMPORTANT:
-- Do NOT treat arbitrary text (like office names, workplan names, schedules) as confirmation.
-- Only set confirmed=true if the user explicitly confirms (confirm/yes/ok/go ahead) OR explicitly selects a type (workplan/shift).
-- If the user provides unrelated info, set needs_clarification=true.
-
-Return ONLY JSON matching the schema.
-"""
-
+Return ONLY JSON matching WorkstyleConfirmationDecision.
+""".strip()
 
 def build_graph(llm: LLMService):
     g = StateGraph(OrchestratorState)
@@ -267,6 +268,7 @@ def build_graph(llm: LLMService):
                         "confirmation": {"confirmed": True},
                         "chosen_type": final_type,
                         "decision": {"workstyle_type": final_type},
+                        "just_confirmed": True,
                     }
                 },
             )
