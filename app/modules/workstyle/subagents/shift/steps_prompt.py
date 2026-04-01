@@ -1,3 +1,6 @@
+from datetime import datetime as _dt
+
+
 def _step_system_prompt(step: int) -> str:
     if step == 1:
         return (
@@ -19,8 +22,10 @@ def _step_system_prompt(step: int) -> str:
             "Return ONLY JSON matching the schema."
         )
     if step == 3:
+        current_year = _dt.now().year
         return (
-            "You are extracting Step 3 for a shift wizard.\n"
+            f"You are extracting Step 3 for a shift wizard.\n"
+            f"Today's year is {current_year}. If the user does not explicitly mention a year, always use {current_year}.\n"
             "If recurrence is one_time: extract date (YYYY-MM-DD).\n"
             "If recurring: extract start_date and end_date (YYYY-MM-DD).\n"
             "Return ONLY JSON matching the schema."

@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from difflib import SequenceMatcher
+from datetime import datetime
 from typing import Any, Dict, List, Tuple
 
 from app.integrations.shift.client import ShiftApiClient
@@ -91,6 +92,22 @@ def shift_wizard_definition() -> WizardDefinition:
             return []
         if b.get("break_type") in ("paid", "unpaid") and b.get("duration_minutes") is None:
             return ["break.duration_minutes"]
+        duration_minutes = b.get("duration_minutes")
+        if duration_minutes is not None:
+            start_time = draft.get("start_time")
+            end_time = draft.get("end_time")
+            if start_time and end_time:
+                try:
+                    fmt = "%H:%M"
+                    t_start = datetime.strptime(start_time, fmt)
+                    t_end = datetime.strptime(end_time, fmt)
+                    shift_minutes = (t_end - t_start).seconds // 60
+                    if shift_minutes <= 0:
+                        shift_minutes += 24 * 60  # overnight shift
+                    if int(duration_minutes) >= shift_minutes:
+                        return ["break.duration_minutes"]
+                except ValueError:
+                    pass
         return []
 
     steps = [
@@ -169,15 +186,29 @@ def _extract_for_step(
         if not ex:
             return ex, patch
 
+        import re as _re
+        current_year = datetime.now().year
+        user_year_match = _re.search(r'\b(20\d{2})\b', user_text)
+        user_explicit_year = int(user_year_match.group(1)) if user_year_match else None
+
+        def _fix_year(date_str: str) -> str:
+            if not date_str or len(date_str) < 4:
+                return date_str
+            extracted_year = int(date_str[:4])
+            target_year = user_explicit_year if user_explicit_year else current_year
+            if extracted_year != target_year:
+                return str(target_year) + date_str[4:]
+            return date_str
+
         if draft.get("recurring_choice") == "one_time":
             if ex.date:
-                patch["start_date"] = ex.date
-                patch["end_date"] = ex.date
+                patch["start_date"] = _fix_year(ex.date)
+                patch["end_date"] = _fix_year(ex.date)
         else:
             if ex.start_date:
-                patch["start_date"] = ex.start_date
+                patch["start_date"] = _fix_year(ex.start_date)
             if ex.end_date:
-                patch["end_date"] = ex.end_date
+                patch["end_date"] = _fix_year(ex.end_date)
         return ex, patch
 
     if step == 4:

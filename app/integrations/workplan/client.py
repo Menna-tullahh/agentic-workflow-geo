@@ -82,6 +82,104 @@ class WorkplanApiClient:
 
         raise WorkplanApiError(f"Failed to create workplan after retries: {last_exc}")
 
+    def create_office(
+        self,
+        *,
+        payload: Dict[str, Any],
+        bearer_token: Optional[str],
+    ) -> Dict[str, Any]:
+        url = f"{self._base_url}/employer/api/v1/employer/office"
+
+        headers = {
+            "Content-Type": "application/json",
+            "Accept": "application/json",
+            "clientid": self._client_id,
+            "accept-language": "en",
+        }
+
+        if bearer_token:
+            headers["Authorization"] = f"{bearer_token}"
+
+        last_exc: Exception | None = None
+
+        for attempt in range(1, self._max_retries + 1):
+            try:
+                resp = requests.post(
+                    url,
+                    json=payload,
+                    headers=headers,
+                    timeout=self._timeout,
+                )
+
+                if 500 <= resp.status_code < 600:
+                    raise WorkplanApiError(
+                        f"Office API 5xx error ({resp.status_code}): {resp.text}"
+                    )
+
+                if resp.status_code >= 400:
+                    raise WorkplanApiError(
+                        f"Office API error ({resp.status_code}): {resp.text}"
+                    )
+
+                return resp.json()
+
+            except (requests.RequestException, WorkplanApiError) as exc:
+                last_exc = exc
+                if attempt >= self._max_retries:
+                    break
+                time.sleep(self._backoff * attempt)
+
+        raise WorkplanApiError(f"Failed to create office after retries: {last_exc}")
+
+    def create_team(
+        self,
+        *,
+        payload: Dict[str, Any],
+        bearer_token: Optional[str],
+    ) -> Dict[str, Any]:
+        url = f"{self._base_url}/employee/api/v1/teams"
+
+        headers = {
+            "Content-Type": "application/json",
+            "Accept": "application/json",
+            "clientid": self._client_id,
+            "accept-language": "en",
+        }
+
+        if bearer_token:
+            headers["Authorization"] = f"{bearer_token}"
+
+        last_exc: Exception | None = None
+
+        for attempt in range(1, self._max_retries + 1):
+            try:
+                resp = requests.post(
+                    url,
+                    json=payload,
+                    headers=headers,
+                    timeout=self._timeout,
+                )
+
+                if 500 <= resp.status_code < 600:
+                    raise WorkplanApiError(
+                        f"Team API 5xx error ({resp.status_code}): {resp.text}"
+                    )
+
+                if resp.status_code >= 400:
+                    raise WorkplanApiError(
+                        f"Team API error ({resp.status_code}): {resp.text}"
+                    )
+
+                return resp.json()
+
+            except (requests.RequestException, WorkplanApiError) as exc:
+                last_exc = exc
+                if attempt >= self._max_retries:
+                    break
+                time.sleep(self._backoff * attempt)
+
+        raise WorkplanApiError(f"Failed to create team after retries: {last_exc}")
+
     def list_offices(
         self,
         *,

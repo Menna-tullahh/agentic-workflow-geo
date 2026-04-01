@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import re
 from langgraph.graph import StateGraph, START, END
 
 from app.llm.service import LLMService
@@ -10,6 +11,8 @@ from app.memory.merge import deep_merge
 from app.orchestrator.state import state_get
 
 from app.modules.workstyle.subagents.shift import make_shift_subagent_node
+from app.modules.workstyle.subagents.add_office.agent import handle_add_office_agent
+from app.modules.workstyle.subagents.add_team.agent import handle_add_team_agent
 from app.modules.workstyle.contracts import WorkstyleConfirmationDecision
 
 from typing import Any, Dict
@@ -69,6 +72,37 @@ Rules:
 Return ONLY JSON matching WorkstyleConfirmationDecision.
 """.strip()
 
+_ADD_OFFICE_RE = re.compile(
+    r"\b(add|create|new|register)\b.*\b(office|location|branch|site)\b",
+    re.IGNORECASE,
+)
+_ADD_TEAM_RE = re.compile(
+    r"\b(add|create|new|register)\b.*\b(team|group|department)\b",
+    re.IGNORECASE,
+)
+
+
+def _detect_standalone_agent(user_text: str, state_memory: dict) -> str | None:
+    """Return 'add_office', 'add_team', or None.
+
+    Checks both active standalone sessions in state_memory and fresh user intent.
+    """
+    # 1. Active standalone session takes priority
+    standalone = (state_memory.get("standalone_agent") or {})
+    active = standalone.get("active")
+    if active in ("add_office", "add_team"):
+        return active
+
+    # 2. Fresh intent from user text
+    t = (user_text or "").strip()
+    if _ADD_OFFICE_RE.search(t):
+        return "add_office"
+    if _ADD_TEAM_RE.search(t):
+        return "add_team"
+
+    return None
+
+
 def build_graph(llm: LLMService):
     g = StateGraph(OrchestratorState)
 
@@ -76,10 +110,108 @@ def build_graph(llm: LLMService):
     workplan_subagent_node = make_workplan_subagent_node(llm)
     shift_subagent_node = make_shift_subagent_node(llm)
 
+    # ── Standalone add-office node ──────────────────────────────────
+    def standalone_add_office_node(state: OrchestratorState) -> Dict[str, Any]:
+        node = "workstyle.standalone_add_office"
+
+        cmd_dict = (state.get("command") or {}).get("payload") or {}
+        cmd = WorkstyleCommand.model_validate(cmd_dict)
+        user_text = cmd.user_text
+
+        state_memory = state.get("state_memory") or {}
+        ctx = state.get("context") or {}
+        authorization = ((ctx.get("auth") or {}).get("authorization"))
+        integrations = ctx.get("integrations") or {}
+
+        next_memory, prompt, missing, done, created = handle_add_office_agent(
+            llm=llm,
+            memory=state_memory,
+            user_text=user_text,
+            employer_id=str(ctx.get("employer_id", "")),
+            timezone=str(ctx.get("timezone", "")),
+            authorization=authorization,
+            workplan_api_base_url=integrations.get("workplan_api_base_url"),
+        )
+
+        if not done:
+            next_memory = deep_merge(next_memory, {"standalone_agent": {"active": "add_office"}})
+            return {
+                "response_text": prompt,
+                "state_memory": next_memory,
+                "audit_log": [audit_event(node, "standalone_add_office_in_progress", {})],
+            }
+
+        # Done — clear standalone session
+        next_memory.pop("standalone_agent", None)
+        next_memory.pop("add_office_state", None)
+
+        return {
+            "response_text": prompt,
+            "state_memory": next_memory,
+            "audit_log": [audit_event(node, "standalone_add_office_done", {"created": created})],
+        }
+
+    # ── Standalone add-team node ────────────────────────────────────
+    def standalone_add_team_node(state: OrchestratorState) -> Dict[str, Any]:
+        node = "workstyle.standalone_add_team"
+
+        cmd_dict = (state.get("command") or {}).get("payload") or {}
+        cmd = WorkstyleCommand.model_validate(cmd_dict)
+        user_text = cmd.user_text
+
+        state_memory = state.get("state_memory") or {}
+        ctx = state.get("context") or {}
+        authorization = ((ctx.get("auth") or {}).get("authorization"))
+        integrations = ctx.get("integrations") or {}
+
+        next_memory, prompt, missing, done, created = handle_add_team_agent(
+            llm=llm,
+            memory=state_memory,
+            user_text=user_text,
+            employer_id=str(ctx.get("employer_id", "")),
+            authorization=authorization,
+            workplan_api_base_url=integrations.get("workplan_api_base_url"),
+        )
+
+        if not done:
+            next_memory = deep_merge(next_memory, {"standalone_agent": {"active": "add_team"}})
+            return {
+                "response_text": prompt,
+                "state_memory": next_memory,
+                "audit_log": [audit_event(node, "standalone_add_team_in_progress", {})],
+            }
+
+        # Done — clear standalone session
+        next_memory.pop("standalone_agent", None)
+        next_memory.pop("add_team_state", None)
+
+        return {
+            "response_text": prompt,
+            "state_memory": next_memory,
+            "audit_log": [audit_event(node, "standalone_add_team_done", {"created": created})],
+        }
+
     def classify_workstyle(state: OrchestratorState) -> dict:
         node = "workstyle.classify"
 
         state_memory = state.get("state_memory") or {}
+        cmd_dict = (state.get("command") or {}).get("payload") or {}
+        cmd = WorkstyleCommand.model_validate(cmd_dict)
+        user_text = cmd.user_text
+
+        # ── Check for standalone add-office / add-team ──────────────
+        standalone = _detect_standalone_agent(user_text, state_memory)
+        if standalone:
+            target_node = (
+                "workstyle.standalone_add_office" if standalone == "add_office"
+                else "workstyle.standalone_add_team"
+            )
+            return {
+                "next_workstyle_node": target_node,
+                "audit_log": [audit_event(node, "standalone_agent_detected", {"agent": standalone})],
+            }
+
+        # ── Normal workplan/shift classification ────────────────────
         pending_ws = (state_memory.get("workstyle") or {}).get("pending_confirmation")
         stored_decision = (state_memory.get("workstyle") or {}).get("decision")
 
@@ -92,9 +224,6 @@ def build_graph(llm: LLMService):
                 }
             except Exception:
                 pass
-
-        cmd_dict = (state.get("command") or {}).get("payload") or {}
-        cmd = WorkstyleCommand.model_validate(cmd_dict)
 
         llm_res, decision = llm.infer_structured(
             system_prompt=WORKSTYLE_CLASSIFIER_PROMPT,
@@ -132,6 +261,14 @@ def build_graph(llm: LLMService):
 
     def confirm_gate_node(state: OrchestratorState) -> Dict[str, Any]:
         node = "workstyle.confirm_gate"
+
+        # ── If classify already routed to a standalone agent, pass through ──
+        next_ws = state.get("next_workstyle_node") or ""
+        if next_ws in ("workstyle.standalone_add_office", "workstyle.standalone_add_team"):
+            return {
+                "next_workstyle_node": next_ws,
+                "audit_log": [audit_event(node, "passthrough_standalone", {"target": next_ws})],
+            }
 
         state_memory = state_get(state, "state_memory") or {}
         user_text = (state_get(state, "normalized_message") or "").strip()
@@ -292,7 +429,12 @@ def build_graph(llm: LLMService):
     # This is where "choose workstyle branch" belongs: used by add_conditional_edges
     def choose_workstyle_branch(state: OrchestratorState) -> str:
         nxt = state.get("next_workstyle_node") or "__end__"
-        if nxt in ("workstyle.workplan_subagent", "workstyle.shift_subagent"):
+        if nxt in (
+            "workstyle.workplan_subagent",
+            "workstyle.shift_subagent",
+            "workstyle.standalone_add_office",
+            "workstyle.standalone_add_team",
+        ):
             return nxt
         return END
 
@@ -300,6 +442,8 @@ def build_graph(llm: LLMService):
     g.add_node("workstyle.confirm_gate", confirm_gate_node)
     g.add_node("workstyle.workplan_subagent", workplan_subagent_node)
     g.add_node("workstyle.shift_subagent", shift_subagent_node)
+    g.add_node("workstyle.standalone_add_office", standalone_add_office_node)
+    g.add_node("workstyle.standalone_add_team", standalone_add_team_node)
 
     g.add_edge(START, "workstyle.classify")
     g.add_edge("workstyle.classify", "workstyle.confirm_gate")
@@ -310,11 +454,15 @@ def build_graph(llm: LLMService):
         {
             "workstyle.workplan_subagent": "workstyle.workplan_subagent",
             "workstyle.shift_subagent": "workstyle.shift_subagent",
+            "workstyle.standalone_add_office": "workstyle.standalone_add_office",
+            "workstyle.standalone_add_team": "workstyle.standalone_add_team",
             END: END,
         },
     )
 
     g.add_edge("workstyle.workplan_subagent", END)
     g.add_edge("workstyle.shift_subagent", END)
+    g.add_edge("workstyle.standalone_add_office", END)
+    g.add_edge("workstyle.standalone_add_team", END)
 
     return g.compile()

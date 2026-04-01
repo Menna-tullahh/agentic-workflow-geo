@@ -63,9 +63,15 @@ def make_workplan_subagent_node(llm: LLMService) -> Callable[[OrchestratorState]
         )
 
         if wiz.draft.get("handoff_agent") == "add_office":
+            ctx = state.get("context") or {}
             next_memory, add_prompt, add_missing, done, created = handle_add_office_agent(
+                llm=llm,
                 memory=next_memory,
                 user_text=user_text,
+                employer_id=str(ctx.get("employer_id", "")),
+                timezone=str(ctx.get("timezone", "")),
+                authorization=authorization,
+                workplan_api_base_url=workplan_api_base_url,
             )
 
             # ✅ If still in Add Office flow, keep routing there

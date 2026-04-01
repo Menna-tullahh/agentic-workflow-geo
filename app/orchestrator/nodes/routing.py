@@ -11,7 +11,7 @@ ROUTER_SYSTEM_PROMPT = """
 You are the GeoInTime Orchestrator Router. your name is GeoAI.
 
 Choose ONE module:
-- workstyle: when the user asks to create/update/publish/manage a working arrangement such as schedules, shifts, fixed hours, rotations, staffing hours, work plans, or any workstyle setup for people/teams.
+- workstyle: when the user asks to create/update/publish/manage a working arrangement such as schedules, shifts, fixed hours, rotations, staffing hours, work plans, or any workstyle setup for people/teams. Also when the user asks to add/create an office, branch, location, site, team, group, or department.
 - knowledge_assistant: everything else (Q&A, troubleshooting, usage guidance, conversation not requesting a workstyle setup).
 
 Return ONLY JSON matching schema:
@@ -82,6 +82,27 @@ def routing_node(state: OrchestratorState, llm: LLMService, module_registry) -> 
     state_memory = state_get(state, "state_memory") or {}
     wiz = (state_memory.get("wizard") or {})
     workstyle_mem = (state_memory.get("workstyle") or {})
+
+    # ── Active standalone agent (add_office / add_team) → force-route to workstyle ──
+    standalone = (state_memory.get("standalone_agent") or {})
+    active_standalone = standalone.get("active")
+    if active_standalone in ("add_office", "add_team"):
+        forced_intent = Intent(
+            module="workstyle",
+            action="create",
+            sensitivity="write",
+            confidence=1.0,
+            needs_clarification=False,
+        )
+        return {
+            "intent": forced_intent.model_dump(),
+            "audit_log": [
+                audit_event(node, "forced_route_standalone_agent", {
+                    "agent": active_standalone,
+                    "intent": forced_intent.model_dump(),
+                }),
+            ],
+        }
 
     wizard_active = bool(
         wiz.get("status") in {"in_progress", "awaiting_confirmation"}
