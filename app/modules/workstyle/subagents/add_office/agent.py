@@ -22,6 +22,8 @@ from app.modules.workstyle.subagents.add_office.contracts import (
     OfficeStep4Extract,
     OfficeStep5Extract,
     OfficeStep6Extract,
+    OfficeStep7Extract,
+    OfficeStep8Extract,
     QuestionDetection,
     SkipDecision,
 )
@@ -36,7 +38,7 @@ from app.integrations.workplan.client import WorkplanApiClient
 
 
 WIZARD_SCENARIO = "add_office.create"
-TOTAL_STEPS = 6
+TOTAL_STEPS = 8
 _MEMORY_KEY = "add_office_wizard"
 
 
@@ -52,6 +54,8 @@ def _office_wizard_definition() -> WizardDefinition:
             StepDef(step=4, name="Area",          required_slots=["area_answered"]),
             StepDef(step=5, name="Address",       required_slots=["address_answered"]),
             StepDef(step=6, name="Manager",       required_slots=["manager_answered"]),
+            StepDef(step=7, name="Timezone",      required_slots=["timezone"]),
+            StepDef(step=8, name="Daylight Saving Time", required_slots=["is_dst_answered"]),
         ],
     )
 
@@ -141,6 +145,8 @@ def _multi_extract_patch(llm: LLMService, *, user_text: str) -> Dict[str, Any]:
     if ex.manager:
         patch["manager"] = ex.manager.strip()
         patch["manager_answered"] = True
+    if ex.timezone:
+        patch["timezone"] = ex.timezone.strip()
     return patch
 
 
@@ -195,6 +201,22 @@ def _extract_for_step(llm: LLMService, *, step: int, user_text: str) -> Dict[str
             return {"manager": ex.manager.strip(), "manager_answered": True}
         return {}
 
+    if step == 7:
+        if _is_skip_intent(llm, user_text):
+            return {}
+        obj = _llm_extract(llm, system_prompt=step_system_prompt(7), user_text=user_text, model=OfficeStep7Extract)
+        ex = obj if isinstance(obj, OfficeStep7Extract) else OfficeStep7Extract()
+        return {"timezone": ex.timezone.strip()} if ex.timezone else {}
+
+    if step == 8:
+        if _is_skip_intent(llm, user_text):
+            return {"is_dst_applied": False, "is_dst_answered": True}
+        obj = _llm_extract(llm, system_prompt=step_system_prompt(8), user_text=user_text, model=OfficeStep8Extract)
+        ex = obj if isinstance(obj, OfficeStep8Extract) else OfficeStep8Extract()
+        if ex.is_dst_applied is not None:
+            return {"is_dst_applied": ex.is_dst_applied, "is_dst_answered": True}
+        return {}
+
     return {}
 
 
@@ -209,6 +231,8 @@ def _progress_summary(d: Dict[str, Any], current_step: int) -> str:
         (4, "Area", d.get("area") if d.get("area_answered") else None),
         (5, "Address", d.get("address") if d.get("address_answered") else None),
         (6, "Manager", d.get("manager") if d.get("manager_answered") else None),
+        (7, "Timezone", d.get("timezone")),
+        (8, "DST", str(d.get("is_dst_applied", False)) if d.get("is_dst_answered") else None),
     ]
 
     lines: List[str] = []
@@ -278,7 +302,18 @@ def _wizard_prompt(wiz: WizardState) -> str:
             f"Step 6/{TOTAL_STEPS} — Manager (optional)\n"
             "Provide the manager name, or type **skip** to continue without one.\n"
             "Example: Ahmed Hassan"
-            # + progress
+        )
+    if step == 7:
+        return (
+            f"Step 7/{TOTAL_STEPS} — Timezone\n"
+            "Provide the timezone for this office.\n"
+            "Example: Africa/Cairo, America/New_York, Europe/London, UTC+2"
+        )
+    if step == 8:
+        return (
+            f"Step 8/{TOTAL_STEPS} — Daylight Saving Time\n"
+            "Should daylight saving time (DST) be applied for this office?\n"
+            "Reply **yes** to enable or **no** to disable."
         )
     return f"Step {step}/{TOTAL_STEPS}"
 
@@ -291,6 +326,8 @@ def _summarize_draft(d: Dict[str, Any]) -> str:
         f"- **Area**: {d.get('area') or '(none)'}",
         f"- **Address**: {d.get('address') or '(none)'}",
         f"- **Manager**: {d.get('manager') or '(none)'}",
+        f"- **Timezone**: {d.get('timezone', '—')}",
+        f"- **Daylight Saving Time**: {'Enabled' if d.get('is_dst_applied') else 'Disabled'}",
     ]
     return "\n".join(lines)
 
@@ -324,38 +361,29 @@ def _apply_user_text(llm: LLMService, *, wiz: WizardState, user_text: str) -> Wi
 
 # ── API call ───────────────────────────────────────────────────────
 
-def _build_create_office_payload(
-    draft: Dict[str, Any],
-    *,
-    employer_id: str,
-    timezone: str,
-) -> Dict[str, Any]:
+def _build_create_office_payload(draft: Dict[str, Any]) -> Dict[str, Any]:
+    manager_name = draft.get("manager") or ""
+    manager = {"id": "", "name": manager_name} if manager_name else None
     return {
-        "name": draft.get("name", ""),
-        "country": draft.get("country", ""),
-        "city": draft.get("city", ""),
-        "area": draft.get("area") or "",
         "address": draft.get("address") or "",
-        "dsthours": 0,
-        "dstminuets": 0,
-        "employerId": employer_id,
+        "area": draft.get("area") or "",
+        "city": draft.get("city", ""),
+        "country": draft.get("country", ""),
         "image": None,
-        "isDSTApplied": True,
-        "manager": draft.get("manager") or None,
-        "status": "ACTIVE",
-        "timeZone": timezone,
+        "isDSTApplied": bool(draft.get("is_dst_applied", False)),
+        "manager": manager,
+        "name": draft.get("name", ""),
+        "timeZone": draft.get("timezone", ""),
     }
 
 
 def _create_office_via_api(
     *,
     draft: Dict[str, Any],
-    employer_id: str,
-    timezone: str,
     bearer_token: Optional[str],
     workplan_api_base_url: str,
 ) -> Dict[str, Any]:
-    payload = _build_create_office_payload(draft, employer_id=employer_id, timezone=timezone)
+    payload = _build_create_office_payload(draft)
     client = WorkplanApiClient(
         base_url=workplan_api_base_url,
         client_id="GEMPR_ADMIN_WEB_PORTAL",
@@ -372,8 +400,6 @@ def handle_add_office_agent(
     llm: LLMService,
     memory: Dict[str, Any],
     user_text: str,
-    employer_id: str = "",
-    timezone: str = "",
     authorization: Optional[str] = None,
     workplan_api_base_url: Optional[str] = None,
 ) -> Tuple[Dict[str, Any], str, List[str], bool, Optional[Dict[str, Any]]]:
@@ -404,11 +430,9 @@ def handle_add_office_agent(
             # Call API
             if workplan_api_base_url:
                 try:
-                    token = (authorization or "").removeprefix("Bearer ").strip() or None
+                    token = (authorization or "").strip() or None
                     result = _create_office_via_api(
                         draft=wiz.draft,
-                        employer_id=employer_id,
-                        timezone=timezone,
                         bearer_token=token,
                         workplan_api_base_url=workplan_api_base_url,
                     )

@@ -9720,3 +9720,512 @@ elastic_transport.ConnectionError: Connection error caused by: NewConnectionErro
 2026-04-01 23:08:37,183 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
 2026-04-01 23:08:37,260 INFO elastic_transport.transport GET http://109.205.182.68:9229/geointime_cluster/_doc/6457983d5eab8019701dacc3%3Astrings%3Aapi%3Adefault [status:200 duration:0.073s]
 2026-04-01 23:08:37,355 INFO elastic_transport.transport PUT http://109.205.182.68:9229/geointime_cluster/_doc/6457983d5eab8019701dacc3%3Astrings%3Aapi%3Adefault?refresh=false [status:200 duration:0.093s]
+2026-04-01 23:14:28,936 INFO app.modules.knowledge_assistant.service Loaded RAG index from data/rag/index.pkl (chunks=17)
+2026-04-01 23:14:29,097 INFO elastic_transport.transport HEAD http://109.205.182.68:9229/geointime_cluster [status:200 duration:0.144s]
+2026-04-01 23:16:22,133 INFO app.modules.knowledge_assistant.service Loaded RAG index from data/rag/index.pkl (chunks=17)
+2026-04-01 23:16:22,339 INFO elastic_transport.transport HEAD http://109.205.182.68:9229/geointime_cluster [status:200 duration:0.188s]
+2026-04-01 23:17:01,586 INFO app.modules.knowledge_assistant.service Loaded RAG index from data/rag/index.pkl (chunks=17)
+2026-04-01 23:17:01,772 INFO elastic_transport.transport HEAD http://109.205.182.68:9229/geointime_cluster [status:200 duration:0.168s]
+2026-04-01 23:17:40,740 INFO elastic_transport.transport GET http://109.205.182.68:9229/geointime_cluster/_doc/6457983d5eab8019701dacc3%3Astrings%3Aapi%3Adefault [status:200 duration:0.087s]
+2026-04-01 23:17:44,022 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-04-01 23:17:46,459 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-04-01 23:17:47,989 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-04-01 23:17:49,237 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-04-01 23:17:49,806 INFO elastic_transport.transport GET http://109.205.182.68:9229/geointime_cluster/_doc/6457983d5eab8019701dacc3%3Astrings%3Aapi%3Adefault [status:200 duration:0.068s]
+2026-04-01 23:17:49,901 INFO elastic_transport.transport PUT http://109.205.182.68:9229/geointime_cluster/_doc/6457983d5eab8019701dacc3%3Astrings%3Aapi%3Adefault?refresh=false [status:200 duration:0.092s]
+2026-04-01 23:18:13,498 INFO elastic_transport.transport GET http://109.205.182.68:9229/geointime_cluster/_doc/6457983d5eab8019701dacc3%3Astrings%3Aapi%3Adefault [status:200 duration:0.090s]
+2026-04-01 23:18:17,260 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-04-01 23:18:18,785 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-04-01 23:18:19,994 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-04-01 23:18:21,474 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-04-01 23:18:21,893 INFO elastic_transport.transport GET http://109.205.182.68:9229/geointime_cluster/_doc/6457983d5eab8019701dacc3%3Astrings%3Aapi%3Adefault [status:200 duration:0.070s]
+2026-04-01 23:18:21,976 INFO elastic_transport.transport PUT http://109.205.182.68:9229/geointime_cluster/_doc/6457983d5eab8019701dacc3%3Astrings%3Aapi%3Adefault?refresh=false [status:200 duration:0.083s]
+2026-04-01 23:18:29,781 INFO elastic_transport.transport GET http://109.205.182.68:9229/geointime_cluster/_doc/6457983d5eab8019701dacc3%3Astrings%3Aapi%3Adefault [status:200 duration:0.225s]
+2026-04-01 23:18:31,602 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-04-01 23:18:33,384 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-04-01 23:18:34,596 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-04-01 23:18:34,667 INFO elastic_transport.transport GET http://109.205.182.68:9229/geointime_cluster/_doc/6457983d5eab8019701dacc3%3Astrings%3Aapi%3Adefault [status:200 duration:0.069s]
+2026-04-01 23:18:34,743 INFO elastic_transport.transport PUT http://109.205.182.68:9229/geointime_cluster/_doc/6457983d5eab8019701dacc3%3Astrings%3Aapi%3Adefault?refresh=false [status:200 duration:0.075s]
+2026-04-01 23:18:38,410 INFO elastic_transport.transport GET http://109.205.182.68:9229/geointime_cluster/_doc/6457983d5eab8019701dacc3%3Astrings%3Aapi%3Adefault [status:200 duration:0.092s]
+2026-04-01 23:18:39,812 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-04-01 23:18:41,553 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-04-01 23:18:42,931 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-04-01 23:18:44,003 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-04-01 23:18:47,084 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-04-01 23:18:47,200 INFO elastic_transport.transport GET http://109.205.182.68:9229/geointime_cluster/_doc/6457983d5eab8019701dacc3%3Astrings%3Aapi%3Adefault [status:200 duration:0.070s]
+2026-04-01 23:18:47,295 INFO elastic_transport.transport PUT http://109.205.182.68:9229/geointime_cluster/_doc/6457983d5eab8019701dacc3%3Astrings%3Aapi%3Adefault?refresh=false [status:200 duration:0.094s]
+2026-04-01 23:21:23,078 INFO elastic_transport.transport GET http://109.205.182.68:9229/geointime_cluster/_doc/6457983d5eab8019701dacc3%3Astrings%3Aapi%3Adefault [status:200 duration:0.105s]
+2026-04-01 23:21:25,090 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-04-01 23:21:27,442 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-04-01 23:21:28,816 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-04-01 23:21:28,887 INFO elastic_transport.transport GET http://109.205.182.68:9229/geointime_cluster/_doc/6457983d5eab8019701dacc3%3Astrings%3Aapi%3Adefault [status:200 duration:0.068s]
+2026-04-01 23:21:28,994 INFO elastic_transport.transport PUT http://109.205.182.68:9229/geointime_cluster/_doc/6457983d5eab8019701dacc3%3Astrings%3Aapi%3Adefault?refresh=false [status:200 duration:0.104s]
+2026-04-01 23:21:32,965 INFO elastic_transport.transport GET http://109.205.182.68:9229/geointime_cluster/_doc/6457983d5eab8019701dacc3%3Astrings%3Aapi%3Adefault [status:200 duration:0.070s]
+2026-04-01 23:21:34,916 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-04-01 23:21:36,653 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-04-01 23:21:38,201 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-04-01 23:21:38,277 INFO elastic_transport.transport GET http://109.205.182.68:9229/geointime_cluster/_doc/6457983d5eab8019701dacc3%3Astrings%3Aapi%3Adefault [status:200 duration:0.071s]
+2026-04-01 23:21:38,373 INFO elastic_transport.transport PUT http://109.205.182.68:9229/geointime_cluster/_doc/6457983d5eab8019701dacc3%3Astrings%3Aapi%3Adefault?refresh=false [status:200 duration:0.095s]
+2026-04-01 23:21:55,826 INFO elastic_transport.transport GET http://109.205.182.68:9229/geointime_cluster/_doc/6457983d5eab8019701dacc3%3Astrings%3Aapi%3Adefault [status:200 duration:0.071s]
+2026-04-01 23:21:57,809 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-04-01 23:21:59,411 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-04-01 23:22:00,832 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-04-01 23:22:02,051 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-04-01 23:22:03,532 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-04-01 23:22:03,644 INFO elastic_transport.transport GET http://109.205.182.68:9229/geointime_cluster/_doc/6457983d5eab8019701dacc3%3Astrings%3Aapi%3Adefault [status:200 duration:0.071s]
+2026-04-01 23:22:03,798 INFO elastic_transport.transport PUT http://109.205.182.68:9229/geointime_cluster/_doc/6457983d5eab8019701dacc3%3Astrings%3Aapi%3Adefault?refresh=false [status:200 duration:0.154s]
+2026-04-01 23:22:08,457 INFO elastic_transport.transport GET http://109.205.182.68:9229/geointime_cluster/_doc/6457983d5eab8019701dacc3%3Astrings%3Aapi%3Adefault [status:200 duration:0.088s]
+2026-04-01 23:22:11,983 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-04-01 23:22:14,758 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-04-01 23:22:15,882 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-04-01 23:22:16,867 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-04-01 23:22:19,364 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-04-01 23:22:19,439 INFO elastic_transport.transport GET http://109.205.182.68:9229/geointime_cluster/_doc/6457983d5eab8019701dacc3%3Astrings%3Aapi%3Adefault [status:200 duration:0.072s]
+2026-04-01 23:22:19,519 INFO elastic_transport.transport PUT http://109.205.182.68:9229/geointime_cluster/_doc/6457983d5eab8019701dacc3%3Astrings%3Aapi%3Adefault?refresh=false [status:200 duration:0.079s]
+2026-04-01 23:24:53,162 INFO elastic_transport.transport GET http://109.205.182.68:9229/geointime_cluster/_doc/6457983d5eab8019701dacc3%3Astrings%3Aapi%3Adefault [status:200 duration:0.069s]
+2026-04-01 23:24:55,317 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-04-01 23:24:57,009 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-04-01 23:24:58,283 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-04-01 23:24:59,201 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-04-01 23:25:03,917 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-04-01 23:25:03,987 INFO elastic_transport.transport GET http://109.205.182.68:9229/geointime_cluster/_doc/6457983d5eab8019701dacc3%3Astrings%3Aapi%3Adefault [status:200 duration:0.067s]
+2026-04-01 23:25:04,098 INFO elastic_transport.transport PUT http://109.205.182.68:9229/geointime_cluster/_doc/6457983d5eab8019701dacc3%3Astrings%3Aapi%3Adefault?refresh=false [status:200 duration:0.109s]
+2026-04-01 23:26:00,337 INFO elastic_transport.transport GET http://109.205.182.68:9229/geointime_cluster/_doc/6457983d5eab8019701dacc3%3Astrings%3Aapi%3Adefault [status:200 duration:0.193s]
+2026-04-01 23:26:02,186 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-04-01 23:26:03,926 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-04-01 23:26:05,045 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-04-01 23:26:06,178 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-04-01 23:26:09,255 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-04-01 23:26:09,376 INFO elastic_transport.transport GET http://109.205.182.68:9229/geointime_cluster/_doc/6457983d5eab8019701dacc3%3Astrings%3Aapi%3Adefault [status:200 duration:0.118s]
+2026-04-01 23:26:09,515 INFO elastic_transport.transport PUT http://109.205.182.68:9229/geointime_cluster/_doc/6457983d5eab8019701dacc3%3Astrings%3Aapi%3Adefault?refresh=false [status:200 duration:0.137s]
+2026-04-01 23:26:43,334 INFO elastic_transport.transport GET http://109.205.182.68:9229/geointime_cluster/_doc/6457983d5eab8019701dacc3%3Astrings%3Aapi%3Adefault [status:200 duration:0.101s]
+2026-04-01 23:26:45,199 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-04-01 23:26:47,221 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-04-01 23:26:48,676 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-04-01 23:26:58,196 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-04-01 23:27:01,165 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-04-01 23:27:01,245 INFO elastic_transport.transport GET http://109.205.182.68:9229/geointime_cluster/_doc/6457983d5eab8019701dacc3%3Astrings%3Aapi%3Adefault [status:200 duration:0.077s]
+2026-04-01 23:27:01,335 INFO elastic_transport.transport PUT http://109.205.182.68:9229/geointime_cluster/_doc/6457983d5eab8019701dacc3%3Astrings%3Aapi%3Adefault?refresh=false [status:200 duration:0.088s]
+2026-04-01 23:27:18,199 INFO elastic_transport.transport GET http://109.205.182.68:9229/geointime_cluster/_doc/6457983d5eab8019701dacc3%3Astrings%3Aapi%3Adefault [status:200 duration:0.070s]
+2026-04-01 23:27:20,334 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-04-01 23:27:22,158 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-04-01 23:27:23,378 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-04-01 23:27:24,511 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-04-01 23:27:26,286 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-04-01 23:27:32,702 INFO elastic_transport.transport GET http://109.205.182.68:9229/geointime_cluster/_doc/6457983d5eab8019701dacc3%3Astrings%3Aapi%3Adefault [status:200 duration:0.071s]
+2026-04-01 23:27:32,806 INFO elastic_transport.transport PUT http://109.205.182.68:9229/geointime_cluster/_doc/6457983d5eab8019701dacc3%3Astrings%3Aapi%3Adefault?refresh=false [status:200 duration:0.102s]
+2026-04-01 23:27:49,180 INFO elastic_transport.transport GET http://109.205.182.68:9229/geointime_cluster/_doc/6457983d5eab8019701dacc3%3Astrings%3Aapi%3Adefault [status:200 duration:0.113s]
+2026-04-01 23:27:50,827 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-04-01 23:27:52,680 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-04-01 23:27:54,614 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-04-01 23:27:55,537 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-04-01 23:27:56,393 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-04-01 23:27:56,667 INFO elastic_transport.transport GET http://109.205.182.68:9229/geointime_cluster/_doc/6457983d5eab8019701dacc3%3Astrings%3Aapi%3Adefault [status:200 duration:0.239s]
+2026-04-01 23:27:56,764 INFO elastic_transport.transport PUT http://109.205.182.68:9229/geointime_cluster/_doc/6457983d5eab8019701dacc3%3Astrings%3Aapi%3Adefault?refresh=false [status:200 duration:0.095s]
+2026-04-01 23:28:07,712 INFO elastic_transport.transport GET http://109.205.182.68:9229/geointime_cluster/_doc/6457983d5eab8019701dacc3%3Astrings%3Aapi%3Adefault [status:200 duration:0.098s]
+2026-04-01 23:28:09,281 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-04-01 23:28:11,407 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-04-01 23:28:12,750 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-04-01 23:28:14,341 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-04-01 23:28:15,104 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-04-01 23:28:15,213 INFO elastic_transport.transport GET http://109.205.182.68:9229/geointime_cluster/_doc/6457983d5eab8019701dacc3%3Astrings%3Aapi%3Adefault [status:200 duration:0.070s]
+2026-04-01 23:28:15,297 INFO elastic_transport.transport PUT http://109.205.182.68:9229/geointime_cluster/_doc/6457983d5eab8019701dacc3%3Astrings%3Aapi%3Adefault?refresh=false [status:200 duration:0.084s]
+2026-04-01 23:29:02,671 INFO elastic_transport.transport GET http://109.205.182.68:9229/geointime_cluster/_doc/6457983d5eab8019701dacc3%3Astrings%3Aapi%3Adefault [status:200 duration:0.068s]
+2026-04-01 23:29:04,870 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-04-01 23:29:06,365 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-04-01 23:29:07,728 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-04-01 23:29:08,660 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-04-01 23:29:09,571 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-04-01 23:29:09,683 INFO elastic_transport.transport GET http://109.205.182.68:9229/geointime_cluster/_doc/6457983d5eab8019701dacc3%3Astrings%3Aapi%3Adefault [status:200 duration:0.082s]
+2026-04-01 23:29:09,772 INFO elastic_transport.transport PUT http://109.205.182.68:9229/geointime_cluster/_doc/6457983d5eab8019701dacc3%3Astrings%3Aapi%3Adefault?refresh=false [status:200 duration:0.087s]
+2026-04-01 23:29:17,737 INFO elastic_transport.transport GET http://109.205.182.68:9229/geointime_cluster/_doc/6457983d5eab8019701dacc3%3Astrings%3Aapi%3Adefault [status:200 duration:0.070s]
+2026-04-01 23:29:21,347 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-04-01 23:29:25,046 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-04-01 23:29:26,215 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-04-01 23:29:27,134 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-04-01 23:29:33,191 INFO elastic_transport.transport GET http://109.205.182.68:9229/geointime_cluster/_doc/6457983d5eab8019701dacc3%3Astrings%3Aapi%3Adefault [status:200 duration:0.068s]
+2026-04-01 23:29:33,278 INFO elastic_transport.transport PUT http://109.205.182.68:9229/geointime_cluster/_doc/6457983d5eab8019701dacc3%3Astrings%3Aapi%3Adefault?refresh=false [status:200 duration:0.086s]
+2026-04-24 21:42:21,212 INFO app.modules.knowledge_assistant.service Loaded RAG index from data/rag/index.pkl (chunks=17)
+2026-04-24 21:42:21,519 INFO elastic_transport.transport HEAD http://109.205.182.68:9229/geointime_cluster [status:N/A duration:0.292s]
+2026-04-24 21:42:21,519 WARNING elastic_transport.node_pool Node <Urllib3HttpNode(http://109.205.182.68:9229)> has failed for 1 times in a row, putting on 1 second timeout
+2026-04-24 21:42:21,519 WARNING elastic_transport.transport Retrying request after failure (attempt 0 of 3)
+Traceback (most recent call last):
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connectionpool.py", line 787, in urlopen
+    response = self._make_request(
+               ^^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connectionpool.py", line 534, in _make_request
+    response = conn.getresponse()
+               ^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connection.py", line 571, in getresponse
+    httplib_response = super().getresponse()
+                       ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\menna\AppData\Local\Programs\Python\Python311\Lib\http\client.py", line 1374, in getresponse
+    response.begin()
+  File "C:\Users\menna\AppData\Local\Programs\Python\Python311\Lib\http\client.py", line 318, in begin
+    version, status, reason = self._read_status()
+                              ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\menna\AppData\Local\Programs\Python\Python311\Lib\http\client.py", line 287, in _read_status
+    raise RemoteDisconnected("Remote end closed connection without"
+http.client.RemoteDisconnected: Remote end closed connection without response
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\elastic_transport\_node\_http_urllib3.py", line 167, in perform_request
+    response = self.pool.urlopen(
+               ^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connectionpool.py", line 841, in urlopen
+    retries = retries.increment(
+              ^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\util\retry.py", line 449, in increment
+    raise reraise(type(error), error, _stacktrace)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\util\util.py", line 38, in reraise
+    raise value.with_traceback(tb)
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connectionpool.py", line 787, in urlopen
+    response = self._make_request(
+               ^^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connectionpool.py", line 534, in _make_request
+    response = conn.getresponse()
+               ^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connection.py", line 571, in getresponse
+    httplib_response = super().getresponse()
+                       ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\menna\AppData\Local\Programs\Python\Python311\Lib\http\client.py", line 1374, in getresponse
+    response.begin()
+  File "C:\Users\menna\AppData\Local\Programs\Python\Python311\Lib\http\client.py", line 318, in begin
+    version, status, reason = self._read_status()
+                              ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\menna\AppData\Local\Programs\Python\Python311\Lib\http\client.py", line 287, in _read_status
+    raise RemoteDisconnected("Remote end closed connection without"
+urllib3.exceptions.ProtocolError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\elastic_transport\_transport.py", line 342, in perform_request
+    resp = node.perform_request(
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\elastic_transport\_node\_http_urllib3.py", line 202, in perform_request
+    raise err from e
+elastic_transport.ConnectionError: Connection error caused by: ProtocolError(('Connection aborted.', RemoteDisconnected('Remote end closed connection without response')))
+2026-04-24 21:42:22,145 INFO elastic_transport.transport HEAD http://109.205.182.68:9229/geointime_cluster [status:N/A duration:0.532s]
+2026-04-24 21:42:22,145 WARNING elastic_transport.node_pool Node <Urllib3HttpNode(http://109.205.182.68:9229)> has failed for 2 times in a row, putting on 2 second timeout
+2026-04-24 21:42:22,146 WARNING elastic_transport.transport Retrying request after failure (attempt 1 of 3)
+Traceback (most recent call last):
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connectionpool.py", line 787, in urlopen
+    response = self._make_request(
+               ^^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connectionpool.py", line 534, in _make_request
+    response = conn.getresponse()
+               ^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connection.py", line 571, in getresponse
+    httplib_response = super().getresponse()
+                       ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\menna\AppData\Local\Programs\Python\Python311\Lib\http\client.py", line 1374, in getresponse
+    response.begin()
+  File "C:\Users\menna\AppData\Local\Programs\Python\Python311\Lib\http\client.py", line 318, in begin
+    version, status, reason = self._read_status()
+                              ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\menna\AppData\Local\Programs\Python\Python311\Lib\http\client.py", line 287, in _read_status
+    raise RemoteDisconnected("Remote end closed connection without"
+http.client.RemoteDisconnected: Remote end closed connection without response
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\elastic_transport\_node\_http_urllib3.py", line 167, in perform_request
+    response = self.pool.urlopen(
+               ^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connectionpool.py", line 841, in urlopen
+    retries = retries.increment(
+              ^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\util\retry.py", line 449, in increment
+    raise reraise(type(error), error, _stacktrace)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\util\util.py", line 38, in reraise
+    raise value.with_traceback(tb)
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connectionpool.py", line 787, in urlopen
+    response = self._make_request(
+               ^^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connectionpool.py", line 534, in _make_request
+    response = conn.getresponse()
+               ^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connection.py", line 571, in getresponse
+    httplib_response = super().getresponse()
+                       ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\menna\AppData\Local\Programs\Python\Python311\Lib\http\client.py", line 1374, in getresponse
+    response.begin()
+  File "C:\Users\menna\AppData\Local\Programs\Python\Python311\Lib\http\client.py", line 318, in begin
+    version, status, reason = self._read_status()
+                              ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\menna\AppData\Local\Programs\Python\Python311\Lib\http\client.py", line 287, in _read_status
+    raise RemoteDisconnected("Remote end closed connection without"
+urllib3.exceptions.ProtocolError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\elastic_transport\_transport.py", line 342, in perform_request
+    resp = node.perform_request(
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\elastic_transport\_node\_http_urllib3.py", line 202, in perform_request
+    raise err from e
+elastic_transport.ConnectionError: Connection error caused by: ProtocolError(('Connection aborted.', RemoteDisconnected('Remote end closed connection without response')))
+2026-04-24 21:42:22,365 INFO elastic_transport.transport HEAD http://109.205.182.68:9229/geointime_cluster [status:N/A duration:0.218s]
+2026-04-24 21:42:22,365 WARNING elastic_transport.node_pool Node <Urllib3HttpNode(http://109.205.182.68:9229)> has failed for 3 times in a row, putting on 4 second timeout
+2026-04-24 21:42:22,365 WARNING elastic_transport.transport Retrying request after failure (attempt 2 of 3)
+Traceback (most recent call last):
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connectionpool.py", line 787, in urlopen
+    response = self._make_request(
+               ^^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connectionpool.py", line 534, in _make_request
+    response = conn.getresponse()
+               ^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connection.py", line 571, in getresponse
+    httplib_response = super().getresponse()
+                       ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\menna\AppData\Local\Programs\Python\Python311\Lib\http\client.py", line 1374, in getresponse
+    response.begin()
+  File "C:\Users\menna\AppData\Local\Programs\Python\Python311\Lib\http\client.py", line 318, in begin
+    version, status, reason = self._read_status()
+                              ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\menna\AppData\Local\Programs\Python\Python311\Lib\http\client.py", line 287, in _read_status
+    raise RemoteDisconnected("Remote end closed connection without"
+http.client.RemoteDisconnected: Remote end closed connection without response
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\elastic_transport\_node\_http_urllib3.py", line 167, in perform_request
+    response = self.pool.urlopen(
+               ^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connectionpool.py", line 841, in urlopen
+    retries = retries.increment(
+              ^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\util\retry.py", line 449, in increment
+    raise reraise(type(error), error, _stacktrace)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\util\util.py", line 38, in reraise
+    raise value.with_traceback(tb)
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connectionpool.py", line 787, in urlopen
+    response = self._make_request(
+               ^^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connectionpool.py", line 534, in _make_request
+    response = conn.getresponse()
+               ^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connection.py", line 571, in getresponse
+    httplib_response = super().getresponse()
+                       ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\menna\AppData\Local\Programs\Python\Python311\Lib\http\client.py", line 1374, in getresponse
+    response.begin()
+  File "C:\Users\menna\AppData\Local\Programs\Python\Python311\Lib\http\client.py", line 318, in begin
+    version, status, reason = self._read_status()
+                              ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\menna\AppData\Local\Programs\Python\Python311\Lib\http\client.py", line 287, in _read_status
+    raise RemoteDisconnected("Remote end closed connection without"
+urllib3.exceptions.ProtocolError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\elastic_transport\_transport.py", line 342, in perform_request
+    resp = node.perform_request(
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\elastic_transport\_node\_http_urllib3.py", line 202, in perform_request
+    raise err from e
+elastic_transport.ConnectionError: Connection error caused by: ProtocolError(('Connection aborted.', RemoteDisconnected('Remote end closed connection without response')))
+2026-04-24 21:42:22,567 INFO elastic_transport.transport HEAD http://109.205.182.68:9229/geointime_cluster [status:N/A duration:0.200s]
+2026-04-24 21:42:22,567 WARNING elastic_transport.node_pool Node <Urllib3HttpNode(http://109.205.182.68:9229)> has failed for 4 times in a row, putting on 8 second timeout
+2026-04-24 21:42:43,068 INFO app.modules.knowledge_assistant.service Loaded RAG index from data/rag/index.pkl (chunks=17)
+2026-04-24 21:42:43,649 INFO elastic_transport.transport HEAD http://109.205.182.68:9229/geointime_cluster [status:N/A duration:0.564s]
+2026-04-24 21:42:43,650 WARNING elastic_transport.node_pool Node <Urllib3HttpNode(http://109.205.182.68:9229)> has failed for 1 times in a row, putting on 1 second timeout
+2026-04-24 21:42:43,650 WARNING elastic_transport.transport Retrying request after failure (attempt 0 of 3)
+Traceback (most recent call last):
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connectionpool.py", line 787, in urlopen
+    response = self._make_request(
+               ^^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connectionpool.py", line 534, in _make_request
+    response = conn.getresponse()
+               ^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connection.py", line 571, in getresponse
+    httplib_response = super().getresponse()
+                       ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\menna\AppData\Local\Programs\Python\Python311\Lib\http\client.py", line 1374, in getresponse
+    response.begin()
+  File "C:\Users\menna\AppData\Local\Programs\Python\Python311\Lib\http\client.py", line 318, in begin
+    version, status, reason = self._read_status()
+                              ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\menna\AppData\Local\Programs\Python\Python311\Lib\http\client.py", line 287, in _read_status
+    raise RemoteDisconnected("Remote end closed connection without"
+http.client.RemoteDisconnected: Remote end closed connection without response
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\elastic_transport\_node\_http_urllib3.py", line 167, in perform_request
+    response = self.pool.urlopen(
+               ^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connectionpool.py", line 841, in urlopen
+    retries = retries.increment(
+              ^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\util\retry.py", line 449, in increment
+    raise reraise(type(error), error, _stacktrace)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\util\util.py", line 38, in reraise
+    raise value.with_traceback(tb)
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connectionpool.py", line 787, in urlopen
+    response = self._make_request(
+               ^^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connectionpool.py", line 534, in _make_request
+    response = conn.getresponse()
+               ^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connection.py", line 571, in getresponse
+    httplib_response = super().getresponse()
+                       ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\menna\AppData\Local\Programs\Python\Python311\Lib\http\client.py", line 1374, in getresponse
+    response.begin()
+  File "C:\Users\menna\AppData\Local\Programs\Python\Python311\Lib\http\client.py", line 318, in begin
+    version, status, reason = self._read_status()
+                              ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\menna\AppData\Local\Programs\Python\Python311\Lib\http\client.py", line 287, in _read_status
+    raise RemoteDisconnected("Remote end closed connection without"
+urllib3.exceptions.ProtocolError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\elastic_transport\_transport.py", line 342, in perform_request
+    resp = node.perform_request(
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\elastic_transport\_node\_http_urllib3.py", line 202, in perform_request
+    raise err from e
+elastic_transport.ConnectionError: Connection error caused by: ProtocolError(('Connection aborted.', RemoteDisconnected('Remote end closed connection without response')))
+2026-04-24 21:42:44,044 INFO elastic_transport.transport HEAD http://109.205.182.68:9229/geointime_cluster [status:N/A duration:0.391s]
+2026-04-24 21:42:44,046 WARNING elastic_transport.node_pool Node <Urllib3HttpNode(http://109.205.182.68:9229)> has failed for 2 times in a row, putting on 2 second timeout
+2026-04-24 21:42:44,046 WARNING elastic_transport.transport Retrying request after failure (attempt 1 of 3)
+Traceback (most recent call last):
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connectionpool.py", line 787, in urlopen
+    response = self._make_request(
+               ^^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connectionpool.py", line 534, in _make_request
+    response = conn.getresponse()
+               ^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connection.py", line 571, in getresponse
+    httplib_response = super().getresponse()
+                       ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\menna\AppData\Local\Programs\Python\Python311\Lib\http\client.py", line 1374, in getresponse
+    response.begin()
+  File "C:\Users\menna\AppData\Local\Programs\Python\Python311\Lib\http\client.py", line 318, in begin
+    version, status, reason = self._read_status()
+                              ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\menna\AppData\Local\Programs\Python\Python311\Lib\http\client.py", line 287, in _read_status
+    raise RemoteDisconnected("Remote end closed connection without"
+http.client.RemoteDisconnected: Remote end closed connection without response
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\elastic_transport\_node\_http_urllib3.py", line 167, in perform_request
+    response = self.pool.urlopen(
+               ^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connectionpool.py", line 841, in urlopen
+    retries = retries.increment(
+              ^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\util\retry.py", line 449, in increment
+    raise reraise(type(error), error, _stacktrace)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\util\util.py", line 38, in reraise
+    raise value.with_traceback(tb)
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connectionpool.py", line 787, in urlopen
+    response = self._make_request(
+               ^^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connectionpool.py", line 534, in _make_request
+    response = conn.getresponse()
+               ^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connection.py", line 571, in getresponse
+    httplib_response = super().getresponse()
+                       ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\menna\AppData\Local\Programs\Python\Python311\Lib\http\client.py", line 1374, in getresponse
+    response.begin()
+  File "C:\Users\menna\AppData\Local\Programs\Python\Python311\Lib\http\client.py", line 318, in begin
+    version, status, reason = self._read_status()
+                              ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\menna\AppData\Local\Programs\Python\Python311\Lib\http\client.py", line 287, in _read_status
+    raise RemoteDisconnected("Remote end closed connection without"
+urllib3.exceptions.ProtocolError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\elastic_transport\_transport.py", line 342, in perform_request
+    resp = node.perform_request(
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\elastic_transport\_node\_http_urllib3.py", line 202, in perform_request
+    raise err from e
+elastic_transport.ConnectionError: Connection error caused by: ProtocolError(('Connection aborted.', RemoteDisconnected('Remote end closed connection without response')))
+2026-04-24 21:42:44,414 INFO elastic_transport.transport HEAD http://109.205.182.68:9229/geointime_cluster [status:N/A duration:0.365s]
+2026-04-24 21:42:44,415 WARNING elastic_transport.node_pool Node <Urllib3HttpNode(http://109.205.182.68:9229)> has failed for 3 times in a row, putting on 4 second timeout
+2026-04-24 21:42:44,415 WARNING elastic_transport.transport Retrying request after failure (attempt 2 of 3)
+Traceback (most recent call last):
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connectionpool.py", line 787, in urlopen
+    response = self._make_request(
+               ^^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connectionpool.py", line 534, in _make_request
+    response = conn.getresponse()
+               ^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connection.py", line 571, in getresponse
+    httplib_response = super().getresponse()
+                       ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\menna\AppData\Local\Programs\Python\Python311\Lib\http\client.py", line 1374, in getresponse
+    response.begin()
+  File "C:\Users\menna\AppData\Local\Programs\Python\Python311\Lib\http\client.py", line 318, in begin
+    version, status, reason = self._read_status()
+                              ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\menna\AppData\Local\Programs\Python\Python311\Lib\http\client.py", line 287, in _read_status
+    raise RemoteDisconnected("Remote end closed connection without"
+http.client.RemoteDisconnected: Remote end closed connection without response
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\elastic_transport\_node\_http_urllib3.py", line 167, in perform_request
+    response = self.pool.urlopen(
+               ^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connectionpool.py", line 841, in urlopen
+    retries = retries.increment(
+              ^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\util\retry.py", line 449, in increment
+    raise reraise(type(error), error, _stacktrace)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\util\util.py", line 38, in reraise
+    raise value.with_traceback(tb)
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connectionpool.py", line 787, in urlopen
+    response = self._make_request(
+               ^^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connectionpool.py", line 534, in _make_request
+    response = conn.getresponse()
+               ^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connection.py", line 571, in getresponse
+    httplib_response = super().getresponse()
+                       ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\menna\AppData\Local\Programs\Python\Python311\Lib\http\client.py", line 1374, in getresponse
+    response.begin()
+  File "C:\Users\menna\AppData\Local\Programs\Python\Python311\Lib\http\client.py", line 318, in begin
+    version, status, reason = self._read_status()
+                              ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\menna\AppData\Local\Programs\Python\Python311\Lib\http\client.py", line 287, in _read_status
+    raise RemoteDisconnected("Remote end closed connection without"
+urllib3.exceptions.ProtocolError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\elastic_transport\_transport.py", line 342, in perform_request
+    resp = node.perform_request(
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\elastic_transport\_node\_http_urllib3.py", line 202, in perform_request
+    raise err from e
+elastic_transport.ConnectionError: Connection error caused by: ProtocolError(('Connection aborted.', RemoteDisconnected('Remote end closed connection without response')))
+2026-04-24 21:42:44,617 INFO elastic_transport.transport HEAD http://109.205.182.68:9229/geointime_cluster [status:N/A duration:0.200s]
+2026-04-24 21:42:44,618 WARNING elastic_transport.node_pool Node <Urllib3HttpNode(http://109.205.182.68:9229)> has failed for 4 times in a row, putting on 8 second timeout

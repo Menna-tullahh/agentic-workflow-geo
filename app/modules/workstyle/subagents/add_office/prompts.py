@@ -15,6 +15,7 @@ Accepted labels/examples (case-insensitive):
 - area / district / zone: <value>
 - address / location: <value>
 - manager / manager name: <value>
+- timezone / time zone / tz: <value>
 
 Return ONLY JSON matching the schema. No extra keys.
 """.strip()
@@ -107,6 +108,26 @@ def step_system_prompt(step: int) -> str:
             "- The user can say the name directly.\n"
             "- If user wants to skip, return null.\n"
             "Extract: manager (string or null).\n"
+            "Return ONLY JSON matching the schema."
+        )
+    if step == 7:
+        return (
+            "You are extracting Step 7 for an Add Office wizard.\n"
+            "Step 7 is the office timezone (e.g. Africa/Cairo, America/New_York, UTC+2, Europe/London).\n"
+            "- The user may provide an IANA timezone name or UTC offset.\n"
+            "- Extract the timezone string exactly as provided.\n"
+            "- Only return null if there is truly no timezone-like phrase.\n"
+            "Extract: timezone (string or null).\n"
+            "Return ONLY JSON matching the schema."
+        )
+    if step == 8:
+        return (
+            "You are extracting Step 8 for an Add Office wizard.\n"
+            "Step 8 asks whether daylight saving time (DST) should be enabled for this office.\n"
+            "- Return true if the user says yes, enable, apply, use DST, etc.\n"
+            "- Return false if the user says no, disable, skip, don't apply, etc.\n"
+            "- If the user skips or says nothing meaningful, return false.\n"
+            "Extract: is_dst_applied (boolean or null).\n"
             "Return ONLY JSON matching the schema."
         )
     return "Return ONLY JSON matching the schema."

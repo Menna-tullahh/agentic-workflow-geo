@@ -88,7 +88,7 @@ class WorkplanApiClient:
         payload: Dict[str, Any],
         bearer_token: Optional[str],
     ) -> Dict[str, Any]:
-        url = f"{self._base_url}/employer/api/v1/employer/office"
+        url = f"{self._base_url}/employer/api/v2/employer/office"
 
         headers = {
             "Content-Type": "application/json",

@@ -43,6 +43,18 @@ class OfficeStep6Extract(BaseModel):
     manager: Optional[str] = None
 
 
+class OfficeStep7Extract(BaseModel):
+    """Step 7: Timezone string (e.g. Africa/Cairo, UTC+2)."""
+    model_config = ConfigDict(extra="forbid")
+    timezone: Optional[str] = None
+
+
+class OfficeStep8Extract(BaseModel):
+    """Step 8: isDSTApplied — whether daylight saving time is enabled."""
+    model_config = ConfigDict(extra="forbid")
+    is_dst_applied: Optional[bool] = None
+
+
 # ── Multi-step extraction (explicit labels only) ───────────────────
 
 class OfficeMultiExtract(BaseModel):
@@ -55,6 +67,7 @@ class OfficeMultiExtract(BaseModel):
     area: Optional[str] = None
     address: Optional[str] = None
     manager: Optional[str] = None
+    timezone: Optional[str] = None
 
 
 # ── Skip intent ────────────────────────────────────────────────────

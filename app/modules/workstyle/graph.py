@@ -127,8 +127,6 @@ def build_graph(llm: LLMService):
             llm=llm,
             memory=state_memory,
             user_text=user_text,
-            employer_id=str(ctx.get("employer_id", "")),
-            timezone=str(ctx.get("timezone", "")),
             authorization=authorization,
             workplan_api_base_url=integrations.get("workplan_api_base_url"),
         )
