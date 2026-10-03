@@ -1,7 +1,7 @@
 # P02: Semantic layer (vocabulary, definitions, time windows, roles)
 
 **Phase A, part 2 of 9.**
-**Status:** ⬜ not started
+**Status:** ✅ done (2026-10-03).
 
 ## Goal
 
@@ -394,10 +394,10 @@ def scope_sentence(scope: RoleScope, lang: str) -> str:
 
 ## Done checklist
 
-- [ ] All files exist; `python -m pytest tests/tasks_analyzer -q` passes.
-- [ ] The catalog tables above are implemented verbatim (names, values, synonyms, labels).
-- [ ] No `datetime.now()` outside `clock.py`.
-- [ ] Status line set to ✅ and the PLAN.md index updated.
+- [x] All files exist; `python -m pytest tests/tasks_analyzer -q` passes.
+- [x] The catalog tables above are implemented verbatim (names, values, synonyms, labels).
+- [x] No `datetime.now()` outside `clock.py`.
+- [x] Status line set to ✅ and the PLAN.md index updated.
 
 ## Kickoff prompt
 

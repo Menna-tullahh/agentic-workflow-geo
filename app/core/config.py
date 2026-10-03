@@ -103,6 +103,8 @@ class Settings(BaseSettings):
 
     # Tasks analyzer
     tasks_stale_default_days: int = Field(default=14, alias="TASKS_STALE_DEFAULT_DAYS")
+    tasks_week_start: str = Field(default="sunday", alias="TASKS_WEEK_START")  # sunday|monday|saturday
+    tasks_due_soon_hours: int = Field(default=48, alias="TASKS_DUE_SOON_HOURS")
 
     # Task Management API (read-only client)
     taskmgmt_api_base_url: str = Field(default="https://stagingdev.geointime.com/taskmgmt", alias="TASKMGMT_API_BASE_URL")
