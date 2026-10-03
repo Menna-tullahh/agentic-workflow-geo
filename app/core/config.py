@@ -115,6 +115,7 @@ class Settings(BaseSettings):
     tasks_max_rows: int = Field(default=5000, alias="TASKS_MAX_ROWS")
     tasks_concurrency: int = Field(default=8, alias="TASKS_CONCURRENCY")
     tasks_time_budget_s: float = Field(default=10.0, alias="TASKS_TIME_BUDGET_S")
+    tasks_analyzer_debug: bool = Field(default=False, alias="TASKS_ANALYZER_DEBUG")  # adds data.debug to the result
 
     # Task Management API (read-only client)
     taskmgmt_api_base_url: str = Field(default="https://stagingdev.geointime.com/taskmgmt", alias="TASKMGMT_API_BASE_URL")

@@ -178,8 +178,8 @@ scripts/
 | [P05](parts/P05_planner.md) | A | Planner: strategies + pushdown | P04 | – | ✅ |
 | [P06](parts/P06_executor.md) | A | Executor + normalization | P05 + **U1** | – | ✅ |
 | [P07](parts/P07_compute.md) | A | Compute engine + pipeline | P06 | – | ✅ |
-| [P08](parts/P08_answering.md) | A | Answering: grounded plain text + templates | P07 | – | ⬜ |
-| [P09](parts/P09_wiring_e2e.md) | A | Module wiring + end-to-end (**Phase A done**) | P08 | **U3** manual staging run (token) | ⬜ |
+| [P08](parts/P08_answering.md) | A | Answering: grounded plain text + templates | P07 | – | ✅ |
+| [P09](parts/P09_wiring_e2e.md) | A | Module wiring + end-to-end (**Phase A done**) | P08 | **U3** manual staging run (token) | ✅ (U3 open) |
 | [P10](parts/P10_conversation.md) | B | Conversation: follow-ups + clarification replies | P09 | – | ⬜ |
 | [P11](parts/P11_orchestrator_polish.md) | B | Orchestrator polish (router, WS parity) | P09 | – | ⬜ |
 | [P12](parts/P12_evaluation.md) | B | Evaluation + hardening (≥ 150 golden, latency, roles, TZ) | P09 (P10) | tokens per role, DB TZ answer, prod volume | ⬜ |

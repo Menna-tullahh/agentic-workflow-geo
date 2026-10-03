@@ -1,7 +1,7 @@
 # P09: Module wiring + end-to-end (finish Phase A)
 
 **Phase A, part 9 of 9.**
-**Status:** ⬜ not started
+**Status:** ✅ code done (2026-10-03). User action **U3** (the manual staging run) is still open; **Phase A is complete only after U3.**
 
 ## Goal
 
@@ -218,11 +218,30 @@ Each test feeds the matching few-shot `out` (expanded) as the understanding outp
 
 ## Done checklist
 
-- [ ] The legacy files are deleted, and nothing in the repo imports them.
-- [ ] `python -m pytest tests -q` passes, all e2e tests included (no network, no API key).
-- [ ] App start-up works (`python -c "from app.main import create_app; create_app()"`).
+- [x] The legacy files are deleted, and nothing in the repo imports them.
+- [x] `python -m pytest tests -q` passes, all e2e tests included (no network, no API key).
+- [x] App start-up works (`python -c "from app.main import create_app; create_app()"`).
 - [ ] The manual staging run was done by the user and noted here.
 - [ ] **Phase A is complete:** update the PLAN.md index (P09 ✅, "Phase A done").
+
+## Implementation notes (2026-10-03)
+
+**Where the code clarifies or extends the spec text (the listed signatures are unchanged):**
+- `service.py` also exports `wrap_graph(compiled_graph)`: the runner that returns only the new values (`response_text`, `result`, `tasks_analysis`, `next_tasks_analyzer_node` and the NEW audit events). The legacy runner returned the whole graph state, which would have appended the old audit events a second time. `build_runner` is `build_graph(...)` wrapped by it. `wrap_graph` never raises.
+- **Every node is guarded** (`safe_node`): `TaskMgmtAuthError` → `ta.error.no_access`, `TaskMgmtUnavailable` → `ta.error.unavailable`, `TaskMgmtBadRequest` → `ta.error.bad_request`, `ExecutionError(kind)` → `ta.error.<kind>`, anything else → `ta.error.unexpected`. The audit event `error` (severity `error`) carries only the reason and the exception **type**.
+- The role check (scope `none`) runs inside the understand node before the LLM; the language for that message comes from `detect_language` (deterministic).
+- `tasks_analysis` stores plain JSON (`model_dump(mode="json")`) of the understanding outcome, the resolved request and the results; each node re-validates what it needs. The nodes return the whole dict (no reducer).
+- Audit events: the P03 events are passed through; then `understand.role_blocked`, `resolve.outcome`, `run.plan`, `run.done`, `answer.done` and `error`. `answer.done` has severity `warning` when grounding fell back to the template.
+- `is_arabic_locale` (named in the spec) is a small private helper in `service.py` (`locale.startswith("ar")`).
+- `TASKS_ANALYZER_DEBUG` is read through the settings object; in tests, `Settings(_env_file=None, **overrides)` takes the **alias** names (`{"TASKS_ANALYZER_DEBUG": True}`).
+- `tests/helpers/e2e.py`: `full_cards_transport` is a `FakeTransport` subclass that answers `board/cards` from the capture (narrowed only by `siteIds` / `search` / `assigneeEmployeeId`; the site of a card comes from `tasks_list_p0_s1000`). An `extra` route replaces the default routes of the same method and path. `build_test_graph` returns an `E2EGraph` (compiled graph + the fakes, with `.invoke()` and `.runner`) so tests can count LLM and HTTP calls.
+- Test adjustments to the table: **#17** FS16 «أحمد» matches no employee in the capture, so it is asserted as `employee_not_found`, plus a Latin "Ahmed" variant that gives `which_employee` with 5 options; **#5** uses the FS04 output with the target "Task with everything"; **#13** may be empty (it is, at the fixture time); **#8** the completed-this-week answer is empty because the capture has no completion times in the activity logs that were fetched (the `completion_time_unknown` caveat explains it). Extra tests: a grounded LLM answer, a row-based question at a site (checks `siteIds` is sent), 401 while resolving names, 503/400 mapping, an unexpected exception in a node, the runner contract, no tokens in the audit log, no ids in any text.
+- **Start-up check:** `.env` selects the Elasticsearch memory backend, so `create_app()` fails locally when nothing listens on `localhost:9200` (this has nothing to do with the analyzer). Run it with `MEMORY_BACKEND=in_memory`.
+
+**Findings worth knowing (not blockers):**
+- "Show this week's tasks by status" and the other row-based answers cover the capture's date range; the numbers in the e2e tests are the capture's, not today's.
+- A `USER` who asks about another employee still triggers the employee lookup (about 2 calls) before the "own tasks only" limitation is returned.
+- `app/core/config.py` contains a commented-out line with what looks like a real `OPENAI_API_KEY` value (line 28). It is outside this part's scope and was not touched; rotate the key and delete the line.
 
 ## Manual run notes
 

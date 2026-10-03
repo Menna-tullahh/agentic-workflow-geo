@@ -1,242 +1,257 @@
+"""The tasks analyzer graph: understand → resolve → run (plan + execute + compute) → answer.
+
+Every node can end the graph early with a final message. The nodes only return NEW values (the orchestrator state
+merges them; `audit_log` has an append reducer)."""
 from __future__ import annotations
 
-from typing import Any, Dict, List
+import functools
+from typing import Any, Callable, Mapping
 
-from langgraph.graph import StateGraph, START, END
+from langgraph.graph import END, START, StateGraph
 
-from app.integrations.employee_tasks.client import EmployeeTaskApiClient, TaskApiError, TaskRecord
+from app.integrations.taskmgmt import TaskMgmtClient
+from app.integrations.taskmgmt.errors import TaskMgmtAuthError, TaskMgmtBadRequest, TaskMgmtUnavailable
 from app.llm.service import LLMService
+from app.modules.tasks_analyzer.answering.composer import compose_answer
+from app.modules.tasks_analyzer.answering.templates import render_message
+from app.modules.tasks_analyzer.clock import Clock
+from app.modules.tasks_analyzer.compute.pipeline import run_all
+from app.modules.tasks_analyzer.execution.executor import ExecutionError, Executor
+from app.modules.tasks_analyzer.models.request import CanonicalRequest, UnderstandContext
+from app.modules.tasks_analyzer.models.resolved import ResolvedRequest
+from app.modules.tasks_analyzer.models.result import ResultSet
+from app.modules.tasks_analyzer.planning.planner import plan
+from app.modules.tasks_analyzer.planning.preview import plan_preview
+from app.modules.tasks_analyzer.resolution.directory import EntityDirectory
+from app.modules.tasks_analyzer.resolution.resolver import ResolveContext, resolve
+from app.modules.tasks_analyzer.semantic.definitions import Thresholds
+from app.modules.tasks_analyzer.semantic.roles import scope_for, scope_sentence
+from app.modules.tasks_analyzer.topics import overdue_stale, status_progress
+from app.modules.tasks_analyzer.understanding.extractor import understand
+from app.modules.tasks_analyzer.understanding.preprocess import detect_language, normalize_text
 from app.orchestrator.contracts import ResultEnvelope, TasksAnalyzerCommand
 from app.orchestrator.state import OrchestratorState, audit_event
 
-from app.modules.tasks_analyzer.contracts import TaskAnalysisRouterDecision
-from app.modules.tasks_analyzer.debug import render_query_preview
-from app.modules.tasks_analyzer.prompts import TASKS_ANALYZER_ROUTER_PROMPT
-from app.modules.tasks_analyzer.registry import ANALYSIS_REGISTRY
-from app.modules.tasks_analyzer.scope import EmployeeScope, resolve_employee_scope
+ClientFactory = Callable[[Mapping[str, Any]], TaskMgmtClient]     # receives state["context"]
 
-TASKS_TABLE = "tasks"
-TASK_API_CLIENT_ID = "GEMPR_ADMIN_WEB_PORTAL"
+UNDERSTAND = "tasks_analyzer.understand"
+RESOLVE = "tasks_analyzer.resolve"
+RUN = "tasks_analyzer.run"
+ANSWER = "tasks_analyzer.answer"
+END_NODE = "__end__"
 
-NEEDS_CLARIFICATION_TEXT = (
-    "I'm not fully sure what you'd like to know about your tasks. Are you asking about "
-    "**status/progress** (current status breakdown, overall completion), or "
-    "**overdue/stale** tasks (past due, or no recent activity)?"
-)
-
-ROUTER_PARSE_FAILED_TEXT = (
-    "I couldn't quite understand your tasks question. You can ask about task "
-    "status/progress, or overdue and stale tasks."
-)
-
-SCOPE_UNRESOLVED_TEXT = {
-    "manager_team_lookup_not_configured": (
-        "I can't pull a team-wide view yet — that lookup isn't wired up on my side. "
-        "Ask me about a specific person's tasks, or check back once that's configured."
-    ),
-    "employee_name_lookup_not_configured": (
-        "I can't look employees up by name yet — that's not wired up on my side yet."
-    ),
-}
-SCOPE_UNRESOLVED_FALLBACK_TEXT = "I couldn't determine whose tasks to look at."
+DEFAULT_TIMEZONE = "Africa/Cairo"
+_GUIDANCE = {"status_progress": status_progress.ANSWER_GUIDANCE_EN, "overdue_stale": overdue_stale.ANSWER_GUIDANCE_EN}
 
 
-def build_graph(llm: LLMService, settings: Any = None):
-    g = StateGraph(OrchestratorState)
+# --- helpers ------------------------------------------------------------------------------------------------------
 
-    def classify_analysis(state: OrchestratorState) -> Dict[str, Any]:
-        node = "tasks_analyzer.classify"
+def user_text_of(state: OrchestratorState) -> str:
+    payload = (state.get("command") or {}).get("payload") or {}
+    return TasksAnalyzerCommand.model_validate(payload).user_text
 
-        cmd_dict = (state.get("command") or {}).get("payload") or {}
-        cmd = TasksAnalyzerCommand.model_validate(cmd_dict)
-        user_text = cmd.user_text
 
-        llm_res, decision = llm.infer_structured(
-            system_prompt=TASKS_ANALYZER_ROUTER_PROMPT,
-            user_prompt=f"User request: {user_text}",
-            output_model=TaskAnalysisRouterDecision,
-        )
+def _context(state: OrchestratorState) -> Mapping[str, Any]:
+    return state.get("context") or {}
 
-        events = [
-            audit_event(
-                node,
-                "llm_router_output",
-                {
-                    "raw_text_sha256": llm_res.raw_text_sha256,
-                    "raw_text_preview": llm_res.raw_text[:400],
-                    "parse_ok": llm_res.parse_ok,
-                    "error": llm_res.error,
-                },
-                severity="info" if llm_res.parse_ok else "warning",
-            )
-        ]
 
-        if decision is None:
-            return {
-                "response_text": ROUTER_PARSE_FAILED_TEXT,
-                "next_tasks_analyzer_node": "__end__",
-                "audit_log": events + [audit_event(node, "router_parse_failed", {}, severity="warning")],
-            }
+def _analysis(state: OrchestratorState) -> dict[str, Any]:
+    return dict(state.get("tasks_analysis") or {})
 
-        if decision.needs_clarification:
-            return {
-                "response_text": NEEDS_CLARIFICATION_TEXT,
-                "next_tasks_analyzer_node": "__end__",
-                "audit_log": events
-                + [audit_event(node, "needs_clarification", {"decision": decision.model_dump()})],
-            }
 
-        return {
-            "tasks_analysis_decision": decision.model_dump(),
-            "next_tasks_analyzer_node": f"tasks_analyzer.{decision.analysis_type}",
-            "audit_log": events
-            + [audit_event(node, "analysis_type_selected", {"decision": decision.model_dump()})],
-        }
+def _language(state: OrchestratorState) -> str:
+    stored = _analysis(state).get("language")
+    if stored in ("en", "ar"):
+        return stored
+    try:
+        text = normalize_text(user_text_of(state))
+    except Exception:
+        text = ""
+    return detect_language(text, _context(state).get("locale"))
 
-    def _fetch_tasks(scope: EmployeeScope, *, base_url: str, bearer_token: str | None) -> List[TaskRecord]:
-        client = EmployeeTaskApiClient(base_url=base_url, client_id=TASK_API_CLIENT_ID)
-        tasks: List[TaskRecord] = []
-        for employee_id in scope.employee_ids:
-            tasks.extend(client.list_tasks_by_assignee(employee_id=employee_id, bearer_token=bearer_token))
-        return tasks
 
-    def _make_analysis_node(analysis_key: str):
-        spec = ANALYSIS_REGISTRY[analysis_key]
+def _events(node: str, events: list[tuple[str, dict, str]]) -> list:
+    return [audit_event(node, event_type, payload, severity) for event_type, payload, severity in events]
 
-        def _node(state: OrchestratorState) -> Dict[str, Any]:
-            node = f"tasks_analyzer.{analysis_key}"
 
-            ctx = state.get("context") or {}
-            role = str(ctx.get("role") or "")
-            user_id = str(ctx.get("user_id") or "")
-            bearer_token = (ctx.get("auth") or {}).get("authorization")
-            employee_api_base_url = (ctx.get("integrations") or {}).get("employee_api_base_url") or getattr(
-                settings, "employee_api_base_url", None
-            )
+def envelope(kind: str, language: str, *, reason: str | None = None, options: list | None = None,
+             request: dict | None = None, results: list | None = None, entities: list | None = None,
+             answer: dict | None = None, debug: dict | None = None) -> dict:
+    return ResultEnvelope(ok=kind != "error", message=f"tasks_analyzer.{kind}", data={
+        "kind": kind, "language": language, "reason": reason, "options": options or [], "request": request,
+        "results": results or [], "entities": entities or [], "answer": answer, "debug": debug,
+    }).model_dump()
 
-            cmd_dict = (state.get("command") or {}).get("payload") or {}
-            user_text = TasksAnalyzerCommand.model_validate(cmd_dict).user_text
 
-            decision = TaskAnalysisRouterDecision.model_validate(state.get("tasks_analysis_decision") or {})
+def final(node: str, state: OrchestratorState, kind: str, text: str, *, language: str | None = None,
+          reason: str | None = None, events: list | None = None, analysis: dict | None = None,
+          **envelope_fields: Any) -> dict[str, Any]:
+    """Ends the graph with a message."""
+    out: dict[str, Any] = {
+        "response_text": text,
+        "result": envelope(kind, language or _language(state), reason=reason, **envelope_fields),
+        "next_tasks_analyzer_node": END_NODE,
+        "audit_log": list(events or []),
+    }
+    if analysis is not None:
+        out["tasks_analysis"] = analysis
+    return out
 
-            events: list = []
 
-            # --- resolve whose tasks this request may see ---
-            scope = resolve_employee_scope(
-                role=role,
-                user_id=user_id,
-                employee_name_filter=decision.filters.employee_name,
-            )
-            events.append(audit_event(node, "scope_resolved", {"scope": scope.__dict__}))
+def error_delta(node: str, state: OrchestratorState, key: str, *, events: list | None = None,
+                exc: BaseException | None = None) -> dict[str, Any]:
+    language = _language(state)
+    extra = [audit_event(node, "error", {"reason": key, **({"exception": type(exc).__name__} if exc else {})},
+                         "error")]
+    return final(node, state, "error", render_message(key, language), reason=key, events=(events or []) + extra,
+                 language=language)
 
-            if not scope.resolved:
-                response_text = SCOPE_UNRESOLVED_TEXT.get(scope.reason or "", SCOPE_UNRESOLVED_FALLBACK_TEXT)
-                result = ResultEnvelope(
-                    ok=False,
-                    message=f"tasks_analyzer_{analysis_key}_scope_unresolved",
-                    data={"analysis_type": analysis_key, "scope": scope.__dict__},
-                ).model_dump()
-                return {
-                    "result": result,
-                    "response_text": response_text,
-                    "audit_log": events + [audit_event(node, "scope_unresolved", {"reason": scope.reason}, severity="warning")],
-                }
 
-            # --- optional type-specific params ---
-            params = None
-            if spec.param_model is not None:
-                llm_res, params = llm.infer_structured(
-                    system_prompt=spec.param_prompt,
-                    user_prompt=f"User request: {user_text}",
-                    output_model=spec.param_model,
-                )
-                events.append(
-                    audit_event(
-                        node,
-                        "llm_params_output",
-                        {
-                            "raw_text_sha256": llm_res.raw_text_sha256,
-                            "parse_ok": llm_res.parse_ok,
-                            "error": llm_res.error,
-                        },
-                        severity="info" if llm_res.parse_ok else "warning",
-                    )
-                )
-                if params is None:
-                    params = spec.param_model()
+def _error_key(exc: BaseException) -> str | None:
+    if isinstance(exc, TaskMgmtAuthError):
+        return "ta.error.no_access"
+    if isinstance(exc, TaskMgmtUnavailable):
+        return "ta.error.unavailable"
+    if isinstance(exc, TaskMgmtBadRequest):
+        return "ta.error.bad_request"
+    if isinstance(exc, ExecutionError):
+        return f"ta.error.{exc.kind}"
+    return None
 
-            query = spec.build_query(
-                employee_ids=scope.employee_ids,
-                filters=decision.filters,
-                params=params,
-                settings=settings,
-            )
-            events.append(audit_event(node, "query_built", {"query": query}))
 
-            # --- fetch + compute ---
+def safe_node(node: str):
+    """The runner never raises: a known service error becomes its message, anything else `ta.error.unexpected`
+    (only the exception type is logged)."""
+    def decorate(fn: Callable[[OrchestratorState], dict[str, Any]]):
+        @functools.wraps(fn)
+        def wrapper(state: OrchestratorState) -> dict[str, Any]:
             try:
-                tasks = _fetch_tasks(scope, base_url=employee_api_base_url, bearer_token=bearer_token)
-            except TaskApiError as exc:
-                result = ResultEnvelope(
-                    ok=False,
-                    message=f"tasks_analyzer_{analysis_key}_fetch_failed",
-                    data={"analysis_type": analysis_key, "query": query, "error": str(exc)},
-                ).model_dump()
-                return {
-                    "result": result,
-                    "response_text": "I couldn't reach the tasks service just now. Please try again shortly.",
-                    "audit_log": events + [audit_event(node, "fetch_failed", {"error": str(exc)}, severity="warning")],
-                }
+                return fn(state)
+            except Exception as exc:  # noqa: BLE001 - this is the boundary
+                return error_delta(node, state, _error_key(exc) or "ta.error.unexpected", exc=exc)
+        return wrapper
+    return decorate
 
-            facts = spec.compute_facts(tasks, query=query)
 
-            result = ResultEnvelope(
-                ok=True,
-                message=f"tasks_analyzer_{analysis_key}_computed",
-                data={
-                    "analysis_type": analysis_key,
-                    "query": query,
-                    "facts": facts,
-                    "debug": {
-                        "routed_to": analysis_key,
-                        "confidence": decision.confidence,
-                        "rationale": decision.rationale,
-                        "filters": decision.filters.model_dump(),
-                        "params": params.model_dump() if params is not None else None,
-                        "scope": scope.__dict__,
-                        "fetched_task_count": len(tasks),
-                        "query_preview": render_query_preview(table=TASKS_TABLE, query=query),
-                    },
-                },
-            ).model_dump()
+# --- graph --------------------------------------------------------------------------------------------------------
 
-            return {
-                "result": result,
-                "response_text": f"Preparing your {analysis_key.replace('_', ' ')} report now.",
-                "audit_log": events + [audit_event(node, "facts_computed", {"facts": facts})],
-            }
+def build_graph(*, llm_understand: LLMService, llm_answer: LLMService, settings: Any,
+                client_factory: ClientFactory, clock: Clock):
+    week_start = str(getattr(settings, "tasks_week_start", "sunday"))
 
-        return _node
+    @safe_node(UNDERSTAND)
+    def understand_node(state: OrchestratorState) -> dict[str, Any]:
+        ctx = _context(state)
+        text = user_text_of(state)
+        role_scope = scope_for(ctx.get("role"))
+        language = detect_language(normalize_text(text), ctx.get("locale"))
+        if role_scope.scope == "none":       # no access: no LLM call, no HTTP call
+            key = "ta.limit.role_no_access"
+            return final(UNDERSTAND, state, "limitation", render_message(key, language), reason=key,
+                         language=language, events=[audit_event(UNDERSTAND, "understand.role_blocked",
+                                                                {"role": role_scope.role}, "warning")])
+        uctx = UnderstandContext(now=clock.now(), timezone=ctx.get("timezone") or DEFAULT_TIMEZONE,
+                                 locale=str(ctx.get("locale") or ""), role_scope=role_scope, week_start=week_start)
+        res = understand(text, uctx, llm_understand)
+        outcome, events = res.outcome, _events(UNDERSTAND, res.events)
+        analysis = {"language": outcome.language, "understand": outcome.model_dump(mode="json")}
+        if outcome.kind != "analytics":
+            message = outcome.message_text or render_message(outcome.message_key or "ta.error.unexpected",
+                                                             outcome.language)
+            return final(UNDERSTAND, state, outcome.kind, message, reason=outcome.message_key,
+                         language=outcome.language, events=events, analysis=analysis)
+        return {"tasks_analysis": analysis, "next_tasks_analyzer_node": RESOLVE, "audit_log": events}
 
-    g.add_node("tasks_analyzer.classify", classify_analysis)
-    for key in ANALYSIS_REGISTRY:
-        g.add_node(f"tasks_analyzer.{key}", _make_analysis_node(key))
+    @safe_node(RESOLVE)
+    def resolve_node(state: OrchestratorState) -> dict[str, Any]:
+        ctx = _context(state)
+        analysis = _analysis(state)
+        language = analysis["language"]
+        canonical = CanonicalRequest.model_validate(analysis["understand"]["request"])
+        directory = EntityDirectory(client_factory(ctx), max_site_calls=int(getattr(settings, "tasks_max_site_calls", 30)))
+        rctx = ResolveContext(
+            now=clock.now(), timezone=ctx.get("timezone") or DEFAULT_TIMEZONE, user_id=str(ctx.get("user_id") or ""),
+            employer_id=str(ctx.get("employer_id") or ""), role_scope=scope_for(ctx.get("role")), week_start=week_start,
+            thresholds=Thresholds(stale_after_days=int(getattr(settings, "tasks_stale_default_days", 14)),
+                                  due_soon_hours=int(getattr(settings, "tasks_due_soon_hours", 48))),
+            entity_min_score=float(getattr(settings, "tasks_entity_match_min_score", 0.72)))
+        outcome = resolve(canonical, rctx, directory)
+        event = audit_event(RESOLVE, "resolve.outcome", {
+            "status": outcome.status, "key": outcome.message_key, "field": outcome.field,
+            "options": len(outcome.options), "sites_calls": getattr(directory, "calls_made", None)})
+        if outcome.status != "ok":
+            key = outcome.message_key or "ta.error.unexpected"
+            kind = "limitation" if outcome.status == "limitation" else "clarification"
+            text = render_message(key, language, **outcome.message_params, options=outcome.options)
+            return final(RESOLVE, state, kind, text, reason=key, language=language, events=[event],
+                         options=[o.model_dump(mode="json") for o in outcome.options], analysis=analysis)
+        assert outcome.request is not None
+        analysis["resolved"] = outcome.request.model_dump(mode="json")
+        return {"tasks_analysis": analysis, "next_tasks_analyzer_node": RUN, "audit_log": [event]}
 
-    g.add_edge(START, "tasks_analyzer.classify")
+    @safe_node(RUN)
+    def run_node(state: OrchestratorState) -> dict[str, Any]:
+        ctx = _context(state)
+        analysis = _analysis(state)
+        resolved = ResolvedRequest.model_validate(analysis["resolved"])
+        execution_plan = plan(resolved, settings=settings)
+        preview = plan_preview(execution_plan)
+        executor = Executor(client_factory(ctx), settings=settings, clock=clock, timezone=resolved.timezone)
+        plan_event = audit_event(RUN, "run.plan", {"plan_preview": preview})
+        try:
+            results = run_all(resolved, execution_plan, executor, settings=settings, clock=clock)
+        except ExecutionError as exc:
+            key = f"ta.error.{exc.kind}"
+            return error_delta(RUN, state, key, events=[plan_event], exc=exc)
+        analysis.update({
+            "results": [r.model_dump(mode="json") for r in results], "plan_preview": preview,
+            "calls_made": executor.calls_made, "elapsed_ms": executor.elapsed_ms})
+        codes = sorted({c.code for r in results for c in r.caveats})
+        done = audit_event(RUN, "run.done", {"calls_made": executor.calls_made, "elapsed_ms": executor.elapsed_ms,
+                                             "caveats": codes, "results": len(results)})
+        return {"tasks_analysis": analysis, "next_tasks_analyzer_node": ANSWER, "audit_log": [plan_event, done]}
 
-    def choose_analysis_branch(state: OrchestratorState) -> str:
-        nxt = state.get("next_tasks_analyzer_node") or "__end__"
-        if nxt in {f"tasks_analyzer.{key}" for key in ANALYSIS_REGISTRY}:
-            return nxt
-        return END
+    @safe_node(ANSWER)
+    def answer_node(state: OrchestratorState) -> dict[str, Any]:
+        ctx = _context(state)
+        analysis = _analysis(state)
+        language = analysis["language"]
+        results = [ResultSet.model_validate(r) for r in analysis["results"]]
+        resolved = ResolvedRequest.model_validate(analysis["resolved"])
+        topics = list(dict.fromkeys(r.topic for r in results))
+        answer = compose_answer(
+            question=user_text_of(state), language=language,
+            scope_sentence=scope_sentence(scope_for(ctx.get("role")), language), results=results,
+            topic_guidance=[_GUIDANCE[t] for t in topics if t in _GUIDANCE], llm=llm_answer)
+        debug = None
+        if getattr(settings, "tasks_analyzer_debug", False):
+            debug = {"plan_preview": analysis.get("plan_preview", []), "calls_made": analysis.get("calls_made"),
+                     "elapsed_ms": analysis.get("elapsed_ms")}
+        event = audit_event(ANSWER, "answer.done", {
+            "source": answer.source, "grounding": answer.grounding, "llm_calls": answer.llm_calls,
+            "bad_numbers": answer.bad_numbers, "chars": len(answer.text)},
+            "warning" if answer.grounding == "fallback" else "info")
+        request = (analysis.get("understand") or {}).get("request")
+        return final(ANSWER, state, "analytics", answer.text, language=language, events=[event], analysis=analysis,
+                     request=request, results=analysis["results"],
+                     entities=[e.model_dump(mode="json") for e in resolved.entities],
+                     answer={"source": answer.source, "grounding": answer.grounding, "follow_ups": answer.follow_ups},
+                     debug=debug)
 
-    g.add_conditional_edges(
-        "tasks_analyzer.classify",
-        choose_analysis_branch,
-        {**{f"tasks_analyzer.{key}": f"tasks_analyzer.{key}" for key in ANALYSIS_REGISTRY}, END: END},
-    )
+    graph = StateGraph(OrchestratorState)
+    graph.add_node(UNDERSTAND, understand_node)
+    graph.add_node(RESOLVE, resolve_node)
+    graph.add_node(RUN, run_node)
+    graph.add_node(ANSWER, answer_node)
+    graph.add_edge(START, UNDERSTAND)
 
-    for key in ANALYSIS_REGISTRY:
-        g.add_edge(f"tasks_analyzer.{key}", END)
+    def route(next_node: str):
+        def choose(state: OrchestratorState) -> str:
+            return next_node if state.get("next_tasks_analyzer_node") == next_node else END
+        return choose
 
-    return g.compile()
+    for source, target in ((UNDERSTAND, RESOLVE), (RESOLVE, RUN), (RUN, ANSWER)):
+        graph.add_conditional_edges(source, route(target), {target: target, END: END})
+    graph.add_edge(ANSWER, END)
+    return graph.compile()
+

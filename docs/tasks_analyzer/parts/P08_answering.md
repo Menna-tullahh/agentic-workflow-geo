@@ -1,7 +1,7 @@
 # P08: Answering (`ResultSet`s → plain-text answer)
 
 **Phase A, part 8 of 9.**
-**Status:** ⬜ not started
+**Status:** ✅ done (2026-10-03).
 
 ## Goal
 
@@ -275,9 +275,27 @@ You write the final answer for GeoInTime task analytics, using ONLY the JSON dat
 
 ## Done checklist
 
-- [ ] No markdown can reach `response_text` (cleanup tested).
-- [ ] Every `ta.*` key used in P03–P09 exists in `app/core/i18n.py` with EN and AR (a test iterates over a list of required keys).
-- [ ] Status line set to ✅ and the PLAN.md index updated.
+- [x] No markdown can reach `response_text` (cleanup tested).
+- [x] Every `ta.*` key used in P03–P09 exists in `app/core/i18n.py` with EN and AR (a test iterates over a list of required keys).
+- [x] Status line set to ✅ and the PLAN.md index updated.
+
+## Implementation notes (2026-10-03)
+
+**Where the code clarifies or extends the spec text (all additive; the listed signatures are unchanged):**
+- `app/core/i18n.py` also got: `has_key(key)` (used to skip codes that have no text, as rule 5 asks); the P09 error keys `ta.error.no_access` / `unavailable` / `bad_request` / `unexpected`; the detail-template keys `ta.tpl.detail.*` (the spec describes the detail block but gives no strings); and **`ta.def.aggregate_counts`** ("Totals come from the Task Board's own counts, which include draft tasks."), which closes the gap the P07 note flagged.
+- `tests/helpers/results.py` builds synthetic `ResultSet`s for the four test files.
+- **`default_limit` assumption** is written only when something was really cut off, and its `{limit}` is what the answer actually shows (at most 10), so it never contradicts the list.
+- **Templates cap breakdown and list blocks at 10 lines** (like the payload) and say "…and N more." for the rest.
+- A **yes/no result is decided before the empty rule**: "No. Overdue tasks: 0" is a real answer, not "I didn't find any tasks".
+- The trailing "." of `interpretation` is dropped inside template headers so sentences don't read "…tasks.:" or "…tasks..".
+- **Detail template** uses subtasks for the progress fraction, or the checklist when there are no subtasks (same rule as the progress definition).
+- Empty or whitespace-only LLM text counts as ungrounded (it goes through the retry, then the template).
+- An exception raised by the LLM wrapper is treated like a parse failure → template with `grounding "fallback"`.
+- The retry prompt is the first user prompt followed by the "These numbers are not in the data: …" sentence; the system prompt is unchanged.
+- `plain_text` also turns `* ` bullets into plain lines, removes table separator rows and single `*emphasis*`; `- ` lines are kept.
+- Times are shown only when the result's `interpretation` mentions today / tomorrow (the clock is not read in this part); the "current year" is the year of `data_as_of`.
+
+**Verified:** all 72 spec strings (metrics, dimensions, template pieces, assumptions, caveats, definitions) match the spec tables word for word (script); the system prompt equals the spec block (script); 15 deliberate breaks (tolerance, ordinals, markdown strip, 1,500 cut, follow-up cap, IDs in the payload, trimming, null-dropping, call cap, unconfigured check, retry state, "and more", yes/no rule, period trim, the "Never mention IDs" line) were each caught by a test.
 
 ## Kickoff prompt
 
