@@ -109,6 +109,12 @@ class Settings(BaseSettings):
     tasks_analyzer_answer_model: str | None = Field(default=None, alias="TASKS_ANALYZER_ANSWER_MODEL")          # used in P08
     tasks_entity_match_min_score: float = Field(default=0.72, alias="TASKS_ENTITY_MATCH_MIN_SCORE")  # same default as best_name_match
     tasks_max_site_calls: int = Field(default=30, alias="TASKS_MAX_SITE_CALLS")  # also used by P06
+    tasks_use_aggregates: bool = Field(default=True, alias="TASKS_USE_AGGREGATES")  # R3 on/off
+    tasks_use_employee_stats: bool = Field(default=False, alias="TASKS_USE_EMPLOYEE_STATS")  # R4 (unverified for USER tokens)
+    tasks_max_enrich: int = Field(default=150, alias="TASKS_MAX_ENRICH")
+    tasks_max_rows: int = Field(default=5000, alias="TASKS_MAX_ROWS")
+    tasks_concurrency: int = Field(default=8, alias="TASKS_CONCURRENCY")
+    tasks_time_budget_s: float = Field(default=10.0, alias="TASKS_TIME_BUDGET_S")
 
     # Task Management API (read-only client)
     taskmgmt_api_base_url: str = Field(default="https://stagingdev.geointime.com/taskmgmt", alias="TASKMGMT_API_BASE_URL")

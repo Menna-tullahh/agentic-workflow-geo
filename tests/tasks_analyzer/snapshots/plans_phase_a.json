@@ -1,0 +1,146 @@
+{
+  "FS01": {
+    "question": "What's the status of my tasks?",
+    "preview": [
+      "Q0 R5 rows · site_tagging=none",
+      "  POST board/cards {}  [base]",
+      "  client: is_draft"
+    ]
+  },
+  "FS02": {
+    "question": "How many tasks are in progress right now?",
+    "preview": [
+      "Q0 R5 rows · site_tagging=none",
+      "  POST board/cards {\"status\":\"IN_PROGRESS\"}  [base]",
+      "  client: is_draft"
+    ]
+  },
+  "FS03": {
+    "question": "What percentage of the tasks at Maadi are completed?",
+    "preview": [
+      "Q0 R3a totals · site_tagging=none",
+      "  POST board/by-status {\"siteIds\":[\"6830…\"]}  [base]",
+      "  client: is_draft"
+    ]
+  },
+  "FS04": {
+    "question": "How far along is the HVAC calibration task?",
+    "preview": [
+      "Q0 R1 detail · site_tagging=none",
+      "  GET tasks/details {\"id\":\"8b22…\"}  [detail]"
+    ]
+  },
+  "FS05": {
+    "question": "Who has the most tasks in progress?",
+    "preview": [
+      "Q0 R5 rows · site_tagging=none",
+      "  POST board/cards {\"status\":\"IN_PROGRESS\"}  [base]",
+      "  client: is_draft"
+    ]
+  },
+  "FS06": {
+    "question": "Show this week's tasks by status",
+    "preview": [
+      "Q0 R5 rows · site_tagging=none",
+      "  POST board/cards {}  [base]",
+      "  client: is_draft"
+    ]
+  },
+  "FS07": {
+    "question": "كم مهمة اكتملت هذا الأسبوع؟",
+    "preview": [
+      "Q0 R5 rows · site_tagging=none · enrich=activity[completed_count,completed_date] max 150",
+      "  POST board/cards {\"status\":\"COMPLETED\"}  [base]",
+      "  client: is_draft"
+    ]
+  },
+  "FS08": {
+    "question": "هل عندي مهام معلقة؟",
+    "preview": [
+      "Q0 R5 rows · site_tagging=none",
+      "  POST board/cards {\"status\":\"ON_HOLD\"}  [base]",
+      "  client: is_draft"
+    ]
+  },
+  "FS09": {
+    "question": "كيف حال مهامي؟",
+    "preview": [
+      "Q0 R5 rows · site_tagging=none",
+      "  POST board/cards {}  [base]",
+      "  client: is_draft",
+      "Q1 R3a totals · site_tagging=none",
+      "  POST board/by-status {}  [base]",
+      "  client: is_draft",
+      "Q2 R5 rows · site_tagging=none",
+      "  POST board/cards {\"excludeStatuses\":[\"COMPLETED\"]}  [base]",
+      "  client: is_draft",
+      "Q3 R5 rows · site_tagging=none",
+      "  POST board/cards {\"excludeStatuses\":[\"AWAITING_CLIENT_RESPONSE\",\"COMPLETED\",\"IN_PROGRESS\",\"NOT_STARTED\",\"ON_HOLD\"]}  [base]",
+      "  client: is_draft"
+    ]
+  },
+  "FS10": {
+    "question": "How many tasks are overdue?",
+    "preview": [
+      "Q0 R3a totals · site_tagging=none",
+      "  POST board/by-status {\"excludeStatuses\":[\"COMPLETED\"]}  [base]",
+      "  client: is_draft"
+    ]
+  },
+  "FS11": {
+    "question": "Which urgent tasks are more than 3 days late?",
+    "preview": [
+      "Q0 R5 rows · site_tagging=none",
+      "  POST board/cards {\"priority\":\"URGENT\",\"status\":\"OVER_DUE\"}  [base]",
+      "  client: days_overdue, status_category, is_draft"
+    ]
+  },
+  "FS12": {
+    "question": "What's due in the next 2 days?",
+    "preview": [
+      "Q0 R5 rows · site_tagging=none",
+      "  POST board/cards {\"excludeStatuses\":[\"COMPLETED\"]}  [base]",
+      "  client: is_draft"
+    ]
+  },
+  "FS13": {
+    "question": "ما المهام التي لم يتم تحديثها منذ أسبوع؟",
+    "preview": [
+      "Q0 R5 rows · site_tagging=none · enrich=activity[is_stale,idle_days] max 150",
+      "  POST board/cards {\"excludeStatuses\":[\"COMPLETED\"]}  [base]",
+      "  client: is_stale, is_draft"
+    ]
+  },
+  "FS14": {
+    "question": "Which tasks have been on hold for more than 5 days?",
+    "preview": [
+      "Q0 R5 rows · site_tagging=none · enrich=activity[days_in_status] max 150",
+      "  POST board/cards {\"status\":\"ON_HOLD\"}  [base]",
+      "  client: days_in_status, is_draft"
+    ]
+  },
+  "FS15": {
+    "question": "Of the overdue tasks, how many haven't started yet?",
+    "preview": [
+      "Q0 R5 rows · site_tagging=none",
+      "  POST board/cards {\"status\":\"OVER_DUE\"}  [base]",
+      "  client: status, is_draft"
+    ]
+  },
+  "FS16": {
+    "question": "ما هي المهام المتأخرة لأحمد؟",
+    "preview": [
+      "Q0 R5 rows · site_tagging=none",
+      "  POST board/cards {\"assigneeEmployeeId\":\"7a11…\",\"status\":\"OVER_DUE\"}  [base]",
+      "  client: status_category, is_draft"
+    ]
+  },
+  "FS17": {
+    "question": "Which subtasks are overdue in 'Task with everything'?",
+    "preview": [
+      "Q0 R2 subtasks · site_tagging=none",
+      "  GET tasks/details {\"id\":\"9c33…\"}  [detail]",
+      "  client: is_overdue, status_category, is_draft"
+    ]
+  }
+}

@@ -1,7 +1,7 @@
 # P06: Executor + normalization (plan → canonical facts)
 
 **Phase A, part 6 of 9.**
-**Status:** ⬜ not started
+**Status:** ✅ done (2026-10-03).
 
 ## Goal
 
@@ -208,9 +208,29 @@ class Executor:
 
 ## Done checklist
 
-- [ ] No raw DTO leaves `execution/`: only facts.
-- [ ] Every datetime is aware UTC; there are no naive datetimes (a test asserts `tzinfo` on every fact date).
-- [ ] Status line set to ✅ and the PLAN.md index updated.
+- [x] No raw DTO leaves `execution/`: only facts.
+- [x] Every datetime is aware UTC; there are no naive datetimes (a test asserts `tzinfo` on every fact date).
+- [x] Status line set to ✅ and the PLAN.md index updated.
+
+## Implementation notes (2026-10-03)
+
+**Found in the data:** the list endpoint's date arrays have **5, 6 or 7 parts**, not always 6: the API drops zero seconds (`[y, m, d, h, mi]`, 25 of 100 rows) and adds nanoseconds when it has them (2 rows). The P01 date parser already pads missing parts, so this works; the P06 tests read all three shapes.
+
+**Where the code clarifies the spec text:**
+- `enrich(fr, task_ids, kind)` has no plan argument, but rule 14 caps at `qp.enrichment.max_tasks`. The executor remembers each query's cap when `fetch(qp)` runs (by `query_index`) and falls back to `settings.tasks_max_enrich`.
+- **Time budget:** the clock starts when the `Executor` is created, so one request shares one budget (fetch time is already used up when enrichment starts). The check happens in the submission loop, one task at a time, so it is deterministic. `enrichment_partial.failed` counts failed **and** skipped calls together.
+- `calls_made` counts client calls actually made (cache hits don't count), not HTTP requests: the client may make a second request for one incomplete cards page.
+- **The cache is race-safe:** if two threads ask for the same call at the same moment, one makes it and the other waits for its result (tested). Errors are cached too, so a failing call fails the same way everywhere in that request.
+- **`base_total` is set only for a plain base `cards` call.** It is `None` for the list endpoint (unfiltered total), for per-site fetches and for per-assignee unions, where no single total describes the result.
+- R1, and R2 with a target, return `facts=(the task,)` and the detail; R2 subtasks come from the detail.
+- **Any failing fetch call fails the whole fetch** (no partial base data); only enrichment degrades gracefully. A 404 on details becomes `bad_request` / `task_not_found`; a 404 elsewhere becomes `bad_request` / `not_found`; any other client error becomes `unavailable`.
+- Enriching with `kind="details"` also fills a parent's missing site from its details, so a site filter in P07 can work on those tasks.
+- `per_site` with several per-assignee calls looks up the sites of each call; if any call has more than `tasks_max_site_calls` sites, the whole query falls back to the list endpoint with `slow_site_lookup`.
+
+**Things P07 and P09 must know:**
+- The list endpoint (assignment type, or the too-many-sites fallback) ignores every server filter, **including the role scope**. P07 must re-apply the scope (`ResolvedRequest.scope`), as P05's `scope_client_side` note says.
+- `TaskMgmtClient._requests_made` (P01) is a plain `+= 1` and is shared by the executor's threads, so under concurrency it can under-count. It is only an audit number; the executor's `calls_made` is exact.
+- `ExecutionError.kind` (`no_access`, `unavailable`, `bad_request`) is what P09 turns into `ta.error.*` messages.
 
 ## Kickoff prompt
 

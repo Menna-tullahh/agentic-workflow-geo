@@ -175,9 +175,9 @@ scripts/
 | [P02](parts/P02_semantic_layer.md) | A | Semantic layer (catalog, definitions, time windows, roles) | P01 | – | ✅ |
 | [P03](parts/P03_understanding.md) | A | Understanding: question → canonical request | P02 | **U2** run `eval_understanding.py` (OpenAI key) and paste the results | ✅ |
 | [P04](parts/P04_resolution.md) | A | Resolution: names → IDs, scope, periods | P03 | – | ✅ |
-| [P05](parts/P05_planner.md) | A | Planner: strategies + pushdown | P04 | – | ⬜ |
-| [P06](parts/P06_executor.md) | A | Executor + normalization | P05 + **U1** | – | ⬜ |
-| [P07](parts/P07_compute.md) | A | Compute engine + pipeline | P06 | – | ⬜ |
+| [P05](parts/P05_planner.md) | A | Planner: strategies + pushdown | P04 | – | ✅ |
+| [P06](parts/P06_executor.md) | A | Executor + normalization | P05 + **U1** | – | ✅ |
+| [P07](parts/P07_compute.md) | A | Compute engine + pipeline | P06 | – | ✅ |
 | [P08](parts/P08_answering.md) | A | Answering: grounded plain text + templates | P07 | – | ⬜ |
 | [P09](parts/P09_wiring_e2e.md) | A | Module wiring + end-to-end (**Phase A done**) | P08 | **U3** manual staging run (token) | ⬜ |
 | [P10](parts/P10_conversation.md) | B | Conversation: follow-ups + clarification replies | P09 | – | ⬜ |

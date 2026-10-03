@@ -1,7 +1,7 @@
 # P07: Compute engine (facts → `ResultSet`)
 
 **Phase A, part 7 of 9.**
-**Status:** ⬜ not started
+**Status:** ✅ done (2026-10-03).
 
 ## Goal
 
@@ -191,7 +191,7 @@ def run_all(req: ResolvedRequest, plan: ExecutionPlan, executor: Executor, *, se
     4. If `plan.enrichment` is set: candidates = the pre-filtered ids ordered by `due_at` asc (None last), then `executor.enrich(fetch, ids, kind)`, then `derive_all` again.
     5. Full filter, including the enrichment fields and every window.
     6. `build_result`.
-12. **R2:** subtask rows come from `fetch.subtasks` (after `derive_subtask`), filtered with `matches_subtask`. Parents are pre-filtered (site / priority / title) before details enrichment.
+12. **R2:** subtask rows come from `fetch.subtasks` (after `derive_subtask`), filtered with `matches_subtask`. Parents are pre-filtered by the parent-level filters (site, priority, status category, drafts, …) before details enrichment; `title` is NOT one of them: for a subtask query it is the subtask's title (decision 2026-10-03).
 
 ### Aggregation (`build_result`)
 
@@ -256,8 +256,8 @@ def run_all(req: ResolvedRequest, plan: ExecutionPlan, executor: Executor, *, se
 24. A deterministic sentence assembled from parts, in this order:
     1. **scope:** EN "All tasks" / "Tasks at your sites" / "Your tasks"; AR «جميع المهام» / «المهام في مواقعك» / «مهامك»;
     2. **status / category:** "open", "completed", "on hold", … (from labels);
-    3. **priority:** "urgent";
-    4. **flags:** "overdue", "due soon", "not started on time", "stale (14+ days without activity or status change)";
+    3. **flags** (before the priority, as in the examples; decision 2026-10-03): "overdue", "due soon", "not started on time", "stale (14+ days without activity or status change)";
+    4. **priority:** "urgent";
     5. **numbers:** "more than 3 days overdue", "on hold for more than 5 days", "under 50% progress";
     6. **assignee:** "assigned to Lara Mohamed";
     7. **lead:** "led by …";
@@ -294,9 +294,28 @@ def run_all(req: ResolvedRequest, plan: ExecutionPlan, executor: Executor, *, se
 
 ## Done checklist
 
-- [ ] No formula is duplicated from P02; all are imported.
-- [ ] Re-applying all filters is covered by tests.
-- [ ] Status line set to ✅ and the PLAN.md index updated.
+- [x] No formula is duplicated from P02; all are imported.
+- [x] Re-applying all filters is covered by tests.
+- [x] Status line set to ✅ and the PLAN.md index updated.
+
+## Implementation notes (2026-10-03)
+
+**Decisions taken with the author:**
+- **Interpretation order:** the numbered list (priority before flags) contradicted the spec's own EN and AR examples and the test. The examples win: scope, status, **flags, priority**, numbers, assignee, lead, site, title, window.
+- **Subtask `title`** means the subtask's title: not pushed to the parent call (P05) and not used to pre-filter parents here.
+
+**Where the code clarifies or extends the spec text (all additive; the listed signatures are unchanged):**
+- `DerivedSubtask` (used by the spec but never defined) is `fact`, `is_overdue`, `days_overdue`.
+- `build_result`, `build_subtask_result`, `build_result_from_counts` and `build_detail_result` take optional keyword arguments `scope` and `as_of`. They fill `interpretation` (which needs the scope) and `data_as_of`; without them those fields are empty. The pipeline always passes them.
+- **`build_subtask_result`** is a new function: subtask questions (R2) have their own metrics (`task_count`, `share_pct`, `overdue_count`), dimensions (`subtask_status`, `parent_task`, `assignee`) and rows.
+- **Subtask queries, filters:** `subtask_status`, `is_overdue`, `days_overdue`, `assignee`, `title` describe the subtask; every other filter (`site`, `priority`, and the defaults `status_category` / `is_draft`) describes the parent task and pre-filters the parents. With a **named** task the parent-level defaults are ignored (asking about a task by name overrides "open only"). A `due_date` window on a subtask query is about the subtask's due date; other windows apply to the parents.
+- **`stale_unknown` / `completion_time_unknown`** are computed in the pipeline from the candidates still unknown after enrichment, before the enrichment filters and the completion window drop them (otherwise they could never appear). Only open candidates count for `stale_unknown`. `completion_time_unknown` is raised for completion-time questions (completed-late metrics, `completed_late` filter, a `completed_date` window), not for a plain `completed_count`.
+- Interpretation wording: weekday names are dropped from window labels ("scheduled this week (27 Sep – 3 Oct)"); a single status next to a "days in the status" number is said once ("on hold for more than 5 days"); rolling windows read "due in the next 2 days" / «خلال آخر 7 أيام»; `@me` reads "you" / «أنت».
+- Unknown site / priority / assignment type / due date show as "unknown" / «غير معروف»; unassigned tasks as "unassigned" / «غير مسند».
+
+**Data finding and a consistency caveat (P08 / P12):** the capture from U1 contains **2 draft tasks**. Row-based answers exclude them (D-25): 267 tasks, 72 not started. Board-count answers (R3a / R3b) include them: 269. So the same question can differ by the number of drafts depending on the strategy. R3 results therefore **do not claim `drafts_excluded`** (it is removed from `defaults_applied` and `definitions_used`) and carry the definition `aggregate_counts`. **P08 has no `ta.def.aggregate_counts` text** in its definitions table: add one ("Totals come from the Task Board's own counts, which include draft tasks."). P12 decides whether to set `TASKS_USE_AGGREGATES=false` for consistency.
+
+**For P08 / P09:** `ResultSet.id` fields are for structured results only (D-22). Caveat codes produced here: `rows_incomplete`, `rows_capped`, `enrichment_capped`, `enrichment_partial`, `slow_site_lookup` (executor), `site_name_duplicated`, `employee_name_duplicated` (resolution), `stale_unknown`, `completion_time_unknown` (compute); each code at most once per result.
 
 ## Kickoff prompt
 
