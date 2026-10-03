@@ -1,0 +1,19 @@
+{
+  "name": "status_counts_by_site",
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/tasks/status-counts-by-site",
+    "params": {
+      "employerId": "6457983d5eab8019701dacc3",
+      "timeZone": "Africa/Cairo"
+    },
+    "body": {}
+  },
+  "status": 401,
+  "elapsed_ms": 94,
+  "response": {
+    "error": {
+      "errorMessage": "Access denied, Unauthorized request!"
+    }
+  }
+}

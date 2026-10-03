@@ -1,0 +1,2822 @@
+{
+  "authorities": [
+    "EMPLOYER"
+  ],
+  "notes": {
+    "cards": {
+      "page_size": 100,
+      "pages_with_rows": 3,
+      "rows": 269,
+      "unique_ids": 216,
+      "duplicates": 53,
+      "total_elements": 269,
+      "missing_vs_total": 53
+    },
+    "tasks_list": {
+      "page_size": 100,
+      "pages_with_rows": 3,
+      "rows": 269,
+      "unique_ids": 269,
+      "duplicates": 0,
+      "total_elements": 269,
+      "missing_vs_total": 0
+    },
+    "cards_single_page_s300": {
+      "status": 200,
+      "rows": 269,
+      "unique_ids": 269,
+      "total_elements": 269
+    },
+    "tasks_list_single_page_s300": {
+      "status": 200,
+      "rows": 269,
+      "unique_ids": 269,
+      "total_elements": 269
+    },
+    "cards_single_page_s1000": {
+      "status": 200,
+      "rows": 269,
+      "unique_ids": 269,
+      "total_elements": 269
+    },
+    "tasks_list_single_page_s1000": {
+      "status": 200,
+      "rows": 269,
+      "unique_ids": 269,
+      "total_elements": 269
+    }
+  },
+  "calls": [
+    {
+      "name": "auth_probe_raw",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/lookups/enums",
+        "params": null,
+        "body": null
+      },
+      "status": 200,
+      "elapsed_ms": 250,
+      "item_count": 0,
+      "shape": {
+        "date": "str",
+        "content": {
+          "data": {
+            "clientPinFallbackReason": [
+              "list[4]",
+              "..."
+            ],
+            "subtaskStatus": [
+              "list[4]",
+              "..."
+            ],
+            "taskStatus": [
+              "list[9]",
+              "..."
+            ],
+            "clientVerificationMethod": [
+              "list[3]",
+              "..."
+            ],
+            "noteType": [
+              "list[2]",
+              "..."
+            ],
+            "commentType": [
+              "list[2]",
+              "..."
+            ],
+            "clientVerificationStatus": [
+              "list[6]",
+              "..."
+            ],
+            "assignmentType": [
+              "list[2]",
+              "..."
+            ],
+            "taskPriority": [
+              "list[4]",
+              "..."
+            ],
+            "photoEvidenceType": [
+              "list[4]",
+              "..."
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "lookups_enums",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/lookups/enums",
+        "params": null,
+        "body": null
+      },
+      "status": 200,
+      "elapsed_ms": 78,
+      "item_count": 0,
+      "shape": {
+        "date": "str",
+        "content": {
+          "data": {
+            "clientPinFallbackReason": [
+              "list[4]",
+              "..."
+            ],
+            "subtaskStatus": [
+              "list[4]",
+              "..."
+            ],
+            "taskStatus": [
+              "list[9]",
+              "..."
+            ],
+            "clientVerificationMethod": [
+              "list[3]",
+              "..."
+            ],
+            "noteType": [
+              "list[2]",
+              "..."
+            ],
+            "commentType": [
+              "list[2]",
+              "..."
+            ],
+            "clientVerificationStatus": [
+              "list[6]",
+              "..."
+            ],
+            "assignmentType": [
+              "list[2]",
+              "..."
+            ],
+            "taskPriority": [
+              "list[4]",
+              "..."
+            ],
+            "photoEvidenceType": [
+              "list[4]",
+              "..."
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "board_statistics",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/tasks/board/statistics",
+        "params": null,
+        "body": null
+      },
+      "status": 401,
+      "elapsed_ms": 94,
+      "item_count": 0,
+      "shape": {
+        "error": {
+          "errorMessage": "str"
+        }
+      }
+    },
+    {
+      "name": "home_summary",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/tasks/home-summary",
+        "params": null,
+        "body": null
+      },
+      "status": 401,
+      "elapsed_ms": 92,
+      "item_count": 0,
+      "shape": {
+        "error": {
+          "errorMessage": "str"
+        }
+      }
+    },
+    {
+      "name": "by_status_all",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/tasks/board/by-status",
+        "params": null,
+        "body": {}
+      },
+      "status": 200,
+      "elapsed_ms": 94,
+      "item_count": 6,
+      "shape": {
+        "date": "str",
+        "content": {
+          "total": "int",
+          "data": [
+            "list[6]",
+            {
+              "groupData": "...",
+              "count": "..."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "by_priority_all",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/tasks/board/by-priority",
+        "params": null,
+        "body": {}
+      },
+      "status": 200,
+      "elapsed_ms": 94,
+      "item_count": 4,
+      "shape": {
+        "date": "str",
+        "content": {
+          "data": [
+            "list[4]",
+            {
+              "groupData": "...",
+              "count": "..."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "by_site_all",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/tasks/board/by-site",
+        "params": {
+          "page": 0,
+          "size": 50
+        },
+        "body": {}
+      },
+      "status": 200,
+      "elapsed_ms": 125,
+      "item_count": 17,
+      "shape": {
+        "date": "str",
+        "content": {
+          "data": [
+            "list[17]",
+            {
+              "groupData": "...",
+              "count": "..."
+            }
+          ]
+        },
+        "totalElements": "int",
+        "totalPages": "int",
+        "firstPage": "bool",
+        "lastPage": "bool"
+      }
+    },
+    {
+      "name": "by_employee_all",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/tasks/board/by-employee",
+        "params": {
+          "page": 0,
+          "size": 50
+        },
+        "body": {}
+      },
+      "status": 200,
+      "elapsed_ms": 108,
+      "item_count": 50,
+      "shape": {
+        "date": "str",
+        "content": {
+          "data": [
+            "list[50]",
+            {
+              "groupData": "...",
+              "count": "..."
+            }
+          ]
+        },
+        "totalElements": "int",
+        "totalPages": "int",
+        "firstPage": "bool",
+        "lastPage": "bool"
+      }
+    },
+    {
+      "name": "by_employee_all_p1",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/tasks/board/by-employee",
+        "params": {
+          "page": 1,
+          "size": 50
+        },
+        "body": {}
+      },
+      "status": 200,
+      "elapsed_ms": 94,
+      "item_count": 20,
+      "shape": {
+        "date": "str",
+        "content": {
+          "data": [
+            "list[20]",
+            {
+              "groupData": "...",
+              "count": "..."
+            }
+          ]
+        },
+        "totalElements": "int",
+        "totalPages": "int",
+        "firstPage": "bool",
+        "lastPage": "bool"
+      }
+    },
+    {
+      "name": "cards_p0_s5",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/tasks/board/cards",
+        "params": {
+          "page": 0,
+          "size": 5
+        },
+        "body": {}
+      },
+      "status": 200,
+      "elapsed_ms": 77,
+      "item_count": 5,
+      "shape": {
+        "date": "str",
+        "content": {
+          "data": [
+            "list[5]",
+            {
+              "id": "...",
+              "title": "...",
+              "priority": "...",
+              "status": "...",
+              "overdue": "...",
+              "draftFlag": "...",
+              "assignees": "...",
+              "subLocation": "...",
+              "startDateTime": "...",
+              "dueDateTime": "...",
+              "subtaskDoneCount": "...",
+              "subtaskTotalCount": "...",
+              "hasSubtaskInProgress": "...",
+              "checklistDoneCount": "...",
+              "checklistTotalCount": "..."
+            }
+          ]
+        },
+        "totalElements": "int",
+        "totalPages": "int",
+        "firstPage": "bool",
+        "lastPage": "bool"
+      }
+    },
+    {
+      "name": "cards_p1_s5",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/tasks/board/cards",
+        "params": {
+          "page": 1,
+          "size": 5
+        },
+        "body": {}
+      },
+      "status": 200,
+      "elapsed_ms": 109,
+      "item_count": 5,
+      "shape": {
+        "date": "str",
+        "content": {
+          "data": [
+            "list[5]",
+            {
+              "id": "...",
+              "title": "...",
+              "priority": "...",
+              "status": "...",
+              "overdue": "...",
+              "draftFlag": "...",
+              "assignees": "...",
+              "subLocation": "...",
+              "startDateTime": "...",
+              "dueDateTime": "...",
+              "subtaskDoneCount": "...",
+              "subtaskTotalCount": "...",
+              "hasSubtaskInProgress": "...",
+              "checklistDoneCount": "...",
+              "checklistTotalCount": "..."
+            }
+          ]
+        },
+        "totalElements": "int",
+        "totalPages": "int",
+        "firstPage": "bool",
+        "lastPage": "bool"
+      }
+    },
+    {
+      "name": "cards_groupby_priority",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/tasks/board/cards",
+        "params": {
+          "page": 0,
+          "size": 5
+        },
+        "body": {
+          "groupBy": "PRIORITY"
+        }
+      },
+      "status": 200,
+      "elapsed_ms": 125,
+      "item_count": 5,
+      "shape": {
+        "date": "str",
+        "content": {
+          "data": [
+            "list[5]",
+            {
+              "id": "...",
+              "title": "...",
+              "priority": "...",
+              "status": "...",
+              "overdue": "...",
+              "draftFlag": "...",
+              "assignees": "...",
+              "subLocation": "...",
+              "startDateTime": "...",
+              "dueDateTime": "...",
+              "subtaskDoneCount": "...",
+              "subtaskTotalCount": "...",
+              "hasSubtaskInProgress": "...",
+              "checklistDoneCount": "...",
+              "checklistTotalCount": "..."
+            }
+          ]
+        },
+        "totalElements": "int",
+        "totalPages": "int",
+        "firstPage": "bool",
+        "lastPage": "bool"
+      }
+    },
+    {
+      "name": "cards_p0_s100",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/tasks/board/cards",
+        "params": {
+          "page": 0,
+          "size": 100
+        },
+        "body": {}
+      },
+      "status": 200,
+      "elapsed_ms": 311,
+      "item_count": 100,
+      "shape": {
+        "date": "str",
+        "content": {
+          "data": [
+            "list[100]",
+            {
+              "id": "...",
+              "title": "...",
+              "priority": "...",
+              "status": "...",
+              "overdue": "...",
+              "draftFlag": "...",
+              "assignees": "...",
+              "subLocation": "...",
+              "startDateTime": "...",
+              "dueDateTime": "...",
+              "subtaskDoneCount": "...",
+              "subtaskTotalCount": "...",
+              "hasSubtaskInProgress": "...",
+              "checklistDoneCount": "...",
+              "checklistTotalCount": "..."
+            }
+          ]
+        },
+        "totalElements": "int",
+        "totalPages": "int",
+        "firstPage": "bool",
+        "lastPage": "bool"
+      }
+    },
+    {
+      "name": "cards_p1_s100",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/tasks/board/cards",
+        "params": {
+          "page": 1,
+          "size": 100
+        },
+        "body": {}
+      },
+      "status": 200,
+      "elapsed_ms": 155,
+      "item_count": 100,
+      "shape": {
+        "date": "str",
+        "content": {
+          "data": [
+            "list[100]",
+            {
+              "id": "...",
+              "title": "...",
+              "priority": "...",
+              "status": "...",
+              "overdue": "...",
+              "draftFlag": "...",
+              "assignees": "...",
+              "subLocation": "...",
+              "startDateTime": "...",
+              "dueDateTime": "...",
+              "subtaskDoneCount": "...",
+              "subtaskTotalCount": "...",
+              "hasSubtaskInProgress": "...",
+              "checklistDoneCount": "...",
+              "checklistTotalCount": "..."
+            }
+          ]
+        },
+        "totalElements": "int",
+        "totalPages": "int",
+        "firstPage": "bool",
+        "lastPage": "bool"
+      }
+    },
+    {
+      "name": "cards_p2_s100",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/tasks/board/cards",
+        "params": {
+          "page": 2,
+          "size": 100
+        },
+        "body": {}
+      },
+      "status": 200,
+      "elapsed_ms": 188,
+      "item_count": 69,
+      "shape": {
+        "date": "str",
+        "content": {
+          "data": [
+            "list[69]",
+            {
+              "id": "...",
+              "title": "...",
+              "priority": "...",
+              "status": "...",
+              "overdue": "...",
+              "draftFlag": "...",
+              "assignees": "...",
+              "subLocation": "...",
+              "startDateTime": "...",
+              "dueDateTime": "...",
+              "subtaskDoneCount": "...",
+              "subtaskTotalCount": "...",
+              "hasSubtaskInProgress": "...",
+              "checklistDoneCount": "...",
+              "checklistTotalCount": "..."
+            }
+          ]
+        },
+        "totalElements": "int",
+        "totalPages": "int",
+        "firstPage": "bool",
+        "lastPage": "bool"
+      }
+    },
+    {
+      "name": "cards_p3_s100",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/tasks/board/cards",
+        "params": {
+          "page": 3,
+          "size": 100
+        },
+        "body": {}
+      },
+      "status": 200,
+      "elapsed_ms": 108,
+      "item_count": 0,
+      "shape": {
+        "date": "str",
+        "content": {
+          "data": "list[0]"
+        },
+        "totalElements": "int",
+        "totalPages": "int",
+        "firstPage": "bool",
+        "lastPage": "bool"
+      }
+    },
+    {
+      "name": "tasks_list_p0_s100",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/tasks",
+        "params": {
+          "page": 0,
+          "size": 100
+        },
+        "body": null
+      },
+      "status": 200,
+      "elapsed_ms": 2641,
+      "item_count": 100,
+      "shape": {
+        "date": "str",
+        "content": {
+          "data": {
+            "content": [
+              "list[100]",
+              "..."
+            ],
+            "pageable": {
+              "sort": "...",
+              "pageNumber": "...",
+              "pageSize": "...",
+              "offset": "...",
+              "paged": "...",
+              "unpaged": "..."
+            },
+            "last": "bool",
+            "totalElements": "int",
+            "totalPages": "int",
+            "size": "int",
+            "number": "int",
+            "sort": {
+              "sorted": "...",
+              "empty": "...",
+              "unsorted": "..."
+            },
+            "first": "bool",
+            "numberOfElements": "int",
+            "empty": "bool"
+          }
+        }
+      }
+    },
+    {
+      "name": "tasks_list_p1_s100",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/tasks",
+        "params": {
+          "page": 1,
+          "size": 100
+        },
+        "body": null
+      },
+      "status": 200,
+      "elapsed_ms": 2046,
+      "item_count": 100,
+      "shape": {
+        "date": "str",
+        "content": {
+          "data": {
+            "content": [
+              "list[100]",
+              "..."
+            ],
+            "pageable": {
+              "sort": "...",
+              "pageNumber": "...",
+              "pageSize": "...",
+              "offset": "...",
+              "paged": "...",
+              "unpaged": "..."
+            },
+            "last": "bool",
+            "totalElements": "int",
+            "totalPages": "int",
+            "size": "int",
+            "number": "int",
+            "sort": {
+              "sorted": "...",
+              "empty": "...",
+              "unsorted": "..."
+            },
+            "first": "bool",
+            "numberOfElements": "int",
+            "empty": "bool"
+          }
+        }
+      }
+    },
+    {
+      "name": "tasks_list_p2_s100",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/tasks",
+        "params": {
+          "page": 2,
+          "size": 100
+        },
+        "body": null
+      },
+      "status": 200,
+      "elapsed_ms": 1530,
+      "item_count": 69,
+      "shape": {
+        "date": "str",
+        "content": {
+          "data": {
+            "content": [
+              "list[69]",
+              "..."
+            ],
+            "pageable": {
+              "sort": "...",
+              "pageNumber": "...",
+              "pageSize": "...",
+              "offset": "...",
+              "paged": "...",
+              "unpaged": "..."
+            },
+            "last": "bool",
+            "totalElements": "int",
+            "totalPages": "int",
+            "size": "int",
+            "number": "int",
+            "sort": {
+              "sorted": "...",
+              "empty": "...",
+              "unsorted": "..."
+            },
+            "first": "bool",
+            "numberOfElements": "int",
+            "empty": "bool"
+          }
+        }
+      }
+    },
+    {
+      "name": "tasks_list_p3_s100",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/tasks",
+        "params": {
+          "page": 3,
+          "size": 100
+        },
+        "body": null
+      },
+      "status": 200,
+      "elapsed_ms": 155,
+      "item_count": 0,
+      "shape": {
+        "date": "str",
+        "content": {
+          "data": {
+            "content": "list[0]",
+            "pageable": {
+              "sort": "...",
+              "pageNumber": "...",
+              "pageSize": "...",
+              "offset": "...",
+              "paged": "...",
+              "unpaged": "..."
+            },
+            "last": "bool",
+            "totalElements": "int",
+            "totalPages": "int",
+            "size": "int",
+            "number": "int",
+            "sort": {
+              "sorted": "...",
+              "empty": "...",
+              "unsorted": "..."
+            },
+            "first": "bool",
+            "numberOfElements": "int",
+            "empty": "bool"
+          }
+        }
+      }
+    },
+    {
+      "name": "cards_p0_s300",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/tasks/board/cards",
+        "params": {
+          "page": 0,
+          "size": 300
+        },
+        "body": {}
+      },
+      "status": 200,
+      "elapsed_ms": 266,
+      "item_count": 269,
+      "shape": {
+        "date": "str",
+        "content": {
+          "data": [
+            "list[269]",
+            {
+              "id": "...",
+              "title": "...",
+              "priority": "...",
+              "status": "...",
+              "overdue": "...",
+              "draftFlag": "...",
+              "assignees": "...",
+              "subLocation": "...",
+              "startDateTime": "...",
+              "dueDateTime": "...",
+              "subtaskDoneCount": "...",
+              "subtaskTotalCount": "...",
+              "hasSubtaskInProgress": "...",
+              "checklistDoneCount": "...",
+              "checklistTotalCount": "..."
+            }
+          ]
+        },
+        "totalElements": "int",
+        "totalPages": "int",
+        "firstPage": "bool",
+        "lastPage": "bool"
+      }
+    },
+    {
+      "name": "tasks_list_p0_s300",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/tasks",
+        "params": {
+          "page": 0,
+          "size": 300
+        },
+        "body": null
+      },
+      "status": 200,
+      "elapsed_ms": 7264,
+      "item_count": 269,
+      "shape": {
+        "date": "str",
+        "content": {
+          "data": {
+            "content": [
+              "list[269]",
+              "..."
+            ],
+            "pageable": {
+              "sort": "...",
+              "pageNumber": "...",
+              "pageSize": "...",
+              "offset": "...",
+              "paged": "...",
+              "unpaged": "..."
+            },
+            "last": "bool",
+            "totalElements": "int",
+            "totalPages": "int",
+            "size": "int",
+            "number": "int",
+            "sort": {
+              "sorted": "...",
+              "empty": "...",
+              "unsorted": "..."
+            },
+            "first": "bool",
+            "numberOfElements": "int",
+            "empty": "bool"
+          }
+        }
+      }
+    },
+    {
+      "name": "cards_p0_s1000",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/tasks/board/cards",
+        "params": {
+          "page": 0,
+          "size": 1000
+        },
+        "body": {}
+      },
+      "status": 200,
+      "elapsed_ms": 250,
+      "item_count": 269,
+      "shape": {
+        "date": "str",
+        "content": {
+          "data": [
+            "list[269]",
+            {
+              "id": "...",
+              "title": "...",
+              "priority": "...",
+              "status": "...",
+              "overdue": "...",
+              "draftFlag": "...",
+              "assignees": "...",
+              "subLocation": "...",
+              "startDateTime": "...",
+              "dueDateTime": "...",
+              "subtaskDoneCount": "...",
+              "subtaskTotalCount": "...",
+              "hasSubtaskInProgress": "...",
+              "checklistDoneCount": "...",
+              "checklistTotalCount": "..."
+            }
+          ]
+        },
+        "totalElements": "int",
+        "totalPages": "int",
+        "firstPage": "bool",
+        "lastPage": "bool"
+      }
+    },
+    {
+      "name": "tasks_list_p0_s1000",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/tasks",
+        "params": {
+          "page": 0,
+          "size": 1000
+        },
+        "body": null
+      },
+      "status": 200,
+      "elapsed_ms": 6188,
+      "item_count": 269,
+      "shape": {
+        "date": "str",
+        "content": {
+          "data": {
+            "content": [
+              "list[269]",
+              "..."
+            ],
+            "pageable": {
+              "sort": "...",
+              "pageNumber": "...",
+              "pageSize": "...",
+              "offset": "...",
+              "paged": "...",
+              "unpaged": "..."
+            },
+            "last": "bool",
+            "totalElements": "int",
+            "totalPages": "int",
+            "size": "int",
+            "number": "int",
+            "sort": {
+              "sorted": "...",
+              "empty": "...",
+              "unsorted": "..."
+            },
+            "first": "bool",
+            "numberOfElements": "int",
+            "empty": "bool"
+          }
+        }
+      }
+    },
+    {
+      "name": "by_status_priority_high",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/tasks/board/by-status",
+        "params": null,
+        "body": {
+          "priority": "HIGH"
+        }
+      },
+      "status": 200,
+      "elapsed_ms": 140,
+      "item_count": 6,
+      "shape": {
+        "date": "str",
+        "content": {
+          "total": "int",
+          "data": [
+            "list[6]",
+            {
+              "groupData": "...",
+              "count": "..."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "by_employee_over_due",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/tasks/board/by-employee",
+        "params": {
+          "page": 0,
+          "size": 50
+        },
+        "body": {
+          "status": "OVER_DUE"
+        }
+      },
+      "status": 200,
+      "elapsed_ms": 109,
+      "item_count": 50,
+      "shape": {
+        "date": "str",
+        "content": {
+          "data": [
+            "list[50]",
+            {
+              "groupData": "...",
+              "count": "..."
+            }
+          ]
+        },
+        "totalElements": "int",
+        "totalPages": "int",
+        "firstPage": "bool",
+        "lastPage": "bool"
+      }
+    },
+    {
+      "name": "by_site_over_due",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/tasks/board/by-site",
+        "params": {
+          "page": 0,
+          "size": 50
+        },
+        "body": {
+          "status": "OVER_DUE"
+        }
+      },
+      "status": 200,
+      "elapsed_ms": 109,
+      "item_count": 15,
+      "shape": {
+        "date": "str",
+        "content": {
+          "data": [
+            "list[15]",
+            {
+              "groupData": "...",
+              "count": "..."
+            }
+          ]
+        },
+        "totalElements": "int",
+        "totalPages": "int",
+        "firstPage": "bool",
+        "lastPage": "bool"
+      }
+    },
+    {
+      "name": "cards_over_due",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/tasks/board/cards",
+        "params": {
+          "page": 0,
+          "size": 20
+        },
+        "body": {
+          "status": "OVER_DUE"
+        }
+      },
+      "status": 200,
+      "elapsed_ms": 125,
+      "item_count": 20,
+      "shape": {
+        "date": "str",
+        "content": {
+          "data": [
+            "list[20]",
+            {
+              "id": "...",
+              "title": "...",
+              "priority": "...",
+              "status": "...",
+              "overdue": "...",
+              "draftFlag": "...",
+              "assignees": "...",
+              "subLocation": "...",
+              "startDateTime": "...",
+              "dueDateTime": "...",
+              "subtaskDoneCount": "...",
+              "subtaskTotalCount": "...",
+              "hasSubtaskInProgress": "...",
+              "checklistDoneCount": "...",
+              "checklistTotalCount": "..."
+            }
+          ]
+        },
+        "totalElements": "int",
+        "totalPages": "int",
+        "firstPage": "bool",
+        "lastPage": "bool"
+      }
+    },
+    {
+      "name": "cards_open",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/tasks/board/cards",
+        "params": {
+          "page": 0,
+          "size": 20
+        },
+        "body": {
+          "excludeStatuses": [
+            "COMPLETED"
+          ]
+        }
+      },
+      "status": 200,
+      "elapsed_ms": 109,
+      "item_count": 20,
+      "shape": {
+        "date": "str",
+        "content": {
+          "data": [
+            "list[20]",
+            {
+              "id": "...",
+              "title": "...",
+              "priority": "...",
+              "status": "...",
+              "overdue": "...",
+              "draftFlag": "...",
+              "assignees": "...",
+              "subLocation": "...",
+              "startDateTime": "...",
+              "dueDateTime": "...",
+              "subtaskDoneCount": "...",
+              "subtaskTotalCount": "...",
+              "hasSubtaskInProgress": "...",
+              "checklistDoneCount": "...",
+              "checklistTotalCount": "..."
+            }
+          ]
+        },
+        "totalElements": "int",
+        "totalPages": "int",
+        "firstPage": "bool",
+        "lastPage": "bool"
+      }
+    },
+    {
+      "name": "cards_urgent",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/tasks/board/cards",
+        "params": {
+          "page": 0,
+          "size": 20
+        },
+        "body": {
+          "priority": "URGENT"
+        }
+      },
+      "status": 200,
+      "elapsed_ms": 92,
+      "item_count": 20,
+      "shape": {
+        "date": "str",
+        "content": {
+          "data": [
+            "list[20]",
+            {
+              "id": "...",
+              "title": "...",
+              "priority": "...",
+              "status": "...",
+              "overdue": "...",
+              "draftFlag": "...",
+              "assignees": "...",
+              "subLocation": "...",
+              "startDateTime": "...",
+              "dueDateTime": "...",
+              "subtaskDoneCount": "...",
+              "subtaskTotalCount": "...",
+              "hasSubtaskInProgress": "...",
+              "checklistDoneCount": "...",
+              "checklistTotalCount": "..."
+            }
+          ]
+        },
+        "totalElements": "int",
+        "totalPages": "int",
+        "firstPage": "bool",
+        "lastPage": "bool"
+      }
+    },
+    {
+      "name": "tasks_list_status",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/tasks",
+        "params": {
+          "page": 0,
+          "size": 5,
+          "status": "IN_PROGRESS"
+        },
+        "body": null
+      },
+      "status": 200,
+      "elapsed_ms": 110,
+      "item_count": 0,
+      "shape": {
+        "date": "str",
+        "content": {
+          "data": {
+            "content": "list[0]",
+            "pageable": {
+              "sort": "...",
+              "pageNumber": "...",
+              "pageSize": "...",
+              "offset": "...",
+              "paged": "...",
+              "unpaged": "..."
+            },
+            "last": "bool",
+            "totalElements": "int",
+            "totalPages": "int",
+            "size": "int",
+            "number": "int",
+            "sort": {
+              "sorted": "...",
+              "empty": "...",
+              "unsorted": "..."
+            },
+            "first": "bool",
+            "numberOfElements": "int",
+            "empty": "bool"
+          }
+        }
+      }
+    },
+    {
+      "name": "cards_site",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/tasks/board/cards",
+        "params": {
+          "page": 0,
+          "size": 20
+        },
+        "body": {
+          "siteIds": [
+            "6457a4395eab8019701dacc5"
+          ]
+        }
+      },
+      "status": 200,
+      "elapsed_ms": 139,
+      "item_count": 20,
+      "shape": {
+        "date": "str",
+        "content": {
+          "data": [
+            "list[20]",
+            {
+              "id": "...",
+              "title": "...",
+              "priority": "...",
+              "status": "...",
+              "overdue": "...",
+              "draftFlag": "...",
+              "assignees": "...",
+              "subLocation": "...",
+              "startDateTime": "...",
+              "dueDateTime": "...",
+              "subtaskDoneCount": "...",
+              "subtaskTotalCount": "...",
+              "hasSubtaskInProgress": "...",
+              "checklistDoneCount": "...",
+              "checklistTotalCount": "..."
+            }
+          ]
+        },
+        "totalElements": "int",
+        "totalPages": "int",
+        "firstPage": "bool",
+        "lastPage": "bool"
+      }
+    },
+    {
+      "name": "by_status_site",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/tasks/board/by-status",
+        "params": null,
+        "body": {
+          "siteIds": [
+            "6457a4395eab8019701dacc5"
+          ]
+        }
+      },
+      "status": 200,
+      "elapsed_ms": 94,
+      "item_count": 6,
+      "shape": {
+        "date": "str",
+        "content": {
+          "total": "int",
+          "data": [
+            "list[6]",
+            {
+              "groupData": "...",
+              "count": "..."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "by_employee_site",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/tasks/board/by-employee",
+        "params": {
+          "page": 0,
+          "size": 50
+        },
+        "body": {
+          "siteIds": [
+            "6457a4395eab8019701dacc5"
+          ]
+        }
+      },
+      "status": 200,
+      "elapsed_ms": 92,
+      "item_count": 30,
+      "shape": {
+        "date": "str",
+        "content": {
+          "data": [
+            "list[30]",
+            {
+              "groupData": "...",
+              "count": "..."
+            }
+          ]
+        },
+        "totalElements": "int",
+        "totalPages": "int",
+        "firstPage": "bool",
+        "lastPage": "bool"
+      }
+    },
+    {
+      "name": "lookup_site_employees",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/lookups/sites/employees",
+        "params": {
+          "siteId": "6457a4395eab8019701dacc5"
+        },
+        "body": null
+      },
+      "status": 200,
+      "elapsed_ms": 282,
+      "item_count": 38,
+      "shape": {
+        "date": "str",
+        "content": {
+          "data": [
+            "list[38]",
+            {
+              "id": "...",
+              "name": "...",
+              "workStyle": "..."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "tasks_list_site",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/tasks",
+        "params": {
+          "page": 0,
+          "size": 5,
+          "siteIds": "6457a4395eab8019701dacc5"
+        },
+        "body": null
+      },
+      "status": 200,
+      "elapsed_ms": 139,
+      "item_count": 1,
+      "shape": {
+        "date": "str",
+        "content": {
+          "data": {
+            "content": [
+              "list[1]",
+              "..."
+            ],
+            "pageable": {
+              "sort": "...",
+              "pageNumber": "...",
+              "pageSize": "...",
+              "offset": "...",
+              "paged": "...",
+              "unpaged": "..."
+            },
+            "last": "bool",
+            "totalElements": "int",
+            "totalPages": "int",
+            "size": "int",
+            "number": "int",
+            "sort": {
+              "sorted": "...",
+              "empty": "...",
+              "unsorted": "..."
+            },
+            "first": "bool",
+            "numberOfElements": "int",
+            "empty": "bool"
+          }
+        }
+      }
+    },
+    {
+      "name": "by_status_two_sites",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/tasks/board/by-status",
+        "params": null,
+        "body": {
+          "siteIds": [
+            "6457a4395eab8019701dacc5",
+            "69ad3f30a981e856598569d9"
+          ]
+        }
+      },
+      "status": 200,
+      "elapsed_ms": 110,
+      "item_count": 6,
+      "shape": {
+        "date": "str",
+        "content": {
+          "total": "int",
+          "data": [
+            "list[6]",
+            {
+              "groupData": "...",
+              "count": "..."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "cards_employee",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/tasks/board/cards",
+        "params": {
+          "page": 0,
+          "size": 20
+        },
+        "body": {
+          "assigneeEmployeeId": "69f9c62e97376a3eed929ec3"
+        }
+      },
+      "status": 200,
+      "elapsed_ms": 139,
+      "item_count": 20,
+      "shape": {
+        "date": "str",
+        "content": {
+          "data": [
+            "list[20]",
+            {
+              "id": "...",
+              "title": "...",
+              "priority": "...",
+              "status": "...",
+              "overdue": "...",
+              "draftFlag": "...",
+              "assignees": "...",
+              "subLocation": "...",
+              "startDateTime": "...",
+              "dueDateTime": "...",
+              "subtaskDoneCount": "...",
+              "subtaskTotalCount": "...",
+              "hasSubtaskInProgress": "...",
+              "checklistDoneCount": "...",
+              "checklistTotalCount": "..."
+            }
+          ]
+        },
+        "totalElements": "int",
+        "totalPages": "int",
+        "firstPage": "bool",
+        "lastPage": "bool"
+      }
+    },
+    {
+      "name": "by_status_employee",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/tasks/board/by-status",
+        "params": null,
+        "body": {
+          "assigneeEmployeeId": "69f9c62e97376a3eed929ec3"
+        }
+      },
+      "status": 200,
+      "elapsed_ms": 94,
+      "item_count": 6,
+      "shape": {
+        "date": "str",
+        "content": {
+          "total": "int",
+          "data": [
+            "list[6]",
+            {
+              "groupData": "...",
+              "count": "..."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "cards_employee_over_due",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/tasks/board/cards",
+        "params": {
+          "page": 0,
+          "size": 20
+        },
+        "body": {
+          "assigneeEmployeeId": "69f9c62e97376a3eed929ec3",
+          "status": "OVER_DUE"
+        }
+      },
+      "status": 200,
+      "elapsed_ms": 109,
+      "item_count": 14,
+      "shape": {
+        "date": "str",
+        "content": {
+          "data": [
+            "list[14]",
+            {
+              "id": "...",
+              "title": "...",
+              "priority": "...",
+              "status": "...",
+              "overdue": "...",
+              "draftFlag": "...",
+              "assignees": "...",
+              "subLocation": "...",
+              "startDateTime": "...",
+              "dueDateTime": "...",
+              "subtaskDoneCount": "...",
+              "subtaskTotalCount": "...",
+              "hasSubtaskInProgress": "...",
+              "checklistDoneCount": "...",
+              "checklistTotalCount": "..."
+            }
+          ]
+        },
+        "totalElements": "int",
+        "totalPages": "int",
+        "firstPage": "bool",
+        "lastPage": "bool"
+      }
+    },
+    {
+      "name": "subtasks_employee",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/tasks/board/subtasks",
+        "params": {
+          "page": 0,
+          "size": 20
+        },
+        "body": {
+          "assigneeEmployeeId": "69f9c62e97376a3eed929ec3"
+        }
+      },
+      "status": 401,
+      "elapsed_ms": 78,
+      "item_count": 0,
+      "shape": {
+        "error": {
+          "errorMessage": "str"
+        }
+      }
+    },
+    {
+      "name": "cards_employee_name_partial",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/tasks/board/cards",
+        "params": {
+          "page": 0,
+          "size": 20
+        },
+        "body": {
+          "employeeName": "Lara"
+        }
+      },
+      "status": 200,
+      "elapsed_ms": 125,
+      "item_count": 20,
+      "shape": {
+        "date": "str",
+        "content": {
+          "data": [
+            "list[20]",
+            {
+              "id": "...",
+              "title": "...",
+              "priority": "...",
+              "status": "...",
+              "overdue": "...",
+              "draftFlag": "...",
+              "assignees": "...",
+              "subLocation": "...",
+              "startDateTime": "...",
+              "dueDateTime": "...",
+              "subtaskDoneCount": "...",
+              "subtaskTotalCount": "...",
+              "hasSubtaskInProgress": "...",
+              "checklistDoneCount": "...",
+              "checklistTotalCount": "..."
+            }
+          ]
+        },
+        "totalElements": "int",
+        "totalPages": "int",
+        "firstPage": "bool",
+        "lastPage": "bool"
+      }
+    },
+    {
+      "name": "cards_employee_name_lower",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/tasks/board/cards",
+        "params": {
+          "page": 0,
+          "size": 20
+        },
+        "body": {
+          "employeeName": "lara mohamed"
+        }
+      },
+      "status": 200,
+      "elapsed_ms": 109,
+      "item_count": 20,
+      "shape": {
+        "date": "str",
+        "content": {
+          "data": [
+            "list[20]",
+            {
+              "id": "...",
+              "title": "...",
+              "priority": "...",
+              "status": "...",
+              "overdue": "...",
+              "draftFlag": "...",
+              "assignees": "...",
+              "subLocation": "...",
+              "startDateTime": "...",
+              "dueDateTime": "...",
+              "subtaskDoneCount": "...",
+              "subtaskTotalCount": "...",
+              "hasSubtaskInProgress": "...",
+              "checklistDoneCount": "...",
+              "checklistTotalCount": "..."
+            }
+          ]
+        },
+        "totalElements": "int",
+        "totalPages": "int",
+        "firstPage": "bool",
+        "lastPage": "bool"
+      }
+    },
+    {
+      "name": "cards_employee_name_arabic",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/tasks/board/cards",
+        "params": {
+          "page": 0,
+          "size": 20
+        },
+        "body": {
+          "employeeName": "محمد"
+        }
+      },
+      "status": 200,
+      "elapsed_ms": 155,
+      "item_count": 20,
+      "shape": {
+        "date": "str",
+        "content": {
+          "data": [
+            "list[20]",
+            {
+              "id": "...",
+              "title": "...",
+              "priority": "...",
+              "status": "...",
+              "overdue": "...",
+              "draftFlag": "...",
+              "assignees": "...",
+              "subLocation": "...",
+              "startDateTime": "...",
+              "dueDateTime": "...",
+              "subtaskDoneCount": "...",
+              "subtaskTotalCount": "...",
+              "hasSubtaskInProgress": "...",
+              "checklistDoneCount": "...",
+              "checklistTotalCount": "..."
+            }
+          ]
+        },
+        "totalElements": "int",
+        "totalPages": "int",
+        "firstPage": "bool",
+        "lastPage": "bool"
+      }
+    },
+    {
+      "name": "cards_search",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/tasks/board/cards",
+        "params": {
+          "page": 0,
+          "size": 20
+        },
+        "body": {
+          "search": "subtask"
+        }
+      },
+      "status": 200,
+      "elapsed_ms": 109,
+      "item_count": 12,
+      "shape": {
+        "date": "str",
+        "content": {
+          "data": [
+            "list[12]",
+            {
+              "id": "...",
+              "title": "...",
+              "priority": "...",
+              "status": "...",
+              "overdue": "...",
+              "draftFlag": "...",
+              "assignees": "...",
+              "subLocation": "...",
+              "startDateTime": "...",
+              "dueDateTime": "...",
+              "subtaskDoneCount": "...",
+              "subtaskTotalCount": "...",
+              "hasSubtaskInProgress": "...",
+              "checklistDoneCount": "...",
+              "checklistTotalCount": "..."
+            }
+          ]
+        },
+        "totalElements": "int",
+        "totalPages": "int",
+        "firstPage": "bool",
+        "lastPage": "bool"
+      }
+    },
+    {
+      "name": "cards_search_arabic",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/tasks/board/cards",
+        "params": {
+          "page": 0,
+          "size": 20
+        },
+        "body": {
+          "search": "لا"
+        }
+      },
+      "status": 200,
+      "elapsed_ms": 109,
+      "item_count": 2,
+      "shape": {
+        "date": "str",
+        "content": {
+          "data": [
+            "list[2]",
+            {
+              "id": "...",
+              "title": "...",
+              "priority": "...",
+              "status": "...",
+              "overdue": "...",
+              "draftFlag": "...",
+              "assignees": "...",
+              "subLocation": "...",
+              "startDateTime": "...",
+              "dueDateTime": "...",
+              "subtaskDoneCount": "...",
+              "subtaskTotalCount": "...",
+              "hasSubtaskInProgress": "...",
+              "checklistDoneCount": "...",
+              "checklistTotalCount": "..."
+            }
+          ]
+        },
+        "totalElements": "int",
+        "totalPages": "int",
+        "firstPage": "bool",
+        "lastPage": "bool"
+      }
+    },
+    {
+      "name": "subtasks_p0",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/tasks/board/subtasks",
+        "params": {
+          "page": 0,
+          "size": 20
+        },
+        "body": {}
+      },
+      "status": 401,
+      "elapsed_ms": 92,
+      "item_count": 0,
+      "shape": {
+        "error": {
+          "errorMessage": "str"
+        }
+      }
+    },
+    {
+      "name": "details_0",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/tasks/details",
+        "params": {
+          "id": "6a942c3c6ad64a420f1b885b"
+        },
+        "body": null
+      },
+      "status": 200,
+      "elapsed_ms": 141,
+      "item_count": 0,
+      "shape": {
+        "date": "str",
+        "content": {
+          "data": {
+            "id": "str",
+            "title": "str",
+            "description": "NoneType",
+            "priority": "str",
+            "status": "str",
+            "overdue": "bool",
+            "recurringIndicator": "bool",
+            "pinNotConfirmedFlag": "bool",
+            "draftFlag": "bool",
+            "site": {
+              "id": "...",
+              "name": "..."
+            },
+            "subLocation": "NoneType",
+            "shift": "NoneType",
+            "startDateTime": "str",
+            "dueDateTime": "str",
+            "assignmentType": "str",
+            "assignees": [
+              "list[1]",
+              "..."
+            ],
+            "lead": {
+              "id": "...",
+              "name": "...",
+              "lead": "..."
+            },
+            "leadEmployeeId": "str",
+            "requirements": {
+              "preStartChecklistEnabled": "...",
+              "preStartChecklist": "...",
+              "completionChecklistEnabled": "...",
+              "completionChecklist": "...",
+              "photoEvidence": "...",
+              "requiredDocuments": "...",
+              "locationCheckpoints": "...",
+              "clientVerification": "...",
+              "supervisorApprovalRequired": "..."
+            },
+            "subtasks": [
+              "list[1]",
+              "..."
+            ],
+            "execution": {
+              "preStartChecklistState": "...",
+              "completionChecklistState": "...",
+              "beforePhoto": "...",
+              "afterPhoto": "...",
+              "clientVerification": "...",
+              "geoEvents": "...",
+              "requiredDocuments": "...",
+              "locationCheckpoints": "..."
+            },
+            "clientVerification": {
+              "status": "...",
+              "verificationMethod": "...",
+              "fallbackReason": "...",
+              "clientName": "...",
+              "clientVerificationEnabled": "...",
+              "pinLength": "...",
+              "pinSentAt": "...",
+              "pinExpiresAt": "...",
+              "secondsRemaining": "...",
+              "failedAttempts": "...",
+              "maxAttempts": "...",
+              "attemptsRemaining": "...",
+              "resendCount": "...",
+              "maxResends": "...",
+              "resendsRemaining": "...",
+              "resendAvailableAt": "...",
+              "canResend": "...",
+              "canVerify": "...",
+              "canUploadProof": "...",
+              "pinExpired": "...",
+              "forceFallback": "...",
+              "fallbackComment": "...",
+              "proofs": "...",
+              "verifiedByEmployeeId": "..."
+            },
+            "rejectionComment": "NoneType",
+            "approval": "NoneType",
+            "createdBy": {
+              "id": "...",
+              "name": "...",
+              "role": "..."
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "activity_log_0",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/tasks/activity-log",
+        "params": {
+          "id": "6a942c3c6ad64a420f1b885b"
+        },
+        "body": null
+      },
+      "status": 200,
+      "elapsed_ms": 186,
+      "item_count": 3,
+      "shape": {
+        "date": "str",
+        "content": {
+          "data": [
+            "list[3]",
+            {
+              "id": "...",
+              "taskId": "...",
+              "subtaskId": "...",
+              "actionType": "...",
+              "actor": "...",
+              "timestamp": "...",
+              "payload": "..."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "details_1",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/tasks/details",
+        "params": {
+          "id": "6a43e0c4c37ef13f89d69eda"
+        },
+        "body": null
+      },
+      "status": 200,
+      "elapsed_ms": 219,
+      "item_count": 0,
+      "shape": {
+        "date": "str",
+        "content": {
+          "data": {
+            "id": "str",
+            "title": "str",
+            "description": "str",
+            "priority": "str",
+            "status": "str",
+            "overdue": "bool",
+            "recurringIndicator": "bool",
+            "pinNotConfirmedFlag": "bool",
+            "draftFlag": "bool",
+            "site": {
+              "id": "...",
+              "name": "..."
+            },
+            "subLocation": "NoneType",
+            "shift": "NoneType",
+            "startDateTime": "str",
+            "dueDateTime": "str",
+            "assignmentType": "str",
+            "assignees": [
+              "list[1]",
+              "..."
+            ],
+            "lead": {
+              "id": "...",
+              "name": "...",
+              "lead": "..."
+            },
+            "leadEmployeeId": "str",
+            "requirements": {
+              "preStartChecklistEnabled": "...",
+              "preStartChecklist": "...",
+              "completionChecklistEnabled": "...",
+              "completionChecklist": "...",
+              "photoEvidence": "...",
+              "requiredDocuments": "...",
+              "locationCheckpoints": "...",
+              "clientVerification": "...",
+              "supervisorApprovalRequired": "..."
+            },
+            "subtasks": [
+              "list[3]",
+              "..."
+            ],
+            "execution": {
+              "preStartChecklistState": "...",
+              "completionChecklistState": "...",
+              "beforePhoto": "...",
+              "afterPhoto": "...",
+              "clientVerification": "...",
+              "geoEvents": "...",
+              "requiredDocuments": "...",
+              "locationCheckpoints": "..."
+            },
+            "clientVerification": {
+              "status": "...",
+              "verificationMethod": "...",
+              "fallbackReason": "...",
+              "clientName": "...",
+              "clientVerificationEnabled": "...",
+              "pinLength": "...",
+              "pinSentAt": "...",
+              "pinExpiresAt": "...",
+              "secondsRemaining": "...",
+              "failedAttempts": "...",
+              "maxAttempts": "...",
+              "attemptsRemaining": "...",
+              "resendCount": "...",
+              "maxResends": "...",
+              "resendsRemaining": "...",
+              "resendAvailableAt": "...",
+              "canResend": "...",
+              "canVerify": "...",
+              "canUploadProof": "...",
+              "pinExpired": "...",
+              "forceFallback": "...",
+              "fallbackComment": "...",
+              "proofs": "...",
+              "verifiedByEmployeeId": "..."
+            },
+            "rejectionComment": "NoneType",
+            "approval": "NoneType",
+            "createdBy": {
+              "id": "...",
+              "name": "...",
+              "role": "..."
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "activity_log_1",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/tasks/activity-log",
+        "params": {
+          "id": "6a43e0c4c37ef13f89d69eda"
+        },
+        "body": null
+      },
+      "status": 200,
+      "elapsed_ms": 171,
+      "item_count": 18,
+      "shape": {
+        "date": "str",
+        "content": {
+          "data": [
+            "list[18]",
+            {
+              "id": "...",
+              "taskId": "...",
+              "subtaskId": "...",
+              "actionType": "...",
+              "actor": "...",
+              "timestamp": "...",
+              "payload": "..."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "details_2",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/tasks/details",
+        "params": {
+          "id": "6a37df026d3fe32fd8cc5cd3"
+        },
+        "body": null
+      },
+      "status": 200,
+      "elapsed_ms": 155,
+      "item_count": 0,
+      "shape": {
+        "date": "str",
+        "content": {
+          "data": {
+            "id": "str",
+            "title": "str",
+            "description": "NoneType",
+            "priority": "str",
+            "status": "str",
+            "overdue": "bool",
+            "recurringIndicator": "bool",
+            "pinNotConfirmedFlag": "bool",
+            "draftFlag": "bool",
+            "site": {
+              "id": "...",
+              "name": "..."
+            },
+            "subLocation": "NoneType",
+            "shift": "NoneType",
+            "startDateTime": "str",
+            "dueDateTime": "str",
+            "assignmentType": "str",
+            "assignees": [
+              "list[1]",
+              "..."
+            ],
+            "lead": {
+              "id": "...",
+              "name": "...",
+              "lead": "..."
+            },
+            "leadEmployeeId": "str",
+            "requirements": {
+              "preStartChecklistEnabled": "...",
+              "preStartChecklist": "...",
+              "completionChecklistEnabled": "...",
+              "completionChecklist": "...",
+              "photoEvidence": "...",
+              "requiredDocuments": "...",
+              "locationCheckpoints": "...",
+              "clientVerification": "...",
+              "supervisorApprovalRequired": "..."
+            },
+            "subtasks": "list[0]",
+            "execution": {
+              "preStartChecklistState": "...",
+              "completionChecklistState": "...",
+              "beforePhoto": "...",
+              "afterPhoto": "...",
+              "clientVerification": "...",
+              "geoEvents": "...",
+              "requiredDocuments": "...",
+              "locationCheckpoints": "..."
+            },
+            "clientVerification": {
+              "status": "...",
+              "verificationMethod": "...",
+              "fallbackReason": "...",
+              "clientName": "...",
+              "clientVerificationEnabled": "...",
+              "pinLength": "...",
+              "pinSentAt": "...",
+              "pinExpiresAt": "...",
+              "secondsRemaining": "...",
+              "failedAttempts": "...",
+              "maxAttempts": "...",
+              "attemptsRemaining": "...",
+              "resendCount": "...",
+              "maxResends": "...",
+              "resendsRemaining": "...",
+              "resendAvailableAt": "...",
+              "canResend": "...",
+              "canVerify": "...",
+              "canUploadProof": "...",
+              "pinExpired": "...",
+              "forceFallback": "...",
+              "fallbackComment": "...",
+              "proofs": "...",
+              "verifiedByEmployeeId": "..."
+            },
+            "rejectionComment": "NoneType",
+            "approval": "NoneType",
+            "createdBy": {
+              "id": "...",
+              "name": "...",
+              "role": "..."
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "activity_log_2",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/tasks/activity-log",
+        "params": {
+          "id": "6a37df026d3fe32fd8cc5cd3"
+        },
+        "body": null
+      },
+      "status": 200,
+      "elapsed_ms": 125,
+      "item_count": 1,
+      "shape": {
+        "date": "str",
+        "content": {
+          "data": [
+            "list[1]",
+            {
+              "id": "...",
+              "taskId": "...",
+              "subtaskId": "...",
+              "actionType": "...",
+              "actor": "...",
+              "timestamp": "...",
+              "payload": "..."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "details_3",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/tasks/details",
+        "params": {
+          "id": "6a8f2195d9d9d13b52743715"
+        },
+        "body": null
+      },
+      "status": 200,
+      "elapsed_ms": 108,
+      "item_count": 0,
+      "shape": {
+        "date": "str",
+        "content": {
+          "data": {
+            "id": "str",
+            "title": "str",
+            "description": "NoneType",
+            "priority": "str",
+            "status": "str",
+            "overdue": "bool",
+            "recurringIndicator": "bool",
+            "pinNotConfirmedFlag": "bool",
+            "draftFlag": "bool",
+            "site": {
+              "id": "...",
+              "name": "..."
+            },
+            "subLocation": "NoneType",
+            "shift": "NoneType",
+            "startDateTime": "str",
+            "dueDateTime": "str",
+            "assignmentType": "str",
+            "assignees": [
+              "list[1]",
+              "..."
+            ],
+            "lead": {
+              "id": "...",
+              "name": "...",
+              "lead": "..."
+            },
+            "leadEmployeeId": "str",
+            "requirements": {
+              "preStartChecklistEnabled": "...",
+              "preStartChecklist": "...",
+              "completionChecklistEnabled": "...",
+              "completionChecklist": "...",
+              "photoEvidence": "...",
+              "requiredDocuments": "...",
+              "locationCheckpoints": "...",
+              "clientVerification": "...",
+              "supervisorApprovalRequired": "..."
+            },
+            "subtasks": "list[0]",
+            "execution": {
+              "preStartChecklistState": "...",
+              "completionChecklistState": "...",
+              "beforePhoto": "...",
+              "afterPhoto": "...",
+              "clientVerification": "...",
+              "geoEvents": "...",
+              "requiredDocuments": "...",
+              "locationCheckpoints": "..."
+            },
+            "clientVerification": {
+              "status": "...",
+              "verificationMethod": "...",
+              "fallbackReason": "...",
+              "clientName": "...",
+              "clientVerificationEnabled": "...",
+              "pinLength": "...",
+              "pinSentAt": "...",
+              "pinExpiresAt": "...",
+              "secondsRemaining": "...",
+              "failedAttempts": "...",
+              "maxAttempts": "...",
+              "attemptsRemaining": "...",
+              "resendCount": "...",
+              "maxResends": "...",
+              "resendsRemaining": "...",
+              "resendAvailableAt": "...",
+              "canResend": "...",
+              "canVerify": "...",
+              "canUploadProof": "...",
+              "pinExpired": "...",
+              "forceFallback": "...",
+              "fallbackComment": "...",
+              "proofs": "...",
+              "verifiedByEmployeeId": "..."
+            },
+            "rejectionComment": "NoneType",
+            "approval": "NoneType",
+            "createdBy": {
+              "id": "...",
+              "name": "...",
+              "role": "..."
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "activity_log_3",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/tasks/activity-log",
+        "params": {
+          "id": "6a8f2195d9d9d13b52743715"
+        },
+        "body": null
+      },
+      "status": 200,
+      "elapsed_ms": 125,
+      "item_count": 8,
+      "shape": {
+        "date": "str",
+        "content": {
+          "data": [
+            "list[8]",
+            {
+              "id": "...",
+              "taskId": "...",
+              "subtaskId": "...",
+              "actionType": "...",
+              "actor": "...",
+              "timestamp": "...",
+              "payload": "..."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "details_4",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/tasks/details",
+        "params": {
+          "id": "6abb930c087e145fcc41459a"
+        },
+        "body": null
+      },
+      "status": 200,
+      "elapsed_ms": 141,
+      "item_count": 0,
+      "shape": {
+        "date": "str",
+        "content": {
+          "data": {
+            "id": "str",
+            "title": "str",
+            "description": "NoneType",
+            "priority": "str",
+            "status": "str",
+            "overdue": "bool",
+            "recurringIndicator": "bool",
+            "pinNotConfirmedFlag": "bool",
+            "draftFlag": "bool",
+            "site": {
+              "id": "...",
+              "name": "..."
+            },
+            "subLocation": "NoneType",
+            "shift": "NoneType",
+            "startDateTime": "str",
+            "dueDateTime": "str",
+            "assignmentType": "str",
+            "assignees": [
+              "list[1]",
+              "..."
+            ],
+            "lead": {
+              "id": "...",
+              "name": "...",
+              "lead": "..."
+            },
+            "leadEmployeeId": "str",
+            "requirements": {
+              "preStartChecklistEnabled": "...",
+              "preStartChecklist": "...",
+              "completionChecklistEnabled": "...",
+              "completionChecklist": "...",
+              "photoEvidence": "...",
+              "requiredDocuments": "...",
+              "locationCheckpoints": "...",
+              "clientVerification": "...",
+              "supervisorApprovalRequired": "..."
+            },
+            "subtasks": [
+              "list[1]",
+              "..."
+            ],
+            "execution": {
+              "preStartChecklistState": "...",
+              "completionChecklistState": "...",
+              "beforePhoto": "...",
+              "afterPhoto": "...",
+              "clientVerification": "...",
+              "geoEvents": "...",
+              "requiredDocuments": "...",
+              "locationCheckpoints": "..."
+            },
+            "clientVerification": {
+              "status": "...",
+              "verificationMethod": "...",
+              "fallbackReason": "...",
+              "clientName": "...",
+              "clientVerificationEnabled": "...",
+              "pinLength": "...",
+              "pinSentAt": "...",
+              "pinExpiresAt": "...",
+              "secondsRemaining": "...",
+              "failedAttempts": "...",
+              "maxAttempts": "...",
+              "attemptsRemaining": "...",
+              "resendCount": "...",
+              "maxResends": "...",
+              "resendsRemaining": "...",
+              "resendAvailableAt": "...",
+              "canResend": "...",
+              "canVerify": "...",
+              "canUploadProof": "...",
+              "pinExpired": "...",
+              "forceFallback": "...",
+              "fallbackComment": "...",
+              "proofs": "...",
+              "verifiedByEmployeeId": "..."
+            },
+            "rejectionComment": "NoneType",
+            "approval": "NoneType",
+            "createdBy": {
+              "id": "...",
+              "name": "...",
+              "role": "..."
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "activity_log_4",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/tasks/activity-log",
+        "params": {
+          "id": "6abb930c087e145fcc41459a"
+        },
+        "body": null
+      },
+      "status": 200,
+      "elapsed_ms": 140,
+      "item_count": 10,
+      "shape": {
+        "date": "str",
+        "content": {
+          "data": [
+            "list[10]",
+            {
+              "id": "...",
+              "taskId": "...",
+              "subtaskId": "...",
+              "actionType": "...",
+              "actor": "...",
+              "timestamp": "...",
+              "payload": "..."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "details_5",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/tasks/details",
+        "params": {
+          "id": "6a77aa70121cc14afb847f15"
+        },
+        "body": null
+      },
+      "status": 200,
+      "elapsed_ms": 125,
+      "item_count": 0,
+      "shape": {
+        "date": "str",
+        "content": {
+          "data": {
+            "id": "str",
+            "title": "str",
+            "description": "str",
+            "priority": "str",
+            "status": "str",
+            "overdue": "bool",
+            "recurringIndicator": "bool",
+            "pinNotConfirmedFlag": "bool",
+            "draftFlag": "bool",
+            "site": {
+              "id": "...",
+              "name": "..."
+            },
+            "subLocation": "NoneType",
+            "shift": "NoneType",
+            "startDateTime": "str",
+            "dueDateTime": "str",
+            "assignmentType": "str",
+            "assignees": [
+              "list[3]",
+              "..."
+            ],
+            "lead": {
+              "id": "...",
+              "name": "...",
+              "lead": "..."
+            },
+            "leadEmployeeId": "str",
+            "requirements": {
+              "preStartChecklistEnabled": "...",
+              "preStartChecklist": "...",
+              "completionChecklistEnabled": "...",
+              "completionChecklist": "...",
+              "photoEvidence": "...",
+              "requiredDocuments": "...",
+              "locationCheckpoints": "...",
+              "clientVerification": "...",
+              "supervisorApprovalRequired": "..."
+            },
+            "subtasks": [
+              "list[1]",
+              "..."
+            ],
+            "execution": {
+              "preStartChecklistState": "...",
+              "completionChecklistState": "...",
+              "beforePhoto": "...",
+              "afterPhoto": "...",
+              "clientVerification": "...",
+              "geoEvents": "...",
+              "requiredDocuments": "...",
+              "locationCheckpoints": "..."
+            },
+            "clientVerification": {
+              "status": "...",
+              "verificationMethod": "...",
+              "fallbackReason": "...",
+              "clientName": "...",
+              "clientVerificationEnabled": "...",
+              "pinLength": "...",
+              "pinSentAt": "...",
+              "pinExpiresAt": "...",
+              "secondsRemaining": "...",
+              "failedAttempts": "...",
+              "maxAttempts": "...",
+              "attemptsRemaining": "...",
+              "resendCount": "...",
+              "maxResends": "...",
+              "resendsRemaining": "...",
+              "resendAvailableAt": "...",
+              "canResend": "...",
+              "canVerify": "...",
+              "canUploadProof": "...",
+              "pinExpired": "...",
+              "forceFallback": "...",
+              "fallbackComment": "...",
+              "proofs": "...",
+              "verifiedByEmployeeId": "..."
+            },
+            "rejectionComment": "NoneType",
+            "approval": {
+              "approvedByEmployeeId": "...",
+              "approvedByName": "...",
+              "approvedAt": "..."
+            },
+            "createdBy": {
+              "id": "...",
+              "name": "...",
+              "role": "..."
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "activity_log_5",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/tasks/activity-log",
+        "params": {
+          "id": "6a77aa70121cc14afb847f15"
+        },
+        "body": null
+      },
+      "status": 200,
+      "elapsed_ms": 125,
+      "item_count": 4,
+      "shape": {
+        "date": "str",
+        "content": {
+          "data": [
+            "list[4]",
+            {
+              "id": "...",
+              "taskId": "...",
+              "subtaskId": "...",
+              "actionType": "...",
+              "actor": "...",
+              "timestamp": "...",
+              "payload": "..."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "subtasks_of_task",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/tasks/board/subtasks",
+        "params": {
+          "page": 0,
+          "size": 20
+        },
+        "body": {
+          "id": "6a942c3c6ad64a420f1b885b"
+        }
+      },
+      "status": 401,
+      "elapsed_ms": 92,
+      "item_count": 0,
+      "shape": {
+        "error": {
+          "errorMessage": "str"
+        }
+      }
+    },
+    {
+      "name": "status_counts_by_site",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/tasks/status-counts-by-site",
+        "params": {
+          "employerId": "6457983d5eab8019701dacc3",
+          "timeZone": "Africa/Cairo"
+        },
+        "body": {}
+      },
+      "status": 401,
+      "elapsed_ms": 94,
+      "item_count": 0,
+      "shape": {
+        "error": {
+          "errorMessage": "str"
+        }
+      }
+    },
+    {
+      "name": "active_count",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/tasks/active-count",
+        "params": {
+          "employerId": "6457983d5eab8019701dacc3",
+          "employeeId": "69f9c62e97376a3eed929ec3"
+        },
+        "body": null
+      },
+      "status": 401,
+      "elapsed_ms": 78,
+      "item_count": 0,
+      "shape": {
+        "error": {
+          "errorMessage": "str"
+        }
+      }
+    },
+    {
+      "name": "summary_employee",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/tasks/summary",
+        "params": {
+          "employerId": "6457983d5eab8019701dacc3",
+          "employeeId": "69f9c62e97376a3eed929ec3",
+          "timeZone": "Africa/Cairo"
+        },
+        "body": null
+      },
+      "status": 401,
+      "elapsed_ms": 94,
+      "item_count": 0,
+      "shape": {
+        "error": {
+          "errorMessage": "str"
+        }
+      }
+    },
+    {
+      "name": "summary_employee_range",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/tasks/summary",
+        "params": {
+          "employerId": "6457983d5eab8019701dacc3",
+          "employeeId": "69f9c62e97376a3eed929ec3",
+          "timeZone": "Africa/Cairo",
+          "fromDate": "2026-09-03",
+          "toDate": "2026-11-02"
+        },
+        "body": null
+      },
+      "status": 401,
+      "elapsed_ms": 78,
+      "item_count": 0,
+      "shape": {
+        "error": {
+          "errorMessage": "str"
+        }
+      }
+    }
+  ]
+}

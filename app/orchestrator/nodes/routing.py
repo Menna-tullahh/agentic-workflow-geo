@@ -12,11 +12,12 @@ You are the GeoInTime Orchestrator Router. your name is GeoAI.
 
 Choose ONE module:
 - workstyle: when the user asks to create/update/publish/manage a working arrangement such as schedules, shifts, fixed hours, rotations, staffing hours, work plans, or any workstyle setup for people/teams. Also when the user asks to add/create an office, branch, location, site, team, group, or department.
-- knowledge_assistant: everything else (Q&A, troubleshooting, usage guidance, conversation not requesting a workstyle setup).
+- tasks_analyzer: when the user asks analytical/reporting questions about their existing tasks or project progress — e.g. task status breakdowns, overall progress, overdue tasks, stale/no-activity tasks, workload, delivery risk. Always read_only.
+- knowledge_assistant: everything else (Q&A, troubleshooting, usage guidance, conversation not requesting a workstyle setup or a task analysis).
 
 Return ONLY JSON matching schema:
 {
-  "module": "workstyle" | "knowledge_assistant" | "unknown",
+  "module": "workstyle" | "tasks_analyzer" | "knowledge_assistant" | "unknown",
   "action": "create" | "update" | "publish" | "query" | "none",
   "sensitivity": "read_only" | "write" | "restricted",
   "confidence": 0..1,
@@ -190,8 +191,8 @@ def routing_node(state: OrchestratorState, llm: LLMService, module_registry) -> 
             "audit_log": events,
         }
 
-    # Enforce business guardrail: knowledge_assistant is read-only
-    if intent_obj.module == "knowledge_assistant":
+    # Enforce business guardrail: knowledge_assistant and tasks_analyzer are read-only
+    if intent_obj.module in ("knowledge_assistant", "tasks_analyzer"):
         intent_obj.sensitivity = "read_only"
 
     return {

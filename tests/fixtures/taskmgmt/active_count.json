@@ -1,0 +1,19 @@
+{
+  "name": "active_count",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/tasks/active-count",
+    "params": {
+      "employerId": "6457983d5eab8019701dacc3",
+      "employeeId": "69f9c62e97376a3eed929ec3"
+    },
+    "body": null
+  },
+  "status": 401,
+  "elapsed_ms": 78,
+  "response": {
+    "error": {
+      "errorMessage": "Access denied, Unauthorized request!"
+    }
+  }
+}

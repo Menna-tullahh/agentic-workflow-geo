@@ -1,0 +1,562 @@
+{
+  "name": "cards_employee_name_partial",
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/tasks/board/cards",
+    "params": {
+      "page": 0,
+      "size": 20
+    },
+    "body": {
+      "employeeName": "Lara"
+    }
+  },
+  "status": 200,
+  "elapsed_ms": 125,
+  "response": {
+    "date": "2026-10-03 05:02:38",
+    "content": {
+      "data": [
+        {
+          "id": "6a80380ecb096d55ab61b416",
+          "title": "checklocation 2",
+          "priority": "LOW",
+          "status": "COMPLETED",
+          "overdue": false,
+          "draftFlag": false,
+          "assignees": [
+            {
+              "id": "69f9c62e97376a3eed929ec3",
+              "name": "Lara Mohamed",
+              "lead": false
+            }
+          ],
+          "subLocation": null,
+          "startDateTime": "2026-08-15 11:51:35",
+          "dueDateTime": "2026-08-17 11:51:36",
+          "subtaskDoneCount": 0,
+          "subtaskTotalCount": 0,
+          "hasSubtaskInProgress": false,
+          "checklistDoneCount": 0,
+          "checklistTotalCount": 0
+        },
+        {
+          "id": "6a75cc17f7c83e75145b6580",
+          "title": "client Verification Enabled 5",
+          "priority": "MEDIUM",
+          "status": "COMPLETED",
+          "overdue": false,
+          "draftFlag": false,
+          "assignees": [
+            {
+              "id": "69f9c62e97376a3eed929ec3",
+              "name": "Lara Mohamed",
+              "lead": false
+            }
+          ],
+          "subLocation": null,
+          "startDateTime": "2026-08-07 15:13:50",
+          "dueDateTime": "2026-08-10 15:13:52",
+          "subtaskDoneCount": 0,
+          "subtaskTotalCount": 0,
+          "hasSubtaskInProgress": false,
+          "checklistDoneCount": 0,
+          "checklistTotalCount": 0
+        },
+        {
+          "id": "6a75cdbef7c83e75145b658f",
+          "title": "client Verification Enabled ",
+          "priority": "LOW",
+          "status": "COMPLETED",
+          "overdue": false,
+          "draftFlag": false,
+          "assignees": [
+            {
+              "id": "69f9c62e97376a3eed929ec3",
+              "name": "Lara Mohamed",
+              "lead": false
+            }
+          ],
+          "subLocation": null,
+          "startDateTime": "2026-08-07 15:20:57",
+          "dueDateTime": "2026-08-08 15:20:58",
+          "subtaskDoneCount": 0,
+          "subtaskTotalCount": 0,
+          "hasSubtaskInProgress": false,
+          "checklistDoneCount": 0,
+          "checklistTotalCount": 0
+        },
+        {
+          "id": "6a7c8b38cb096d55ab61b14e",
+          "title": "محمد طارق عيسي ليد",
+          "priority": "LOW",
+          "status": "COMPLETED",
+          "overdue": false,
+          "draftFlag": false,
+          "assignees": [
+            {
+              "id": "686b86d70a1b7814b2d54527",
+              "name": "محمد طارق عيسى",
+              "lead": true
+            },
+            {
+              "id": "69f9c62e97376a3eed929ec3",
+              "name": "Lara Mohamed",
+              "lead": false
+            }
+          ],
+          "subLocation": null,
+          "startDateTime": "2026-08-12 17:57:39",
+          "dueDateTime": "2026-08-14 17:57:40",
+          "subtaskDoneCount": 2,
+          "subtaskTotalCount": 2,
+          "hasSubtaskInProgress": false,
+          "checklistDoneCount": 0,
+          "checklistTotalCount": 0
+        },
+        {
+          "id": "6a7733c76ee9b412f49309db",
+          "title": "client Verification Enabled 12",
+          "priority": "LOW",
+          "status": "COMPLETED",
+          "overdue": false,
+          "draftFlag": false,
+          "assignees": [
+            {
+              "id": "69f9c62e97376a3eed929ec3",
+              "name": "Lara Mohamed",
+              "lead": false
+            }
+          ],
+          "subLocation": null,
+          "startDateTime": "2026-08-08 16:48:37",
+          "dueDateTime": "2026-08-10 16:48:38",
+          "subtaskDoneCount": 0,
+          "subtaskTotalCount": 0,
+          "hasSubtaskInProgress": false,
+          "checklistDoneCount": 0,
+          "checklistTotalCount": 0
+        },
+        {
+          "id": "6a74ab21f7c83e75145b6564",
+          "title": "client Verification Enabled 2",
+          "priority": "HIGH",
+          "status": "COMPLETED",
+          "overdue": false,
+          "draftFlag": false,
+          "assignees": [
+            {
+              "id": "69f9c62e97376a3eed929ec3",
+              "name": "Lara Mohamed",
+              "lead": false
+            }
+          ],
+          "subLocation": null,
+          "startDateTime": "2026-08-07 18:40:11",
+          "dueDateTime": "2026-08-09 18:40:14",
+          "subtaskDoneCount": 0,
+          "subtaskTotalCount": 0,
+          "hasSubtaskInProgress": false,
+          "checklistDoneCount": 0,
+          "checklistTotalCount": 0
+        },
+        {
+          "id": "6a80534fcb096d55ab61b436",
+          "title": "Proof Review 1",
+          "priority": "LOW",
+          "status": "COMPLETED",
+          "overdue": false,
+          "draftFlag": false,
+          "assignees": [
+            {
+              "id": "69f9c62e97376a3eed929ec3",
+              "name": "Lara Mohamed",
+              "lead": false
+            }
+          ],
+          "subLocation": null,
+          "startDateTime": "2026-08-15 14:53:28",
+          "dueDateTime": "2026-08-17 14:53:31",
+          "subtaskDoneCount": 0,
+          "subtaskTotalCount": 0,
+          "hasSubtaskInProgress": false,
+          "checklistDoneCount": 0,
+          "checklistTotalCount": 0
+        },
+        {
+          "id": "6a71c7104a9e6b0da337a777",
+          "title": "Test Unstaff",
+          "priority": "MEDIUM",
+          "status": "COMPLETED",
+          "overdue": false,
+          "draftFlag": false,
+          "assignees": [
+            {
+              "id": "69f9c62e97376a3eed929ec3",
+              "name": "Lara Mohamed",
+              "lead": false
+            }
+          ],
+          "subLocation": null,
+          "startDateTime": "2026-08-03 14:02:45",
+          "dueDateTime": "2026-08-04 14:10:59",
+          "subtaskDoneCount": 0,
+          "subtaskTotalCount": 0,
+          "hasSubtaskInProgress": false,
+          "checklistDoneCount": 0,
+          "checklistTotalCount": 0
+        },
+        {
+          "id": "6a7724de6ee9b412f49309c2",
+          "title": "client Verification Enabled 10",
+          "priority": "LOW",
+          "status": "COMPLETED",
+          "overdue": false,
+          "draftFlag": false,
+          "assignees": [
+            {
+              "id": "69f9c62e97376a3eed929ec3",
+              "name": "Lara Mohamed",
+              "lead": false
+            }
+          ],
+          "subLocation": null,
+          "startDateTime": "2026-08-08 15:44:55",
+          "dueDateTime": "2026-08-10 15:44:56",
+          "subtaskDoneCount": 0,
+          "subtaskTotalCount": 0,
+          "hasSubtaskInProgress": false,
+          "checklistDoneCount": 0,
+          "checklistTotalCount": 0
+        },
+        {
+          "id": "6a770d116ee9b412f49309ab",
+          "title": "client Verification Enabled 9",
+          "priority": "LOW",
+          "status": "COMPLETED",
+          "overdue": false,
+          "draftFlag": false,
+          "assignees": [
+            {
+              "id": "69f9c62e97376a3eed929ec3",
+              "name": "Lara Mohamed",
+              "lead": true
+            },
+            {
+              "id": "6a0d956aedf3a34fb8d5ea0d",
+              "name": "momo tata",
+              "lead": false
+            },
+            {
+              "id": "6a143b4ebeb4f1341338d836",
+              "name": "Basem Naser",
+              "lead": false
+            }
+          ],
+          "subLocation": null,
+          "startDateTime": "2026-08-08 14:02:43",
+          "dueDateTime": "2026-08-09 14:02:45",
+          "subtaskDoneCount": 0,
+          "subtaskTotalCount": 2,
+          "hasSubtaskInProgress": true,
+          "checklistDoneCount": 0,
+          "checklistTotalCount": 2
+        },
+        {
+          "id": "6a77acac121cc14afb847f19",
+          "title": "photo evidence before ",
+          "priority": "LOW",
+          "status": "COMPLETED",
+          "overdue": false,
+          "draftFlag": false,
+          "assignees": [
+            {
+              "id": "69f9c62e97376a3eed929ec3",
+              "name": "Lara Mohamed",
+              "lead": false
+            }
+          ],
+          "subLocation": null,
+          "startDateTime": "2026-08-10 01:24:13",
+          "dueDateTime": "2026-08-12 01:24:22",
+          "subtaskDoneCount": 0,
+          "subtaskTotalCount": 0,
+          "hasSubtaskInProgress": false,
+          "checklistDoneCount": 0,
+          "checklistTotalCount": 0
+        },
+        {
+          "id": "6a75e4bcf7c83e75145b6598",
+          "title": "client Verification Enabled 7",
+          "priority": "LOW",
+          "status": "COMPLETED",
+          "overdue": false,
+          "draftFlag": false,
+          "assignees": [
+            {
+              "id": "69f9c62e97376a3eed929ec3",
+              "name": "Lara Mohamed",
+              "lead": false
+            }
+          ],
+          "subLocation": null,
+          "startDateTime": "2026-08-08 16:59:05",
+          "dueDateTime": "2026-08-10 16:59:08",
+          "subtaskDoneCount": 0,
+          "subtaskTotalCount": 0,
+          "hasSubtaskInProgress": false,
+          "checklistDoneCount": 0,
+          "checklistTotalCount": 0
+        },
+        {
+          "id": "6a7747656ee9b412f4930a14",
+          "title": "test Document ",
+          "priority": "LOW",
+          "status": "COMPLETED",
+          "overdue": false,
+          "draftFlag": false,
+          "assignees": [
+            {
+              "id": "69f9c62e97376a3eed929ec3",
+              "name": "Lara Mohamed",
+              "lead": false
+            }
+          ],
+          "subLocation": null,
+          "startDateTime": "2026-08-08 18:11:24",
+          "dueDateTime": "2026-08-09 18:11:25",
+          "subtaskDoneCount": 0,
+          "subtaskTotalCount": 0,
+          "hasSubtaskInProgress": false,
+          "checklistDoneCount": 0,
+          "checklistTotalCount": 0
+        },
+        {
+          "id": "6a8022d1cb096d55ab61b411",
+          "title": "checklocation 1",
+          "priority": "LOW",
+          "status": "COMPLETED",
+          "overdue": false,
+          "draftFlag": false,
+          "assignees": [
+            {
+              "id": "69f9c62e97376a3eed929ec3",
+              "name": "Lara Mohamed",
+              "lead": false
+            }
+          ],
+          "subLocation": null,
+          "startDateTime": "2026-08-15 11:24:44",
+          "dueDateTime": "2026-08-15 11:24:47",
+          "subtaskDoneCount": 0,
+          "subtaskTotalCount": 0,
+          "hasSubtaskInProgress": false,
+          "checklistDoneCount": 0,
+          "checklistTotalCount": 0
+        },
+        {
+          "id": "6a74bc33f7c83e75145b6570",
+          "title": "client Verification Enabled 3",
+          "priority": "LOW",
+          "status": "COMPLETED",
+          "overdue": false,
+          "draftFlag": false,
+          "assignees": [
+            {
+              "id": "69f9c62e97376a3eed929ec3",
+              "name": "Lara Mohamed",
+              "lead": false
+            }
+          ],
+          "subLocation": null,
+          "startDateTime": "2026-08-06 19:53:17",
+          "dueDateTime": "2026-08-07 19:53:21",
+          "subtaskDoneCount": 0,
+          "subtaskTotalCount": 0,
+          "hasSubtaskInProgress": false,
+          "checklistDoneCount": 0,
+          "checklistTotalCount": 0
+        },
+        {
+          "id": "6a763e51f7c83e75145b65eb",
+          "title": "client Verification Enabled 8",
+          "priority": "LOW",
+          "status": "COMPLETED",
+          "overdue": false,
+          "draftFlag": false,
+          "assignees": [
+            {
+              "id": "69f9c62e97376a3eed929ec3",
+              "name": "Lara Mohamed",
+              "lead": true
+            },
+            {
+              "id": "6a0d956aedf3a34fb8d5ea0d",
+              "name": "momo tata",
+              "lead": false
+            },
+            {
+              "id": "6a143b4ebeb4f1341338d836",
+              "name": "Basem Naser",
+              "lead": false
+            }
+          ],
+          "subLocation": null,
+          "startDateTime": "2026-08-07 23:20:58",
+          "dueDateTime": "2026-08-09 23:20:59",
+          "subtaskDoneCount": 0,
+          "subtaskTotalCount": 0,
+          "hasSubtaskInProgress": false,
+          "checklistDoneCount": 0,
+          "checklistTotalCount": 0
+        },
+        {
+          "id": "6a3bf28bf6025e7d8d43b1b5",
+          "title": "ddddddd",
+          "priority": "MEDIUM",
+          "status": "COMPLETED",
+          "overdue": false,
+          "draftFlag": false,
+          "assignees": [
+            {
+              "id": "686b86d70a1b7814b2d54527",
+              "name": "محمد طارق عيسى",
+              "lead": true
+            },
+            {
+              "id": "695b950e9bfc572d6b5c9675",
+              "name": "Aisha Omar",
+              "lead": false
+            },
+            {
+              "id": "69c4cefb16186b52e3abc498",
+              "name": "test emb last",
+              "lead": false
+            },
+            {
+              "id": "69f9c62e97376a3eed929ec3",
+              "name": "Lara Mohamed",
+              "lead": false
+            },
+            {
+              "id": "6a0d956aedf3a34fb8d5ea0d",
+              "name": "momo tata",
+              "lead": false
+            }
+          ],
+          "subLocation": null,
+          "startDateTime": "2026-06-23 14:57:04",
+          "dueDateTime": "2026-06-24 16:57:08",
+          "subtaskDoneCount": 0,
+          "subtaskTotalCount": 0,
+          "hasSubtaskInProgress": false,
+          "checklistDoneCount": 0,
+          "checklistTotalCount": 0
+        },
+        {
+          "id": "6a735651f7c83e75145b6406",
+          "title": "a1",
+          "priority": "HIGH",
+          "status": "COMPLETED",
+          "overdue": false,
+          "draftFlag": false,
+          "assignees": [
+            {
+              "id": "66004be1962daf5ef6a3865a",
+              "name": "محمد طارق",
+              "lead": false
+            },
+            {
+              "id": "67fcdade763d165ac96f6ee4",
+              "name": "M7md Sala7",
+              "lead": false
+            },
+            {
+              "id": "686b86d70a1b7814b2d54527",
+              "name": "محمد طارق عيسى",
+              "lead": true
+            },
+            {
+              "id": "69f9c62e97376a3eed929ec3",
+              "name": "Lara Mohamed",
+              "lead": false
+            },
+            {
+              "id": "6a143b4ebeb4f1341338d836",
+              "name": "Basem Naser",
+              "lead": false
+            }
+          ],
+          "subLocation": null,
+          "startDateTime": "2026-08-04 04:06:57",
+          "dueDateTime": "2026-08-06 18:06:51",
+          "subtaskDoneCount": 0,
+          "subtaskTotalCount": 0,
+          "hasSubtaskInProgress": false,
+          "checklistDoneCount": 0,
+          "checklistTotalCount": 0
+        },
+        {
+          "id": "6a75cd26f7c83e75145b6588",
+          "title": "client Verification Enabled 6",
+          "priority": "MEDIUM",
+          "status": "COMPLETED",
+          "overdue": false,
+          "draftFlag": false,
+          "assignees": [
+            {
+              "id": "69f9c62e97376a3eed929ec3",
+              "name": "Lara Mohamed",
+              "lead": false
+            }
+          ],
+          "subLocation": null,
+          "startDateTime": "2026-08-07 15:18:27",
+          "dueDateTime": "2026-08-09 15:18:28",
+          "subtaskDoneCount": 0,
+          "subtaskTotalCount": 0,
+          "hasSubtaskInProgress": false,
+          "checklistDoneCount": 0,
+          "checklistTotalCount": 0
+        },
+        {
+          "id": "6a77aa70121cc14afb847f15",
+          "title": "subtask notification",
+          "priority": "LOW",
+          "status": "COMPLETED",
+          "overdue": false,
+          "draftFlag": false,
+          "assignees": [
+            {
+              "id": "69e75c6fd5cf181ffe568e9d",
+              "name": "Taha Mo",
+              "lead": false
+            },
+            {
+              "id": "69f9c62e97376a3eed929ec3",
+              "name": "Lara Mohamed",
+              "lead": true
+            },
+            {
+              "id": "6a0d956aedf3a34fb8d5ea0d",
+              "name": "momo tata",
+              "lead": false
+            }
+          ],
+          "subLocation": null,
+          "startDateTime": "2026-08-09 01:14:20",
+          "dueDateTime": "2026-08-11 01:14:22",
+          "subtaskDoneCount": 0,
+          "subtaskTotalCount": 1,
+          "hasSubtaskInProgress": false,
+          "checklistDoneCount": 0,
+          "checklistTotalCount": 2
+        }
+      ]
+    },
+    "totalElements": 41,
+    "totalPages": 3,
+    "firstPage": true,
+    "lastPage": false
+  }
+}

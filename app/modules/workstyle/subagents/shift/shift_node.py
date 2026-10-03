@@ -34,6 +34,12 @@ def make_shift_subagent_node(llm: LLMService) -> Callable[[OrchestratorState], D
             user_text = ""
             state_memory = deep_merge(state_memory, {"workstyle": {"just_confirmed": False}})
 
+        # User declined cancel — re-show current step without consuming their "no" as input.
+        if state_memory.get("cancel_resumed"):
+            user_text = ""
+            state_memory = dict(state_memory)
+            state_memory.pop("cancel_resumed", None)
+
 
         next_memory, wiz, prompt, missing = handle_shift_wizard(
             llm,

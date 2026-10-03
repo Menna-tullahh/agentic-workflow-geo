@@ -1,0 +1,24 @@
+{
+  "name": "cards_p3_s100",
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/tasks/board/cards",
+    "params": {
+      "page": 3,
+      "size": 100
+    },
+    "body": {}
+  },
+  "status": 200,
+  "elapsed_ms": 108,
+  "response": {
+    "date": "2026-10-03 05:02:15",
+    "content": {
+      "data": []
+    },
+    "totalElements": 269,
+    "totalPages": 3,
+    "firstPage": false,
+    "lastPage": true
+  }
+}

@@ -1,0 +1,185 @@
+{
+  "name": "by_employee_all_p1",
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/tasks/board/by-employee",
+    "params": {
+      "page": 1,
+      "size": 50
+    },
+    "body": {}
+  },
+  "status": 200,
+  "elapsed_ms": 94,
+  "response": {
+    "date": "2026-10-03 05:02:14",
+    "content": {
+      "data": [
+        {
+          "groupData": {
+            "id": "6a32c1654af54e032c4e242c",
+            "name": "assign diff wp",
+            "lead": false
+          },
+          "count": 4
+        },
+        {
+          "groupData": {
+            "id": "696500ea0eb7d94471a2be46",
+            "name": "baem payroll ..",
+            "lead": false
+          },
+          "count": 1
+        },
+        {
+          "groupData": {
+            "id": "6a720fb1ee6c5741113e2f5f",
+            "name": "buffer test",
+            "lead": false
+          },
+          "count": 5
+        },
+        {
+          "groupData": {
+            "id": "6a6e5a099e59fa59cf656ac6",
+            "name": "fatma hr",
+            "lead": false
+          },
+          "count": 1
+        },
+        {
+          "groupData": {
+            "id": "6a0f15fa5e605d433d560bd0",
+            "name": "kareem ali",
+            "lead": false
+          },
+          "count": 3
+        },
+        {
+          "groupData": {
+            "id": "6a29112b433bf963dbc8513c",
+            "name": "lama m",
+            "lead": false
+          },
+          "count": 1
+        },
+        {
+          "groupData": {
+            "id": "6a0f14765e605d433d560bcf",
+            "name": "marzook mmm",
+            "lead": false
+          },
+          "count": 2
+        },
+        {
+          "groupData": {
+            "id": "6a0d956aedf3a34fb8d5ea0d",
+            "name": "momo tata",
+            "lead": false
+          },
+          "count": 6
+        },
+        {
+          "groupData": {
+            "id": "6a21537f2ca9d227dc83f53d",
+            "name": "nabila m",
+            "lead": false
+          },
+          "count": 4
+        },
+        {
+          "groupData": {
+            "id": "6a84338acb95a90d4764e052",
+            "name": "new emp",
+            "lead": true
+          },
+          "count": 1
+        },
+        {
+          "groupData": {
+            "id": "682fc32057a7b21fa23449dd",
+            "name": "rana raafat",
+            "lead": false
+          },
+          "count": 2
+        },
+        {
+          "groupData": {
+            "id": "692c6e3e3ae1a355170114e9",
+            "name": "salah Mohamed",
+            "lead": true
+          },
+          "count": 7
+        },
+        {
+          "groupData": {
+            "id": "6a1d7990c3289a3d2e4fbeac",
+            "name": "super added by head",
+            "lead": false
+          },
+          "count": 1
+        },
+        {
+          "groupData": {
+            "id": "69c4cefb16186b52e3abc498",
+            "name": "test emb last",
+            "lead": false
+          },
+          "count": 7
+        },
+        {
+          "groupData": {
+            "id": "6a1f0b8aec8d2731b5d587fe",
+            "name": "test rule appliance after employee creation",
+            "lead": false
+          },
+          "count": 1
+        },
+        {
+          "groupData": {
+            "id": "6a428c778a1ccf11ad7bab58",
+            "name": "weekend test",
+            "lead": false
+          },
+          "count": 3
+        },
+        {
+          "groupData": {
+            "id": "6a7f1cd3463c100da865ceca",
+            "name": "work everyday",
+            "lead": false
+          },
+          "count": 13
+        },
+        {
+          "groupData": {
+            "id": "688b734ac587aa43144c05e5",
+            "name": "خلود سيد",
+            "lead": false
+          },
+          "count": 14
+        },
+        {
+          "groupData": {
+            "id": "66004be1962daf5ef6a3865a",
+            "name": "محمد طارق",
+            "lead": false
+          },
+          "count": 14
+        },
+        {
+          "groupData": {
+            "id": "686b86d70a1b7814b2d54527",
+            "name": "محمد طارق عيسى",
+            "lead": false
+          },
+          "count": 44
+        }
+      ]
+    },
+    "totalElements": 70,
+    "totalPages": 2,
+    "firstPage": false,
+    "lastPage": true
+  }
+}

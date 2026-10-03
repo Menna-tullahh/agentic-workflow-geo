@@ -1,0 +1,22 @@
+{
+  "name": "summary_employee_range",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/tasks/summary",
+    "params": {
+      "employerId": "6457983d5eab8019701dacc3",
+      "employeeId": "69f9c62e97376a3eed929ec3",
+      "timeZone": "Africa/Cairo",
+      "fromDate": "2026-09-03",
+      "toDate": "2026-11-02"
+    },
+    "body": null
+  },
+  "status": 401,
+  "elapsed_ms": 78,
+  "response": {
+    "error": {
+      "errorMessage": "Access denied, Unauthorized request!"
+    }
+  }
+}

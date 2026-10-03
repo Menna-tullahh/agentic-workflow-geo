@@ -73,6 +73,7 @@ def orchestrate(req: OrchestrateRequest, request: Request,
         response_text=state_get(final_state, "response_text") or "",
         intent=state_get(final_state, "intent") or {},
         command=state_get(final_state, "command") or {},
+        result=state_get(final_state, "result") or {},
         wizard=wizard_view,
         error=state_get(final_state, "error"),
     )

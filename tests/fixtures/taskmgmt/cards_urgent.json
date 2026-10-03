@@ -1,0 +1,527 @@
+{
+  "name": "cards_urgent",
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/tasks/board/cards",
+    "params": {
+      "page": 0,
+      "size": 20
+    },
+    "body": {
+      "priority": "URGENT"
+    }
+  },
+  "status": 200,
+  "elapsed_ms": 92,
+  "response": {
+    "date": "2026-10-03 05:02:36",
+    "content": {
+      "data": [
+        {
+          "id": "6a42789cc37ef13f89d69e86",
+          "title": "qqqqqqqqq",
+          "priority": "URGENT",
+          "status": "NOT_STARTED",
+          "overdue": true,
+          "draftFlag": false,
+          "assignees": [
+            {
+              "id": "6a32c1654af54e032c4e242c",
+              "name": "assign diff wp",
+              "lead": false
+            }
+          ],
+          "subLocation": "zzzzzzzz",
+          "startDateTime": "2026-06-29 13:52:01",
+          "dueDateTime": "2026-06-30 13:52:03",
+          "subtaskDoneCount": 0,
+          "subtaskTotalCount": 1,
+          "hasSubtaskInProgress": false,
+          "checklistDoneCount": 0,
+          "checklistTotalCount": 0
+        },
+        {
+          "id": "6a37df2c6d3fe32fd8cc5cd5",
+          "title": "Task three",
+          "priority": "URGENT",
+          "status": "IN_PROGRESS",
+          "overdue": true,
+          "draftFlag": false,
+          "assignees": [
+            {
+              "id": "69e75c6fd5cf181ffe568e9d",
+              "name": "Taha Mo",
+              "lead": true
+            }
+          ],
+          "subLocation": null,
+          "startDateTime": "2026-06-04 12:54:50",
+          "dueDateTime": "2026-06-21 12:54:49",
+          "subtaskDoneCount": 0,
+          "subtaskTotalCount": 0,
+          "hasSubtaskInProgress": false,
+          "checklistDoneCount": 0,
+          "checklistTotalCount": 0
+        },
+        {
+          "id": "6a5cce089d9d40103a8d232f",
+          "title": "task",
+          "priority": "URGENT",
+          "status": "COMPLETED",
+          "overdue": false,
+          "draftFlag": false,
+          "assignees": [
+            {
+              "id": "696500ea0eb7d94471a2be46",
+              "name": "baem payroll ..",
+              "lead": false
+            }
+          ],
+          "subLocation": null,
+          "startDateTime": "2026-07-01 10:13:05",
+          "dueDateTime": "2026-07-22 10:13:10",
+          "subtaskDoneCount": 0,
+          "subtaskTotalCount": 2,
+          "hasSubtaskInProgress": false,
+          "checklistDoneCount": 0,
+          "checklistTotalCount": 2
+        },
+        {
+          "id": "6a3be8dcf6025e7d8d43b1ae",
+          "title": "Task for salah",
+          "priority": "URGENT",
+          "status": "NOT_STARTED",
+          "overdue": true,
+          "draftFlag": false,
+          "assignees": [
+            {
+              "id": "686b86d70a1b7814b2d54527",
+              "name": "محمد طارق عيسى",
+              "lead": false
+            }
+          ],
+          "subLocation": null,
+          "startDateTime": "2026-06-24 17:24:35",
+          "dueDateTime": "2026-06-24 19:24:00",
+          "subtaskDoneCount": 0,
+          "subtaskTotalCount": 0,
+          "hasSubtaskInProgress": false,
+          "checklistDoneCount": 0,
+          "checklistTotalCount": 0
+        },
+        {
+          "id": "6a42205f16338b2f2b363d71",
+          "title": "qqq",
+          "priority": "URGENT",
+          "status": "IN_PROGRESS",
+          "overdue": true,
+          "draftFlag": false,
+          "assignees": [
+            {
+              "id": "688b734ac587aa43144c05e5",
+              "name": "خلود سيد",
+              "lead": false
+            },
+            {
+              "id": "68907e98dc2fa71d730be786",
+              "name": "10 hours Employee 3",
+              "lead": true
+            }
+          ],
+          "subLocation": null,
+          "startDateTime": "2026-06-07 07:35:08",
+          "dueDateTime": "2026-07-22 07:35:07",
+          "subtaskDoneCount": 0,
+          "subtaskTotalCount": 0,
+          "hasSubtaskInProgress": false,
+          "checklistDoneCount": 0,
+          "checklistTotalCount": 0
+        },
+        {
+          "id": "6abbc3857263dd7a9c1f17fc",
+          "title": "Test country code",
+          "priority": "URGENT",
+          "status": "COMPLETED",
+          "overdue": false,
+          "draftFlag": false,
+          "assignees": [
+            {
+              "id": "69d62ec35e6945229b096827",
+              "name": "Mo Tarek",
+              "lead": false
+            }
+          ],
+          "subLocation": null,
+          "startDateTime": "2026-09-28 16:54:11",
+          "dueDateTime": "2026-09-29 17:54:16",
+          "subtaskDoneCount": 0,
+          "subtaskTotalCount": 0,
+          "hasSubtaskInProgress": false,
+          "checklistDoneCount": 0,
+          "checklistTotalCount": 0
+        },
+        {
+          "id": "6a8300b39cf7326e0f78df82",
+          "title": "kakaka22",
+          "priority": "URGENT",
+          "status": "NOT_STARTED",
+          "overdue": true,
+          "draftFlag": false,
+          "assignees": [
+            {
+              "id": "64579f8f2279b657a41b6e59",
+              "name": "Omar abdelhady",
+              "lead": false
+            },
+            {
+              "id": "67fcdade763d165ac96f6ee4",
+              "name": "M7md Sala7",
+              "lead": false
+            },
+            {
+              "id": "6559f162ca50556ebb16a111",
+              "name": "Salma Ahmed",
+              "lead": true
+            }
+          ],
+          "subLocation": null,
+          "startDateTime": "2026-08-17 15:36:29",
+          "dueDateTime": "2026-08-18 15:36:00",
+          "subtaskDoneCount": 0,
+          "subtaskTotalCount": 1,
+          "hasSubtaskInProgress": false,
+          "checklistDoneCount": 0,
+          "checklistTotalCount": 0
+        },
+        {
+          "id": "6a43a84bc37ef13f89d69e8a",
+          "title": "Gggggggggggg",
+          "priority": "URGENT",
+          "status": "COMPLETED",
+          "overdue": false,
+          "draftFlag": false,
+          "assignees": [
+            {
+              "id": "67fcdade763d165ac96f6ee4",
+              "name": "M7md Sala7",
+              "lead": false
+            },
+            {
+              "id": "686b86d70a1b7814b2d54527",
+              "name": "محمد طارق عيسى",
+              "lead": true
+            },
+            {
+              "id": "692c6e3e3ae1a355170114e9",
+              "name": "salah Mohamed",
+              "lead": false
+            },
+            {
+              "id": "695b950e9bfc572d6b5c9675",
+              "name": "Aisha Omar",
+              "lead": false
+            }
+          ],
+          "subLocation": null,
+          "startDateTime": "2026-06-30 14:27:02",
+          "dueDateTime": "2026-07-01 14:27:00",
+          "subtaskDoneCount": 0,
+          "subtaskTotalCount": 2,
+          "hasSubtaskInProgress": true,
+          "checklistDoneCount": 0,
+          "checklistTotalCount": 0
+        },
+        {
+          "id": "6a3f7fbb26ea6b2d7aca995a",
+          "title": "Test status test",
+          "priority": "URGENT",
+          "status": "IN_PROGRESS",
+          "overdue": true,
+          "draftFlag": false,
+          "assignees": [
+            {
+              "id": "686b86d70a1b7814b2d54527",
+              "name": "محمد طارق عيسى",
+              "lead": false
+            }
+          ],
+          "subLocation": null,
+          "startDateTime": "2026-06-29 07:45:40",
+          "dueDateTime": "2026-06-30 07:45:48",
+          "subtaskDoneCount": 0,
+          "subtaskTotalCount": 1,
+          "hasSubtaskInProgress": true,
+          "checklistDoneCount": 0,
+          "checklistTotalCount": 0
+        },
+        {
+          "id": "6a8459fcbc7eb31330999023",
+          "title": "test overdue notification for task and subtask ",
+          "priority": "URGENT",
+          "status": "COMPLETED",
+          "overdue": false,
+          "draftFlag": false,
+          "assignees": [
+            {
+              "id": "69d62ec35e6945229b096827",
+              "name": "Mo Tarek",
+              "lead": false
+            }
+          ],
+          "subLocation": null,
+          "startDateTime": "2026-08-17 16:10:46",
+          "dueDateTime": "2026-08-18 16:11:49",
+          "subtaskDoneCount": 1,
+          "subtaskTotalCount": 1,
+          "hasSubtaskInProgress": false,
+          "checklistDoneCount": 0,
+          "checklistTotalCount": 0
+        },
+        {
+          "id": "6a394d5303a5fb2549a51031",
+          "title": "Hhg",
+          "priority": "URGENT",
+          "status": "NOT_STARTED",
+          "overdue": true,
+          "draftFlag": false,
+          "assignees": [
+            {
+              "id": "64579f8f2279b657a41b6e59",
+              "name": "Omar abdelhady",
+              "lead": false
+            }
+          ],
+          "subLocation": null,
+          "startDateTime": "2026-06-23 17:56:00",
+          "dueDateTime": "2026-06-24 17:56:00",
+          "subtaskDoneCount": 0,
+          "subtaskTotalCount": 1,
+          "hasSubtaskInProgress": false,
+          "checklistDoneCount": 0,
+          "checklistTotalCount": 0
+        },
+        {
+          "id": "6a39598103a5fb2549a51033",
+          "title": "Hsjs",
+          "priority": "URGENT",
+          "status": "NOT_STARTED",
+          "overdue": true,
+          "draftFlag": false,
+          "assignees": [
+            {
+              "id": "64579f8f2279b657a41b6e59",
+              "name": "Omar abdelhady",
+              "lead": false
+            }
+          ],
+          "subLocation": null,
+          "startDateTime": "2026-06-22 18:48:35",
+          "dueDateTime": "2026-06-23 18:48:00",
+          "subtaskDoneCount": 0,
+          "subtaskTotalCount": 1,
+          "hasSubtaskInProgress": false,
+          "checklistDoneCount": 0,
+          "checklistTotalCount": 0
+        },
+        {
+          "id": "6a846463bc7eb3133099904b",
+          "title": "Tablet",
+          "priority": "URGENT",
+          "status": "COMPLETED",
+          "overdue": false,
+          "draftFlag": false,
+          "assignees": [
+            {
+              "id": "6a7f1cd3463c100da865ceca",
+              "name": "work everyday",
+              "lead": false
+            }
+          ],
+          "subLocation": null,
+          "startDateTime": "2026-08-08 14:52:00",
+          "dueDateTime": "2026-08-21 16:52:00",
+          "subtaskDoneCount": 1,
+          "subtaskTotalCount": 1,
+          "hasSubtaskInProgress": false,
+          "checklistDoneCount": 2,
+          "checklistTotalCount": 2
+        },
+        {
+          "id": "6a427800c37ef13f89d69e84",
+          "title": "RRRRRRRRRRRRRRRRR",
+          "priority": "URGENT",
+          "status": "NOT_STARTED",
+          "overdue": true,
+          "draftFlag": false,
+          "assignees": [
+            {
+              "id": "6a32c1654af54e032c4e242c",
+              "name": "assign diff wp",
+              "lead": false
+            }
+          ],
+          "subLocation": null,
+          "startDateTime": "2026-06-01 13:49:30",
+          "dueDateTime": "2026-06-30 13:49:34",
+          "subtaskDoneCount": 0,
+          "subtaskTotalCount": 0,
+          "hasSubtaskInProgress": false,
+          "checklistDoneCount": 0,
+          "checklistTotalCount": 0
+        },
+        {
+          "id": "6a4f63a47814e27f4dd1820e",
+          "title": "Test 1",
+          "priority": "URGENT",
+          "status": "COMPLETED",
+          "overdue": false,
+          "draftFlag": false,
+          "assignees": [
+            {
+              "id": "686b86d70a1b7814b2d54527",
+              "name": "محمد طارق عيسى",
+              "lead": false
+            }
+          ],
+          "subLocation": "Fan Zone",
+          "startDateTime": "2026-07-09 11:57:45",
+          "dueDateTime": "2026-07-18 14:13:45",
+          "subtaskDoneCount": 1,
+          "subtaskTotalCount": 1,
+          "hasSubtaskInProgress": false,
+          "checklistDoneCount": 2,
+          "checklistTotalCount": 2
+        },
+        {
+          "id": "6a32a4a8729dd22eb96338d6",
+          "title": "www",
+          "priority": "URGENT",
+          "status": "IN_PROGRESS",
+          "overdue": true,
+          "draftFlag": false,
+          "assignees": [
+            {
+              "id": "6a84338acb95a90d4764e052",
+              "name": "new emp",
+              "lead": true
+            }
+          ],
+          "subLocation": null,
+          "startDateTime": "2026-06-16 13:43:07",
+          "dueDateTime": "2026-06-17 13:43:06",
+          "subtaskDoneCount": 0,
+          "subtaskTotalCount": 0,
+          "hasSubtaskInProgress": false,
+          "checklistDoneCount": 0,
+          "checklistTotalCount": 0
+        },
+        {
+          "id": "6a3d2943f6025e7d8d43b1be",
+          "title": "Test status",
+          "priority": "URGENT",
+          "status": "COMPLETED",
+          "overdue": false,
+          "draftFlag": false,
+          "assignees": [
+            {
+              "id": "686b86d70a1b7814b2d54527",
+              "name": "محمد طارق عيسى",
+              "lead": false
+            }
+          ],
+          "subLocation": null,
+          "startDateTime": "2026-06-16 13:12:25",
+          "dueDateTime": "2026-06-25 13:12:23",
+          "subtaskDoneCount": 0,
+          "subtaskTotalCount": 0,
+          "hasSubtaskInProgress": false,
+          "checklistDoneCount": 0,
+          "checklistTotalCount": 0
+        },
+        {
+          "id": "6a44fa66954d2177da6cdf7b",
+          "title": "Hola+1",
+          "priority": "URGENT",
+          "status": "COMPLETED",
+          "overdue": false,
+          "draftFlag": false,
+          "assignees": [
+            {
+              "id": "64579f8f2279b657a41b6e59",
+              "name": "Omar abdelhady",
+              "lead": true
+            },
+            {
+              "id": "6559f162ca50556ebb16a111",
+              "name": "Salma Ahmed",
+              "lead": false
+            },
+            {
+              "id": "66004be1962daf5ef6a3865a",
+              "name": "محمد طارق",
+              "lead": false
+            }
+          ],
+          "subLocation": null,
+          "startDateTime": "2026-07-01 14:27:56",
+          "dueDateTime": "2026-07-01 15:28:00",
+          "subtaskDoneCount": 0,
+          "subtaskTotalCount": 2,
+          "hasSubtaskInProgress": false,
+          "checklistDoneCount": 1,
+          "checklistTotalCount": 5
+        },
+        {
+          "id": "6a81dfb79cf7326e0f78de42",
+          "title": "Verification Task ...",
+          "priority": "URGENT",
+          "status": "COMPLETED",
+          "overdue": false,
+          "draftFlag": false,
+          "assignees": [
+            {
+              "id": "6a7f1cd3463c100da865ceca",
+              "name": "work everyday",
+              "lead": false
+            }
+          ],
+          "subLocation": "zzzzzzzzz",
+          "startDateTime": "2026-08-15 19:04:00",
+          "dueDateTime": "2026-08-18 19:04:04",
+          "subtaskDoneCount": 0,
+          "subtaskTotalCount": 0,
+          "hasSubtaskInProgress": false,
+          "checklistDoneCount": 0,
+          "checklistTotalCount": 0
+        },
+        {
+          "id": "6a3959c703a5fb2549a51035",
+          "title": "Vvshs",
+          "priority": "URGENT",
+          "status": "NOT_STARTED",
+          "overdue": true,
+          "draftFlag": false,
+          "assignees": [
+            {
+              "id": "64579f8f2279b657a41b6e59",
+              "name": "Omar abdelhady",
+              "lead": false
+            }
+          ],
+          "subLocation": null,
+          "startDateTime": "2026-06-22 18:49:54",
+          "dueDateTime": "2026-06-23 18:49:00",
+          "subtaskDoneCount": 0,
+          "subtaskTotalCount": 1,
+          "hasSubtaskInProgress": false,
+          "checklistDoneCount": 0,
+          "checklistTotalCount": 0
+        }
+      ]
+    },
+    "totalElements": 21,
+    "totalPages": 2,
+    "firstPage": true,
+    "lastPage": false
+  }
+}

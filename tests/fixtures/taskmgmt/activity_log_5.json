@@ -1,0 +1,90 @@
+{
+  "name": "activity_log_5",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/tasks/activity-log",
+    "params": {
+      "id": "6a77aa70121cc14afb847f15"
+    },
+    "body": null
+  },
+  "status": 200,
+  "elapsed_ms": 125,
+  "response": {
+    "date": "2026-10-03 05:02:40",
+    "content": {
+      "data": [
+        {
+          "id": "6a77aa70121cc14afb847f16",
+          "taskId": "6a77aa70121cc14afb847f15",
+          "subtaskId": null,
+          "actionType": "TASK_CREATED",
+          "actor": {
+            "id": "64579f8f2279b657a41b6e59",
+            "name": "Omar abdelhady",
+            "role": "SITE_SUPERVISOR"
+          },
+          "timestamp": "2026-08-09 01:15:12",
+          "payload": {
+            "title": "subtask notification"
+          }
+        },
+        {
+          "id": "6a7b7ee2d82944020f4193a5",
+          "taskId": "6a77aa70121cc14afb847f15",
+          "subtaskId": "6f4f513d-3147-4ffb-8a68-c39f3effec1a",
+          "actionType": "SUBTASK_STATUS_CHANGED",
+          "actor": {
+            "id": "69f9c62e97376a3eed929ec3",
+            "name": "Lara Mohamed",
+            "role": "USER"
+          },
+          "timestamp": "2026-08-11 22:58:26",
+          "payload": {
+            "subtaskId": "6f4f513d-3147-4ffb-8a68-c39f3effec1a",
+            "updateWithoutClocking": true,
+            "to": "IN_PROGRESS",
+            "from": "NOT_STARTED"
+          }
+        },
+        {
+          "id": "6a7b7eebd82944020f4193a6",
+          "taskId": "6a77aa70121cc14afb847f15",
+          "subtaskId": null,
+          "actionType": "STATUS_CHANGED",
+          "actor": {
+            "id": "69f9c62e97376a3eed929ec3",
+            "name": "Lara Mohamed",
+            "role": "USER"
+          },
+          "timestamp": "2026-08-11 22:58:35",
+          "payload": {
+            "to": "ON_HOLD",
+            "reason": "",
+            "subtasksPaused": true
+          }
+        },
+        {
+          "id": "6a7f72cbcb096d55ab61b3c7",
+          "taskId": "6a77aa70121cc14afb847f15",
+          "subtaskId": null,
+          "actionType": "COMPLETED_BY_OVERRIDE",
+          "actor": {
+            "id": "64579f8f2279b657a41b6e59",
+            "name": "Omar abdelhady",
+            "role": "SITE_SUPERVISOR"
+          },
+          "timestamp": "2026-08-14 22:55:55",
+          "payload": {
+            "missingRequirements": [
+              "task.done.checklist.incomplete",
+              "task.done.checkpoints.required",
+              "task.parent.done.subtasks.incomplete"
+            ],
+            "supervisorName": "Omar abdelhady"
+          }
+        }
+      ]
+    }
+  }
+}

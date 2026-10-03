@@ -1,0 +1,47 @@
+{
+  "name": "by_status_site",
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/tasks/board/by-status",
+    "params": null,
+    "body": {
+      "siteIds": [
+        "6457a4395eab8019701dacc5"
+      ]
+    }
+  },
+  "status": 200,
+  "elapsed_ms": 94,
+  "response": {
+    "date": "2026-10-03 05:02:37",
+    "content": {
+      "total": 101,
+      "data": [
+        {
+          "groupData": "IN_PROGRESS",
+          "count": 17
+        },
+        {
+          "groupData": "OVER_DUE",
+          "count": 50
+        },
+        {
+          "groupData": "ON_HOLD",
+          "count": 0
+        },
+        {
+          "groupData": "NOT_STARTED",
+          "count": 33
+        },
+        {
+          "groupData": "PENDING_APPROVAL",
+          "count": 0
+        },
+        {
+          "groupData": "COMPLETED",
+          "count": 51
+        }
+      ]
+    }
+  }
+}

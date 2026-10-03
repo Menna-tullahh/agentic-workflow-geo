@@ -3,3 +3,5 @@ app.zip
 infra/
 logs/
 *.zip
+# Raw Task Management API captures (unsanitized staging data)
+tests/fixtures/taskmgmt/raw/

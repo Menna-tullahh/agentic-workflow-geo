@@ -1,0 +1,144 @@
+{
+  "name": "by_site_all",
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/tasks/board/by-site",
+    "params": {
+      "page": 0,
+      "size": 50
+    },
+    "body": {}
+  },
+  "status": 200,
+  "elapsed_ms": 125,
+  "response": {
+    "date": "2026-10-03 05:02:14",
+    "content": {
+      "data": [
+        {
+          "groupData": {
+            "id": "68907db3ef7f793f01c2312b",
+            "name": "10 hours"
+          },
+          "count": 1
+        },
+        {
+          "groupData": {
+            "id": "687d3745672e7063f10c474c",
+            "name": "2 hours"
+          },
+          "count": 6
+        },
+        {
+          "groupData": {
+            "id": "659d12f64fb27a3557561d1c",
+            "name": "aa"
+          },
+          "count": 11
+        },
+        {
+          "groupData": {
+            "id": "6457a4395eab8019701dacc5",
+            "name": "acuanix-el higaz"
+          },
+          "count": 101
+        },
+        {
+          "groupData": {
+            "id": "6a21671b617ae7438240641b",
+            "name": "another site"
+          },
+          "count": 1
+        },
+        {
+          "groupData": {
+            "id": "6a89f64cf1e0132357e24a51",
+            "name": "another site"
+          },
+          "count": 1
+        },
+        {
+          "groupData": {
+            "id": "6721dc1447bb640703a7ed4f",
+            "name": "fayoum"
+          },
+          "count": 1
+        },
+        {
+          "groupData": {
+            "id": "688f80e4ef7f793f01c23127",
+            "name": "internet plus"
+          },
+          "count": 1
+        },
+        {
+          "groupData": {
+            "id": "6715132547bb640703a7ed4b",
+            "name": "internet plus"
+          },
+          "count": 5
+        },
+        {
+          "groupData": {
+            "id": "69ee28e0d176ef5934c0f504",
+            "name": "internet plus 1"
+          },
+          "count": 3
+        },
+        {
+          "groupData": {
+            "id": "69df56963e34644c6238c6ba",
+            "name": "khlood"
+          },
+          "count": 11
+        },
+        {
+          "groupData": {
+            "id": "68309059282f6c25518d1e0f",
+            "name": "maadi"
+          },
+          "count": 22
+        },
+        {
+          "groupData": {
+            "id": "6554a6485a088a2dff013fe4",
+            "name": "olaya"
+          },
+          "count": 1
+        },
+        {
+          "groupData": {
+            "id": "6a27e5b4617ae74382406421",
+            "name": "regression"
+          },
+          "count": 2
+        },
+        {
+          "groupData": {
+            "id": "699445530d94d65b56ff51b7",
+            "name": "shopra"
+          },
+          "count": 1
+        },
+        {
+          "groupData": {
+            "id": "69ad3f30a981e856598569d9",
+            "name": "south benedict"
+          },
+          "count": 90
+        },
+        {
+          "groupData": {
+            "id": "6718f12047bb640703a7ed4e",
+            "name": "مسجد محمد محجوب"
+          },
+          "count": 11
+        }
+      ]
+    },
+    "totalElements": 17,
+    "totalPages": 1,
+    "firstPage": true,
+    "lastPage": true
+  }
+}

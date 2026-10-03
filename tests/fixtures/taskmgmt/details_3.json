@@ -1,0 +1,356 @@
+{
+  "name": "details_3",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/tasks/details",
+    "params": {
+      "id": "6a8f2195d9d9d13b52743715"
+    },
+    "body": null
+  },
+  "status": 200,
+  "elapsed_ms": 108,
+  "response": {
+    "date": "2026-10-03 05:02:40",
+    "content": {
+      "data": {
+        "id": "6a8f2195d9d9d13b52743715",
+        "title": "client ver",
+        "description": null,
+        "priority": "HIGH",
+        "status": "AWAITING_CLIENT_RESPONSE",
+        "overdue": true,
+        "recurringIndicator": false,
+        "pinNotConfirmedFlag": false,
+        "draftFlag": false,
+        "site": {
+          "id": "69ad3f30a981e856598569d9",
+          "name": "south benedict"
+        },
+        "subLocation": null,
+        "shift": null,
+        "startDateTime": "2026-08-25 20:23:47",
+        "dueDateTime": "2026-08-27 20:23:50",
+        "assignmentType": "INDIVIDUAL",
+        "assignees": [
+          {
+            "id": "69ad442ae83edd5479fec11d",
+            "name": "Sandra Test Payroll",
+            "lead": false
+          }
+        ],
+        "lead": {
+          "id": "69ad442ae83edd5479fec11d",
+          "name": "Sandra Test Payroll",
+          "lead": false
+        },
+        "leadEmployeeId": "69ad442ae83edd5479fec11d",
+        "requirements": {
+          "preStartChecklistEnabled": false,
+          "preStartChecklist": [],
+          "completionChecklistEnabled": false,
+          "completionChecklist": [],
+          "photoEvidence": "NONE",
+          "requiredDocuments": [],
+          "locationCheckpoints": [],
+          "clientVerification": {
+            "enabled": true,
+            "clientName": "Mohamed Tarek"
+          },
+          "supervisorApprovalRequired": false
+        },
+        "subtasks": [],
+        "execution": {
+          "preStartChecklistState": {},
+          "completionChecklistState": {},
+          "beforePhoto": null,
+          "afterPhoto": null,
+          "clientVerification": {
+            "status": "SENT",
+            "pinSentAt": [
+              2026,
+              9,
+              24,
+              10,
+              17,
+              13,
+              820000000
+            ],
+            "pinExpiresAt": [
+              2026,
+              9,
+              24,
+              10,
+              27,
+              13,
+              820000000
+            ],
+            "failedAttempts": 0,
+            "resendCount": 3,
+            "verificationMethod": null,
+            "fallbackReason": null,
+            "pinFallbackProof": null,
+            "pinFallbackProofs": [],
+            "fallbackComment": null,
+            "verifiedByEmployeeId": null,
+            "clientRating": null,
+            "clientComment": null,
+            "respondedAt": null,
+            "clientVerified": false,
+            "approvedBy": null,
+            "approvedByName": null,
+            "proofSubmittedAt": null,
+            "proofReviewedAt": null,
+            "rejectionReason": null,
+            "escalatedToHoo": false,
+            "escalatedAt": null,
+            "proofSlaReminderSent": false
+          },
+          "geoEvents": [
+            {
+              "phase": "START",
+              "insideFence": true,
+              "flagged": false,
+              "at": [
+                2026,
+                8,
+                26,
+                17,
+                26,
+                1,
+                439000000
+              ]
+            },
+            {
+              "phase": "IN_PROGRESS",
+              "insideFence": false,
+              "flagged": true,
+              "at": [
+                2026,
+                8,
+                27,
+                9,
+                33,
+                0,
+                775000000
+              ]
+            },
+            {
+              "phase": "IN_PROGRESS",
+              "insideFence": false,
+              "flagged": true,
+              "at": [
+                2026,
+                8,
+                27,
+                11,
+                19,
+                37,
+                565000000
+              ]
+            }
+          ],
+          "requiredDocuments": {
+            "documents": [],
+            "uploadedCount": 0,
+            "totalCount": 0
+          },
+          "locationCheckpoints": {
+            "checkpoints": [],
+            "completedCount": 0,
+            "totalCount": 0
+          }
+        },
+        "clientVerification": {
+          "status": "SENT",
+          "verificationMethod": null,
+          "fallbackReason": null,
+          "clientName": "Mohamed Tarek",
+          "clientVerificationEnabled": true,
+          "pinLength": 4,
+          "pinSentAt": "2026-09-24 10:17:13",
+          "pinExpiresAt": "2026-09-24 10:27:13",
+          "secondsRemaining": 0,
+          "failedAttempts": 0,
+          "maxAttempts": 3,
+          "attemptsRemaining": 3,
+          "resendCount": 3,
+          "maxResends": 3,
+          "resendsRemaining": 0,
+          "resendAvailableAt": "2026-09-24 10:17:43",
+          "canResend": false,
+          "canVerify": false,
+          "canUploadProof": true,
+          "pinExpired": true,
+          "forceFallback": true,
+          "fallbackComment": null,
+          "proofs": [],
+          "verifiedByEmployeeId": null,
+          "verifiedAt": null,
+          "clientVerified": false,
+          "approvedBy": null,
+          "approvedByName": null,
+          "rejectionReason": null,
+          "proofSubmittedAt": null,
+          "proofReviewedAt": null,
+          "escalatedToHoo": false,
+          "escalatedAt": null,
+          "slaDeadlineAt": null,
+          "slaHoursRemaining": 0,
+          "slaOverdue": false
+        },
+        "rejectionComment": null,
+        "approval": null,
+        "createdBy": {
+          "id": "69ad4433e83edd5479fec129",
+          "name": "Karlee Test Payroll",
+          "role": "SITE_SUPERVISOR"
+        },
+        "canEdit": true,
+        "canEditRestrictedFields": false,
+        "canReassign": false,
+        "showApprove": false,
+        "canApprove": false,
+        "canMarkParentDone": false,
+        "canCompleteAnyway": false,
+        "canSupervisorApprove": false,
+        "canSupervisorReject": false,
+        "allowedParentStatuses": [],
+        "showCommentsTab": true,
+        "unreadCommentCount": 0,
+        "showActivityLog": true,
+        "activityLog": [
+          {
+            "id": "6a8f2195d9d9d13b52743716",
+            "taskId": "6a8f2195d9d9d13b52743715",
+            "subtaskId": null,
+            "actionType": "TASK_CREATED",
+            "actor": {
+              "id": "69ad4433e83edd5479fec129",
+              "name": "Karlee Test Payroll",
+              "role": "SITE_SUPERVISOR"
+            },
+            "timestamp": "2026-08-26 20:25:41",
+            "payload": {
+              "title": "client ver"
+            }
+          },
+          {
+            "id": "6a8f21a9d9d9d13b52743717",
+            "taskId": "6a8f2195d9d9d13b52743715",
+            "subtaskId": null,
+            "actionType": "STATUS_CHANGED",
+            "actor": {
+              "id": "69ad442ae83edd5479fec11d",
+              "name": "Sandra Test Payroll",
+              "role": "USER"
+            },
+            "timestamp": "2026-08-26 20:26:01",
+            "payload": {
+              "to": "IN_PROGRESS",
+              "updateWithoutClocking": null
+            }
+          },
+          {
+            "id": "6a8f233e8cc4681f1433fee2",
+            "taskId": "6a8f2195d9d9d13b52743715",
+            "subtaskId": null,
+            "actionType": "CLIENT_PIN_SENT",
+            "actor": {
+              "id": "69ad442ae83edd5479fec11d",
+              "name": "Sandra Test Payroll",
+              "role": "USER"
+            },
+            "timestamp": "2026-08-26 20:32:46",
+            "payload": {
+              "resendCount": 0,
+              "resend": false
+            }
+          },
+          {
+            "id": "6a8f23658cc4681f1433fee3",
+            "taskId": "6a8f2195d9d9d13b52743715",
+            "subtaskId": null,
+            "actionType": "CLIENT_PIN_SENT",
+            "actor": {
+              "id": "69ad442ae83edd5479fec11d",
+              "name": "Sandra Test Payroll",
+              "role": "USER"
+            },
+            "timestamp": "2026-08-26 20:33:25",
+            "payload": {
+              "resendCount": 1,
+              "resend": true
+            }
+          },
+          {
+            "id": "6a9050591c54474438a2f69a",
+            "taskId": "6a8f2195d9d9d13b52743715",
+            "subtaskId": null,
+            "actionType": "CLIENT_PIN_SENT",
+            "actor": {
+              "id": "69ad442ae83edd5479fec11d",
+              "name": "Sandra Test Payroll",
+              "role": "USER"
+            },
+            "timestamp": "2026-08-27 17:57:29",
+            "payload": {
+              "resendCount": 2,
+              "resend": true
+            }
+          },
+          {
+            "id": "6a90506e1c54474438a2f69b",
+            "taskId": "6a8f2195d9d9d13b52743715",
+            "subtaskId": null,
+            "actionType": "STATUS_CHANGED",
+            "actor": {
+              "id": "69ad442ae83edd5479fec11d",
+              "name": "Sandra Test Payroll",
+              "role": "USER"
+            },
+            "timestamp": "2026-08-27 17:57:50",
+            "payload": {
+              "awaitingClientVerification": true,
+              "to": "AWAITING_CLIENT_RESPONSE"
+            }
+          },
+          {
+            "id": "6a9050741c54474438a2f69e",
+            "taskId": "6a8f2195d9d9d13b52743715",
+            "subtaskId": null,
+            "actionType": "CLIENT_PIN_SENT",
+            "actor": {
+              "id": "69ad442ae83edd5479fec11d",
+              "name": "Sandra Test Payroll",
+              "role": "USER"
+            },
+            "timestamp": "2026-08-27 17:57:56",
+            "payload": {
+              "resendCount": 2,
+              "resend": false
+            }
+          },
+          {
+            "id": "6ab4f8ac688ad872821574e8",
+            "taskId": "6a8f2195d9d9d13b52743715",
+            "subtaskId": null,
+            "actionType": "CLIENT_PIN_SENT",
+            "actor": {
+              "id": "69ad442ae83edd5479fec11d",
+              "name": "Sandra Test Payroll",
+              "role": "USER"
+            },
+            "timestamp": "2026-09-24 13:17:16",
+            "payload": {
+              "resendCount": 3,
+              "resend": true
+            }
+          }
+        ],
+        "subtaskDoneCount": 0,
+        "subtaskTotalCount": 0
+      }
+    }
+  }
+}

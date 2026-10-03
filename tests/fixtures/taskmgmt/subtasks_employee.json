@@ -1,0 +1,21 @@
+{
+  "name": "subtasks_employee",
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/tasks/board/subtasks",
+    "params": {
+      "page": 0,
+      "size": 20
+    },
+    "body": {
+      "assigneeEmployeeId": "69f9c62e97376a3eed929ec3"
+    }
+  },
+  "status": 401,
+  "elapsed_ms": 78,
+  "response": {
+    "error": {
+      "errorMessage": "Access denied, Unauthorized request!"
+    }
+  }
+}

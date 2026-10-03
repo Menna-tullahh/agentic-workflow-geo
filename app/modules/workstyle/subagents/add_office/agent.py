@@ -436,8 +436,9 @@ def handle_add_office_agent(
                         bearer_token=token,
                         workplan_api_base_url=workplan_api_base_url,
                     )
+                    r = result if isinstance(result, dict) else {}
                     created = {
-                        "id": result.get("id") or result.get("content", {}).get("data", {}).get("id", ""),
+                        "id": r.get("id") or r.get("content", {}).get("data", {}).get("id", ""),
                         "name": wiz.draft.get("name", ""),
                         "raw_response": result,
                     }

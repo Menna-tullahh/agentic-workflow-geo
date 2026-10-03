@@ -50,6 +50,10 @@ class OrchestratorState(TypedDict, total=False):
     workstyle_decision: Dict[str, Any]
     next_workstyle_node: str
 
+    # Tasks analyzer internal routing fields (MUST be declared for LangGraph typed state)
+    tasks_analysis_decision: Dict[str, Any]
+    next_tasks_analyzer_node: str
+
 
 def state_get(state: OrchestratorState, key: str) -> Any:
     return state.get(key)

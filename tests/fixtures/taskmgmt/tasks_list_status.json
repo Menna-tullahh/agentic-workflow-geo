@@ -1,0 +1,48 @@
+{
+  "name": "tasks_list_status",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/tasks",
+    "params": {
+      "page": 0,
+      "size": 5,
+      "status": "IN_PROGRESS"
+    },
+    "body": null
+  },
+  "status": 200,
+  "elapsed_ms": 110,
+  "response": {
+    "date": "2026-10-03 05:02:36",
+    "content": {
+      "data": {
+        "content": [],
+        "pageable": {
+          "sort": {
+            "sorted": false,
+            "empty": true,
+            "unsorted": true
+          },
+          "pageNumber": 0,
+          "pageSize": 5,
+          "offset": 0,
+          "paged": true,
+          "unpaged": false
+        },
+        "last": false,
+        "totalElements": 269,
+        "totalPages": 54,
+        "size": 5,
+        "number": 0,
+        "sort": {
+          "sorted": false,
+          "empty": true,
+          "unsorted": true
+        },
+        "first": true,
+        "numberOfElements": 0,
+        "empty": true
+      }
+    }
+  }
+}

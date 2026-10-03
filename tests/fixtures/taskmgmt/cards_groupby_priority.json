@@ -1,0 +1,147 @@
+{
+  "name": "cards_groupby_priority",
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/tasks/board/cards",
+    "params": {
+      "page": 0,
+      "size": 5
+    },
+    "body": {
+      "groupBy": "PRIORITY"
+    }
+  },
+  "status": 200,
+  "elapsed_ms": 125,
+  "response": {
+    "date": "2026-10-03 05:02:15",
+    "content": {
+      "data": [
+        {
+          "id": "6ab28ad62acc4423455b36be",
+          "title": "Testing whatsapp for client verification",
+          "priority": "HIGH",
+          "status": "IN_PROGRESS",
+          "overdue": true,
+          "draftFlag": false,
+          "assignees": [
+            {
+              "id": "69ad442ae83edd5479fec11d",
+              "name": "Sandra Test Payroll",
+              "lead": false
+            }
+          ],
+          "subLocation": null,
+          "startDateTime": "2026-09-22 17:02:26",
+          "dueDateTime": "2026-10-01 17:02:30",
+          "subtaskDoneCount": 0,
+          "subtaskTotalCount": 0,
+          "hasSubtaskInProgress": false,
+          "checklistDoneCount": 0,
+          "checklistTotalCount": 0
+        },
+        {
+          "id": "6a89fd1cb0ee824130f45adf",
+          "title": "task on another site",
+          "priority": "HIGH",
+          "status": "IN_PROGRESS",
+          "overdue": true,
+          "draftFlag": false,
+          "assignees": [
+            {
+              "id": "69ad4436e83edd5479fec12d",
+              "name": "Mallory Test Payroll",
+              "lead": true
+            },
+            {
+              "id": "69d62ec35e6945229b096827",
+              "name": "Mo Tarek",
+              "lead": false
+            }
+          ],
+          "subLocation": "Talbeya",
+          "startDateTime": "2026-08-21 22:48:10",
+          "dueDateTime": "2026-09-30 22:15:15",
+          "subtaskDoneCount": 0,
+          "subtaskTotalCount": 0,
+          "hasSubtaskInProgress": false,
+          "checklistDoneCount": 0,
+          "checklistTotalCount": 0
+        },
+        {
+          "id": "6a7991c35634b917fcb9e4c1",
+          "title": "regression task",
+          "priority": "MEDIUM",
+          "status": "NOT_STARTED",
+          "overdue": true,
+          "draftFlag": false,
+          "assignees": [
+            {
+              "id": "686b86d70a1b7814b2d54527",
+              "name": "محمد طارق عيسى",
+              "lead": false
+            }
+          ],
+          "subLocation": null,
+          "startDateTime": "2026-08-10 04:05:04",
+          "dueDateTime": "2026-09-30 04:05:13",
+          "subtaskDoneCount": 0,
+          "subtaskTotalCount": 0,
+          "hasSubtaskInProgress": false,
+          "checklistDoneCount": 0,
+          "checklistTotalCount": 0
+        },
+        {
+          "id": "6a942c3c6ad64a420f1b885b",
+          "title": "Before",
+          "priority": "HIGH",
+          "status": "IN_PROGRESS",
+          "overdue": true,
+          "draftFlag": false,
+          "assignees": [
+            {
+              "id": "69ad41374c578c1b36b1193a",
+              "name": "Test Payroll",
+              "lead": false
+            }
+          ],
+          "subLocation": null,
+          "startDateTime": "2026-08-30 16:11:08",
+          "dueDateTime": "2026-09-05 16:11:00",
+          "subtaskDoneCount": 0,
+          "subtaskTotalCount": 1,
+          "hasSubtaskInProgress": true,
+          "checklistDoneCount": 1,
+          "checklistTotalCount": 1
+        },
+        {
+          "id": "6a981ac59fcb9300e7916e45",
+          "title": "Test Client Verification",
+          "priority": "LOW",
+          "status": "PENDING_VERIFICATION",
+          "overdue": true,
+          "draftFlag": false,
+          "assignees": [
+            {
+              "id": "69d62ec35e6945229b096827",
+              "name": "Mo Tarek",
+              "lead": false
+            }
+          ],
+          "subLocation": null,
+          "startDateTime": "2026-09-01 15:45:12",
+          "dueDateTime": "2026-09-05 15:44:53",
+          "subtaskDoneCount": 0,
+          "subtaskTotalCount": 0,
+          "hasSubtaskInProgress": false,
+          "checklistDoneCount": 0,
+          "checklistTotalCount": 0
+        }
+      ]
+    },
+    "totalElements": 269,
+    "totalPages": 54,
+    "firstPage": true,
+    "lastPage": false
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "name": "by_status_employee",
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/tasks/board/by-status",
+    "params": null,
+    "body": {
+      "assigneeEmployeeId": "69f9c62e97376a3eed929ec3"
+    }
+  },
+  "status": 200,
+  "elapsed_ms": 94,
+  "response": {
+    "date": "2026-10-03 05:02:38",
+    "content": {
+      "total": 46,
+      "data": [
+        {
+          "groupData": "IN_PROGRESS",
+          "count": 8
+        },
+        {
+          "groupData": "OVER_DUE",
+          "count": 14
+        },
+        {
+          "groupData": "ON_HOLD",
+          "count": 3
+        },
+        {
+          "groupData": "NOT_STARTED",
+          "count": 3
+        },
+        {
+          "groupData": "PENDING_APPROVAL",
+          "count": 0
+        },
+        {
+          "groupData": "COMPLETED",
+          "count": 32
+        }
+      ]
+    }
+  }
+}

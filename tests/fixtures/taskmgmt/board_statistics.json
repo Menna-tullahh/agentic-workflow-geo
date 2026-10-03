@@ -1,0 +1,16 @@
+{
+  "name": "board_statistics",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/tasks/board/statistics",
+    "params": null,
+    "body": null
+  },
+  "status": 401,
+  "elapsed_ms": 94,
+  "response": {
+    "error": {
+      "errorMessage": "Access denied, Unauthorized request!"
+    }
+  }
+}

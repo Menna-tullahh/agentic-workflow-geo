@@ -1,0 +1,73 @@
+{
+  "name": "cards_search_arabic",
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/tasks/board/cards",
+    "params": {
+      "page": 0,
+      "size": 20
+    },
+    "body": {
+      "search": "لا"
+    }
+  },
+  "status": 200,
+  "elapsed_ms": 109,
+  "response": {
+    "date": "2026-10-03 05:02:38",
+    "content": {
+      "data": [
+        {
+          "id": "6a3ef19626ea6b2d7aca994c",
+          "title": "لا",
+          "priority": "LOW",
+          "status": "COMPLETED",
+          "overdue": false,
+          "draftFlag": false,
+          "assignees": [
+            {
+              "id": "64579f8f2279b657a41b6e59",
+              "name": "Omar abdelhady",
+              "lead": false
+            }
+          ],
+          "subLocation": null,
+          "startDateTime": "2026-06-27 00:39:04",
+          "dueDateTime": "2026-06-27 00:40:00",
+          "subtaskDoneCount": 0,
+          "subtaskTotalCount": 0,
+          "hasSubtaskInProgress": false,
+          "checklistDoneCount": 0,
+          "checklistTotalCount": 0
+        },
+        {
+          "id": "6a5540bf70476c6eed438cd5",
+          "title": "هلا",
+          "priority": "LOW",
+          "status": "NOT_STARTED",
+          "overdue": true,
+          "draftFlag": false,
+          "assignees": [
+            {
+              "id": "69c4cefb16186b52e3abc498",
+              "name": "test emb last",
+              "lead": false
+            }
+          ],
+          "subLocation": null,
+          "startDateTime": "2026-07-13 22:38:04",
+          "dueDateTime": "2026-07-14 22:38:00",
+          "subtaskDoneCount": 0,
+          "subtaskTotalCount": 0,
+          "hasSubtaskInProgress": false,
+          "checklistDoneCount": 0,
+          "checklistTotalCount": 0
+        }
+      ]
+    },
+    "totalElements": 2,
+    "totalPages": 1,
+    "firstPage": true,
+    "lastPage": true
+  }
+}

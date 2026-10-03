@@ -5,12 +5,13 @@ from typing import Dict, Any, Literal
 from app.orchestrator.contracts import (
     CommandEnvelope,
     KnowledgeQueryCommand,
+    TasksAnalyzerCommand,
     WorkstyleCommand,
     Intent,
 )
 from app.orchestrator.state import OrchestratorState, audit_event, state_get
 
-NextNode = Literal["workstyle", "knowledge_assistant", "__end__"]
+NextNode = Literal["workstyle", "tasks_analyzer", "knowledge_assistant", "__end__"]
 
 
 def dispatch_node(state: OrchestratorState) -> Dict[str, Any]:
@@ -45,6 +46,10 @@ def dispatch_node(state: OrchestratorState) -> Dict[str, Any]:
         # stable but do not require client-provided confirmation fields.
         payload = WorkstyleCommand(user_text=normalized).model_dump()
         next_node = "workstyle"
+
+    elif intent.module == "tasks_analyzer":
+        payload = TasksAnalyzerCommand(user_text=normalized).model_dump()
+        next_node = "tasks_analyzer"
 
     else:
         payload = KnowledgeQueryCommand(query_text=normalized).model_dump()

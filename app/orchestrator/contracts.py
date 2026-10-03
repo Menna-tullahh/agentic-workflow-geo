@@ -14,7 +14,7 @@ class AuditEvent(BaseModel):
     severity: Literal["debug", "info", "warning", "error"] = "info"
 
 
-ModuleName = Literal["workstyle", "knowledge_assistant", "unknown"]
+ModuleName = Literal["workstyle", "knowledge_assistant", "tasks_analyzer", "unknown"]
 ActionName = Literal["create", "update", "publish", "query", "none"]
 Sensitivity = Literal["read_only", "write", "restricted"]
 
@@ -100,6 +100,12 @@ class WorkstyleCommand(BaseModel):
 
     user_text: str
     # confirmation: WorkstyleConfirmation = Field(default_factory=WorkstyleConfirmation)
+
+
+class TasksAnalyzerCommand(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    user_text: str
 
 
 class WorkplanCommandStub(BaseModel):

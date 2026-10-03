@@ -1,0 +1,78 @@
+{
+  "name": "lookups_enums",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/lookups/enums",
+    "params": null,
+    "body": null
+  },
+  "status": 200,
+  "elapsed_ms": 78,
+  "response": {
+    "date": "2026-10-03 05:02:14",
+    "content": {
+      "data": {
+        "clientPinFallbackReason": [
+          "MAX_PIN_ATTEMPTS",
+          "CLIENT_NO_PIN",
+          "CLIENT_UNAVAILABLE",
+          "MAX_RESENDS"
+        ],
+        "subtaskStatus": [
+          "NOT_STARTED",
+          "IN_PROGRESS",
+          "ON_HOLD",
+          "DONE"
+        ],
+        "taskStatus": [
+          "IN_PROGRESS",
+          "OVER_DUE",
+          "AWAITING_CLIENT_RESPONSE",
+          "DONE_PENDING",
+          "PENDING_VERIFICATION",
+          "ON_HOLD",
+          "NOT_STARTED",
+          "PENDING_APPROVAL",
+          "COMPLETED"
+        ],
+        "clientVerificationMethod": [
+          "PIN",
+          "PROOF_UPLOAD",
+          "PROOF_APPROVED"
+        ],
+        "noteType": [
+          "EMPLOYEE_NOTE",
+          "INTERNAL_NOTE"
+        ],
+        "commentType": [
+          "TEXT",
+          "VOICE"
+        ],
+        "clientVerificationStatus": [
+          "NOT_SENT",
+          "SENT",
+          "CONFIRMED",
+          "REJECTED",
+          "PIN_NOT_CONFIRMED",
+          "AWAITING_RESPONSE"
+        ],
+        "assignmentType": [
+          "INDIVIDUAL",
+          "TEAM"
+        ],
+        "taskPriority": [
+          "URGENT",
+          "HIGH",
+          "MEDIUM",
+          "LOW"
+        ],
+        "photoEvidenceType": [
+          "NONE",
+          "BEFORE",
+          "AFTER",
+          "BOTH"
+        ]
+      }
+    }
+  }
+}

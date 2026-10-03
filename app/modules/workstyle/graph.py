@@ -5,7 +5,7 @@ from langgraph.graph import StateGraph, START, END
 
 from app.llm.service import LLMService
 from app.modules.workstyle.subagents.workplan.workplan_node import make_workplan_subagent_node
-from app.orchestrator.contracts import WorkstyleDecision, WorkstyleCommand
+from app.orchestrator.contracts import ResultEnvelope, WorkstyleDecision, WorkstyleCommand
 from app.orchestrator.state import OrchestratorState, audit_event
 from app.memory.merge import deep_merge
 from app.orchestrator.state import state_get
@@ -14,6 +14,13 @@ from app.modules.workstyle.subagents.shift import make_shift_subagent_node
 from app.modules.workstyle.subagents.add_office.agent import handle_add_office_agent
 from app.modules.workstyle.subagents.add_team.agent import handle_add_team_agent
 from app.modules.workstyle.contracts import WorkstyleConfirmationDecision
+from app.modules.workstyle.cancel_utils import (
+    is_cancel_intent,
+    is_cancel_declined,
+    has_active_wizard,
+    clear_all_wizard_state,
+)
+from app.memory.manager import is_affirmative
 
 from typing import Any, Dict
 
@@ -119,6 +126,12 @@ def build_graph(llm: LLMService):
         user_text = cmd.user_text
 
         state_memory = state.get("state_memory") or {}
+
+        # User declined cancel — re-show current step without consuming their "no" as input.
+        if state_memory.get("cancel_resumed"):
+            user_text = ""
+            state_memory = dict(state_memory)
+            state_memory.pop("cancel_resumed", None)
         ctx = state.get("context") or {}
         authorization = ((ctx.get("auth") or {}).get("authorization"))
         integrations = ctx.get("integrations") or {}
@@ -133,7 +146,15 @@ def build_graph(llm: LLMService):
 
         if not done:
             next_memory = deep_merge(next_memory, {"standalone_agent": {"active": "add_office"}})
+            wiz_data = next_memory.get("add_office_wizard") or {}
+            msg = "add_office_wizard_confirmation_required" if wiz_data.get("status") == "awaiting_confirmation" else "add_office_wizard_in_progress"
+            result = ResultEnvelope(
+                ok=True,
+                message=msg,
+                data={"wizard": wiz_data, "missing": missing},
+            ).model_dump()
             return {
+                "result": result,
                 "response_text": prompt,
                 "state_memory": next_memory,
                 "audit_log": [audit_event(node, "standalone_add_office_in_progress", {})],
@@ -143,7 +164,13 @@ def build_graph(llm: LLMService):
         next_memory.pop("standalone_agent", None)
         next_memory.pop("add_office_state", None)
 
+        result = ResultEnvelope(
+            ok=True,
+            message="add_office_created",
+            data={"office": created},
+        ).model_dump()
         return {
+            "result": result,
             "response_text": prompt,
             "state_memory": next_memory,
             "audit_log": [audit_event(node, "standalone_add_office_done", {"created": created})],
@@ -158,6 +185,12 @@ def build_graph(llm: LLMService):
         user_text = cmd.user_text
 
         state_memory = state.get("state_memory") or {}
+
+        # User declined cancel — re-show current step without consuming their "no" as input.
+        if state_memory.get("cancel_resumed"):
+            user_text = ""
+            state_memory = dict(state_memory)
+            state_memory.pop("cancel_resumed", None)
         ctx = state.get("context") or {}
         authorization = ((ctx.get("auth") or {}).get("authorization"))
         integrations = ctx.get("integrations") or {}
@@ -173,7 +206,15 @@ def build_graph(llm: LLMService):
 
         if not done:
             next_memory = deep_merge(next_memory, {"standalone_agent": {"active": "add_team"}})
+            wiz_data = next_memory.get("add_team_wizard") or {}
+            msg = "add_team_wizard_confirmation_required" if wiz_data.get("status") == "awaiting_confirmation" else "add_team_wizard_in_progress"
+            result = ResultEnvelope(
+                ok=True,
+                message=msg,
+                data={"wizard": wiz_data, "missing": missing},
+            ).model_dump()
             return {
+                "result": result,
                 "response_text": prompt,
                 "state_memory": next_memory,
                 "audit_log": [audit_event(node, "standalone_add_team_in_progress", {})],
@@ -183,7 +224,13 @@ def build_graph(llm: LLMService):
         next_memory.pop("standalone_agent", None)
         next_memory.pop("add_team_state", None)
 
+        result = ResultEnvelope(
+            ok=True,
+            message="add_team_created",
+            data={"team": created},
+        ).model_dump()
         return {
+            "result": result,
             "response_text": prompt,
             "state_memory": next_memory,
             "audit_log": [audit_event(node, "standalone_add_team_done", {"created": created})],
@@ -196,6 +243,61 @@ def build_graph(llm: LLMService):
         cmd_dict = (state.get("command") or {}).get("payload") or {}
         cmd = WorkstyleCommand.model_validate(cmd_dict)
         user_text = cmd.user_text
+
+        # ── Cancel confirmation pending ──────────────────────────────
+        if state_memory.get("cancel_pending"):
+            if is_affirmative(user_text):
+                cleaned = clear_all_wizard_state(state_memory)
+                return {
+                    "state_memory": cleaned,
+                    "response_text": (
+                        "Your session has been cancelled. "
+                        "All progress has been deleted and cannot be retrieved."
+                    ),
+                    "next_workstyle_node": "__end__",
+                    "audit_log": [audit_event(node, "cancel_confirmed", {})],
+                }
+            elif is_cancel_declined(user_text):
+                cleaned = dict(state_memory)
+                cleaned.pop("cancel_pending", None)
+                cleaned["cancel_resumed"] = True
+                # Preserve standalone routing if one is active
+                active_standalone = _detect_standalone_agent("", state_memory)
+                result: Dict[str, Any] = {
+                    "state_memory": cleaned,
+                    "audit_log": [audit_event(node, "cancel_declined", {})],
+                }
+                if active_standalone:
+                    result["next_workstyle_node"] = (
+                        "workstyle.standalone_add_office"
+                        if active_standalone == "add_office"
+                        else "workstyle.standalone_add_team"
+                    )
+                return result
+            else:
+                # Unclear response — re-ask
+                return {
+                    "response_text": (
+                        "Please reply **yes** to cancel and delete all progress, "
+                        "or **no** to continue where you left off."
+                    ),
+                    "next_workstyle_node": "__end__",
+                    "audit_log": [audit_event(node, "cancel_confirmation_unclear", {})],
+                }
+
+        # ── Cancel intent detection ──────────────────────────────────
+        if is_cancel_intent(user_text) and has_active_wizard(state_memory):
+            next_memory = deep_merge(state_memory, {"cancel_pending": True})
+            return {
+                "state_memory": next_memory,
+                "response_text": (
+                    "Are you sure you want to cancel?\n"
+                    "All progress will be deleted and **cannot be retrieved**.\n\n"
+                    "Reply **yes** to confirm cancellation, or **no** to continue."
+                ),
+                "next_workstyle_node": "__end__",
+                "audit_log": [audit_event(node, "cancel_intent_detected", {})],
+            }
 
         # ── Check for standalone add-office / add-team ──────────────
         standalone = _detect_standalone_agent(user_text, state_memory)

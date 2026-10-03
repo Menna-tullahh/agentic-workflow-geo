@@ -37,8 +37,12 @@ def build_orchestrator(settings: Settings, module_registry: ModuleRegistry):
     def run_workstyle(state: OrchestratorState) -> dict:
         return module_registry.get("workstyle")(state)
 
+    def run_tasks_analyzer(state: OrchestratorState) -> dict:
+        return module_registry.get("tasks_analyzer")(state)
+
     builder.add_node("knowledge_assistant", run_knowledge_assistant)
     builder.add_node("workstyle", run_workstyle)
+    builder.add_node("tasks_analyzer", run_tasks_analyzer)
 
     builder.add_edge(START, "guarded_intake")
     builder.add_edge("guarded_intake", "authz_guardrails")
@@ -60,15 +64,21 @@ def build_orchestrator(settings: Settings, module_registry: ModuleRegistry):
             intent = Intent.model_validate(intent_dict)
         except Exception:
             return END
-        return "workstyle" if intent.module == "workstyle" else "knowledge_assistant"
+        if intent.module == "workstyle":
+            return "workstyle"
+        if intent.module == "tasks_analyzer":
+            return "tasks_analyzer"
+        return "knowledge_assistant"
 
     builder.add_conditional_edges("dispatch", choose_next, {
         "knowledge_assistant": "knowledge_assistant",
         "workstyle": "workstyle",
+        "tasks_analyzer": "tasks_analyzer",
         END: END,
     })
 
     builder.add_edge("knowledge_assistant", END)
     builder.add_edge("workstyle", END)
+    builder.add_edge("tasks_analyzer", END)
 
     return builder.compile()

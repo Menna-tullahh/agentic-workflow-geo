@@ -64,6 +64,7 @@ class OrchestrateResponse(BaseModel):
 
     intent: Dict[str, Any]
     command: Dict[str, Any]
+    result: Dict[str, Any] = Field(default_factory=dict)
 
     wizard: Optional[WizardProgress] = None
 

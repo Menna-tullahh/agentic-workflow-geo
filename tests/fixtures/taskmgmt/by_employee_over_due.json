@@ -1,0 +1,427 @@
+{
+  "name": "by_employee_over_due",
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/tasks/board/by-employee",
+    "params": {
+      "page": 0,
+      "size": 50
+    },
+    "body": {
+      "status": "OVER_DUE"
+    }
+  },
+  "status": 200,
+  "elapsed_ms": 109,
+  "response": {
+    "date": "2026-10-03 05:02:36",
+    "content": {
+      "data": [
+        {
+          "groupData": {
+            "id": "68907e98dc2fa71d730be786",
+            "name": "10 hours Employee 3",
+            "lead": true
+          },
+          "count": 4
+        },
+        {
+          "groupData": {
+            "id": "69f1ec32a91db1704b5e4465",
+            "name": "Ahmed2222 Nagy",
+            "lead": false
+          },
+          "count": 1
+        },
+        {
+          "groupData": {
+            "id": "695b950e9bfc572d6b5c9675",
+            "name": "Aisha Omar",
+            "lead": false
+          },
+          "count": 7
+        },
+        {
+          "groupData": {
+            "id": "69e50bedf51ce734cb04b941",
+            "name": "Ali M",
+            "lead": false
+          },
+          "count": 4
+        },
+        {
+          "groupData": {
+            "id": "6a1467a6beb4f1341338d843",
+            "name": "Amy Flexible Shift Payroll",
+            "lead": false
+          },
+          "count": 1
+        },
+        {
+          "groupData": {
+            "id": "6a143b4ebeb4f1341338d836",
+            "name": "Basem Naser",
+            "lead": false
+          },
+          "count": 3
+        },
+        {
+          "groupData": {
+            "id": "699446f5f7ba2568bef356e5",
+            "name": "Basem payroll",
+            "lead": false
+          },
+          "count": 6
+        },
+        {
+          "groupData": {
+            "id": "681b6303ae347124f16470e6",
+            "name": "Basemm Naserr",
+            "lead": false
+          },
+          "count": 2
+        },
+        {
+          "groupData": {
+            "id": "6a27fe9b2ca9d227dc83fafc",
+            "name": "Bery Sayed",
+            "lead": false
+          },
+          "count": 2
+        },
+        {
+          "groupData": {
+            "id": "69ad4427e83edd5479fec119",
+            "name": "Darius Test Payroll",
+            "lead": false
+          },
+          "count": 3
+        },
+        {
+          "groupData": {
+            "id": "6457a6192279b657a41b6e5f",
+            "name": "Doha ahmed",
+            "lead": false
+          },
+          "count": 1
+        },
+        {
+          "groupData": {
+            "id": "6a1467b1beb4f1341338d846",
+            "name": "Esther Flexible Shift Payroll",
+            "lead": false
+          },
+          "count": 1
+        },
+        {
+          "groupData": {
+            "id": "6a32a94c11e3e42cb6fa322d",
+            "name": "Flexbile For Sites/Shift",
+            "lead": false
+          },
+          "count": 2
+        },
+        {
+          "groupData": {
+            "id": "6a1467a1beb4f1341338d840",
+            "name": "Kiana Flexible Shift Payroll",
+            "lead": false
+          },
+          "count": 1
+        },
+        {
+          "groupData": {
+            "id": "69f9c62e97376a3eed929ec3",
+            "name": "Lara Mohamed",
+            "lead": false
+          },
+          "count": 14
+        },
+        {
+          "groupData": {
+            "id": "67fcdade763d165ac96f6ee4",
+            "name": "M7md Sala7",
+            "lead": false
+          },
+          "count": 1
+        },
+        {
+          "groupData": {
+            "id": "69ad4436e83edd5479fec12d",
+            "name": "Mallory Test Payroll",
+            "lead": true
+          },
+          "count": 2
+        },
+        {
+          "groupData": {
+            "id": "69d62ec35e6945229b096827",
+            "name": "Mo Tarek",
+            "lead": false
+          },
+          "count": 6
+        },
+        {
+          "groupData": {
+            "id": "6a3915ff74d0425003ddf206",
+            "name": "Mohamed Taha",
+            "lead": false
+          },
+          "count": 5
+        },
+        {
+          "groupData": {
+            "id": "68bd7cff8fe13d6928f70ad6",
+            "name": "Morsi Hassanin",
+            "lead": false
+          },
+          "count": 1
+        },
+        {
+          "groupData": {
+            "id": "69e6c111d5cf181ffe568e95",
+            "name": "Muhammad Yosef",
+            "lead": true
+          },
+          "count": 1
+        },
+        {
+          "groupData": {
+            "id": "6a0c7e9dfc9f6d68b445564a",
+            "name": "Nadeen Sayed",
+            "lead": false
+          },
+          "count": 2
+        },
+        {
+          "groupData": {
+            "id": "69ad4420e83edd5479fec115",
+            "name": "Noemie Test Payroll",
+            "lead": false
+          },
+          "count": 1
+        },
+        {
+          "groupData": {
+            "id": "6968d0a40eb7d94471a2c0a3",
+            "name": "Omar Mohammad Tarek",
+            "lead": false
+          },
+          "count": 2
+        },
+        {
+          "groupData": {
+            "id": "64579f8f2279b657a41b6e59",
+            "name": "Omar abdelhady",
+            "lead": true
+          },
+          "count": 18
+        },
+        {
+          "groupData": {
+            "id": "67fcfa5be2afa0166b91bed8",
+            "name": "Retag Mohammed",
+            "lead": false
+          },
+          "count": 2
+        },
+        {
+          "groupData": {
+            "id": "6a1d8befc3289a3d2e4fbeaf",
+            "name": "SV added by sv",
+            "lead": false
+          },
+          "count": 1
+        },
+        {
+          "groupData": {
+            "id": "6559f162ca50556ebb16a111",
+            "name": "Salma Ahmed",
+            "lead": false
+          },
+          "count": 11
+        },
+        {
+          "groupData": {
+            "id": "69ad442ae83edd5479fec11d",
+            "name": "Sandra Test Payroll",
+            "lead": false
+          },
+          "count": 4
+        },
+        {
+          "groupData": {
+            "id": "69e75c6fd5cf181ffe568e9d",
+            "name": "Taha Mo",
+            "lead": true
+          },
+          "count": 1
+        },
+        {
+          "groupData": {
+            "id": "6a32b42c4af54e032c4e242b",
+            "name": "Tarek Super",
+            "lead": false
+          },
+          "count": 1
+        },
+        {
+          "groupData": {
+            "id": "6a5604de81a39e011f59e4b6",
+            "name": "Test Attendance Sheet Creation",
+            "lead": false
+          },
+          "count": 1
+        },
+        {
+          "groupData": {
+            "id": "69ad41374c578c1b36b1193a",
+            "name": "Test Payroll",
+            "lead": false
+          },
+          "count": 4
+        },
+        {
+          "groupData": {
+            "id": "6a1d76c5c3289a3d2e4fbeaa",
+            "name": "Test Supervisior",
+            "lead": true
+          },
+          "count": 1
+        },
+        {
+          "groupData": {
+            "id": "6a1467aabeb4f1341338d845",
+            "name": "Tianna Flexible Shift Payroll",
+            "lead": false
+          },
+          "count": 1
+        },
+        {
+          "groupData": {
+            "id": "6a27e12e2ca9d227dc83faf4",
+            "name": "Zina Ahmed",
+            "lead": false
+          },
+          "count": 1
+        },
+        {
+          "groupData": {
+            "id": "6a1feb91ec8d2731b5d58910",
+            "name": "ahmed Nagy",
+            "lead": false
+          },
+          "count": 1
+        },
+        {
+          "groupData": {
+            "id": "6a32c1654af54e032c4e242c",
+            "name": "assign diff wp",
+            "lead": false
+          },
+          "count": 3
+        },
+        {
+          "groupData": {
+            "id": "6a720fb1ee6c5741113e2f5f",
+            "name": "buffer test",
+            "lead": false
+          },
+          "count": 3
+        },
+        {
+          "groupData": {
+            "id": "6a0f15fa5e605d433d560bd0",
+            "name": "kareem ali",
+            "lead": false
+          },
+          "count": 3
+        },
+        {
+          "groupData": {
+            "id": "6a29112b433bf963dbc8513c",
+            "name": "lama m",
+            "lead": false
+          },
+          "count": 1
+        },
+        {
+          "groupData": {
+            "id": "6a0f14765e605d433d560bcf",
+            "name": "marzook mmm",
+            "lead": false
+          },
+          "count": 2
+        },
+        {
+          "groupData": {
+            "id": "6a0d956aedf3a34fb8d5ea0d",
+            "name": "momo tata",
+            "lead": false
+          },
+          "count": 2
+        },
+        {
+          "groupData": {
+            "id": "6a21537f2ca9d227dc83f53d",
+            "name": "nabila m",
+            "lead": false
+          },
+          "count": 4
+        },
+        {
+          "groupData": {
+            "id": "6a84338acb95a90d4764e052",
+            "name": "new emp",
+            "lead": true
+          },
+          "count": 1
+        },
+        {
+          "groupData": {
+            "id": "682fc32057a7b21fa23449dd",
+            "name": "rana raafat",
+            "lead": false
+          },
+          "count": 2
+        },
+        {
+          "groupData": {
+            "id": "692c6e3e3ae1a355170114e9",
+            "name": "salah Mohamed",
+            "lead": false
+          },
+          "count": 3
+        },
+        {
+          "groupData": {
+            "id": "6a1d7990c3289a3d2e4fbeac",
+            "name": "super added by head",
+            "lead": false
+          },
+          "count": 1
+        },
+        {
+          "groupData": {
+            "id": "69c4cefb16186b52e3abc498",
+            "name": "test emb last",
+            "lead": false
+          },
+          "count": 6
+        },
+        {
+          "groupData": {
+            "id": "6a1f0b8aec8d2731b5d587fe",
+            "name": "test rule appliance after employee creation",
+            "lead": false
+          },
+          "count": 1
+        }
+      ]
+    },
+    "totalElements": 55,
+    "totalPages": 2,
+    "firstPage": true,
+    "lastPage": false
+  }
+}

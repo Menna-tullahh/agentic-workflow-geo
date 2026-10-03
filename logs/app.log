@@ -10229,3 +10229,1344 @@ Traceback (most recent call last):
 elastic_transport.ConnectionError: Connection error caused by: ProtocolError(('Connection aborted.', RemoteDisconnected('Remote end closed connection without response')))
 2026-04-24 21:42:44,617 INFO elastic_transport.transport HEAD http://109.205.182.68:9229/geointime_cluster [status:N/A duration:0.200s]
 2026-04-24 21:42:44,618 WARNING elastic_transport.node_pool Node <Urllib3HttpNode(http://109.205.182.68:9229)> has failed for 4 times in a row, putting on 8 second timeout
+2026-04-24 22:10:07,627 INFO app.modules.knowledge_assistant.service Loaded RAG index from data/rag/index.pkl (chunks=17)
+2026-04-24 22:10:11,749 INFO elastic_transport.transport HEAD http://localhost:9200/geointime_cluster [status:N/A duration:4.103s]
+2026-04-24 22:10:11,750 WARNING elastic_transport.node_pool Node <Urllib3HttpNode(http://localhost:9200)> has failed for 1 times in a row, putting on 1 second timeout
+2026-04-24 22:10:11,750 WARNING elastic_transport.transport Retrying request after failure (attempt 0 of 3)
+Traceback (most recent call last):
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connection.py", line 204, in _new_conn
+    sock = connection.create_connection(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\util\connection.py", line 85, in create_connection
+    raise err
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\util\connection.py", line 73, in create_connection
+    sock.connect(sa)
+ConnectionRefusedError: [WinError 10061] No connection could be made because the target machine actively refused it
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\elastic_transport\_node\_http_urllib3.py", line 167, in perform_request
+    response = self.pool.urlopen(
+               ^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connectionpool.py", line 841, in urlopen
+    retries = retries.increment(
+              ^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\util\retry.py", line 449, in increment
+    raise reraise(type(error), error, _stacktrace)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\util\util.py", line 39, in reraise
+    raise value
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connectionpool.py", line 787, in urlopen
+    response = self._make_request(
+               ^^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connectionpool.py", line 493, in _make_request
+    conn.request(
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connection.py", line 500, in request
+    self.endheaders()
+  File "C:\Users\menna\AppData\Local\Programs\Python\Python311\Lib\http\client.py", line 1277, in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+  File "C:\Users\menna\AppData\Local\Programs\Python\Python311\Lib\http\client.py", line 1037, in _send_output
+    self.send(msg)
+  File "C:\Users\menna\AppData\Local\Programs\Python\Python311\Lib\http\client.py", line 975, in send
+    self.connect()
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connection.py", line 331, in connect
+    self.sock = self._new_conn()
+                ^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connection.py", line 219, in _new_conn
+    raise NewConnectionError(
+urllib3.exceptions.NewConnectionError: HTTPConnection(host='localhost', port=9200): Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\elastic_transport\_transport.py", line 342, in perform_request
+    resp = node.perform_request(
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\elastic_transport\_node\_http_urllib3.py", line 202, in perform_request
+    raise err from e
+elastic_transport.ConnectionError: Connection error caused by: NewConnectionError(HTTPConnection(host='localhost', port=9200): Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it)
+2026-04-24 22:10:15,884 INFO elastic_transport.transport HEAD http://localhost:9200/geointime_cluster [status:N/A duration:4.121s]
+2026-04-24 22:10:15,885 WARNING elastic_transport.node_pool Node <Urllib3HttpNode(http://localhost:9200)> has failed for 2 times in a row, putting on 2 second timeout
+2026-04-24 22:10:15,885 WARNING elastic_transport.transport Retrying request after failure (attempt 1 of 3)
+Traceback (most recent call last):
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connection.py", line 204, in _new_conn
+    sock = connection.create_connection(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\util\connection.py", line 85, in create_connection
+    raise err
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\util\connection.py", line 73, in create_connection
+    sock.connect(sa)
+ConnectionRefusedError: [WinError 10061] No connection could be made because the target machine actively refused it
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\elastic_transport\_node\_http_urllib3.py", line 167, in perform_request
+    response = self.pool.urlopen(
+               ^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connectionpool.py", line 841, in urlopen
+    retries = retries.increment(
+              ^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\util\retry.py", line 449, in increment
+    raise reraise(type(error), error, _stacktrace)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\util\util.py", line 39, in reraise
+    raise value
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connectionpool.py", line 787, in urlopen
+    response = self._make_request(
+               ^^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connectionpool.py", line 493, in _make_request
+    conn.request(
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connection.py", line 500, in request
+    self.endheaders()
+  File "C:\Users\menna\AppData\Local\Programs\Python\Python311\Lib\http\client.py", line 1277, in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+  File "C:\Users\menna\AppData\Local\Programs\Python\Python311\Lib\http\client.py", line 1037, in _send_output
+    self.send(msg)
+  File "C:\Users\menna\AppData\Local\Programs\Python\Python311\Lib\http\client.py", line 975, in send
+    self.connect()
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connection.py", line 331, in connect
+    self.sock = self._new_conn()
+                ^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connection.py", line 219, in _new_conn
+    raise NewConnectionError(
+urllib3.exceptions.NewConnectionError: HTTPConnection(host='localhost', port=9200): Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\elastic_transport\_transport.py", line 342, in perform_request
+    resp = node.perform_request(
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\elastic_transport\_node\_http_urllib3.py", line 202, in perform_request
+    raise err from e
+elastic_transport.ConnectionError: Connection error caused by: NewConnectionError(HTTPConnection(host='localhost', port=9200): Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it)
+2026-04-24 22:10:15,887 INFO elastic_transport.node_pool Resurrected node <Urllib3HttpNode(http://localhost:9200)> (force=False)
+2026-04-24 22:10:19,943 INFO elastic_transport.transport HEAD http://localhost:9200/geointime_cluster [status:N/A duration:4.055s]
+2026-04-24 22:10:19,944 WARNING elastic_transport.node_pool Node <Urllib3HttpNode(http://localhost:9200)> has failed for 3 times in a row, putting on 4 second timeout
+2026-04-24 22:10:19,944 WARNING elastic_transport.transport Retrying request after failure (attempt 2 of 3)
+Traceback (most recent call last):
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connection.py", line 204, in _new_conn
+    sock = connection.create_connection(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\util\connection.py", line 85, in create_connection
+    raise err
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\util\connection.py", line 73, in create_connection
+    sock.connect(sa)
+ConnectionRefusedError: [WinError 10061] No connection could be made because the target machine actively refused it
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\elastic_transport\_node\_http_urllib3.py", line 167, in perform_request
+    response = self.pool.urlopen(
+               ^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connectionpool.py", line 841, in urlopen
+    retries = retries.increment(
+              ^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\util\retry.py", line 449, in increment
+    raise reraise(type(error), error, _stacktrace)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\util\util.py", line 39, in reraise
+    raise value
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connectionpool.py", line 787, in urlopen
+    response = self._make_request(
+               ^^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connectionpool.py", line 493, in _make_request
+    conn.request(
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connection.py", line 500, in request
+    self.endheaders()
+  File "C:\Users\menna\AppData\Local\Programs\Python\Python311\Lib\http\client.py", line 1277, in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+  File "C:\Users\menna\AppData\Local\Programs\Python\Python311\Lib\http\client.py", line 1037, in _send_output
+    self.send(msg)
+  File "C:\Users\menna\AppData\Local\Programs\Python\Python311\Lib\http\client.py", line 975, in send
+    self.connect()
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connection.py", line 331, in connect
+    self.sock = self._new_conn()
+                ^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connection.py", line 219, in _new_conn
+    raise NewConnectionError(
+urllib3.exceptions.NewConnectionError: HTTPConnection(host='localhost', port=9200): Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\elastic_transport\_transport.py", line 342, in perform_request
+    resp = node.perform_request(
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\elastic_transport\_node\_http_urllib3.py", line 202, in perform_request
+    raise err from e
+elastic_transport.ConnectionError: Connection error caused by: NewConnectionError(HTTPConnection(host='localhost', port=9200): Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it)
+2026-04-24 22:10:19,945 INFO elastic_transport.node_pool Resurrected node <Urllib3HttpNode(http://localhost:9200)> (force=False)
+2026-04-24 22:10:24,048 INFO elastic_transport.transport HEAD http://localhost:9200/geointime_cluster [status:N/A duration:4.102s]
+2026-04-24 22:10:24,049 WARNING elastic_transport.node_pool Node <Urllib3HttpNode(http://localhost:9200)> has failed for 4 times in a row, putting on 8 second timeout
+2026-04-24 22:11:33,705 INFO app.modules.knowledge_assistant.service Loaded RAG index from data/rag/index.pkl (chunks=17)
+2026-04-24 22:11:33,787 INFO elastic_transport.transport HEAD http://localhost:9200/geointime_cluster [status:404 duration:0.062s]
+2026-04-24 22:11:34,001 INFO elastic_transport.transport PUT http://localhost:9200/geointime_cluster [status:200 duration:0.213s]
+2026-04-24 22:11:34,002 INFO app.memory.elasticsearch_store Created Elasticsearch index for state memory: geointime_cluster
+2026-04-24 22:11:58,001 INFO elastic_transport.transport GET http://localhost:9200/geointime_cluster/_doc/string%3Astring%3Aapi%3Adefault [status:404 duration:0.005s]
+2026-04-24 22:12:02,466 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-04-24 22:12:05,960 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-04-24 22:12:08,712 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-04-24 22:12:09,741 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-04-24 22:12:13,216 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-04-24 22:12:13,251 INFO elastic_transport.transport GET http://localhost:9200/geointime_cluster/_doc/string%3Astring%3Aapi%3Adefault [status:404 duration:0.003s]
+2026-04-24 22:12:13,373 INFO elastic_transport.transport PUT http://localhost:9200/geointime_cluster/_doc/string%3Astring%3Aapi%3Adefault?refresh=false [status:201 duration:0.122s]
+2026-04-24 22:12:22,058 INFO elastic_transport.transport GET http://localhost:9200/geointime_cluster/_doc/string%3Astring%3Aapi%3Adefault [status:200 duration:0.010s]
+2026-04-24 22:12:23,562 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-04-24 22:12:26,949 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-04-24 22:12:26,980 INFO elastic_transport.transport GET http://localhost:9200/geointime_cluster/_doc/string%3Astring%3Aapi%3Adefault [status:200 duration:0.004s]
+2026-04-24 22:12:27,108 INFO elastic_transport.transport PUT http://localhost:9200/geointime_cluster/_doc/string%3Astring%3Aapi%3Adefault?refresh=false [status:200 duration:0.127s]
+2026-04-24 22:12:42,897 INFO elastic_transport.transport GET http://localhost:9200/geointime_cluster/_doc/string%3Astring%3Aapi%3Adefault [status:200 duration:0.004s]
+2026-04-24 22:12:44,260 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-04-24 22:12:47,426 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-04-24 22:12:47,431 INFO elastic_transport.transport GET http://localhost:9200/geointime_cluster/_doc/string%3Astring%3Aapi%3Adefault [status:200 duration:0.003s]
+2026-04-24 22:12:47,565 INFO elastic_transport.transport PUT http://localhost:9200/geointime_cluster/_doc/string%3Astring%3Aapi%3Adefault?refresh=false [status:200 duration:0.134s]
+2026-04-24 22:12:53,352 INFO elastic_transport.transport GET http://localhost:9200/geointime_cluster/_doc/string%3Astring%3Aapi%3Adefault [status:200 duration:0.004s]
+2026-04-24 22:12:56,005 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-04-24 22:12:57,558 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-04-24 22:12:57,562 INFO elastic_transport.transport GET http://localhost:9200/geointime_cluster/_doc/string%3Astring%3Aapi%3Adefault [status:200 duration:0.003s]
+2026-04-24 22:12:57,683 INFO elastic_transport.transport PUT http://localhost:9200/geointime_cluster/_doc/string%3Astring%3Aapi%3Adefault?refresh=false [status:200 duration:0.120s]
+2026-04-24 22:13:03,367 INFO elastic_transport.transport GET http://localhost:9200/geointime_cluster/_doc/string%3Astring%3Aapi%3Adefault [status:200 duration:0.004s]
+2026-04-24 22:13:05,726 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-04-24 22:13:08,627 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-04-24 22:13:08,634 INFO elastic_transport.transport GET http://localhost:9200/geointime_cluster/_doc/string%3Astring%3Aapi%3Adefault [status:200 duration:0.004s]
+2026-04-24 22:13:08,750 INFO elastic_transport.transport PUT http://localhost:9200/geointime_cluster/_doc/string%3Astring%3Aapi%3Adefault?refresh=false [status:200 duration:0.116s]
+2026-04-24 22:13:13,730 INFO elastic_transport.transport GET http://localhost:9200/geointime_cluster/_doc/string%3Astring%3Aapi%3Adefault [status:200 duration:0.003s]
+2026-04-24 22:13:15,229 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-04-24 22:13:16,507 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-04-24 22:13:16,512 INFO elastic_transport.transport GET http://localhost:9200/geointime_cluster/_doc/string%3Astring%3Aapi%3Adefault [status:200 duration:0.003s]
+2026-04-24 22:13:16,625 INFO elastic_transport.transport PUT http://localhost:9200/geointime_cluster/_doc/string%3Astring%3Aapi%3Adefault?refresh=false [status:200 duration:0.112s]
+2026-04-24 22:13:21,151 INFO elastic_transport.transport GET http://localhost:9200/geointime_cluster/_doc/string%3Astring%3Aapi%3Adefault [status:200 duration:0.003s]
+2026-04-24 22:13:23,875 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-04-24 22:13:25,203 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-04-24 22:13:25,208 INFO elastic_transport.transport GET http://localhost:9200/geointime_cluster/_doc/string%3Astring%3Aapi%3Adefault [status:200 duration:0.003s]
+2026-04-24 22:13:25,346 INFO elastic_transport.transport PUT http://localhost:9200/geointime_cluster/_doc/string%3Astring%3Aapi%3Adefault?refresh=false [status:200 duration:0.138s]
+2026-04-24 22:13:34,693 INFO elastic_transport.transport GET http://localhost:9200/geointime_cluster/_doc/string%3Astring%3Aapi%3Adefault [status:200 duration:0.003s]
+2026-04-24 22:13:36,775 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-04-24 22:13:38,524 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-04-24 22:13:38,529 INFO elastic_transport.transport GET http://localhost:9200/geointime_cluster/_doc/string%3Astring%3Aapi%3Adefault [status:200 duration:0.003s]
+2026-04-24 22:13:38,644 INFO elastic_transport.transport PUT http://localhost:9200/geointime_cluster/_doc/string%3Astring%3Aapi%3Adefault?refresh=false [status:200 duration:0.115s]
+2026-04-24 22:13:47,329 INFO elastic_transport.transport GET http://localhost:9200/geointime_cluster/_doc/string%3Astring%3Aapi%3Adefault [status:200 duration:0.005s]
+2026-04-24 22:13:48,647 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-04-24 22:13:50,270 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-04-24 22:13:50,276 INFO elastic_transport.transport GET http://localhost:9200/geointime_cluster/_doc/string%3Astring%3Aapi%3Adefault [status:200 duration:0.004s]
+2026-04-24 22:13:50,399 INFO elastic_transport.transport PUT http://localhost:9200/geointime_cluster/_doc/string%3Astring%3Aapi%3Adefault?refresh=false [status:200 duration:0.123s]
+2026-04-24 22:13:55,402 INFO elastic_transport.transport GET http://localhost:9200/geointime_cluster/_doc/string%3Astring%3Aapi%3Adefault [status:200 duration:0.003s]
+2026-04-24 22:13:56,447 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-04-24 22:14:01,239 INFO elastic_transport.transport GET http://localhost:9200/geointime_cluster/_doc/string%3Astring%3Aapi%3Adefault [status:200 duration:0.002s]
+2026-04-24 22:14:01,345 INFO elastic_transport.transport PUT http://localhost:9200/geointime_cluster/_doc/string%3Astring%3Aapi%3Adefault?refresh=false [status:200 duration:0.105s]
+2026-04-24 22:14:14,783 INFO elastic_transport.transport GET http://localhost:9200/geointime_cluster/_doc/string%3Astring%3Aapi%3Adefault [status:200 duration:0.004s]
+2026-04-24 22:14:16,097 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-04-24 22:14:17,525 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-04-24 22:14:17,530 INFO elastic_transport.transport GET http://localhost:9200/geointime_cluster/_doc/string%3Astring%3Aapi%3Adefault [status:200 duration:0.003s]
+2026-04-24 22:14:17,619 INFO elastic_transport.transport PUT http://localhost:9200/geointime_cluster/_doc/string%3Astring%3Aapi%3Adefault?refresh=false [status:200 duration:0.089s]
+2026-04-24 22:14:40,808 INFO elastic_transport.transport GET http://localhost:9200/geointime_cluster/_doc/string%3Astring%3Aapi%3Adefault [status:200 duration:0.004s]
+2026-04-24 22:14:42,227 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-04-24 22:14:42,233 INFO elastic_transport.transport GET http://localhost:9200/geointime_cluster/_doc/string%3Astring%3Aapi%3Adefault [status:200 duration:0.003s]
+2026-04-24 22:14:42,308 INFO elastic_transport.transport PUT http://localhost:9200/geointime_cluster/_doc/string%3Astring%3Aapi%3Adefault?refresh=false [status:200 duration:0.074s]
+2026-04-24 22:14:49,650 INFO elastic_transport.transport GET http://localhost:9200/geointime_cluster/_doc/string%3Astring%3Aapi%3Adefault [status:200 duration:0.004s]
+2026-04-24 22:14:50,895 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-04-24 22:14:50,930 INFO elastic_transport.transport GET http://localhost:9200/geointime_cluster/_doc/string%3Astring%3Aapi%3Adefault [status:200 duration:0.002s]
+2026-04-24 22:14:51,028 INFO elastic_transport.transport PUT http://localhost:9200/geointime_cluster/_doc/string%3Astring%3Aapi%3Adefault?refresh=false [status:200 duration:0.096s]
+2026-04-24 22:15:24,450 INFO app.modules.knowledge_assistant.service Loaded RAG index from data/rag/index.pkl (chunks=17)
+2026-04-24 22:15:24,498 INFO elastic_transport.transport HEAD http://localhost:9200/geointime_cluster [status:200 duration:0.026s]
+2026-04-24 22:15:38,890 INFO elastic_transport.transport GET http://localhost:9200/geointime_cluster/_doc/string2021020%3Astring%3Aapi%3Adefault [status:404 duration:0.002s]
+2026-04-24 22:15:41,098 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-04-24 22:15:42,628 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-04-24 22:15:44,410 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-04-24 22:15:45,787 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-04-24 22:15:46,930 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-04-24 22:15:46,962 INFO elastic_transport.transport GET http://localhost:9200/geointime_cluster/_doc/string2021020%3Astring%3Aapi%3Adefault [status:404 duration:0.003s]
+2026-04-24 22:15:47,059 INFO elastic_transport.transport PUT http://localhost:9200/geointime_cluster/_doc/string2021020%3Astring%3Aapi%3Adefault?refresh=false [status:201 duration:0.096s]
+2026-04-24 22:15:59,661 INFO elastic_transport.transport GET http://localhost:9200/geointime_cluster/_doc/string2021020%3Astring%3Aapi%3Adefault [status:200 duration:0.005s]
+2026-04-24 22:16:01,069 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-04-24 22:16:02,169 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-04-24 22:16:02,174 INFO elastic_transport.transport GET http://localhost:9200/geointime_cluster/_doc/string2021020%3Astring%3Aapi%3Adefault [status:200 duration:0.003s]
+2026-04-24 22:16:02,235 INFO elastic_transport.transport PUT http://localhost:9200/geointime_cluster/_doc/string2021020%3Astring%3Aapi%3Adefault?refresh=false [status:200 duration:0.061s]
+2026-04-24 22:16:08,516 INFO elastic_transport.transport GET http://localhost:9200/geointime_cluster/_doc/string2021020%3Astring%3Aapi%3Adefault [status:200 duration:0.003s]
+2026-04-24 22:16:09,641 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-04-24 22:16:11,053 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-04-24 22:16:11,058 INFO elastic_transport.transport GET http://localhost:9200/geointime_cluster/_doc/string2021020%3Astring%3Aapi%3Adefault [status:200 duration:0.003s]
+2026-04-24 22:16:11,140 INFO elastic_transport.transport PUT http://localhost:9200/geointime_cluster/_doc/string2021020%3Astring%3Aapi%3Adefault?refresh=false [status:200 duration:0.081s]
+2026-04-24 22:16:12,155 INFO elastic_transport.transport GET http://localhost:9200/geointime_cluster/_doc/string2021020%3Astring%3Aapi%3Adefault [status:200 duration:0.004s]
+2026-04-24 22:16:13,629 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-04-24 22:16:14,880 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-04-24 22:16:14,884 INFO elastic_transport.transport GET http://localhost:9200/geointime_cluster/_doc/string2021020%3Astring%3Aapi%3Adefault [status:200 duration:0.002s]
+2026-04-24 22:16:14,969 INFO elastic_transport.transport PUT http://localhost:9200/geointime_cluster/_doc/string2021020%3Astring%3Aapi%3Adefault?refresh=false [status:200 duration:0.084s]
+2026-04-24 22:16:16,356 INFO elastic_transport.transport GET http://localhost:9200/geointime_cluster/_doc/string2021020%3Astring%3Aapi%3Adefault [status:200 duration:0.002s]
+2026-04-24 22:16:17,534 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-04-24 22:16:18,772 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-04-24 22:16:18,778 INFO elastic_transport.transport GET http://localhost:9200/geointime_cluster/_doc/string2021020%3Astring%3Aapi%3Adefault [status:200 duration:0.002s]
+2026-04-24 22:16:18,864 INFO elastic_transport.transport PUT http://localhost:9200/geointime_cluster/_doc/string2021020%3Astring%3Aapi%3Adefault?refresh=false [status:200 duration:0.085s]
+2026-04-24 22:16:19,992 INFO elastic_transport.transport GET http://localhost:9200/geointime_cluster/_doc/string2021020%3Astring%3Aapi%3Adefault [status:200 duration:0.003s]
+2026-04-24 22:16:20,731 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-04-24 22:16:22,054 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-04-24 22:16:22,060 INFO elastic_transport.transport GET http://localhost:9200/geointime_cluster/_doc/string2021020%3Astring%3Aapi%3Adefault [status:200 duration:0.005s]
+2026-04-24 22:16:22,118 INFO elastic_transport.transport PUT http://localhost:9200/geointime_cluster/_doc/string2021020%3Astring%3Aapi%3Adefault?refresh=false [status:200 duration:0.057s]
+2026-04-24 22:16:22,637 INFO elastic_transport.transport GET http://localhost:9200/geointime_cluster/_doc/string2021020%3Astring%3Aapi%3Adefault [status:200 duration:0.004s]
+2026-04-24 22:16:23,597 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-04-24 22:16:25,224 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-04-24 22:16:25,228 INFO elastic_transport.transport GET http://localhost:9200/geointime_cluster/_doc/string2021020%3Astring%3Aapi%3Adefault [status:200 duration:0.002s]
+2026-04-24 22:16:25,336 INFO elastic_transport.transport PUT http://localhost:9200/geointime_cluster/_doc/string2021020%3Astring%3Aapi%3Adefault?refresh=false [status:200 duration:0.107s]
+2026-04-24 22:16:35,888 INFO elastic_transport.transport GET http://localhost:9200/geointime_cluster/_doc/string2021020%3Astring%3Aapi%3Adefault [status:200 duration:0.002s]
+2026-04-24 22:16:37,463 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-04-24 22:16:40,122 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-04-24 22:16:40,129 INFO elastic_transport.transport GET http://localhost:9200/geointime_cluster/_doc/string2021020%3Astring%3Aapi%3Adefault [status:200 duration:0.003s]
+2026-04-24 22:16:40,185 INFO elastic_transport.transport PUT http://localhost:9200/geointime_cluster/_doc/string2021020%3Astring%3Aapi%3Adefault?refresh=false [status:200 duration:0.055s]
+2026-04-24 22:17:06,769 INFO elastic_transport.transport GET http://localhost:9200/geointime_cluster/_doc/string2021020%3Astring%3Aapi%3Adefault [status:200 duration:0.003s]
+2026-04-24 22:17:08,653 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-04-24 22:17:09,870 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-04-24 22:17:10,792 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-04-24 22:17:10,797 INFO elastic_transport.transport GET http://localhost:9200/geointime_cluster/_doc/string2021020%3Astring%3Aapi%3Adefault [status:200 duration:0.003s]
+2026-04-24 22:17:10,872 INFO elastic_transport.transport PUT http://localhost:9200/geointime_cluster/_doc/string2021020%3Astring%3Aapi%3Adefault?refresh=false [status:200 duration:0.075s]
+2026-04-24 22:17:34,063 INFO elastic_transport.transport GET http://localhost:9200/geointime_cluster/_doc/string2021020%3Astring%3Aapi%3Adefault [status:200 duration:0.003s]
+2026-04-24 22:17:35,266 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-04-24 22:17:36,214 INFO elastic_transport.transport GET http://localhost:9200/geointime_cluster/_doc/string2021020%3Astring%3Aapi%3Adefault [status:200 duration:0.002s]
+2026-04-24 22:17:36,270 INFO elastic_transport.transport PUT http://localhost:9200/geointime_cluster/_doc/string2021020%3Astring%3Aapi%3Adefault?refresh=false [status:200 duration:0.056s]
+2026-04-24 22:18:21,019 INFO elastic_transport.transport GET http://localhost:9200/geointime_cluster/_doc/string2021020%3Astring%3Aapi%3Adefault [status:200 duration:0.003s]
+2026-04-24 22:18:23,967 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-04-24 22:18:25,667 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-04-24 22:18:25,672 INFO elastic_transport.transport GET http://localhost:9200/geointime_cluster/_doc/string2021020%3Astring%3Aapi%3Adefault [status:200 duration:0.002s]
+2026-04-24 22:18:25,779 INFO elastic_transport.transport PUT http://localhost:9200/geointime_cluster/_doc/string2021020%3Astring%3Aapi%3Adefault?refresh=false [status:200 duration:0.107s]
+2026-04-24 22:18:29,008 INFO elastic_transport.transport GET http://localhost:9200/geointime_cluster/_doc/string2021020%3Astring%3Aapi%3Adefault [status:200 duration:0.004s]
+2026-04-24 22:18:29,013 INFO elastic_transport.transport GET http://localhost:9200/geointime_cluster/_doc/string2021020%3Astring%3Aapi%3Adefault [status:200 duration:0.002s]
+2026-04-24 22:18:29,171 INFO elastic_transport.transport PUT http://localhost:9200/geointime_cluster/_doc/string2021020%3Astring%3Aapi%3Adefault?refresh=false [status:200 duration:0.157s]
+2026-04-24 22:18:40,945 INFO elastic_transport.transport GET http://localhost:9200/geointime_cluster/_doc/string2021020%3Astring%3Aapi%3Adefault [status:200 duration:0.002s]
+2026-04-24 22:18:42,733 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-04-24 22:18:42,775 INFO elastic_transport.transport GET http://localhost:9200/geointime_cluster/_doc/string2021020%3Astring%3Aapi%3Adefault [status:200 duration:0.003s]
+2026-04-24 22:18:42,829 INFO elastic_transport.transport PUT http://localhost:9200/geointime_cluster/_doc/string2021020%3Astring%3Aapi%3Adefault?refresh=false [status:200 duration:0.054s]
+2026-04-24 22:18:45,699 INFO app.modules.knowledge_assistant.service Loaded RAG index from data/rag/index.pkl (chunks=17)
+2026-04-24 22:18:45,757 INFO elastic_transport.transport HEAD http://localhost:9200/geointime_cluster [status:200 duration:0.039s]
+2026-04-24 22:18:56,743 INFO app.modules.knowledge_assistant.service Loaded RAG index from data/rag/index.pkl (chunks=17)
+2026-04-24 22:18:56,792 INFO elastic_transport.transport HEAD http://localhost:9200/geointime_cluster [status:200 duration:0.029s]
+2026-04-24 22:19:10,160 INFO elastic_transport.transport GET http://localhost:9200/geointime_cluster/_doc/string2021020%3Astring%3Aapi%3Adefault [status:200 duration:0.004s]
+2026-04-24 22:19:12,420 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-04-24 22:19:12,492 INFO elastic_transport.transport GET http://localhost:9200/geointime_cluster/_doc/string2021020%3Astring%3Aapi%3Adefault [status:200 duration:0.003s]
+2026-04-24 22:19:12,579 INFO elastic_transport.transport PUT http://localhost:9200/geointime_cluster/_doc/string2021020%3Astring%3Aapi%3Adefault?refresh=false [status:200 duration:0.086s]
+2026-04-24 22:19:23,975 INFO elastic_transport.transport GET http://localhost:9200/geointime_cluster/_doc/string2021020%3Astring%3Aapi%3Adefault [status:200 duration:0.003s]
+2026-04-24 22:19:23,981 INFO elastic_transport.transport GET http://localhost:9200/geointime_cluster/_doc/string2021020%3Astring%3Aapi%3Adefault [status:200 duration:0.002s]
+2026-04-24 22:19:24,037 INFO elastic_transport.transport PUT http://localhost:9200/geointime_cluster/_doc/string2021020%3Astring%3Aapi%3Adefault?refresh=false [status:200 duration:0.056s]
+2026-04-24 22:19:33,288 INFO elastic_transport.transport GET http://localhost:9200/geointime_cluster/_doc/string2021020%3Astring%3Aapi%3Adefault [status:200 duration:0.003s]
+2026-04-24 22:19:34,694 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-04-24 22:19:38,171 INFO elastic_transport.transport GET http://localhost:9200/geointime_cluster/_doc/string2021020%3Astring%3Aapi%3Adefault [status:200 duration:0.003s]
+2026-04-24 22:19:38,253 INFO elastic_transport.transport PUT http://localhost:9200/geointime_cluster/_doc/string2021020%3Astring%3Aapi%3Adefault?refresh=false [status:200 duration:0.081s]
+2026-04-24 22:19:51,250 INFO elastic_transport.transport GET http://localhost:9200/geointime_cluster/_doc/string2021we020%3Astring%3Aapi%3Adefault [status:404 duration:0.002s]
+2026-04-24 22:19:52,898 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-04-24 22:19:54,317 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-04-24 22:19:55,787 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-04-24 22:19:57,199 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-04-24 22:19:58,223 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-04-24 22:19:58,271 INFO elastic_transport.transport GET http://localhost:9200/geointime_cluster/_doc/string2021we020%3Astring%3Aapi%3Adefault [status:404 duration:0.002s]
+2026-04-24 22:19:58,402 INFO elastic_transport.transport PUT http://localhost:9200/geointime_cluster/_doc/string2021we020%3Astring%3Aapi%3Adefault?refresh=false [status:201 duration:0.132s]
+2026-04-24 22:20:00,342 INFO elastic_transport.transport GET http://localhost:9200/geointime_cluster/_doc/string2021we020%3Astring%3Aapi%3Adefault [status:200 duration:0.003s]
+2026-04-24 22:20:01,919 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-04-24 22:20:03,340 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-04-24 22:20:03,366 INFO elastic_transport.transport GET http://localhost:9200/geointime_cluster/_doc/string2021we020%3Astring%3Aapi%3Adefault [status:200 duration:0.002s]
+2026-04-24 22:20:03,452 INFO elastic_transport.transport PUT http://localhost:9200/geointime_cluster/_doc/string2021we020%3Astring%3Aapi%3Adefault?refresh=false [status:200 duration:0.085s]
+2026-04-24 22:20:07,423 INFO elastic_transport.transport GET http://localhost:9200/geointime_cluster/_doc/string2021we020%3Astring%3Aapi%3Adefault [status:200 duration:0.007s]
+2026-04-24 22:20:07,428 INFO elastic_transport.transport GET http://localhost:9200/geointime_cluster/_doc/string2021we020%3Astring%3Aapi%3Adefault [status:200 duration:0.002s]
+2026-04-24 22:20:07,524 INFO elastic_transport.transport PUT http://localhost:9200/geointime_cluster/_doc/string2021we020%3Astring%3Aapi%3Adefault?refresh=false [status:200 duration:0.095s]
+2026-08-15 18:06:31,701 INFO app.modules.knowledge_assistant.service Loaded RAG index from data/rag/index.pkl (chunks=17)
+2026-08-15 18:06:35,768 INFO elastic_transport.transport HEAD http://localhost:9200/geointime_cluster [status:N/A duration:4.045s]
+2026-08-15 18:06:35,768 WARNING elastic_transport.node_pool Node <Urllib3HttpNode(http://localhost:9200)> has failed for 1 times in a row, putting on 1 second timeout
+2026-08-15 18:06:35,768 WARNING elastic_transport.transport Retrying request after failure (attempt 0 of 3)
+Traceback (most recent call last):
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connection.py", line 204, in _new_conn
+    sock = connection.create_connection(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\util\connection.py", line 85, in create_connection
+    raise err
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\util\connection.py", line 73, in create_connection
+    sock.connect(sa)
+ConnectionRefusedError: [WinError 10061] No connection could be made because the target machine actively refused it
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\elastic_transport\_node\_http_urllib3.py", line 167, in perform_request
+    response = self.pool.urlopen(
+               ^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connectionpool.py", line 841, in urlopen
+    retries = retries.increment(
+              ^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\util\retry.py", line 449, in increment
+    raise reraise(type(error), error, _stacktrace)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\util\util.py", line 39, in reraise
+    raise value
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connectionpool.py", line 787, in urlopen
+    response = self._make_request(
+               ^^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connectionpool.py", line 493, in _make_request
+    conn.request(
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connection.py", line 500, in request
+    self.endheaders()
+  File "C:\Users\menna\AppData\Local\Programs\Python\Python311\Lib\http\client.py", line 1277, in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+  File "C:\Users\menna\AppData\Local\Programs\Python\Python311\Lib\http\client.py", line 1037, in _send_output
+    self.send(msg)
+  File "C:\Users\menna\AppData\Local\Programs\Python\Python311\Lib\http\client.py", line 975, in send
+    self.connect()
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connection.py", line 331, in connect
+    self.sock = self._new_conn()
+                ^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connection.py", line 219, in _new_conn
+    raise NewConnectionError(
+urllib3.exceptions.NewConnectionError: HTTPConnection(host='localhost', port=9200): Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\elastic_transport\_transport.py", line 342, in perform_request
+    resp = node.perform_request(
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\elastic_transport\_node\_http_urllib3.py", line 202, in perform_request
+    raise err from e
+elastic_transport.ConnectionError: Connection error caused by: NewConnectionError(HTTPConnection(host='localhost', port=9200): Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it)
+2026-08-15 18:06:40,027 INFO elastic_transport.transport HEAD http://localhost:9200/geointime_cluster [status:N/A duration:4.098s]
+2026-08-15 18:06:40,027 WARNING elastic_transport.node_pool Node <Urllib3HttpNode(http://localhost:9200)> has failed for 2 times in a row, putting on 2 second timeout
+2026-08-15 18:06:40,027 WARNING elastic_transport.transport Retrying request after failure (attempt 1 of 3)
+Traceback (most recent call last):
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connection.py", line 204, in _new_conn
+    sock = connection.create_connection(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\util\connection.py", line 85, in create_connection
+    raise err
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\util\connection.py", line 73, in create_connection
+    sock.connect(sa)
+ConnectionRefusedError: [WinError 10061] No connection could be made because the target machine actively refused it
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\elastic_transport\_node\_http_urllib3.py", line 167, in perform_request
+    response = self.pool.urlopen(
+               ^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connectionpool.py", line 841, in urlopen
+    retries = retries.increment(
+              ^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\util\retry.py", line 449, in increment
+    raise reraise(type(error), error, _stacktrace)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\util\util.py", line 39, in reraise
+    raise value
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connectionpool.py", line 787, in urlopen
+    response = self._make_request(
+               ^^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connectionpool.py", line 493, in _make_request
+    conn.request(
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connection.py", line 500, in request
+    self.endheaders()
+  File "C:\Users\menna\AppData\Local\Programs\Python\Python311\Lib\http\client.py", line 1277, in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+  File "C:\Users\menna\AppData\Local\Programs\Python\Python311\Lib\http\client.py", line 1037, in _send_output
+    self.send(msg)
+  File "C:\Users\menna\AppData\Local\Programs\Python\Python311\Lib\http\client.py", line 975, in send
+    self.connect()
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connection.py", line 331, in connect
+    self.sock = self._new_conn()
+                ^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connection.py", line 219, in _new_conn
+    raise NewConnectionError(
+urllib3.exceptions.NewConnectionError: HTTPConnection(host='localhost', port=9200): Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\elastic_transport\_transport.py", line 342, in perform_request
+    resp = node.perform_request(
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\elastic_transport\_node\_http_urllib3.py", line 202, in perform_request
+    raise err from e
+elastic_transport.ConnectionError: Connection error caused by: NewConnectionError(HTTPConnection(host='localhost', port=9200): Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it)
+2026-08-15 18:06:40,027 INFO elastic_transport.node_pool Resurrected node <Urllib3HttpNode(http://localhost:9200)> (force=False)
+2026-08-15 18:06:44,115 INFO elastic_transport.transport HEAD http://localhost:9200/geointime_cluster [status:N/A duration:4.088s]
+2026-08-15 18:06:44,115 WARNING elastic_transport.node_pool Node <Urllib3HttpNode(http://localhost:9200)> has failed for 3 times in a row, putting on 4 second timeout
+2026-08-15 18:06:44,115 WARNING elastic_transport.transport Retrying request after failure (attempt 2 of 3)
+Traceback (most recent call last):
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connection.py", line 204, in _new_conn
+    sock = connection.create_connection(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\util\connection.py", line 85, in create_connection
+    raise err
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\util\connection.py", line 73, in create_connection
+    sock.connect(sa)
+ConnectionRefusedError: [WinError 10061] No connection could be made because the target machine actively refused it
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\elastic_transport\_node\_http_urllib3.py", line 167, in perform_request
+    response = self.pool.urlopen(
+               ^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connectionpool.py", line 841, in urlopen
+    retries = retries.increment(
+              ^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\util\retry.py", line 449, in increment
+    raise reraise(type(error), error, _stacktrace)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\util\util.py", line 39, in reraise
+    raise value
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connectionpool.py", line 787, in urlopen
+    response = self._make_request(
+               ^^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connectionpool.py", line 493, in _make_request
+    conn.request(
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connection.py", line 500, in request
+    self.endheaders()
+  File "C:\Users\menna\AppData\Local\Programs\Python\Python311\Lib\http\client.py", line 1277, in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+  File "C:\Users\menna\AppData\Local\Programs\Python\Python311\Lib\http\client.py", line 1037, in _send_output
+    self.send(msg)
+  File "C:\Users\menna\AppData\Local\Programs\Python\Python311\Lib\http\client.py", line 975, in send
+    self.connect()
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connection.py", line 331, in connect
+    self.sock = self._new_conn()
+                ^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connection.py", line 219, in _new_conn
+    raise NewConnectionError(
+urllib3.exceptions.NewConnectionError: HTTPConnection(host='localhost', port=9200): Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\elastic_transport\_transport.py", line 342, in perform_request
+    resp = node.perform_request(
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\elastic_transport\_node\_http_urllib3.py", line 202, in perform_request
+    raise err from e
+elastic_transport.ConnectionError: Connection error caused by: NewConnectionError(HTTPConnection(host='localhost', port=9200): Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it)
+2026-08-15 18:06:44,115 INFO elastic_transport.node_pool Resurrected node <Urllib3HttpNode(http://localhost:9200)> (force=False)
+2026-08-15 18:06:48,182 INFO elastic_transport.transport HEAD http://localhost:9200/geointime_cluster [status:N/A duration:4.065s]
+2026-08-15 18:06:48,182 WARNING elastic_transport.node_pool Node <Urllib3HttpNode(http://localhost:9200)> has failed for 4 times in a row, putting on 8 second timeout
+2026-08-15 18:06:49,621 INFO app.modules.knowledge_assistant.service Loaded RAG index from data/rag/index.pkl (chunks=17)
+2026-08-15 18:06:53,717 INFO elastic_transport.transport HEAD http://localhost:9200/geointime_cluster [status:N/A duration:4.080s]
+2026-08-15 18:06:53,717 WARNING elastic_transport.node_pool Node <Urllib3HttpNode(http://localhost:9200)> has failed for 1 times in a row, putting on 1 second timeout
+2026-08-15 18:06:53,717 WARNING elastic_transport.transport Retrying request after failure (attempt 0 of 3)
+Traceback (most recent call last):
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connection.py", line 204, in _new_conn
+    sock = connection.create_connection(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\util\connection.py", line 85, in create_connection
+    raise err
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\util\connection.py", line 73, in create_connection
+    sock.connect(sa)
+ConnectionRefusedError: [WinError 10061] No connection could be made because the target machine actively refused it
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\elastic_transport\_node\_http_urllib3.py", line 167, in perform_request
+    response = self.pool.urlopen(
+               ^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connectionpool.py", line 841, in urlopen
+    retries = retries.increment(
+              ^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\util\retry.py", line 449, in increment
+    raise reraise(type(error), error, _stacktrace)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\util\util.py", line 39, in reraise
+    raise value
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connectionpool.py", line 787, in urlopen
+    response = self._make_request(
+               ^^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connectionpool.py", line 493, in _make_request
+    conn.request(
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connection.py", line 500, in request
+    self.endheaders()
+  File "C:\Users\menna\AppData\Local\Programs\Python\Python311\Lib\http\client.py", line 1277, in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+  File "C:\Users\menna\AppData\Local\Programs\Python\Python311\Lib\http\client.py", line 1037, in _send_output
+    self.send(msg)
+  File "C:\Users\menna\AppData\Local\Programs\Python\Python311\Lib\http\client.py", line 975, in send
+    self.connect()
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connection.py", line 331, in connect
+    self.sock = self._new_conn()
+                ^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connection.py", line 219, in _new_conn
+    raise NewConnectionError(
+urllib3.exceptions.NewConnectionError: HTTPConnection(host='localhost', port=9200): Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\elastic_transport\_transport.py", line 342, in perform_request
+    resp = node.perform_request(
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\elastic_transport\_node\_http_urllib3.py", line 202, in perform_request
+    raise err from e
+elastic_transport.ConnectionError: Connection error caused by: NewConnectionError(HTTPConnection(host='localhost', port=9200): Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it)
+2026-08-15 18:06:57,829 INFO elastic_transport.transport HEAD http://localhost:9200/geointime_cluster [status:N/A duration:4.112s]
+2026-08-15 18:06:57,829 WARNING elastic_transport.node_pool Node <Urllib3HttpNode(http://localhost:9200)> has failed for 2 times in a row, putting on 2 second timeout
+2026-08-15 18:06:57,829 WARNING elastic_transport.transport Retrying request after failure (attempt 1 of 3)
+Traceback (most recent call last):
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connection.py", line 204, in _new_conn
+    sock = connection.create_connection(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\util\connection.py", line 85, in create_connection
+    raise err
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\util\connection.py", line 73, in create_connection
+    sock.connect(sa)
+ConnectionRefusedError: [WinError 10061] No connection could be made because the target machine actively refused it
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\elastic_transport\_node\_http_urllib3.py", line 167, in perform_request
+    response = self.pool.urlopen(
+               ^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connectionpool.py", line 841, in urlopen
+    retries = retries.increment(
+              ^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\util\retry.py", line 449, in increment
+    raise reraise(type(error), error, _stacktrace)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\util\util.py", line 39, in reraise
+    raise value
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connectionpool.py", line 787, in urlopen
+    response = self._make_request(
+               ^^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connectionpool.py", line 493, in _make_request
+    conn.request(
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connection.py", line 500, in request
+    self.endheaders()
+  File "C:\Users\menna\AppData\Local\Programs\Python\Python311\Lib\http\client.py", line 1277, in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+  File "C:\Users\menna\AppData\Local\Programs\Python\Python311\Lib\http\client.py", line 1037, in _send_output
+    self.send(msg)
+  File "C:\Users\menna\AppData\Local\Programs\Python\Python311\Lib\http\client.py", line 975, in send
+    self.connect()
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connection.py", line 331, in connect
+    self.sock = self._new_conn()
+                ^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connection.py", line 219, in _new_conn
+    raise NewConnectionError(
+urllib3.exceptions.NewConnectionError: HTTPConnection(host='localhost', port=9200): Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\elastic_transport\_transport.py", line 342, in perform_request
+    resp = node.perform_request(
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\elastic_transport\_node\_http_urllib3.py", line 202, in perform_request
+    raise err from e
+elastic_transport.ConnectionError: Connection error caused by: NewConnectionError(HTTPConnection(host='localhost', port=9200): Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it)
+2026-08-15 18:06:57,829 INFO elastic_transport.node_pool Resurrected node <Urllib3HttpNode(http://localhost:9200)> (force=False)
+2026-08-15 18:07:01,913 INFO elastic_transport.transport HEAD http://localhost:9200/geointime_cluster [status:N/A duration:4.084s]
+2026-08-15 18:07:01,913 WARNING elastic_transport.node_pool Node <Urllib3HttpNode(http://localhost:9200)> has failed for 3 times in a row, putting on 4 second timeout
+2026-08-15 18:07:01,913 WARNING elastic_transport.transport Retrying request after failure (attempt 2 of 3)
+Traceback (most recent call last):
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connection.py", line 204, in _new_conn
+    sock = connection.create_connection(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\util\connection.py", line 85, in create_connection
+    raise err
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\util\connection.py", line 73, in create_connection
+    sock.connect(sa)
+ConnectionRefusedError: [WinError 10061] No connection could be made because the target machine actively refused it
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\elastic_transport\_node\_http_urllib3.py", line 167, in perform_request
+    response = self.pool.urlopen(
+               ^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connectionpool.py", line 841, in urlopen
+    retries = retries.increment(
+              ^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\util\retry.py", line 449, in increment
+    raise reraise(type(error), error, _stacktrace)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\util\util.py", line 39, in reraise
+    raise value
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connectionpool.py", line 787, in urlopen
+    response = self._make_request(
+               ^^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connectionpool.py", line 493, in _make_request
+    conn.request(
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connection.py", line 500, in request
+    self.endheaders()
+  File "C:\Users\menna\AppData\Local\Programs\Python\Python311\Lib\http\client.py", line 1277, in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+  File "C:\Users\menna\AppData\Local\Programs\Python\Python311\Lib\http\client.py", line 1037, in _send_output
+    self.send(msg)
+  File "C:\Users\menna\AppData\Local\Programs\Python\Python311\Lib\http\client.py", line 975, in send
+    self.connect()
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connection.py", line 331, in connect
+    self.sock = self._new_conn()
+                ^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connection.py", line 219, in _new_conn
+    raise NewConnectionError(
+urllib3.exceptions.NewConnectionError: HTTPConnection(host='localhost', port=9200): Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\elastic_transport\_transport.py", line 342, in perform_request
+    resp = node.perform_request(
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\elastic_transport\_node\_http_urllib3.py", line 202, in perform_request
+    raise err from e
+elastic_transport.ConnectionError: Connection error caused by: NewConnectionError(HTTPConnection(host='localhost', port=9200): Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it)
+2026-08-15 18:07:01,914 INFO elastic_transport.node_pool Resurrected node <Urllib3HttpNode(http://localhost:9200)> (force=False)
+2026-08-15 18:07:05,996 INFO elastic_transport.transport HEAD http://localhost:9200/geointime_cluster [status:N/A duration:4.082s]
+2026-08-15 18:07:05,996 WARNING elastic_transport.node_pool Node <Urllib3HttpNode(http://localhost:9200)> has failed for 4 times in a row, putting on 8 second timeout
+2026-08-15 18:07:07,321 INFO app.modules.knowledge_assistant.service Loaded RAG index from data/rag/index.pkl (chunks=17)
+2026-08-15 18:07:11,441 INFO elastic_transport.transport HEAD http://localhost:9200/geointime_cluster [status:N/A duration:4.101s]
+2026-08-15 18:07:11,441 WARNING elastic_transport.node_pool Node <Urllib3HttpNode(http://localhost:9200)> has failed for 1 times in a row, putting on 1 second timeout
+2026-08-15 18:07:11,441 WARNING elastic_transport.transport Retrying request after failure (attempt 0 of 3)
+Traceback (most recent call last):
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connection.py", line 204, in _new_conn
+    sock = connection.create_connection(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\util\connection.py", line 85, in create_connection
+    raise err
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\util\connection.py", line 73, in create_connection
+    sock.connect(sa)
+ConnectionRefusedError: [WinError 10061] No connection could be made because the target machine actively refused it
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\elastic_transport\_node\_http_urllib3.py", line 167, in perform_request
+    response = self.pool.urlopen(
+               ^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connectionpool.py", line 841, in urlopen
+    retries = retries.increment(
+              ^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\util\retry.py", line 449, in increment
+    raise reraise(type(error), error, _stacktrace)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\util\util.py", line 39, in reraise
+    raise value
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connectionpool.py", line 787, in urlopen
+    response = self._make_request(
+               ^^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connectionpool.py", line 493, in _make_request
+    conn.request(
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connection.py", line 500, in request
+    self.endheaders()
+  File "C:\Users\menna\AppData\Local\Programs\Python\Python311\Lib\http\client.py", line 1277, in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+  File "C:\Users\menna\AppData\Local\Programs\Python\Python311\Lib\http\client.py", line 1037, in _send_output
+    self.send(msg)
+  File "C:\Users\menna\AppData\Local\Programs\Python\Python311\Lib\http\client.py", line 975, in send
+    self.connect()
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connection.py", line 331, in connect
+    self.sock = self._new_conn()
+                ^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connection.py", line 219, in _new_conn
+    raise NewConnectionError(
+urllib3.exceptions.NewConnectionError: HTTPConnection(host='localhost', port=9200): Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\elastic_transport\_transport.py", line 342, in perform_request
+    resp = node.perform_request(
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\elastic_transport\_node\_http_urllib3.py", line 202, in perform_request
+    raise err from e
+elastic_transport.ConnectionError: Connection error caused by: NewConnectionError(HTTPConnection(host='localhost', port=9200): Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it)
+2026-08-15 18:07:15,520 INFO elastic_transport.transport HEAD http://localhost:9200/geointime_cluster [status:N/A duration:4.075s]
+2026-08-15 18:07:15,520 WARNING elastic_transport.node_pool Node <Urllib3HttpNode(http://localhost:9200)> has failed for 2 times in a row, putting on 2 second timeout
+2026-08-15 18:07:15,520 WARNING elastic_transport.transport Retrying request after failure (attempt 1 of 3)
+Traceback (most recent call last):
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connection.py", line 204, in _new_conn
+    sock = connection.create_connection(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\util\connection.py", line 85, in create_connection
+    raise err
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\util\connection.py", line 73, in create_connection
+    sock.connect(sa)
+ConnectionRefusedError: [WinError 10061] No connection could be made because the target machine actively refused it
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\elastic_transport\_node\_http_urllib3.py", line 167, in perform_request
+    response = self.pool.urlopen(
+               ^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connectionpool.py", line 841, in urlopen
+    retries = retries.increment(
+              ^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\util\retry.py", line 449, in increment
+    raise reraise(type(error), error, _stacktrace)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\util\util.py", line 39, in reraise
+    raise value
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connectionpool.py", line 787, in urlopen
+    response = self._make_request(
+               ^^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connectionpool.py", line 493, in _make_request
+    conn.request(
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connection.py", line 500, in request
+    self.endheaders()
+  File "C:\Users\menna\AppData\Local\Programs\Python\Python311\Lib\http\client.py", line 1277, in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+  File "C:\Users\menna\AppData\Local\Programs\Python\Python311\Lib\http\client.py", line 1037, in _send_output
+    self.send(msg)
+  File "C:\Users\menna\AppData\Local\Programs\Python\Python311\Lib\http\client.py", line 975, in send
+    self.connect()
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connection.py", line 331, in connect
+    self.sock = self._new_conn()
+                ^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connection.py", line 219, in _new_conn
+    raise NewConnectionError(
+urllib3.exceptions.NewConnectionError: HTTPConnection(host='localhost', port=9200): Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\elastic_transport\_transport.py", line 342, in perform_request
+    resp = node.perform_request(
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\elastic_transport\_node\_http_urllib3.py", line 202, in perform_request
+    raise err from e
+elastic_transport.ConnectionError: Connection error caused by: NewConnectionError(HTTPConnection(host='localhost', port=9200): Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it)
+2026-08-15 18:07:15,520 INFO elastic_transport.node_pool Resurrected node <Urllib3HttpNode(http://localhost:9200)> (force=False)
+2026-08-15 18:07:19,595 INFO elastic_transport.transport HEAD http://localhost:9200/geointime_cluster [status:N/A duration:4.075s]
+2026-08-15 18:07:19,595 WARNING elastic_transport.node_pool Node <Urllib3HttpNode(http://localhost:9200)> has failed for 3 times in a row, putting on 4 second timeout
+2026-08-15 18:07:19,595 WARNING elastic_transport.transport Retrying request after failure (attempt 2 of 3)
+Traceback (most recent call last):
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connection.py", line 204, in _new_conn
+    sock = connection.create_connection(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\util\connection.py", line 85, in create_connection
+    raise err
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\util\connection.py", line 73, in create_connection
+    sock.connect(sa)
+ConnectionRefusedError: [WinError 10061] No connection could be made because the target machine actively refused it
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\elastic_transport\_node\_http_urllib3.py", line 167, in perform_request
+    response = self.pool.urlopen(
+               ^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connectionpool.py", line 841, in urlopen
+    retries = retries.increment(
+              ^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\util\retry.py", line 449, in increment
+    raise reraise(type(error), error, _stacktrace)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\util\util.py", line 39, in reraise
+    raise value
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connectionpool.py", line 787, in urlopen
+    response = self._make_request(
+               ^^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connectionpool.py", line 493, in _make_request
+    conn.request(
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connection.py", line 500, in request
+    self.endheaders()
+  File "C:\Users\menna\AppData\Local\Programs\Python\Python311\Lib\http\client.py", line 1277, in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+  File "C:\Users\menna\AppData\Local\Programs\Python\Python311\Lib\http\client.py", line 1037, in _send_output
+    self.send(msg)
+  File "C:\Users\menna\AppData\Local\Programs\Python\Python311\Lib\http\client.py", line 975, in send
+    self.connect()
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connection.py", line 331, in connect
+    self.sock = self._new_conn()
+                ^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connection.py", line 219, in _new_conn
+    raise NewConnectionError(
+urllib3.exceptions.NewConnectionError: HTTPConnection(host='localhost', port=9200): Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\elastic_transport\_transport.py", line 342, in perform_request
+    resp = node.perform_request(
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\elastic_transport\_node\_http_urllib3.py", line 202, in perform_request
+    raise err from e
+elastic_transport.ConnectionError: Connection error caused by: NewConnectionError(HTTPConnection(host='localhost', port=9200): Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it)
+2026-08-15 18:07:19,595 INFO elastic_transport.node_pool Resurrected node <Urllib3HttpNode(http://localhost:9200)> (force=False)
+2026-08-15 18:07:23,658 INFO elastic_transport.transport HEAD http://localhost:9200/geointime_cluster [status:N/A duration:4.064s]
+2026-08-15 18:07:23,659 WARNING elastic_transport.node_pool Node <Urllib3HttpNode(http://localhost:9200)> has failed for 4 times in a row, putting on 8 second timeout
+2026-08-15 18:07:25,210 INFO app.modules.knowledge_assistant.service Loaded RAG index from data/rag/index.pkl (chunks=17)
+2026-08-15 18:07:29,305 INFO elastic_transport.transport HEAD http://localhost:9200/geointime_cluster [status:N/A duration:4.079s]
+2026-08-15 18:07:29,305 WARNING elastic_transport.node_pool Node <Urllib3HttpNode(http://localhost:9200)> has failed for 1 times in a row, putting on 1 second timeout
+2026-08-15 18:07:29,305 WARNING elastic_transport.transport Retrying request after failure (attempt 0 of 3)
+Traceback (most recent call last):
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connection.py", line 204, in _new_conn
+    sock = connection.create_connection(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\util\connection.py", line 85, in create_connection
+    raise err
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\util\connection.py", line 73, in create_connection
+    sock.connect(sa)
+ConnectionRefusedError: [WinError 10061] No connection could be made because the target machine actively refused it
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\elastic_transport\_node\_http_urllib3.py", line 167, in perform_request
+    response = self.pool.urlopen(
+               ^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connectionpool.py", line 841, in urlopen
+    retries = retries.increment(
+              ^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\util\retry.py", line 449, in increment
+    raise reraise(type(error), error, _stacktrace)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\util\util.py", line 39, in reraise
+    raise value
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connectionpool.py", line 787, in urlopen
+    response = self._make_request(
+               ^^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connectionpool.py", line 493, in _make_request
+    conn.request(
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connection.py", line 500, in request
+    self.endheaders()
+  File "C:\Users\menna\AppData\Local\Programs\Python\Python311\Lib\http\client.py", line 1277, in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+  File "C:\Users\menna\AppData\Local\Programs\Python\Python311\Lib\http\client.py", line 1037, in _send_output
+    self.send(msg)
+  File "C:\Users\menna\AppData\Local\Programs\Python\Python311\Lib\http\client.py", line 975, in send
+    self.connect()
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connection.py", line 331, in connect
+    self.sock = self._new_conn()
+                ^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connection.py", line 219, in _new_conn
+    raise NewConnectionError(
+urllib3.exceptions.NewConnectionError: HTTPConnection(host='localhost', port=9200): Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\elastic_transport\_transport.py", line 342, in perform_request
+    resp = node.perform_request(
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\elastic_transport\_node\_http_urllib3.py", line 202, in perform_request
+    raise err from e
+elastic_transport.ConnectionError: Connection error caused by: NewConnectionError(HTTPConnection(host='localhost', port=9200): Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it)
+2026-08-15 18:07:33,393 INFO elastic_transport.transport HEAD http://localhost:9200/geointime_cluster [status:N/A duration:4.087s]
+2026-08-15 18:07:33,393 WARNING elastic_transport.node_pool Node <Urllib3HttpNode(http://localhost:9200)> has failed for 2 times in a row, putting on 2 second timeout
+2026-08-15 18:07:33,393 WARNING elastic_transport.transport Retrying request after failure (attempt 1 of 3)
+Traceback (most recent call last):
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connection.py", line 204, in _new_conn
+    sock = connection.create_connection(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\util\connection.py", line 85, in create_connection
+    raise err
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\util\connection.py", line 73, in create_connection
+    sock.connect(sa)
+ConnectionRefusedError: [WinError 10061] No connection could be made because the target machine actively refused it
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\elastic_transport\_node\_http_urllib3.py", line 167, in perform_request
+    response = self.pool.urlopen(
+               ^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connectionpool.py", line 841, in urlopen
+    retries = retries.increment(
+              ^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\util\retry.py", line 449, in increment
+    raise reraise(type(error), error, _stacktrace)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\util\util.py", line 39, in reraise
+    raise value
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connectionpool.py", line 787, in urlopen
+    response = self._make_request(
+               ^^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connectionpool.py", line 493, in _make_request
+    conn.request(
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connection.py", line 500, in request
+    self.endheaders()
+  File "C:\Users\menna\AppData\Local\Programs\Python\Python311\Lib\http\client.py", line 1277, in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+  File "C:\Users\menna\AppData\Local\Programs\Python\Python311\Lib\http\client.py", line 1037, in _send_output
+    self.send(msg)
+  File "C:\Users\menna\AppData\Local\Programs\Python\Python311\Lib\http\client.py", line 975, in send
+    self.connect()
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connection.py", line 331, in connect
+    self.sock = self._new_conn()
+                ^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connection.py", line 219, in _new_conn
+    raise NewConnectionError(
+urllib3.exceptions.NewConnectionError: HTTPConnection(host='localhost', port=9200): Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\elastic_transport\_transport.py", line 342, in perform_request
+    resp = node.perform_request(
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\elastic_transport\_node\_http_urllib3.py", line 202, in perform_request
+    raise err from e
+elastic_transport.ConnectionError: Connection error caused by: NewConnectionError(HTTPConnection(host='localhost', port=9200): Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it)
+2026-08-15 18:07:33,395 INFO elastic_transport.node_pool Resurrected node <Urllib3HttpNode(http://localhost:9200)> (force=False)
+2026-08-15 18:07:37,466 INFO elastic_transport.transport HEAD http://localhost:9200/geointime_cluster [status:N/A duration:4.071s]
+2026-08-15 18:07:37,466 WARNING elastic_transport.node_pool Node <Urllib3HttpNode(http://localhost:9200)> has failed for 3 times in a row, putting on 4 second timeout
+2026-08-15 18:07:37,466 WARNING elastic_transport.transport Retrying request after failure (attempt 2 of 3)
+Traceback (most recent call last):
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connection.py", line 204, in _new_conn
+    sock = connection.create_connection(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\util\connection.py", line 85, in create_connection
+    raise err
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\util\connection.py", line 73, in create_connection
+    sock.connect(sa)
+ConnectionRefusedError: [WinError 10061] No connection could be made because the target machine actively refused it
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\elastic_transport\_node\_http_urllib3.py", line 167, in perform_request
+    response = self.pool.urlopen(
+               ^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connectionpool.py", line 841, in urlopen
+    retries = retries.increment(
+              ^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\util\retry.py", line 449, in increment
+    raise reraise(type(error), error, _stacktrace)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\util\util.py", line 39, in reraise
+    raise value
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connectionpool.py", line 787, in urlopen
+    response = self._make_request(
+               ^^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connectionpool.py", line 493, in _make_request
+    conn.request(
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connection.py", line 500, in request
+    self.endheaders()
+  File "C:\Users\menna\AppData\Local\Programs\Python\Python311\Lib\http\client.py", line 1277, in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+  File "C:\Users\menna\AppData\Local\Programs\Python\Python311\Lib\http\client.py", line 1037, in _send_output
+    self.send(msg)
+  File "C:\Users\menna\AppData\Local\Programs\Python\Python311\Lib\http\client.py", line 975, in send
+    self.connect()
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connection.py", line 331, in connect
+    self.sock = self._new_conn()
+                ^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connection.py", line 219, in _new_conn
+    raise NewConnectionError(
+urllib3.exceptions.NewConnectionError: HTTPConnection(host='localhost', port=9200): Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\elastic_transport\_transport.py", line 342, in perform_request
+    resp = node.perform_request(
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\elastic_transport\_node\_http_urllib3.py", line 202, in perform_request
+    raise err from e
+elastic_transport.ConnectionError: Connection error caused by: NewConnectionError(HTTPConnection(host='localhost', port=9200): Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it)
+2026-08-15 18:07:37,468 INFO elastic_transport.node_pool Resurrected node <Urllib3HttpNode(http://localhost:9200)> (force=False)
+2026-08-15 18:07:41,542 INFO elastic_transport.transport HEAD http://localhost:9200/geointime_cluster [status:N/A duration:4.074s]
+2026-08-15 18:07:41,542 WARNING elastic_transport.node_pool Node <Urllib3HttpNode(http://localhost:9200)> has failed for 4 times in a row, putting on 8 second timeout
+2026-08-15 18:07:43,278 INFO app.modules.knowledge_assistant.service Loaded RAG index from data/rag/index.pkl (chunks=17)
+2026-08-15 18:07:47,379 INFO elastic_transport.transport HEAD http://localhost:9200/geointime_cluster [status:N/A duration:4.079s]
+2026-08-15 18:07:47,380 WARNING elastic_transport.node_pool Node <Urllib3HttpNode(http://localhost:9200)> has failed for 1 times in a row, putting on 1 second timeout
+2026-08-15 18:07:47,380 WARNING elastic_transport.transport Retrying request after failure (attempt 0 of 3)
+Traceback (most recent call last):
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connection.py", line 204, in _new_conn
+    sock = connection.create_connection(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\util\connection.py", line 85, in create_connection
+    raise err
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\util\connection.py", line 73, in create_connection
+    sock.connect(sa)
+ConnectionRefusedError: [WinError 10061] No connection could be made because the target machine actively refused it
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\elastic_transport\_node\_http_urllib3.py", line 167, in perform_request
+    response = self.pool.urlopen(
+               ^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connectionpool.py", line 841, in urlopen
+    retries = retries.increment(
+              ^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\util\retry.py", line 449, in increment
+    raise reraise(type(error), error, _stacktrace)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\util\util.py", line 39, in reraise
+    raise value
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connectionpool.py", line 787, in urlopen
+    response = self._make_request(
+               ^^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connectionpool.py", line 493, in _make_request
+    conn.request(
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connection.py", line 500, in request
+    self.endheaders()
+  File "C:\Users\menna\AppData\Local\Programs\Python\Python311\Lib\http\client.py", line 1277, in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+  File "C:\Users\menna\AppData\Local\Programs\Python\Python311\Lib\http\client.py", line 1037, in _send_output
+    self.send(msg)
+  File "C:\Users\menna\AppData\Local\Programs\Python\Python311\Lib\http\client.py", line 975, in send
+    self.connect()
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connection.py", line 331, in connect
+    self.sock = self._new_conn()
+                ^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connection.py", line 219, in _new_conn
+    raise NewConnectionError(
+urllib3.exceptions.NewConnectionError: HTTPConnection(host='localhost', port=9200): Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\elastic_transport\_transport.py", line 342, in perform_request
+    resp = node.perform_request(
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\elastic_transport\_node\_http_urllib3.py", line 202, in perform_request
+    raise err from e
+elastic_transport.ConnectionError: Connection error caused by: NewConnectionError(HTTPConnection(host='localhost', port=9200): Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it)
+2026-08-15 18:07:51,455 INFO elastic_transport.transport HEAD http://localhost:9200/geointime_cluster [status:N/A duration:4.072s]
+2026-08-15 18:07:51,456 WARNING elastic_transport.node_pool Node <Urllib3HttpNode(http://localhost:9200)> has failed for 2 times in a row, putting on 2 second timeout
+2026-08-15 18:07:51,456 WARNING elastic_transport.transport Retrying request after failure (attempt 1 of 3)
+Traceback (most recent call last):
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connection.py", line 204, in _new_conn
+    sock = connection.create_connection(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\util\connection.py", line 85, in create_connection
+    raise err
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\util\connection.py", line 73, in create_connection
+    sock.connect(sa)
+ConnectionRefusedError: [WinError 10061] No connection could be made because the target machine actively refused it
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\elastic_transport\_node\_http_urllib3.py", line 167, in perform_request
+    response = self.pool.urlopen(
+               ^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connectionpool.py", line 841, in urlopen
+    retries = retries.increment(
+              ^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\util\retry.py", line 449, in increment
+    raise reraise(type(error), error, _stacktrace)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\util\util.py", line 39, in reraise
+    raise value
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connectionpool.py", line 787, in urlopen
+    response = self._make_request(
+               ^^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connectionpool.py", line 493, in _make_request
+    conn.request(
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connection.py", line 500, in request
+    self.endheaders()
+  File "C:\Users\menna\AppData\Local\Programs\Python\Python311\Lib\http\client.py", line 1277, in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+  File "C:\Users\menna\AppData\Local\Programs\Python\Python311\Lib\http\client.py", line 1037, in _send_output
+    self.send(msg)
+  File "C:\Users\menna\AppData\Local\Programs\Python\Python311\Lib\http\client.py", line 975, in send
+    self.connect()
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connection.py", line 331, in connect
+    self.sock = self._new_conn()
+                ^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connection.py", line 219, in _new_conn
+    raise NewConnectionError(
+urllib3.exceptions.NewConnectionError: HTTPConnection(host='localhost', port=9200): Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\elastic_transport\_transport.py", line 342, in perform_request
+    resp = node.perform_request(
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\elastic_transport\_node\_http_urllib3.py", line 202, in perform_request
+    raise err from e
+elastic_transport.ConnectionError: Connection error caused by: NewConnectionError(HTTPConnection(host='localhost', port=9200): Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it)
+2026-08-15 18:07:51,456 INFO elastic_transport.node_pool Resurrected node <Urllib3HttpNode(http://localhost:9200)> (force=False)
+2026-08-15 18:07:55,538 INFO elastic_transport.transport HEAD http://localhost:9200/geointime_cluster [status:N/A duration:4.082s]
+2026-08-15 18:07:55,539 WARNING elastic_transport.node_pool Node <Urllib3HttpNode(http://localhost:9200)> has failed for 3 times in a row, putting on 4 second timeout
+2026-08-15 18:07:55,539 WARNING elastic_transport.transport Retrying request after failure (attempt 2 of 3)
+Traceback (most recent call last):
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connection.py", line 204, in _new_conn
+    sock = connection.create_connection(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\util\connection.py", line 85, in create_connection
+    raise err
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\util\connection.py", line 73, in create_connection
+    sock.connect(sa)
+ConnectionRefusedError: [WinError 10061] No connection could be made because the target machine actively refused it
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\elastic_transport\_node\_http_urllib3.py", line 167, in perform_request
+    response = self.pool.urlopen(
+               ^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connectionpool.py", line 841, in urlopen
+    retries = retries.increment(
+              ^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\util\retry.py", line 449, in increment
+    raise reraise(type(error), error, _stacktrace)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\util\util.py", line 39, in reraise
+    raise value
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connectionpool.py", line 787, in urlopen
+    response = self._make_request(
+               ^^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connectionpool.py", line 493, in _make_request
+    conn.request(
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connection.py", line 500, in request
+    self.endheaders()
+  File "C:\Users\menna\AppData\Local\Programs\Python\Python311\Lib\http\client.py", line 1277, in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+  File "C:\Users\menna\AppData\Local\Programs\Python\Python311\Lib\http\client.py", line 1037, in _send_output
+    self.send(msg)
+  File "C:\Users\menna\AppData\Local\Programs\Python\Python311\Lib\http\client.py", line 975, in send
+    self.connect()
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connection.py", line 331, in connect
+    self.sock = self._new_conn()
+                ^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\urllib3\connection.py", line 219, in _new_conn
+    raise NewConnectionError(
+urllib3.exceptions.NewConnectionError: HTTPConnection(host='localhost', port=9200): Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\elastic_transport\_transport.py", line 342, in perform_request
+    resp = node.perform_request(
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\venvs\agentic-geo-env\Lib\site-packages\elastic_transport\_node\_http_urllib3.py", line 202, in perform_request
+    raise err from e
+elastic_transport.ConnectionError: Connection error caused by: NewConnectionError(HTTPConnection(host='localhost', port=9200): Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it)
+2026-08-15 18:07:55,539 INFO elastic_transport.node_pool Resurrected node <Urllib3HttpNode(http://localhost:9200)> (force=False)
+2026-08-15 18:07:59,613 INFO elastic_transport.transport HEAD http://localhost:9200/geointime_cluster [status:N/A duration:4.074s]
+2026-08-15 18:07:59,613 WARNING elastic_transport.node_pool Node <Urllib3HttpNode(http://localhost:9200)> has failed for 4 times in a row, putting on 8 second timeout
+2026-08-15 18:10:33,971 INFO app.modules.knowledge_assistant.service Loaded RAG index from data/rag/index.pkl (chunks=17)
+2026-08-15 18:10:34,009 INFO elastic_transport.transport HEAD http://localhost:9200/geointime_cluster [status:200 duration:0.009s]
+2026-08-15 18:10:43,049 INFO app.modules.knowledge_assistant.service Loaded RAG index from data/rag/index.pkl (chunks=17)
+2026-08-15 18:10:43,110 INFO elastic_transport.transport HEAD http://localhost:9200/geointime_cluster [status:200 duration:0.022s]
+2026-08-15 18:10:50,816 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-08-15 18:10:54,126 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-08-15 18:10:55,625 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-08-15 18:10:56,019 INFO app.modules.knowledge_assistant.service Loaded RAG index from data/rag/index.pkl (chunks=17)
+2026-08-15 18:10:56,072 INFO elastic_transport.transport HEAD http://localhost:9200/geointime_cluster [status:200 duration:0.018s]
+2026-08-15 18:10:57,373 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-08-15 18:10:58,232 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-08-15 18:11:00,413 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-08-15 18:11:04,343 INFO httpx HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-08-15 18:11:06,361 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-08-15 18:13:38,723 INFO elastic_transport.transport GET http://localhost:9200/geointime_cluster/_doc/string23333%3Astring%3Aapi%3Adefault [status:404 duration:0.005s]
+2026-08-15 18:13:40,675 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-08-15 18:13:42,196 INFO httpx HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-08-15 18:13:43,397 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-08-15 18:13:43,451 INFO elastic_transport.transport GET http://localhost:9200/geointime_cluster/_doc/string23333%3Astring%3Aapi%3Adefault [status:404 duration:0.000s]
+2026-08-15 18:13:43,543 INFO elastic_transport.transport PUT http://localhost:9200/geointime_cluster/_doc/string23333%3Astring%3Aapi%3Adefault?refresh=false [status:201 duration:0.092s]
+2026-08-15 18:14:42,355 INFO elastic_transport.transport GET http://localhost:9200/geointime_cluster/_doc/string23333%3Astring%3Aapi%3Adefault [status:200 duration:0.000s]
+2026-08-15 18:14:44,697 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-08-15 18:14:48,468 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-08-15 18:14:48,532 INFO elastic_transport.transport GET http://localhost:9200/geointime_cluster/_doc/string23333%3Astring%3Aapi%3Adefault [status:200 duration:0.005s]
+2026-08-15 18:14:48,590 INFO elastic_transport.transport PUT http://localhost:9200/geointime_cluster/_doc/string23333%3Astring%3Aapi%3Adefault?refresh=false [status:200 duration:0.058s]
+2026-08-15 18:18:40,395 INFO app.modules.knowledge_assistant.service Loaded RAG index from data/rag/index.pkl (chunks=17)
+2026-08-15 18:18:40,444 INFO elastic_transport.transport HEAD http://localhost:9200/geointime_cluster [status:200 duration:0.022s]
+2026-08-15 18:18:48,361 INFO app.modules.knowledge_assistant.service Loaded RAG index from data/rag/index.pkl (chunks=17)
+2026-08-15 18:18:48,414 INFO elastic_transport.transport HEAD http://localhost:9200/geointime_cluster [status:200 duration:0.019s]
+2026-08-15 18:18:49,667 INFO elastic_transport.transport GET http://localhost:9200/geointime_cluster/_doc/string23333%3Astring%3Aapi%3Adefault [status:200 duration:0.007s]
+2026-08-15 18:18:50,738 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-08-15 18:18:51,358 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-08-15 18:18:52,790 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-08-15 18:18:53,317 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-08-15 18:18:53,362 INFO elastic_transport.transport GET http://localhost:9200/geointime_cluster/_doc/string23333%3Astring%3Aapi%3Adefault [status:200 duration:0.003s]
+2026-08-15 18:18:53,467 INFO elastic_transport.transport PUT http://localhost:9200/geointime_cluster/_doc/string23333%3Astring%3Aapi%3Adefault?refresh=false [status:200 duration:0.105s]
+2026-08-15 18:18:53,971 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-08-15 18:18:56,880 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-08-15 18:18:57,976 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-08-15 18:18:59,234 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-08-15 18:19:02,246 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-08-15 18:19:03,132 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-08-15 18:21:02,081 INFO elastic_transport.transport GET http://localhost:9200/geointime_cluster/_doc/string23333%3Astring%3Aapi%3Adefault [status:200 duration:0.004s]
+2026-08-15 18:21:05,813 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-08-15 18:21:08,681 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-08-15 18:21:10,715 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-08-15 18:21:10,763 INFO elastic_transport.transport GET http://localhost:9200/geointime_cluster/_doc/string23333%3Astring%3Aapi%3Adefault [status:200 duration:0.002s]
+2026-08-15 18:21:10,823 INFO elastic_transport.transport PUT http://localhost:9200/geointime_cluster/_doc/string23333%3Astring%3Aapi%3Adefault?refresh=false [status:200 duration:0.060s]
+2026-08-15 18:23:45,160 INFO app.modules.knowledge_assistant.service Loaded RAG index from data/rag/index.pkl (chunks=17)
+2026-08-15 18:23:45,223 INFO elastic_transport.transport HEAD http://localhost:9200/geointime_cluster [status:200 duration:0.029s]
+2026-08-15 18:24:25,695 INFO app.modules.knowledge_assistant.service Loaded RAG index from data/rag/index.pkl (chunks=17)
+2026-08-15 18:24:25,744 INFO elastic_transport.transport HEAD http://localhost:9200/geointime_cluster [status:200 duration:0.017s]
+2026-08-15 18:24:33,495 INFO app.modules.knowledge_assistant.service Loaded RAG index from data/rag/index.pkl (chunks=17)
+2026-08-15 18:24:33,529 INFO elastic_transport.transport HEAD http://localhost:9200/geointime_cluster [status:200 duration:0.005s]
+2026-08-15 18:24:35,627 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-08-15 18:24:37,350 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-08-15 18:24:38,599 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-08-15 18:24:43,117 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-08-15 18:24:43,856 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-08-15 18:24:56,590 INFO elastic_transport.transport GET http://localhost:9200/geointime_cluster/_doc/string23333%3Astring%3Aapi%3Adefault [status:200 duration:0.008s]
+2026-08-15 18:24:58,568 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-08-15 18:25:00,302 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-08-15 18:25:01,103 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-08-15 18:25:01,174 INFO elastic_transport.transport GET http://localhost:9200/geointime_cluster/_doc/string23333%3Astring%3Aapi%3Adefault [status:200 duration:0.000s]
+2026-08-15 18:25:01,271 INFO elastic_transport.transport PUT http://localhost:9200/geointime_cluster/_doc/string23333%3Astring%3Aapi%3Adefault?refresh=false [status:200 duration:0.092s]
+2026-08-15 18:25:25,000 INFO elastic_transport.transport GET http://localhost:9200/geointime_cluster/_doc/string23333%3Astring%3Aapi%3Adefault [status:200 duration:0.007s]
+2026-08-15 18:25:26,411 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-08-15 18:25:28,365 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-08-15 18:25:29,485 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-08-15 18:25:29,523 INFO elastic_transport.transport GET http://localhost:9200/geointime_cluster/_doc/string23333%3Astring%3Aapi%3Adefault [status:200 duration:0.007s]
+2026-08-15 18:25:29,577 INFO elastic_transport.transport PUT http://localhost:9200/geointime_cluster/_doc/string23333%3Astring%3Aapi%3Adefault?refresh=false [status:200 duration:0.054s]
+2026-08-15 18:26:36,015 INFO app.modules.knowledge_assistant.service Loaded RAG index from data/rag/index.pkl (chunks=17)
+2026-08-15 18:26:36,058 INFO elastic_transport.transport HEAD http://localhost:9200/geointime_cluster [status:200 duration:0.014s]
+2026-08-15 18:27:03,310 INFO app.modules.knowledge_assistant.service Loaded RAG index from data/rag/index.pkl (chunks=17)
+2026-08-15 18:27:03,341 INFO elastic_transport.transport HEAD http://localhost:9200/geointime_cluster [status:200 duration:0.005s]
+2026-08-15 18:27:28,846 INFO app.modules.knowledge_assistant.service Loaded RAG index from data/rag/index.pkl (chunks=17)
+2026-08-15 18:27:28,885 INFO elastic_transport.transport HEAD http://localhost:9200/geointime_cluster [status:200 duration:0.010s]
+2026-08-15 18:27:34,072 INFO app.modules.knowledge_assistant.service Loaded RAG index from data/rag/index.pkl (chunks=17)
+2026-08-15 18:27:34,107 INFO elastic_transport.transport HEAD http://localhost:9200/geointime_cluster [status:200 duration:0.007s]
+2026-08-15 18:27:41,744 INFO elastic_transport.transport GET http://localhost:9200/geointime_cluster/_doc/string23333%3Astring%3Aapi%3Adefault [status:200 duration:0.011s]
+2026-08-15 18:27:43,361 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-08-15 18:27:45,582 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-08-15 18:27:46,352 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-08-15 18:27:46,427 INFO elastic_transport.transport GET http://localhost:9200/geointime_cluster/_doc/string23333%3Astring%3Aapi%3Adefault [status:200 duration:0.002s]
+2026-08-15 18:27:46,512 INFO elastic_transport.transport PUT http://localhost:9200/geointime_cluster/_doc/string23333%3Astring%3Aapi%3Adefault?refresh=false [status:200 duration:0.085s]
+2026-08-15 18:33:38,344 INFO app.modules.knowledge_assistant.service Loaded RAG index from data/rag/index.pkl (chunks=17)
+2026-08-15 18:33:38,377 INFO elastic_transport.transport HEAD http://localhost:9200/geointime_cluster [status:200 duration:0.009s]
+2026-08-15 18:33:38,392 INFO httpx HTTP Request: POST http://testserver/v1/orchestrate "HTTP/1.1 401 Unauthorized"
+2026-08-15 18:35:59,811 INFO elastic_transport.transport GET http://localhost:9200/geointime_cluster/_doc/string23333%3Astring%3Aapi%3Adefault [status:200 duration:0.002s]
+2026-08-15 18:36:03,113 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-08-15 18:36:05,095 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-08-15 18:36:06,226 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-08-15 18:36:06,252 INFO elastic_transport.transport GET http://localhost:9200/geointime_cluster/_doc/string23333%3Astring%3Aapi%3Adefault [status:200 duration:0.002s]
+2026-08-15 18:36:06,422 INFO elastic_transport.transport PUT http://localhost:9200/geointime_cluster/_doc/string23333%3Astring%3Aapi%3Adefault?refresh=false [status:200 duration:0.170s]
+2026-08-15 18:55:50,922 INFO app.modules.knowledge_assistant.service Loaded RAG index from data/rag/index.pkl (chunks=17)
+2026-08-15 18:55:50,974 INFO elastic_transport.transport HEAD http://localhost:9200/geointime_cluster [status:200 duration:0.022s]
+2026-08-15 18:56:47,694 INFO app.modules.knowledge_assistant.service Loaded RAG index from data/rag/index.pkl (chunks=17)
+2026-08-15 18:56:47,745 INFO elastic_transport.transport HEAD http://localhost:9200/geointime_cluster [status:200 duration:0.021s]
+2026-08-15 19:01:39,992 INFO app.modules.knowledge_assistant.service Loaded RAG index from data/rag/index.pkl (chunks=17)
+2026-08-15 19:01:40,038 INFO elastic_transport.transport HEAD http://localhost:9200/geointime_cluster [status:200 duration:0.018s]
+2026-08-15 19:01:49,325 INFO app.modules.knowledge_assistant.service Loaded RAG index from data/rag/index.pkl (chunks=17)
+2026-08-15 19:01:49,366 INFO elastic_transport.transport HEAD http://localhost:9200/geointime_cluster [status:200 duration:0.015s]
+2026-08-15 19:02:37,829 INFO app.modules.knowledge_assistant.service Loaded RAG index from data/rag/index.pkl (chunks=17)
+2026-08-15 19:02:37,867 INFO elastic_transport.transport HEAD http://localhost:9200/geointime_cluster [status:200 duration:0.005s]
+2026-08-15 19:03:56,732 INFO app.modules.knowledge_assistant.service Loaded RAG index from data/rag/index.pkl (chunks=17)
+2026-08-15 19:03:56,798 INFO elastic_transport.transport HEAD http://localhost:9200/geointime_cluster [status:200 duration:0.027s]
+2026-08-15 19:04:36,220 INFO app.modules.knowledge_assistant.service Loaded RAG index from data/rag/index.pkl (chunks=17)
+2026-08-15 19:04:36,314 INFO elastic_transport.transport HEAD http://localhost:9200/geointime_cluster [status:200 duration:0.025s]
+2026-08-15 19:04:45,130 INFO app.modules.knowledge_assistant.service Loaded RAG index from data/rag/index.pkl (chunks=17)
+2026-08-15 19:04:45,225 INFO elastic_transport.transport HEAD http://localhost:9200/geointime_cluster [status:200 duration:0.014s]
+2026-08-15 19:04:48,480 INFO elastic_transport.transport GET http://localhost:9200/geointime_cluster/_doc/string23333%3A6559f162ca50556ebb16a111%3Aapi%3Adefault [status:404 duration:0.013s]
+2026-08-15 19:04:51,737 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-08-15 19:04:53,927 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-08-15 19:04:54,038 INFO elastic_transport.transport GET http://localhost:9200/geointime_cluster/_doc/string23333%3A6559f162ca50556ebb16a111%3Aapi%3Adefault [status:404 duration:0.004s]
+2026-08-15 19:04:54,178 INFO elastic_transport.transport PUT http://localhost:9200/geointime_cluster/_doc/string23333%3A6559f162ca50556ebb16a111%3Aapi%3Adefault?refresh=false [status:201 duration:0.139s]
+2026-08-15 19:05:17,053 INFO elastic_transport.transport GET http://localhost:9200/geointime_cluster/_doc/string23333%3A6559f162ca50556ebb16a111%3Aapi%3Adefault [status:200 duration:0.004s]
+2026-08-15 19:05:19,308 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-08-15 19:05:21,055 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-08-15 19:05:21,107 INFO elastic_transport.transport GET http://localhost:9200/geointime_cluster/_doc/string23333%3A6559f162ca50556ebb16a111%3Aapi%3Adefault [status:200 duration:0.010s]
+2026-08-15 19:05:21,222 INFO elastic_transport.transport PUT http://localhost:9200/geointime_cluster/_doc/string23333%3A6559f162ca50556ebb16a111%3Aapi%3Adefault?refresh=false [status:200 duration:0.113s]
+2026-08-15 19:05:30,340 INFO elastic_transport.transport GET http://localhost:9200/geointime_cluster/_doc/6559f162ca50556ebb16a111%3A6559f162ca50556ebb16a111%3Aapi%3Adefault [status:404 duration:0.002s]
+2026-08-15 19:05:32,382 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-08-15 19:05:34,673 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-08-15 19:05:34,685 INFO elastic_transport.transport GET http://localhost:9200/geointime_cluster/_doc/6559f162ca50556ebb16a111%3A6559f162ca50556ebb16a111%3Aapi%3Adefault [status:404 duration:0.004s]
+2026-08-15 19:05:34,742 INFO elastic_transport.transport PUT http://localhost:9200/geointime_cluster/_doc/6559f162ca50556ebb16a111%3A6559f162ca50556ebb16a111%3Aapi%3Adefault?refresh=false [status:201 duration:0.057s]
+2026-08-15 19:05:40,081 INFO elastic_transport.transport GET http://localhost:9200/geointime_cluster/_doc/string23333%3A6559f162ca50556ebb16a111%3Aapi%3Adefault [status:200 duration:0.009s]
+2026-08-15 19:05:41,654 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-08-15 19:05:43,319 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-08-15 19:05:44,216 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-08-15 19:05:44,676 INFO elastic_transport.transport GET http://localhost:9200/geointime_cluster/_doc/string23333%3A6559f162ca50556ebb16a111%3Aapi%3Adefault [status:200 duration:0.004s]
+2026-08-15 19:05:44,754 INFO elastic_transport.transport PUT http://localhost:9200/geointime_cluster/_doc/string23333%3A6559f162ca50556ebb16a111%3Aapi%3Adefault?refresh=false [status:200 duration:0.078s]
+2026-08-15 19:06:01,930 INFO elastic_transport.transport GET http://localhost:9200/geointime_cluster/_doc/string23333%3A6559f162ca50556ebb16a111%3Aapi%3Adefault [status:200 duration:0.006s]
+2026-08-15 19:06:03,758 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-08-15 19:06:05,664 INFO httpx HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-08-15 19:06:05,923 INFO elastic_transport.transport GET http://localhost:9200/geointime_cluster/_doc/string23333%3A6559f162ca50556ebb16a111%3Aapi%3Adefault [status:200 duration:0.005s]
+2026-08-15 19:06:06,002 INFO elastic_transport.transport PUT http://localhost:9200/geointime_cluster/_doc/string23333%3A6559f162ca50556ebb16a111%3Aapi%3Adefault?refresh=false [status:200 duration:0.078s]

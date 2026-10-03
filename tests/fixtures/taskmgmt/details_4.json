@@ -1,0 +1,526 @@
+{
+  "name": "details_4",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/tasks/details",
+    "params": {
+      "id": "6abb930c087e145fcc41459a"
+    },
+    "body": null
+  },
+  "status": 200,
+  "elapsed_ms": 141,
+  "response": {
+    "date": "2026-10-03 05:02:40",
+    "content": {
+      "data": {
+        "id": "6abb930c087e145fcc41459a",
+        "title": "Test Task",
+        "description": null,
+        "priority": "HIGH",
+        "status": "PENDING_APPROVAL",
+        "overdue": false,
+        "recurringIndicator": false,
+        "pinNotConfirmedFlag": false,
+        "draftFlag": false,
+        "site": {
+          "id": "69ad3f30a981e856598569d9",
+          "name": "south benedict"
+        },
+        "subLocation": null,
+        "shift": null,
+        "startDateTime": "2026-09-28 13:24:27",
+        "dueDateTime": "2026-09-29 13:30:31",
+        "assignmentType": "INDIVIDUAL",
+        "assignees": [
+          {
+            "id": "69d62ec35e6945229b096827",
+            "name": "Mo Tarek",
+            "lead": false
+          }
+        ],
+        "lead": {
+          "id": "69d62ec35e6945229b096827",
+          "name": "Mo Tarek",
+          "lead": false
+        },
+        "leadEmployeeId": "69d62ec35e6945229b096827",
+        "requirements": {
+          "preStartChecklistEnabled": true,
+          "preStartChecklist": [
+            {
+              "id": "2b4bf3a7-3a40-4fd3-98a8-5351b7fe8384",
+              "text": "prestart",
+              "order": 0
+            }
+          ],
+          "completionChecklistEnabled": true,
+          "completionChecklist": [
+            {
+              "id": "284253a4-cdb2-426b-85a1-a8b4279a6d67",
+              "text": "completion check",
+              "order": 0
+            }
+          ],
+          "photoEvidence": "BOTH",
+          "requiredDocuments": [
+            {
+              "id": "2a29759c-077d-4253-a8be-b55435e1789b",
+              "text": "document",
+              "order": 0
+            }
+          ],
+          "locationCheckpoints": [
+            {
+              "id": "24d04af7-f7d7-41f8-bbfe-962fafaa074b",
+              "text": "176 el hegaz",
+              "order": 0,
+              "radius": 100.0
+            }
+          ],
+          "clientVerification": {
+            "enabled": true,
+            "clientName": "Mohamed Tarek"
+          },
+          "supervisorApprovalRequired": true
+        },
+        "subtasks": [
+          {
+            "id": "f52c5511-7745-48ee-a803-999554d6a559",
+            "title": "subtask1",
+            "assignee": {
+              "id": "69d62ec35e6945229b096827",
+              "name": "Mo Tarek",
+              "lead": false
+            },
+            "dueDateTime": "2026-09-29 13:28:07",
+            "order": 0,
+            "status": "IN_PROGRESS",
+            "draftFlag": false,
+            "checklist": [
+              {
+                "id": "298bcc2f-0fba-499e-af47-564f8b79c1f1",
+                "text": "checklist 1",
+                "order": 0
+              }
+            ],
+            "checklistState": [],
+            "subSubtasks": [],
+            "mine": false,
+            "readOnly": false
+          }
+        ],
+        "execution": {
+          "preStartChecklistState": {
+            "2b4bf3a7-3a40-4fd3-98a8-5351b7fe8384": {
+              "itemId": null,
+              "checked": true,
+              "checkedAt": [
+                2026,
+                9,
+                29,
+                10,
+                30,
+                28,
+                46000000
+              ],
+              "checkedByEmployeeId": "69d62ec35e6945229b096827"
+            }
+          },
+          "completionChecklistState": {},
+          "beforePhoto": {
+            "uploadedAt": "2026-09-29 13:31:39.797",
+            "uploadedByEmployeeId": "69d62ec35e6945229b096827",
+            "fromCamera": true
+          },
+          "afterPhoto": {
+            "uploadedAt": "2026-09-29 13:32:22.214",
+            "uploadedByEmployeeId": "69d62ec35e6945229b096827",
+            "fromCamera": true
+          },
+          "clientVerification": {
+            "status": "CONFIRMED",
+            "pinSentAt": [
+              2026,
+              9,
+              29,
+              10,
+              41,
+              44,
+              813000000
+            ],
+            "pinExpiresAt": [
+              2026,
+              9,
+              29,
+              10,
+              51,
+              44,
+              813000000
+            ],
+            "failedAttempts": 0,
+            "resendCount": 0,
+            "verificationMethod": "PIN",
+            "fallbackReason": null,
+            "pinFallbackProof": null,
+            "pinFallbackProofs": [],
+            "fallbackComment": null,
+            "verifiedByEmployeeId": "69d62ec35e6945229b096827",
+            "clientRating": null,
+            "clientComment": null,
+            "respondedAt": [
+              2026,
+              9,
+              29,
+              10,
+              42,
+              11,
+              793000000
+            ],
+            "clientVerified": true,
+            "approvedBy": null,
+            "approvedByName": null,
+            "proofSubmittedAt": null,
+            "proofReviewedAt": null,
+            "rejectionReason": null,
+            "escalatedToHoo": false,
+            "escalatedAt": null,
+            "proofSlaReminderSent": false
+          },
+          "geoEvents": [
+            {
+              "phase": "IN_PROGRESS",
+              "insideFence": false,
+              "flagged": true,
+              "at": [
+                2026,
+                9,
+                29,
+                11,
+                9,
+                28,
+                464000000
+              ]
+            },
+            {
+              "phase": "IN_PROGRESS",
+              "insideFence": false,
+              "flagged": true,
+              "at": [
+                2026,
+                9,
+                29,
+                12,
+                18,
+                23,
+                812000000
+              ]
+            },
+            {
+              "phase": "IN_PROGRESS",
+              "insideFence": false,
+              "flagged": true,
+              "at": [
+                2026,
+                9,
+                29,
+                12,
+                59,
+                23,
+                310000000
+              ]
+            },
+            {
+              "phase": "IN_PROGRESS",
+              "insideFence": false,
+              "flagged": true,
+              "at": [
+                2026,
+                9,
+                30,
+                15,
+                34,
+                23,
+                948000000
+              ]
+            },
+            {
+              "phase": "IN_PROGRESS",
+              "insideFence": false,
+              "flagged": true,
+              "at": [
+                2026,
+                10,
+                1,
+                11,
+                2,
+                3,
+                319000000
+              ]
+            },
+            {
+              "phase": "IN_PROGRESS",
+              "insideFence": false,
+              "flagged": true,
+              "at": [
+                2026,
+                10,
+                1,
+                21,
+                2,
+                12,
+                863000000
+              ]
+            }
+          ],
+          "requiredDocuments": {
+            "documents": [
+              {
+                "id": "2a29759c-077d-4253-a8be-b55435e1789b",
+                "text": "document",
+                "uploaded": false,
+                "proof": null
+              }
+            ],
+            "uploadedCount": 0,
+            "totalCount": 1
+          },
+          "locationCheckpoints": {
+            "checkpoints": [
+              {
+                "id": "24d04af7-f7d7-41f8-bbfe-962fafaa074b",
+                "text": "176 el hegaz",
+                "order": 0,
+                "radius": 100.0,
+                "confirmed": true,
+                "confirmedAt": "2026-09-29 13:37:49"
+              }
+            ],
+            "completedCount": 1,
+            "totalCount": 1
+          }
+        },
+        "clientVerification": {
+          "status": "CONFIRMED",
+          "verificationMethod": "PIN",
+          "fallbackReason": null,
+          "clientName": "Mohamed Tarek",
+          "clientVerificationEnabled": true,
+          "pinLength": 4,
+          "pinSentAt": "2026-09-29 10:41:44",
+          "pinExpiresAt": "2026-09-29 10:51:44",
+          "secondsRemaining": 0,
+          "failedAttempts": 0,
+          "maxAttempts": 3,
+          "attemptsRemaining": 3,
+          "resendCount": 0,
+          "maxResends": 3,
+          "resendsRemaining": 3,
+          "resendAvailableAt": "2026-09-29 10:42:14",
+          "canResend": false,
+          "canVerify": false,
+          "canUploadProof": false,
+          "pinExpired": false,
+          "forceFallback": false,
+          "fallbackComment": null,
+          "proofs": [],
+          "verifiedByEmployeeId": "69d62ec35e6945229b096827",
+          "verifiedAt": "2026-09-29 10:42:11",
+          "clientVerified": true,
+          "approvedBy": null,
+          "approvedByName": null,
+          "rejectionReason": null,
+          "proofSubmittedAt": null,
+          "proofReviewedAt": null,
+          "escalatedToHoo": false,
+          "escalatedAt": null,
+          "slaDeadlineAt": null,
+          "slaHoursRemaining": 0,
+          "slaOverdue": false
+        },
+        "rejectionComment": null,
+        "approval": null,
+        "createdBy": {
+          "id": "69ad4433e83edd5479fec129",
+          "name": "Karlee Test Payroll",
+          "role": "SITE_SUPERVISOR"
+        },
+        "canEdit": false,
+        "canEditRestrictedFields": false,
+        "canReassign": false,
+        "showApprove": false,
+        "canApprove": false,
+        "canMarkParentDone": false,
+        "canCompleteAnyway": false,
+        "canSupervisorApprove": true,
+        "canSupervisorReject": true,
+        "allowedParentStatuses": [],
+        "showCommentsTab": true,
+        "unreadCommentCount": 0,
+        "showActivityLog": true,
+        "activityLog": [
+          {
+            "id": "6abb930c087e145fcc41459b",
+            "taskId": "6abb930c087e145fcc41459a",
+            "subtaskId": null,
+            "actionType": "TASK_CREATED",
+            "actor": {
+              "id": "69ad4433e83edd5479fec129",
+              "name": "Karlee Test Payroll",
+              "role": "SITE_SUPERVISOR"
+            },
+            "timestamp": "2026-09-29 13:29:32",
+            "payload": {
+              "title": "Test Task"
+            }
+          },
+          {
+            "id": "6abb9344087e145fcc41459d",
+            "taskId": "6abb930c087e145fcc41459a",
+            "subtaskId": null,
+            "actionType": "CHECKLIST_ITEM_CHECKED",
+            "actor": {
+              "id": "69d62ec35e6945229b096827",
+              "name": "Mo Tarek",
+              "role": "USER"
+            },
+            "timestamp": "2026-09-29 13:30:28",
+            "payload": {
+              "checked": true,
+              "phase": "pre-start",
+              "itemId": "2b4bf3a7-3a40-4fd3-98a8-5351b7fe8384"
+            }
+          },
+          {
+            "id": "6abb9353087e145fcc41459e",
+            "taskId": "6abb930c087e145fcc41459a",
+            "subtaskId": "f52c5511-7745-48ee-a803-999554d6a559",
+            "actionType": "SUBTASK_STATUS_CHANGED",
+            "actor": {
+              "id": "69d62ec35e6945229b096827",
+              "name": "Mo Tarek",
+              "role": "USER"
+            },
+            "timestamp": "2026-09-29 13:30:43",
+            "payload": {
+              "subtaskId": "f52c5511-7745-48ee-a803-999554d6a559",
+              "updateWithoutClocking": false,
+              "to": "IN_PROGRESS",
+              "from": "NOT_STARTED"
+            }
+          },
+          {
+            "id": "6abb938b087e145fcc41459f",
+            "taskId": "6abb930c087e145fcc41459a",
+            "subtaskId": null,
+            "actionType": "PHOTO_UPLOADED",
+            "actor": {
+              "id": "69d62ec35e6945229b096827",
+              "name": "Mo Tarek",
+              "role": "USER"
+            },
+            "timestamp": "2026-09-29 13:31:39",
+            "payload": {
+              "slot": "BEFORE"
+            }
+          },
+          {
+            "id": "6abb93b6087e145fcc4145a0",
+            "taskId": "6abb930c087e145fcc41459a",
+            "subtaskId": null,
+            "actionType": "PHOTO_UPLOADED",
+            "actor": {
+              "id": "69d62ec35e6945229b096827",
+              "name": "Mo Tarek",
+              "role": "USER"
+            },
+            "timestamp": "2026-09-29 13:32:22",
+            "payload": {
+              "slot": "AFTER"
+            }
+          },
+          {
+            "id": "6abb946c087e145fcc4145a3",
+            "taskId": "6abb930c087e145fcc41459a",
+            "subtaskId": null,
+            "actionType": "COMMENT_ADDED",
+            "actor": {
+              "id": "69ad4433e83edd5479fec129",
+              "name": "Karlee Test Payroll",
+              "role": "SITE_SUPERVISOR"
+            },
+            "timestamp": "2026-09-29 13:35:24",
+            "payload": {
+              "type": "TEXT",
+              "commentId": "6abb946c087e145fcc4145a2"
+            }
+          },
+          {
+            "id": "6abb9499087e145fcc4145a6",
+            "taskId": "6abb930c087e145fcc41459a",
+            "subtaskId": null,
+            "actionType": "COMMENT_ADDED",
+            "actor": {
+              "id": "69d62ec35e6945229b096827",
+              "name": "Mo Tarek",
+              "role": "USER"
+            },
+            "timestamp": "2026-09-29 13:36:09",
+            "payload": {
+              "type": "VOICE",
+              "commentId": "6abb9499087e145fcc4145a5"
+            }
+          },
+          {
+            "id": "6abb94fd087e145fcc4145a7",
+            "taskId": "6abb930c087e145fcc41459a",
+            "subtaskId": null,
+            "actionType": "CHECKPOINT_CONFIRMED",
+            "actor": {
+              "id": "69d62ec35e6945229b096827",
+              "name": "Mo Tarek",
+              "role": "USER"
+            },
+            "timestamp": "2026-09-29 13:37:49",
+            "payload": {
+              "checkpointId": "24d04af7-f7d7-41f8-bbfe-962fafaa074b"
+            }
+          },
+          {
+            "id": "6abb95eb087e145fcc4145a9",
+            "taskId": "6abb930c087e145fcc41459a",
+            "subtaskId": null,
+            "actionType": "CLIENT_PIN_SENT",
+            "actor": {
+              "id": "69d62ec35e6945229b096827",
+              "name": "Mo Tarek",
+              "role": "USER"
+            },
+            "timestamp": "2026-09-29 13:41:47",
+            "payload": {
+              "resend": false,
+              "resendCount": 0
+            }
+          },
+          {
+            "id": "6abb9603087e145fcc4145aa",
+            "taskId": "6abb930c087e145fcc41459a",
+            "subtaskId": null,
+            "actionType": "CLIENT_PIN_VERIFIED",
+            "actor": {
+              "id": "69d62ec35e6945229b096827",
+              "name": "Mo Tarek",
+              "role": "USER"
+            },
+            "timestamp": "2026-09-29 13:42:11",
+            "payload": {
+              "method": "PIN"
+            }
+          }
+        ],
+        "subtaskDoneCount": 0,
+        "subtaskTotalCount": 1
+      }
+    }
+  }
+}

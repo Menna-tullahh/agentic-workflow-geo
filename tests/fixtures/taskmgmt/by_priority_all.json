@@ -1,0 +1,34 @@
+{
+  "name": "by_priority_all",
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/tasks/board/by-priority",
+    "params": null,
+    "body": {}
+  },
+  "status": 200,
+  "elapsed_ms": 94,
+  "response": {
+    "date": "2026-10-03 05:02:14",
+    "content": {
+      "data": [
+        {
+          "groupData": "URGENT",
+          "count": 21
+        },
+        {
+          "groupData": "LOW",
+          "count": 73
+        },
+        {
+          "groupData": "HIGH",
+          "count": 45
+        },
+        {
+          "groupData": "MEDIUM",
+          "count": 130
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,163 @@
+{
+  "name": "details_2",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/tasks/details",
+    "params": {
+      "id": "6a37df026d3fe32fd8cc5cd3"
+    },
+    "body": null
+  },
+  "status": 200,
+  "elapsed_ms": 155,
+  "response": {
+    "date": "2026-10-03 05:02:39",
+    "content": {
+      "data": {
+        "id": "6a37df026d3fe32fd8cc5cd3",
+        "title": "Task ",
+        "description": null,
+        "priority": "MEDIUM",
+        "status": "NOT_STARTED",
+        "overdue": true,
+        "recurringIndicator": false,
+        "pinNotConfirmedFlag": false,
+        "draftFlag": true,
+        "site": {
+          "id": "6457a4395eab8019701dacc5",
+          "name": "acuanix-el higaz"
+        },
+        "subLocation": null,
+        "shift": null,
+        "startDateTime": "2026-06-01 12:54:07",
+        "dueDateTime": "2026-06-21 12:54:10",
+        "assignmentType": "INDIVIDUAL",
+        "assignees": [
+          {
+            "id": "64579f8f2279b657a41b6e59",
+            "name": "Omar abdelhady",
+            "lead": false
+          }
+        ],
+        "lead": {
+          "id": "64579f8f2279b657a41b6e59",
+          "name": "Omar abdelhady",
+          "lead": false
+        },
+        "leadEmployeeId": "64579f8f2279b657a41b6e59",
+        "requirements": {
+          "preStartChecklistEnabled": false,
+          "preStartChecklist": [],
+          "completionChecklistEnabled": false,
+          "completionChecklist": [],
+          "photoEvidence": "NONE",
+          "requiredDocuments": [],
+          "locationCheckpoints": [],
+          "clientVerification": {
+            "enabled": false,
+            "clientName": null
+          },
+          "supervisorApprovalRequired": false
+        },
+        "subtasks": [],
+        "execution": {
+          "preStartChecklistState": {},
+          "completionChecklistState": {},
+          "beforePhoto": null,
+          "afterPhoto": null,
+          "clientVerification": null,
+          "geoEvents": [],
+          "requiredDocuments": {
+            "documents": [],
+            "uploadedCount": 0,
+            "totalCount": 0
+          },
+          "locationCheckpoints": {
+            "checkpoints": [],
+            "completedCount": 0,
+            "totalCount": 0
+          }
+        },
+        "clientVerification": {
+          "status": "NOT_SENT",
+          "verificationMethod": null,
+          "fallbackReason": null,
+          "clientName": null,
+          "clientVerificationEnabled": false,
+          "pinLength": 4,
+          "pinSentAt": null,
+          "pinExpiresAt": null,
+          "secondsRemaining": 0,
+          "failedAttempts": 0,
+          "maxAttempts": 3,
+          "attemptsRemaining": 3,
+          "resendCount": 0,
+          "maxResends": 3,
+          "resendsRemaining": 3,
+          "resendAvailableAt": null,
+          "canResend": false,
+          "canVerify": false,
+          "canUploadProof": false,
+          "pinExpired": false,
+          "forceFallback": false,
+          "fallbackComment": null,
+          "proofs": [],
+          "verifiedByEmployeeId": null,
+          "verifiedAt": null,
+          "clientVerified": false,
+          "approvedBy": null,
+          "approvedByName": null,
+          "rejectionReason": null,
+          "proofSubmittedAt": null,
+          "proofReviewedAt": null,
+          "escalatedToHoo": false,
+          "escalatedAt": null,
+          "slaDeadlineAt": null,
+          "slaHoursRemaining": 0,
+          "slaOverdue": false
+        },
+        "rejectionComment": null,
+        "approval": null,
+        "createdBy": {
+          "id": null,
+          "name": "System",
+          "role": null
+        },
+        "canEdit": true,
+        "canEditRestrictedFields": true,
+        "canReassign": true,
+        "showApprove": false,
+        "canApprove": false,
+        "canMarkParentDone": false,
+        "canCompleteAnyway": false,
+        "canSupervisorApprove": false,
+        "canSupervisorReject": false,
+        "allowedParentStatuses": [
+          "IN_PROGRESS"
+        ],
+        "showCommentsTab": true,
+        "unreadCommentCount": 0,
+        "showActivityLog": true,
+        "activityLog": [
+          {
+            "id": "6a37df026d3fe32fd8cc5cd4",
+            "taskId": "6a37df026d3fe32fd8cc5cd3",
+            "subtaskId": null,
+            "actionType": "TASK_CREATED",
+            "actor": {
+              "id": "6457983d5eab8019701dacc3",
+              "name": "Acuanix",
+              "role": "EMPLOYER"
+            },
+            "timestamp": "2026-06-21 15:54:26",
+            "payload": {
+              "title": "Task "
+            }
+          }
+        ],
+        "subtaskDoneCount": 0,
+        "subtaskTotalCount": 0
+      }
+    }
+  }
+}

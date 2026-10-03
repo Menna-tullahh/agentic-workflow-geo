@@ -1,0 +1,115 @@
+{
+  "name": "tasks_list_site",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/tasks",
+    "params": {
+      "page": 0,
+      "size": 5,
+      "siteIds": "6457a4395eab8019701dacc5"
+    },
+    "body": null
+  },
+  "status": 200,
+  "elapsed_ms": 139,
+  "response": {
+    "date": "2026-10-03 05:02:37",
+    "content": {
+      "data": {
+        "content": [
+          {
+            "id": "6a379e1e729dd22eb96338da",
+            "title": "www",
+            "priority": "MEDIUM",
+            "status": "COMPLETED",
+            "overdue": false,
+            "recurringIndicator": false,
+            "site": {
+              "id": "6457a4395eab8019701dacc5",
+              "name": "acuanix-el higaz"
+            },
+            "shift": null,
+            "startDateTime": [
+              2026,
+              6,
+              21,
+              8,
+              16,
+              3,
+              169000000
+            ],
+            "dueDateTime": [
+              2026,
+              6,
+              23,
+              8,
+              16,
+              1
+            ],
+            "assignmentType": "TEAM",
+            "assignees": [
+              {
+                "id": "6559f162ca50556ebb16a111",
+                "name": "Salma Ahmed",
+                "lead": true
+              },
+              {
+                "id": "66004be1962daf5ef6a3865a",
+                "name": "محمد طارق",
+                "lead": false
+              },
+              {
+                "id": "686b86d70a1b7814b2d54527",
+                "name": "محمد طارق عيسى",
+                "lead": false
+              },
+              {
+                "id": "688b734ac587aa43144c05e5",
+                "name": "خلود سيد",
+                "lead": false
+              },
+              {
+                "id": "68907e98dc2fa71d730be786",
+                "name": "10 hours Employee 3",
+                "lead": false
+              }
+            ],
+            "lead": {
+              "id": "6559f162ca50556ebb16a111",
+              "name": "Salma Ahmed",
+              "lead": true
+            },
+            "leadEmployeeId": "6559f162ca50556ebb16a111",
+            "subtaskDoneCount": 0,
+            "subtaskTotalCount": 0
+          }
+        ],
+        "pageable": {
+          "sort": {
+            "sorted": false,
+            "empty": true,
+            "unsorted": true
+          },
+          "pageNumber": 0,
+          "pageSize": 5,
+          "offset": 0,
+          "paged": true,
+          "unpaged": false
+        },
+        "last": false,
+        "totalElements": 269,
+        "totalPages": 54,
+        "size": 5,
+        "number": 0,
+        "sort": {
+          "sorted": false,
+          "empty": true,
+          "unsorted": true
+        },
+        "first": true,
+        "numberOfElements": 1,
+        "empty": false
+      }
+    }
+  }
+}

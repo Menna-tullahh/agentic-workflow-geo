@@ -1,0 +1,45 @@
+{
+  "name": "by_status_priority_high",
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/tasks/board/by-status",
+    "params": null,
+    "body": {
+      "priority": "HIGH"
+    }
+  },
+  "status": 200,
+  "elapsed_ms": 140,
+  "response": {
+    "date": "2026-10-03 05:02:36",
+    "content": {
+      "total": 45,
+      "data": [
+        {
+          "groupData": "IN_PROGRESS",
+          "count": 10
+        },
+        {
+          "groupData": "OVER_DUE",
+          "count": 25
+        },
+        {
+          "groupData": "ON_HOLD",
+          "count": 1
+        },
+        {
+          "groupData": "NOT_STARTED",
+          "count": 14
+        },
+        {
+          "groupData": "PENDING_APPROVAL",
+          "count": 1
+        },
+        {
+          "groupData": "COMPLETED",
+          "count": 19
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,185 @@
+{
+  "name": "cards_p0_s5",
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/tasks/board/cards",
+    "params": {
+      "page": 0,
+      "size": 5
+    },
+    "body": {}
+  },
+  "status": 200,
+  "elapsed_ms": 77,
+  "response": {
+    "date": "2026-10-03 05:02:14",
+    "content": {
+      "data": [
+        {
+          "id": "6a37fb7ac779181c11a9a603",
+          "title": "test1",
+          "priority": "MEDIUM",
+          "status": "COMPLETED",
+          "overdue": false,
+          "draftFlag": false,
+          "assignees": [
+            {
+              "id": "64579f8f2279b657a41b6e59",
+              "name": "Omar abdelhady",
+              "lead": true
+            },
+            {
+              "id": "686b86d70a1b7814b2d54527",
+              "name": "محمد طارق عيسى",
+              "lead": false
+            }
+          ],
+          "subLocation": null,
+          "startDateTime": "2026-06-20 17:27:00",
+          "dueDateTime": "2026-06-23 17:27:00",
+          "subtaskDoneCount": 0,
+          "subtaskTotalCount": 2,
+          "hasSubtaskInProgress": false,
+          "checklistDoneCount": 0,
+          "checklistTotalCount": 0
+        },
+        {
+          "id": "6a3bf28bf6025e7d8d43b1b5",
+          "title": "ddddddd",
+          "priority": "MEDIUM",
+          "status": "COMPLETED",
+          "overdue": false,
+          "draftFlag": false,
+          "assignees": [
+            {
+              "id": "686b86d70a1b7814b2d54527",
+              "name": "محمد طارق عيسى",
+              "lead": true
+            },
+            {
+              "id": "695b950e9bfc572d6b5c9675",
+              "name": "Aisha Omar",
+              "lead": false
+            },
+            {
+              "id": "69c4cefb16186b52e3abc498",
+              "name": "test emb last",
+              "lead": false
+            },
+            {
+              "id": "69f9c62e97376a3eed929ec3",
+              "name": "Lara Mohamed",
+              "lead": false
+            },
+            {
+              "id": "6a0d956aedf3a34fb8d5ea0d",
+              "name": "momo tata",
+              "lead": false
+            }
+          ],
+          "subLocation": null,
+          "startDateTime": "2026-06-23 14:57:04",
+          "dueDateTime": "2026-06-24 16:57:08",
+          "subtaskDoneCount": 0,
+          "subtaskTotalCount": 0,
+          "hasSubtaskInProgress": false,
+          "checklistDoneCount": 0,
+          "checklistTotalCount": 0
+        },
+        {
+          "id": "6a8f2195d9d9d13b52743715",
+          "title": "client ver",
+          "priority": "HIGH",
+          "status": "AWAITING_CLIENT_RESPONSE",
+          "overdue": true,
+          "draftFlag": false,
+          "assignees": [
+            {
+              "id": "69ad442ae83edd5479fec11d",
+              "name": "Sandra Test Payroll",
+              "lead": false
+            }
+          ],
+          "subLocation": null,
+          "startDateTime": "2026-08-25 20:23:47",
+          "dueDateTime": "2026-08-27 20:23:50",
+          "subtaskDoneCount": 0,
+          "subtaskTotalCount": 0,
+          "hasSubtaskInProgress": false,
+          "checklistDoneCount": 0,
+          "checklistTotalCount": 0
+        },
+        {
+          "id": "6a43df3fc37ef13f89d69ed8",
+          "title": "prestart and complete check",
+          "priority": "HIGH",
+          "status": "AWAITING_CLIENT_RESPONSE",
+          "overdue": true,
+          "draftFlag": false,
+          "assignees": [
+            {
+              "id": "686b86d70a1b7814b2d54527",
+              "name": "محمد طارق عيسى",
+              "lead": false
+            }
+          ],
+          "subLocation": null,
+          "startDateTime": "2026-06-30 15:21:12",
+          "dueDateTime": "2026-07-02 15:21:18",
+          "subtaskDoneCount": 0,
+          "subtaskTotalCount": 0,
+          "hasSubtaskInProgress": false,
+          "checklistDoneCount": 4,
+          "checklistTotalCount": 4
+        },
+        {
+          "id": "6a379e1e729dd22eb96338da",
+          "title": "www",
+          "priority": "MEDIUM",
+          "status": "COMPLETED",
+          "overdue": false,
+          "draftFlag": false,
+          "assignees": [
+            {
+              "id": "6559f162ca50556ebb16a111",
+              "name": "Salma Ahmed",
+              "lead": true
+            },
+            {
+              "id": "66004be1962daf5ef6a3865a",
+              "name": "محمد طارق",
+              "lead": false
+            },
+            {
+              "id": "686b86d70a1b7814b2d54527",
+              "name": "محمد طارق عيسى",
+              "lead": false
+            },
+            {
+              "id": "688b734ac587aa43144c05e5",
+              "name": "خلود سيد",
+              "lead": false
+            },
+            {
+              "id": "68907e98dc2fa71d730be786",
+              "name": "10 hours Employee 3",
+              "lead": false
+            }
+          ],
+          "subLocation": null,
+          "startDateTime": "2026-06-21 08:16:03",
+          "dueDateTime": "2026-06-23 08:16:01",
+          "subtaskDoneCount": 0,
+          "subtaskTotalCount": 0,
+          "hasSubtaskInProgress": false,
+          "checklistDoneCount": 0,
+          "checklistTotalCount": 0
+        }
+      ]
+    },
+    "totalElements": 269,
+    "totalPages": 54,
+    "firstPage": true,
+    "lastPage": false
+  }
+}

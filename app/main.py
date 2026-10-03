@@ -11,6 +11,7 @@ from app.memory.manager import StateMemoryManager
 
 from app.modules.knowledge_assistant import build_runner as build_ka_runner, router as ka_router
 from app.modules.workstyle import build_runner as build_ws_runner, router as wp_router
+from app.modules.tasks_analyzer import build_runner as build_ta_runner
 from app.api.ws import router as ws_router
 from app.api.voice import router as voice_router
 
@@ -34,6 +35,7 @@ def create_app() -> FastAPI:
     module_registry = ModuleRegistry()
     module_registry.register("knowledge_assistant", build_ka_runner(settings))
     module_registry.register("workstyle", build_ws_runner(settings))
+    module_registry.register("tasks_analyzer", build_ta_runner(settings))
 
     app.state.settings = settings
     app.state.module_registry = module_registry

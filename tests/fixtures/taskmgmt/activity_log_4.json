@@ -1,0 +1,178 @@
+{
+  "name": "activity_log_4",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/tasks/activity-log",
+    "params": {
+      "id": "6abb930c087e145fcc41459a"
+    },
+    "body": null
+  },
+  "status": 200,
+  "elapsed_ms": 140,
+  "response": {
+    "date": "2026-10-03 05:02:40",
+    "content": {
+      "data": [
+        {
+          "id": "6abb930c087e145fcc41459b",
+          "taskId": "6abb930c087e145fcc41459a",
+          "subtaskId": null,
+          "actionType": "TASK_CREATED",
+          "actor": {
+            "id": "69ad4433e83edd5479fec129",
+            "name": "Karlee Test Payroll",
+            "role": "SITE_SUPERVISOR"
+          },
+          "timestamp": "2026-09-29 13:29:32",
+          "payload": {
+            "title": "Test Task"
+          }
+        },
+        {
+          "id": "6abb9344087e145fcc41459d",
+          "taskId": "6abb930c087e145fcc41459a",
+          "subtaskId": null,
+          "actionType": "CHECKLIST_ITEM_CHECKED",
+          "actor": {
+            "id": "69d62ec35e6945229b096827",
+            "name": "Mo Tarek",
+            "role": "USER"
+          },
+          "timestamp": "2026-09-29 13:30:28",
+          "payload": {
+            "checked": true,
+            "phase": "pre-start",
+            "itemId": "2b4bf3a7-3a40-4fd3-98a8-5351b7fe8384"
+          }
+        },
+        {
+          "id": "6abb9353087e145fcc41459e",
+          "taskId": "6abb930c087e145fcc41459a",
+          "subtaskId": "f52c5511-7745-48ee-a803-999554d6a559",
+          "actionType": "SUBTASK_STATUS_CHANGED",
+          "actor": {
+            "id": "69d62ec35e6945229b096827",
+            "name": "Mo Tarek",
+            "role": "USER"
+          },
+          "timestamp": "2026-09-29 13:30:43",
+          "payload": {
+            "subtaskId": "f52c5511-7745-48ee-a803-999554d6a559",
+            "updateWithoutClocking": false,
+            "to": "IN_PROGRESS",
+            "from": "NOT_STARTED"
+          }
+        },
+        {
+          "id": "6abb938b087e145fcc41459f",
+          "taskId": "6abb930c087e145fcc41459a",
+          "subtaskId": null,
+          "actionType": "PHOTO_UPLOADED",
+          "actor": {
+            "id": "69d62ec35e6945229b096827",
+            "name": "Mo Tarek",
+            "role": "USER"
+          },
+          "timestamp": "2026-09-29 13:31:39",
+          "payload": {
+            "slot": "BEFORE"
+          }
+        },
+        {
+          "id": "6abb93b6087e145fcc4145a0",
+          "taskId": "6abb930c087e145fcc41459a",
+          "subtaskId": null,
+          "actionType": "PHOTO_UPLOADED",
+          "actor": {
+            "id": "69d62ec35e6945229b096827",
+            "name": "Mo Tarek",
+            "role": "USER"
+          },
+          "timestamp": "2026-09-29 13:32:22",
+          "payload": {
+            "slot": "AFTER"
+          }
+        },
+        {
+          "id": "6abb946c087e145fcc4145a3",
+          "taskId": "6abb930c087e145fcc41459a",
+          "subtaskId": null,
+          "actionType": "COMMENT_ADDED",
+          "actor": {
+            "id": "69ad4433e83edd5479fec129",
+            "name": "Karlee Test Payroll",
+            "role": "SITE_SUPERVISOR"
+          },
+          "timestamp": "2026-09-29 13:35:24",
+          "payload": {
+            "type": "TEXT",
+            "commentId": "6abb946c087e145fcc4145a2"
+          }
+        },
+        {
+          "id": "6abb9499087e145fcc4145a6",
+          "taskId": "6abb930c087e145fcc41459a",
+          "subtaskId": null,
+          "actionType": "COMMENT_ADDED",
+          "actor": {
+            "id": "69d62ec35e6945229b096827",
+            "name": "Mo Tarek",
+            "role": "USER"
+          },
+          "timestamp": "2026-09-29 13:36:09",
+          "payload": {
+            "type": "VOICE",
+            "commentId": "6abb9499087e145fcc4145a5"
+          }
+        },
+        {
+          "id": "6abb94fd087e145fcc4145a7",
+          "taskId": "6abb930c087e145fcc41459a",
+          "subtaskId": null,
+          "actionType": "CHECKPOINT_CONFIRMED",
+          "actor": {
+            "id": "69d62ec35e6945229b096827",
+            "name": "Mo Tarek",
+            "role": "USER"
+          },
+          "timestamp": "2026-09-29 13:37:49",
+          "payload": {
+            "checkpointId": "24d04af7-f7d7-41f8-bbfe-962fafaa074b"
+          }
+        },
+        {
+          "id": "6abb95eb087e145fcc4145a9",
+          "taskId": "6abb930c087e145fcc41459a",
+          "subtaskId": null,
+          "actionType": "CLIENT_PIN_SENT",
+          "actor": {
+            "id": "69d62ec35e6945229b096827",
+            "name": "Mo Tarek",
+            "role": "USER"
+          },
+          "timestamp": "2026-09-29 13:41:47",
+          "payload": {
+            "resend": false,
+            "resendCount": 0
+          }
+        },
+        {
+          "id": "6abb9603087e145fcc4145aa",
+          "taskId": "6abb930c087e145fcc41459a",
+          "subtaskId": null,
+          "actionType": "CLIENT_PIN_VERIFIED",
+          "actor": {
+            "id": "69d62ec35e6945229b096827",
+            "name": "Mo Tarek",
+            "role": "USER"
+          },
+          "timestamp": "2026-09-29 13:42:11",
+          "payload": {
+            "method": "PIN"
+          }
+        }
+      ]
+    }
+  }
+}

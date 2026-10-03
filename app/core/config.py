@@ -100,3 +100,6 @@ class Settings(BaseSettings):
         default="https://stagingdev.geointime.com",
         alias="SHIFT_API_BASE_URL",
     )
+
+    # Tasks analyzer
+    tasks_stale_default_days: int = Field(default=14, alias="TASKS_STALE_DEFAULT_DAYS")

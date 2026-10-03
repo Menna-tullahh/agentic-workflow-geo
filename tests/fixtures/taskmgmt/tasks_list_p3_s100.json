@@ -1,0 +1,47 @@
+{
+  "name": "tasks_list_p3_s100",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/tasks",
+    "params": {
+      "page": 3,
+      "size": 100
+    },
+    "body": null
+  },
+  "status": 200,
+  "elapsed_ms": 155,
+  "response": {
+    "date": "2026-10-03 05:02:22",
+    "content": {
+      "data": {
+        "content": [],
+        "pageable": {
+          "sort": {
+            "sorted": false,
+            "empty": true,
+            "unsorted": true
+          },
+          "pageNumber": 3,
+          "pageSize": 100,
+          "offset": 300,
+          "paged": true,
+          "unpaged": false
+        },
+        "last": true,
+        "totalElements": 269,
+        "totalPages": 3,
+        "size": 100,
+        "number": 3,
+        "sort": {
+          "sorted": false,
+          "empty": true,
+          "unsorted": true
+        },
+        "first": false,
+        "numberOfElements": 0,
+        "empty": true
+      }
+    }
+  }
+}

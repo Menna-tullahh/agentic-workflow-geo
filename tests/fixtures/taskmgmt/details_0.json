@@ -1,0 +1,245 @@
+{
+  "name": "details_0",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/tasks/details",
+    "params": {
+      "id": "6a942c3c6ad64a420f1b885b"
+    },
+    "body": null
+  },
+  "status": 200,
+  "elapsed_ms": 141,
+  "response": {
+    "date": "2026-10-03 05:02:39",
+    "content": {
+      "data": {
+        "id": "6a942c3c6ad64a420f1b885b",
+        "title": "Before",
+        "description": null,
+        "priority": "HIGH",
+        "status": "IN_PROGRESS",
+        "overdue": true,
+        "recurringIndicator": false,
+        "pinNotConfirmedFlag": false,
+        "draftFlag": false,
+        "site": {
+          "id": "69ad3f30a981e856598569d9",
+          "name": "south benedict"
+        },
+        "subLocation": null,
+        "shift": null,
+        "startDateTime": "2026-08-30 16:11:08",
+        "dueDateTime": "2026-09-05 16:11:00",
+        "assignmentType": "INDIVIDUAL",
+        "assignees": [
+          {
+            "id": "69ad41374c578c1b36b1193a",
+            "name": "Test Payroll",
+            "lead": false
+          }
+        ],
+        "lead": {
+          "id": "69ad41374c578c1b36b1193a",
+          "name": "Test Payroll",
+          "lead": false
+        },
+        "leadEmployeeId": "69ad41374c578c1b36b1193a",
+        "requirements": {
+          "preStartChecklistEnabled": true,
+          "preStartChecklist": [
+            {
+              "id": "77a9f32f-368e-403d-a5a6-40f448dbbd6d",
+              "text": "Pre",
+              "order": 0
+            }
+          ],
+          "completionChecklistEnabled": false,
+          "completionChecklist": [],
+          "photoEvidence": "BOTH",
+          "requiredDocuments": [],
+          "locationCheckpoints": [],
+          "clientVerification": {
+            "enabled": false,
+            "clientName": null
+          },
+          "supervisorApprovalRequired": false
+        },
+        "subtasks": [
+          {
+            "id": "16b63548-fd52-4968-b631-151bba3bc72e",
+            "title": "Movie",
+            "assignee": {
+              "id": "69ad41374c578c1b36b1193a",
+              "name": "Test Payroll",
+              "lead": false
+            },
+            "dueDateTime": "2026-08-30 16:11:26",
+            "order": 0,
+            "status": "IN_PROGRESS",
+            "draftFlag": false,
+            "checklist": [
+              {
+                "id": "8781b1ad-efe9-4db6-9829-c0a80445ae63",
+                "text": "Sub 1",
+                "order": 0
+              }
+            ],
+            "checklistState": [],
+            "subSubtasks": [],
+            "mine": false,
+            "readOnly": false
+          }
+        ],
+        "execution": {
+          "preStartChecklistState": {
+            "77a9f32f-368e-403d-a5a6-40f448dbbd6d": {
+              "itemId": null,
+              "checked": true,
+              "checkedAt": [
+                2026,
+                8,
+                30,
+                13,
+                15,
+                58,
+                749000000
+              ],
+              "checkedByEmployeeId": "69ad41374c578c1b36b1193a"
+            }
+          },
+          "completionChecklistState": {},
+          "beforePhoto": null,
+          "afterPhoto": null,
+          "clientVerification": null,
+          "geoEvents": [],
+          "requiredDocuments": {
+            "documents": [],
+            "uploadedCount": 0,
+            "totalCount": 0
+          },
+          "locationCheckpoints": {
+            "checkpoints": [],
+            "completedCount": 0,
+            "totalCount": 0
+          }
+        },
+        "clientVerification": {
+          "status": "NOT_SENT",
+          "verificationMethod": null,
+          "fallbackReason": null,
+          "clientName": null,
+          "clientVerificationEnabled": false,
+          "pinLength": 4,
+          "pinSentAt": null,
+          "pinExpiresAt": null,
+          "secondsRemaining": 0,
+          "failedAttempts": 0,
+          "maxAttempts": 3,
+          "attemptsRemaining": 3,
+          "resendCount": 0,
+          "maxResends": 3,
+          "resendsRemaining": 3,
+          "resendAvailableAt": null,
+          "canResend": false,
+          "canVerify": false,
+          "canUploadProof": false,
+          "pinExpired": false,
+          "forceFallback": false,
+          "fallbackComment": null,
+          "proofs": [],
+          "verifiedByEmployeeId": null,
+          "verifiedAt": null,
+          "clientVerified": false,
+          "approvedBy": null,
+          "approvedByName": null,
+          "rejectionReason": null,
+          "proofSubmittedAt": null,
+          "proofReviewedAt": null,
+          "escalatedToHoo": false,
+          "escalatedAt": null,
+          "slaDeadlineAt": null,
+          "slaHoursRemaining": 0,
+          "slaOverdue": false
+        },
+        "rejectionComment": null,
+        "approval": null,
+        "createdBy": {
+          "id": "69ad4433e83edd5479fec129",
+          "name": "Karlee Test Payroll",
+          "role": "SITE_SUPERVISOR"
+        },
+        "canEdit": true,
+        "canEditRestrictedFields": false,
+        "canReassign": true,
+        "showApprove": false,
+        "canApprove": false,
+        "canMarkParentDone": false,
+        "canCompleteAnyway": true,
+        "canSupervisorApprove": false,
+        "canSupervisorReject": false,
+        "allowedParentStatuses": [
+          "IN_PROGRESS",
+          "ON_HOLD"
+        ],
+        "showCommentsTab": true,
+        "unreadCommentCount": 0,
+        "showActivityLog": true,
+        "activityLog": [
+          {
+            "id": "6a942c3c6ad64a420f1b885c",
+            "taskId": "6a942c3c6ad64a420f1b885b",
+            "subtaskId": null,
+            "actionType": "TASK_CREATED",
+            "actor": {
+              "id": "69ad4433e83edd5479fec129",
+              "name": "Karlee Test Payroll",
+              "role": "SITE_SUPERVISOR"
+            },
+            "timestamp": "2026-08-30 16:12:28",
+            "payload": {
+              "title": "Before"
+            }
+          },
+          {
+            "id": "6a942cc46ad64a420f1b8861",
+            "taskId": "6a942c3c6ad64a420f1b885b",
+            "subtaskId": "16b63548-fd52-4968-b631-151bba3bc72e",
+            "actionType": "SUBTASK_STATUS_CHANGED",
+            "actor": {
+              "id": "69ad41374c578c1b36b1193a",
+              "name": "Test Payroll",
+              "role": "USER"
+            },
+            "timestamp": "2026-08-30 16:14:44",
+            "payload": {
+              "from": "NOT_STARTED",
+              "subtaskId": "16b63548-fd52-4968-b631-151bba3bc72e",
+              "updateWithoutClocking": true,
+              "to": "IN_PROGRESS"
+            }
+          },
+          {
+            "id": "6a942d0e6ad64a420f1b8862",
+            "taskId": "6a942c3c6ad64a420f1b885b",
+            "subtaskId": null,
+            "actionType": "CHECKLIST_ITEM_CHECKED",
+            "actor": {
+              "id": "69ad41374c578c1b36b1193a",
+              "name": "Test Payroll",
+              "role": "USER"
+            },
+            "timestamp": "2026-08-30 16:15:58",
+            "payload": {
+              "phase": "pre-start",
+              "itemId": "77a9f32f-368e-403d-a5a6-40f448dbbd6d",
+              "checked": true
+            }
+          }
+        ],
+        "subtaskDoneCount": 0,
+        "subtaskTotalCount": 1
+      }
+    }
+  }
+}

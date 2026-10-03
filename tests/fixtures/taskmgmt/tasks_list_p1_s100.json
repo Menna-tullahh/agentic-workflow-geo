@@ -1,0 +1,4725 @@
+{
+  "name": "tasks_list_p1_s100",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/tasks",
+    "params": {
+      "page": 1,
+      "size": 100
+    },
+    "body": null
+  },
+  "status": 200,
+  "elapsed_ms": 2046,
+  "response": {
+    "date": "2026-10-03 05:02:18",
+    "content": {
+      "data": {
+        "content": [
+          {
+            "id": "6a817c519cf7326e0f78dd4a",
+            "title": "Client task",
+            "priority": "HIGH",
+            "status": "COMPLETED",
+            "overdue": false,
+            "recurringIndicator": false,
+            "site": {
+              "id": "69ad3f30a981e856598569d9",
+              "name": "south benedict"
+            },
+            "shift": null,
+            "startDateTime": [
+              2026,
+              8,
+              16,
+              5,
+              16
+            ],
+            "dueDateTime": [
+              2026,
+              8,
+              16,
+              11,
+              17
+            ],
+            "assignmentType": "INDIVIDUAL",
+            "assignees": [
+              {
+                "id": "67fcfa5be2afa0166b91bed8",
+                "name": "Retag Mohammed",
+                "lead": false
+              }
+            ],
+            "lead": {
+              "id": "67fcfa5be2afa0166b91bed8",
+              "name": "Retag Mohammed",
+              "lead": false
+            },
+            "leadEmployeeId": "67fcfa5be2afa0166b91bed8",
+            "subtaskDoneCount": 0,
+            "subtaskTotalCount": 0
+          },
+          {
+            "id": "6a8188ac9cf7326e0f78dd64",
+            "title": "Test Document",
+            "priority": "MEDIUM",
+            "status": "COMPLETED",
+            "overdue": false,
+            "recurringIndicator": false,
+            "site": {
+              "id": "69ad3f30a981e856598569d9",
+              "name": "south benedict"
+            },
+            "shift": null,
+            "startDateTime": [
+              2026,
+              8,
+              16,
+              12,
+              52,
+              29
+            ],
+            "dueDateTime": [
+              2026,
+              8,
+              16,
+              17,
+              52,
+              33
+            ],
+            "assignmentType": "INDIVIDUAL",
+            "assignees": [
+              {
+                "id": "69d62ec35e6945229b096827",
+                "name": "Mo Tarek",
+                "lead": false
+              }
+            ],
+            "lead": {
+              "id": "69d62ec35e6945229b096827",
+              "name": "Mo Tarek",
+              "lead": false
+            },
+            "leadEmployeeId": "69d62ec35e6945229b096827",
+            "subtaskDoneCount": 1,
+            "subtaskTotalCount": 1
+          },
+          {
+            "id": "6a80c27d9cf7326e0f78dbcc",
+            "title": "team task notify",
+            "priority": "LOW",
+            "status": "COMPLETED",
+            "overdue": false,
+            "recurringIndicator": false,
+            "site": {
+              "id": "69ad3f30a981e856598569d9",
+              "name": "south benedict"
+            },
+            "shift": null,
+            "startDateTime": [
+              2026,
+              8,
+              14,
+              20,
+              46,
+              23
+            ],
+            "dueDateTime": [
+              2026,
+              8,
+              16,
+              22,
+              52,
+              23
+            ],
+            "assignmentType": "TEAM",
+            "assignees": [
+              {
+                "id": "69d62ec35e6945229b096827",
+                "name": "Mo Tarek",
+                "lead": true
+              },
+              {
+                "id": "6a7f1cd3463c100da865ceca",
+                "name": "work everyday",
+                "lead": false
+              }
+            ],
+            "lead": {
+              "id": "69d62ec35e6945229b096827",
+              "name": "Mo Tarek",
+              "lead": true
+            },
+            "leadEmployeeId": "69d62ec35e6945229b096827",
+            "subtaskDoneCount": 0,
+            "subtaskTotalCount": 0
+          },
+          {
+            "id": "6a80e80e9cf7326e0f78dc43",
+            "title": "pin verification test",
+            "priority": "HIGH",
+            "status": "COMPLETED",
+            "overdue": false,
+            "recurringIndicator": false,
+            "site": {
+              "id": "69ad3f30a981e856598569d9",
+              "name": "south benedict"
+            },
+            "shift": null,
+            "startDateTime": [
+              2026,
+              8,
+              15,
+              1,
+              26,
+              38
+            ],
+            "dueDateTime": [
+              2026,
+              8,
+              17,
+              1,
+              26,
+              44
+            ],
+            "assignmentType": "INDIVIDUAL",
+            "assignees": [
+              {
+                "id": "69d62ec35e6945229b096827",
+                "name": "Mo Tarek",
+                "lead": false
+              }
+            ],
+            "lead": {
+              "id": "69d62ec35e6945229b096827",
+              "name": "Mo Tarek",
+              "lead": false
+            },
+            "leadEmployeeId": "69d62ec35e6945229b096827",
+            "subtaskDoneCount": 0,
+            "subtaskTotalCount": 0
+          },
+          {
+            "id": "6a80380ecb096d55ab61b416",
+            "title": "checklocation 2",
+            "priority": "LOW",
+            "status": "COMPLETED",
+            "overdue": false,
+            "recurringIndicator": false,
+            "site": {
+              "id": "6457a4395eab8019701dacc5",
+              "name": "acuanix-el higaz"
+            },
+            "shift": null,
+            "startDateTime": [
+              2026,
+              8,
+              15,
+              11,
+              51,
+              35
+            ],
+            "dueDateTime": [
+              2026,
+              8,
+              17,
+              11,
+              51,
+              36
+            ],
+            "assignmentType": "INDIVIDUAL",
+            "assignees": [
+              {
+                "id": "69f9c62e97376a3eed929ec3",
+                "name": "Lara Mohamed",
+                "lead": false
+              }
+            ],
+            "lead": {
+              "id": "69f9c62e97376a3eed929ec3",
+              "name": "Lara Mohamed",
+              "lead": false
+            },
+            "leadEmployeeId": "69f9c62e97376a3eed929ec3",
+            "subtaskDoneCount": 0,
+            "subtaskTotalCount": 0
+          },
+          {
+            "id": "6a80534fcb096d55ab61b436",
+            "title": "Proof Review 1",
+            "priority": "LOW",
+            "status": "COMPLETED",
+            "overdue": false,
+            "recurringIndicator": false,
+            "site": {
+              "id": "6457a4395eab8019701dacc5",
+              "name": "acuanix-el higaz"
+            },
+            "shift": null,
+            "startDateTime": [
+              2026,
+              8,
+              15,
+              14,
+              53,
+              28
+            ],
+            "dueDateTime": [
+              2026,
+              8,
+              17,
+              14,
+              53,
+              31
+            ],
+            "assignmentType": "INDIVIDUAL",
+            "assignees": [
+              {
+                "id": "69f9c62e97376a3eed929ec3",
+                "name": "Lara Mohamed",
+                "lead": false
+              }
+            ],
+            "lead": {
+              "id": "69f9c62e97376a3eed929ec3",
+              "name": "Lara Mohamed",
+              "lead": false
+            },
+            "leadEmployeeId": "69f9c62e97376a3eed929ec3",
+            "subtaskDoneCount": 0,
+            "subtaskTotalCount": 0
+          },
+          {
+            "id": "6a805b20cb096d55ab61b43f",
+            "title": "Proof Review 2",
+            "priority": "LOW",
+            "status": "COMPLETED",
+            "overdue": false,
+            "recurringIndicator": false,
+            "site": {
+              "id": "6457a4395eab8019701dacc5",
+              "name": "acuanix-el higaz"
+            },
+            "shift": null,
+            "startDateTime": [
+              2026,
+              8,
+              15,
+              15,
+              26,
+              50
+            ],
+            "dueDateTime": [
+              2026,
+              8,
+              17,
+              15,
+              26,
+              53
+            ],
+            "assignmentType": "INDIVIDUAL",
+            "assignees": [
+              {
+                "id": "69f9c62e97376a3eed929ec3",
+                "name": "Lara Mohamed",
+                "lead": false
+              }
+            ],
+            "lead": {
+              "id": "69f9c62e97376a3eed929ec3",
+              "name": "Lara Mohamed",
+              "lead": false
+            },
+            "leadEmployeeId": "69f9c62e97376a3eed929ec3",
+            "subtaskDoneCount": 0,
+            "subtaskTotalCount": 0
+          },
+          {
+            "id": "6a8214969cf7326e0f78de98",
+            "title": "Before only task",
+            "priority": "HIGH",
+            "status": "COMPLETED",
+            "overdue": false,
+            "recurringIndicator": false,
+            "site": {
+              "id": "69ad3f30a981e856598569d9",
+              "name": "south benedict"
+            },
+            "shift": null,
+            "startDateTime": [
+              2026,
+              8,
+              13,
+              22,
+              49,
+              59
+            ],
+            "dueDateTime": [
+              2026,
+              8,
+              18,
+              14,
+              51,
+              2
+            ],
+            "assignmentType": "TEAM",
+            "assignees": [
+              {
+                "id": "69d62ec35e6945229b096827",
+                "name": "Mo Tarek",
+                "lead": true
+              },
+              {
+                "id": "6a7f1cd3463c100da865ceca",
+                "name": "work everyday",
+                "lead": false
+              }
+            ],
+            "lead": {
+              "id": "69d62ec35e6945229b096827",
+              "name": "Mo Tarek",
+              "lead": true
+            },
+            "leadEmployeeId": "69d62ec35e6945229b096827",
+            "subtaskDoneCount": 0,
+            "subtaskTotalCount": 0
+          },
+          {
+            "id": "6a8459fcbc7eb31330999023",
+            "title": "test overdue notification for task and subtask ",
+            "priority": "URGENT",
+            "status": "COMPLETED",
+            "overdue": false,
+            "recurringIndicator": false,
+            "site": {
+              "id": "69ad3f30a981e856598569d9",
+              "name": "south benedict"
+            },
+            "shift": null,
+            "startDateTime": [
+              2026,
+              8,
+              17,
+              16,
+              10,
+              46
+            ],
+            "dueDateTime": [
+              2026,
+              8,
+              18,
+              16,
+              11,
+              49
+            ],
+            "assignmentType": "INDIVIDUAL",
+            "assignees": [
+              {
+                "id": "69d62ec35e6945229b096827",
+                "name": "Mo Tarek",
+                "lead": false
+              }
+            ],
+            "lead": {
+              "id": "69d62ec35e6945229b096827",
+              "name": "Mo Tarek",
+              "lead": false
+            },
+            "leadEmployeeId": "69d62ec35e6945229b096827",
+            "subtaskDoneCount": 1,
+            "subtaskTotalCount": 1
+          },
+          {
+            "id": "6a81bf9f9cf7326e0f78de0b",
+            "title": "checkpoints testing",
+            "priority": "MEDIUM",
+            "status": "COMPLETED",
+            "overdue": false,
+            "recurringIndicator": false,
+            "site": {
+              "id": "69ad3f30a981e856598569d9",
+              "name": "south benedict"
+            },
+            "shift": null,
+            "startDateTime": [
+              2026,
+              8,
+              16,
+              16,
+              42,
+              45
+            ],
+            "dueDateTime": [
+              2026,
+              8,
+              18,
+              16,
+              42,
+              50
+            ],
+            "assignmentType": "INDIVIDUAL",
+            "assignees": [
+              {
+                "id": "69d62ec35e6945229b096827",
+                "name": "Mo Tarek",
+                "lead": false
+              },
+              {
+                "id": "6a7f1cd3463c100da865ceca",
+                "name": "work everyday",
+                "lead": false
+              }
+            ],
+            "lead": {
+              "id": "69d62ec35e6945229b096827",
+              "name": "Mo Tarek",
+              "lead": false
+            },
+            "leadEmployeeId": "69d62ec35e6945229b096827",
+            "subtaskDoneCount": 0,
+            "subtaskTotalCount": 0
+          },
+          {
+            "id": "6a81dfb79cf7326e0f78de42",
+            "title": "Verification Task ...",
+            "priority": "URGENT",
+            "status": "COMPLETED",
+            "overdue": false,
+            "recurringIndicator": false,
+            "site": {
+              "id": "69ad3f30a981e856598569d9",
+              "name": "south benedict"
+            },
+            "shift": null,
+            "startDateTime": [
+              2026,
+              8,
+              15,
+              19,
+              4
+            ],
+            "dueDateTime": [
+              2026,
+              8,
+              18,
+              19,
+              4,
+              4
+            ],
+            "assignmentType": "INDIVIDUAL",
+            "assignees": [
+              {
+                "id": "6a7f1cd3463c100da865ceca",
+                "name": "work everyday",
+                "lead": false
+              }
+            ],
+            "lead": {
+              "id": "6a7f1cd3463c100da865ceca",
+              "name": "work everyday",
+              "lead": false
+            },
+            "leadEmployeeId": "6a7f1cd3463c100da865ceca",
+            "subtaskDoneCount": 0,
+            "subtaskTotalCount": 0
+          },
+          {
+            "id": "6a81e0649cf7326e0f78de44",
+            "title": "Swift, DuBuque and McGlynn Task",
+            "priority": "MEDIUM",
+            "status": "COMPLETED",
+            "overdue": false,
+            "recurringIndicator": false,
+            "site": {
+              "id": "69ad3f30a981e856598569d9",
+              "name": "south benedict"
+            },
+            "shift": null,
+            "startDateTime": [
+              2026,
+              8,
+              15,
+              19,
+              4
+            ],
+            "dueDateTime": [
+              2026,
+              8,
+              18,
+              19,
+              4,
+              4
+            ],
+            "assignmentType": "INDIVIDUAL",
+            "assignees": [
+              {
+                "id": "69ad442ae83edd5479fec11d",
+                "name": "Sandra Test Payroll",
+                "lead": false
+              }
+            ],
+            "lead": {
+              "id": "69ad442ae83edd5479fec11d",
+              "name": "Sandra Test Payroll",
+              "lead": false
+            },
+            "leadEmployeeId": "69ad442ae83edd5479fec11d",
+            "subtaskDoneCount": 0,
+            "subtaskTotalCount": 0
+          },
+          {
+            "id": "6a81e06a9cf7326e0f78de46",
+            "title": "Emard, Dickens and Konopelski Task",
+            "priority": "MEDIUM",
+            "status": "COMPLETED",
+            "overdue": false,
+            "recurringIndicator": false,
+            "site": {
+              "id": "69ad3f30a981e856598569d9",
+              "name": "south benedict"
+            },
+            "shift": null,
+            "startDateTime": [
+              2026,
+              8,
+              15,
+              19,
+              4
+            ],
+            "dueDateTime": [
+              2026,
+              8,
+              18,
+              19,
+              4,
+              4
+            ],
+            "assignmentType": "INDIVIDUAL",
+            "assignees": [
+              {
+                "id": "69ad442ae83edd5479fec11d",
+                "name": "Sandra Test Payroll",
+                "lead": false
+              }
+            ],
+            "lead": {
+              "id": "69ad442ae83edd5479fec11d",
+              "name": "Sandra Test Payroll",
+              "lead": false
+            },
+            "leadEmployeeId": "69ad442ae83edd5479fec11d",
+            "subtaskDoneCount": 0,
+            "subtaskTotalCount": 0
+          },
+          {
+            "id": "6a81e06c9cf7326e0f78de48",
+            "title": "Tremblay and Sons Task",
+            "priority": "MEDIUM",
+            "status": "COMPLETED",
+            "overdue": false,
+            "recurringIndicator": false,
+            "site": {
+              "id": "69ad3f30a981e856598569d9",
+              "name": "south benedict"
+            },
+            "shift": null,
+            "startDateTime": [
+              2026,
+              8,
+              15,
+              19,
+              4
+            ],
+            "dueDateTime": [
+              2026,
+              8,
+              18,
+              19,
+              4,
+              4
+            ],
+            "assignmentType": "INDIVIDUAL",
+            "assignees": [
+              {
+                "id": "69ad442ae83edd5479fec11d",
+                "name": "Sandra Test Payroll",
+                "lead": false
+              }
+            ],
+            "lead": {
+              "id": "69ad442ae83edd5479fec11d",
+              "name": "Sandra Test Payroll",
+              "lead": false
+            },
+            "leadEmployeeId": "69ad442ae83edd5479fec11d",
+            "subtaskDoneCount": 0,
+            "subtaskTotalCount": 0
+          },
+          {
+            "id": "6a81e06e9cf7326e0f78de4a",
+            "title": "Reynolds Group Task",
+            "priority": "MEDIUM",
+            "status": "COMPLETED",
+            "overdue": false,
+            "recurringIndicator": false,
+            "site": {
+              "id": "69ad3f30a981e856598569d9",
+              "name": "south benedict"
+            },
+            "shift": null,
+            "startDateTime": [
+              2026,
+              8,
+              15,
+              19,
+              4
+            ],
+            "dueDateTime": [
+              2026,
+              8,
+              18,
+              19,
+              4,
+              4
+            ],
+            "assignmentType": "INDIVIDUAL",
+            "assignees": [
+              {
+                "id": "69ad442ae83edd5479fec11d",
+                "name": "Sandra Test Payroll",
+                "lead": false
+              }
+            ],
+            "lead": {
+              "id": "69ad442ae83edd5479fec11d",
+              "name": "Sandra Test Payroll",
+              "lead": false
+            },
+            "leadEmployeeId": "69ad442ae83edd5479fec11d",
+            "subtaskDoneCount": 0,
+            "subtaskTotalCount": 0
+          },
+          {
+            "id": "6a81e0709cf7326e0f78de4c",
+            "title": "Monahan - McGlynn Task",
+            "priority": "MEDIUM",
+            "status": "COMPLETED",
+            "overdue": false,
+            "recurringIndicator": false,
+            "site": {
+              "id": "69ad3f30a981e856598569d9",
+              "name": "south benedict"
+            },
+            "shift": null,
+            "startDateTime": [
+              2026,
+              8,
+              15,
+              19,
+              4
+            ],
+            "dueDateTime": [
+              2026,
+              8,
+              18,
+              19,
+              4,
+              4
+            ],
+            "assignmentType": "INDIVIDUAL",
+            "assignees": [
+              {
+                "id": "69ad442ae83edd5479fec11d",
+                "name": "Sandra Test Payroll",
+                "lead": false
+              }
+            ],
+            "lead": {
+              "id": "69ad442ae83edd5479fec11d",
+              "name": "Sandra Test Payroll",
+              "lead": false
+            },
+            "leadEmployeeId": "69ad442ae83edd5479fec11d",
+            "subtaskDoneCount": 0,
+            "subtaskTotalCount": 0
+          },
+          {
+            "id": "6a81e0729cf7326e0f78de4e",
+            "title": "Spinka - Abshire Task",
+            "priority": "MEDIUM",
+            "status": "COMPLETED",
+            "overdue": false,
+            "recurringIndicator": false,
+            "site": {
+              "id": "69ad3f30a981e856598569d9",
+              "name": "south benedict"
+            },
+            "shift": null,
+            "startDateTime": [
+              2026,
+              8,
+              15,
+              19,
+              4
+            ],
+            "dueDateTime": [
+              2026,
+              8,
+              18,
+              19,
+              4,
+              4
+            ],
+            "assignmentType": "INDIVIDUAL",
+            "assignees": [
+              {
+                "id": "69ad442ae83edd5479fec11d",
+                "name": "Sandra Test Payroll",
+                "lead": false
+              }
+            ],
+            "lead": {
+              "id": "69ad442ae83edd5479fec11d",
+              "name": "Sandra Test Payroll",
+              "lead": false
+            },
+            "leadEmployeeId": "69ad442ae83edd5479fec11d",
+            "subtaskDoneCount": 0,
+            "subtaskTotalCount": 0
+          },
+          {
+            "id": "6a81e0749cf7326e0f78de50",
+            "title": "O'Hara Inc Task",
+            "priority": "MEDIUM",
+            "status": "COMPLETED",
+            "overdue": false,
+            "recurringIndicator": false,
+            "site": {
+              "id": "69ad3f30a981e856598569d9",
+              "name": "south benedict"
+            },
+            "shift": null,
+            "startDateTime": [
+              2026,
+              8,
+              15,
+              19,
+              4
+            ],
+            "dueDateTime": [
+              2026,
+              8,
+              18,
+              19,
+              4,
+              4
+            ],
+            "assignmentType": "INDIVIDUAL",
+            "assignees": [
+              {
+                "id": "69ad442ae83edd5479fec11d",
+                "name": "Sandra Test Payroll",
+                "lead": false
+              }
+            ],
+            "lead": {
+              "id": "69ad442ae83edd5479fec11d",
+              "name": "Sandra Test Payroll",
+              "lead": false
+            },
+            "leadEmployeeId": "69ad442ae83edd5479fec11d",
+            "subtaskDoneCount": 0,
+            "subtaskTotalCount": 0
+          },
+          {
+            "id": "6a81e0759cf7326e0f78de52",
+            "title": "Kautzer LLC Task",
+            "priority": "MEDIUM",
+            "status": "COMPLETED",
+            "overdue": false,
+            "recurringIndicator": false,
+            "site": {
+              "id": "69ad3f30a981e856598569d9",
+              "name": "south benedict"
+            },
+            "shift": null,
+            "startDateTime": [
+              2026,
+              8,
+              15,
+              19,
+              4
+            ],
+            "dueDateTime": [
+              2026,
+              8,
+              18,
+              19,
+              4,
+              4
+            ],
+            "assignmentType": "INDIVIDUAL",
+            "assignees": [
+              {
+                "id": "69ad442ae83edd5479fec11d",
+                "name": "Sandra Test Payroll",
+                "lead": false
+              }
+            ],
+            "lead": {
+              "id": "69ad442ae83edd5479fec11d",
+              "name": "Sandra Test Payroll",
+              "lead": false
+            },
+            "leadEmployeeId": "69ad442ae83edd5479fec11d",
+            "subtaskDoneCount": 0,
+            "subtaskTotalCount": 0
+          },
+          {
+            "id": "6a81e0779cf7326e0f78de54",
+            "title": "Blick - Koelpin Task",
+            "priority": "MEDIUM",
+            "status": "COMPLETED",
+            "overdue": false,
+            "recurringIndicator": false,
+            "site": {
+              "id": "69ad3f30a981e856598569d9",
+              "name": "south benedict"
+            },
+            "shift": null,
+            "startDateTime": [
+              2026,
+              8,
+              15,
+              19,
+              4
+            ],
+            "dueDateTime": [
+              2026,
+              8,
+              18,
+              19,
+              4,
+              4
+            ],
+            "assignmentType": "INDIVIDUAL",
+            "assignees": [
+              {
+                "id": "69ad442ae83edd5479fec11d",
+                "name": "Sandra Test Payroll",
+                "lead": false
+              }
+            ],
+            "lead": {
+              "id": "69ad442ae83edd5479fec11d",
+              "name": "Sandra Test Payroll",
+              "lead": false
+            },
+            "leadEmployeeId": "69ad442ae83edd5479fec11d",
+            "subtaskDoneCount": 0,
+            "subtaskTotalCount": 0
+          },
+          {
+            "id": "6a81e0799cf7326e0f78de56",
+            "title": "Kertzmann - Stokes Task",
+            "priority": "MEDIUM",
+            "status": "COMPLETED",
+            "overdue": false,
+            "recurringIndicator": false,
+            "site": {
+              "id": "69ad3f30a981e856598569d9",
+              "name": "south benedict"
+            },
+            "shift": null,
+            "startDateTime": [
+              2026,
+              8,
+              15,
+              19,
+              4
+            ],
+            "dueDateTime": [
+              2026,
+              8,
+              18,
+              19,
+              4,
+              4
+            ],
+            "assignmentType": "INDIVIDUAL",
+            "assignees": [
+              {
+                "id": "69ad442ae83edd5479fec11d",
+                "name": "Sandra Test Payroll",
+                "lead": false
+              }
+            ],
+            "lead": {
+              "id": "69ad442ae83edd5479fec11d",
+              "name": "Sandra Test Payroll",
+              "lead": false
+            },
+            "leadEmployeeId": "69ad442ae83edd5479fec11d",
+            "subtaskDoneCount": 0,
+            "subtaskTotalCount": 0
+          },
+          {
+            "id": "6a81e07b9cf7326e0f78de58",
+            "title": "Jones - Hettinger Task",
+            "priority": "MEDIUM",
+            "status": "COMPLETED",
+            "overdue": false,
+            "recurringIndicator": false,
+            "site": {
+              "id": "69ad3f30a981e856598569d9",
+              "name": "south benedict"
+            },
+            "shift": null,
+            "startDateTime": [
+              2026,
+              8,
+              15,
+              19,
+              4
+            ],
+            "dueDateTime": [
+              2026,
+              8,
+              18,
+              19,
+              4,
+              4
+            ],
+            "assignmentType": "INDIVIDUAL",
+            "assignees": [
+              {
+                "id": "69ad442ae83edd5479fec11d",
+                "name": "Sandra Test Payroll",
+                "lead": false
+              }
+            ],
+            "lead": {
+              "id": "69ad442ae83edd5479fec11d",
+              "name": "Sandra Test Payroll",
+              "lead": false
+            },
+            "leadEmployeeId": "69ad442ae83edd5479fec11d",
+            "subtaskDoneCount": 0,
+            "subtaskTotalCount": 0
+          },
+          {
+            "id": "6a81e07c9cf7326e0f78de5a",
+            "title": "Torp - Greenholt Task",
+            "priority": "MEDIUM",
+            "status": "COMPLETED",
+            "overdue": false,
+            "recurringIndicator": false,
+            "site": {
+              "id": "69ad3f30a981e856598569d9",
+              "name": "south benedict"
+            },
+            "shift": null,
+            "startDateTime": [
+              2026,
+              8,
+              15,
+              19,
+              4
+            ],
+            "dueDateTime": [
+              2026,
+              8,
+              18,
+              19,
+              4,
+              4
+            ],
+            "assignmentType": "INDIVIDUAL",
+            "assignees": [
+              {
+                "id": "69ad442ae83edd5479fec11d",
+                "name": "Sandra Test Payroll",
+                "lead": false
+              }
+            ],
+            "lead": {
+              "id": "69ad442ae83edd5479fec11d",
+              "name": "Sandra Test Payroll",
+              "lead": false
+            },
+            "leadEmployeeId": "69ad442ae83edd5479fec11d",
+            "subtaskDoneCount": 0,
+            "subtaskTotalCount": 0
+          },
+          {
+            "id": "6a81e07e9cf7326e0f78de5c",
+            "title": "Swaniawski - Stoltenberg Task",
+            "priority": "MEDIUM",
+            "status": "COMPLETED",
+            "overdue": false,
+            "recurringIndicator": false,
+            "site": {
+              "id": "69ad3f30a981e856598569d9",
+              "name": "south benedict"
+            },
+            "shift": null,
+            "startDateTime": [
+              2026,
+              8,
+              15,
+              19,
+              4
+            ],
+            "dueDateTime": [
+              2026,
+              8,
+              18,
+              19,
+              4,
+              4
+            ],
+            "assignmentType": "INDIVIDUAL",
+            "assignees": [
+              {
+                "id": "69ad442ae83edd5479fec11d",
+                "name": "Sandra Test Payroll",
+                "lead": false
+              }
+            ],
+            "lead": {
+              "id": "69ad442ae83edd5479fec11d",
+              "name": "Sandra Test Payroll",
+              "lead": false
+            },
+            "leadEmployeeId": "69ad442ae83edd5479fec11d",
+            "subtaskDoneCount": 0,
+            "subtaskTotalCount": 0
+          },
+          {
+            "id": "6a81e0809cf7326e0f78de5e",
+            "title": "Turner - Hayes Task",
+            "priority": "MEDIUM",
+            "status": "COMPLETED",
+            "overdue": false,
+            "recurringIndicator": false,
+            "site": {
+              "id": "69ad3f30a981e856598569d9",
+              "name": "south benedict"
+            },
+            "shift": null,
+            "startDateTime": [
+              2026,
+              8,
+              15,
+              19,
+              4
+            ],
+            "dueDateTime": [
+              2026,
+              8,
+              18,
+              19,
+              4,
+              4
+            ],
+            "assignmentType": "INDIVIDUAL",
+            "assignees": [
+              {
+                "id": "69ad442ae83edd5479fec11d",
+                "name": "Sandra Test Payroll",
+                "lead": false
+              }
+            ],
+            "lead": {
+              "id": "69ad442ae83edd5479fec11d",
+              "name": "Sandra Test Payroll",
+              "lead": false
+            },
+            "leadEmployeeId": "69ad442ae83edd5479fec11d",
+            "subtaskDoneCount": 0,
+            "subtaskTotalCount": 0
+          },
+          {
+            "id": "6a81e0829cf7326e0f78de60",
+            "title": "Kulas, Schulist and Mayer Task",
+            "priority": "MEDIUM",
+            "status": "COMPLETED",
+            "overdue": false,
+            "recurringIndicator": false,
+            "site": {
+              "id": "69ad3f30a981e856598569d9",
+              "name": "south benedict"
+            },
+            "shift": null,
+            "startDateTime": [
+              2026,
+              8,
+              15,
+              19,
+              4
+            ],
+            "dueDateTime": [
+              2026,
+              8,
+              18,
+              19,
+              4,
+              4
+            ],
+            "assignmentType": "INDIVIDUAL",
+            "assignees": [
+              {
+                "id": "69ad442ae83edd5479fec11d",
+                "name": "Sandra Test Payroll",
+                "lead": false
+              }
+            ],
+            "lead": {
+              "id": "69ad442ae83edd5479fec11d",
+              "name": "Sandra Test Payroll",
+              "lead": false
+            },
+            "leadEmployeeId": "69ad442ae83edd5479fec11d",
+            "subtaskDoneCount": 0,
+            "subtaskTotalCount": 0
+          },
+          {
+            "id": "6a81e0849cf7326e0f78de62",
+            "title": "Luettgen, Zulauf and Mitchell Task",
+            "priority": "MEDIUM",
+            "status": "COMPLETED",
+            "overdue": false,
+            "recurringIndicator": false,
+            "site": {
+              "id": "69ad3f30a981e856598569d9",
+              "name": "south benedict"
+            },
+            "shift": null,
+            "startDateTime": [
+              2026,
+              8,
+              15,
+              19,
+              4
+            ],
+            "dueDateTime": [
+              2026,
+              8,
+              18,
+              19,
+              4,
+              4
+            ],
+            "assignmentType": "INDIVIDUAL",
+            "assignees": [
+              {
+                "id": "69ad442ae83edd5479fec11d",
+                "name": "Sandra Test Payroll",
+                "lead": false
+              }
+            ],
+            "lead": {
+              "id": "69ad442ae83edd5479fec11d",
+              "name": "Sandra Test Payroll",
+              "lead": false
+            },
+            "leadEmployeeId": "69ad442ae83edd5479fec11d",
+            "subtaskDoneCount": 0,
+            "subtaskTotalCount": 0
+          },
+          {
+            "id": "6a806e81cb096d55ab61b503",
+            "title": "allll 2",
+            "priority": "HIGH",
+            "status": "COMPLETED",
+            "overdue": false,
+            "recurringIndicator": false,
+            "site": {
+              "id": "6457a4395eab8019701dacc5",
+              "name": "acuanix-el higaz"
+            },
+            "shift": null,
+            "startDateTime": [
+              2026,
+              8,
+              15,
+              16,
+              49,
+              24
+            ],
+            "dueDateTime": [
+              2026,
+              8,
+              19,
+              16,
+              49,
+              29
+            ],
+            "assignmentType": "INDIVIDUAL",
+            "assignees": [
+              {
+                "id": "69f9c62e97376a3eed929ec3",
+                "name": "Lara Mohamed",
+                "lead": false
+              }
+            ],
+            "lead": {
+              "id": "69f9c62e97376a3eed929ec3",
+              "name": "Lara Mohamed",
+              "lead": false
+            },
+            "leadEmployeeId": "69f9c62e97376a3eed929ec3",
+            "subtaskDoneCount": 0,
+            "subtaskTotalCount": 0
+          },
+          {
+            "id": "6a846463bc7eb3133099904b",
+            "title": "Tablet",
+            "priority": "URGENT",
+            "status": "COMPLETED",
+            "overdue": false,
+            "recurringIndicator": false,
+            "site": {
+              "id": "69ad3f30a981e856598569d9",
+              "name": "south benedict"
+            },
+            "shift": null,
+            "startDateTime": [
+              2026,
+              8,
+              8,
+              14,
+              52
+            ],
+            "dueDateTime": [
+              2026,
+              8,
+              21,
+              16,
+              52
+            ],
+            "assignmentType": "INDIVIDUAL",
+            "assignees": [
+              {
+                "id": "6a7f1cd3463c100da865ceca",
+                "name": "work everyday",
+                "lead": false
+              }
+            ],
+            "lead": {
+              "id": "6a7f1cd3463c100da865ceca",
+              "name": "work everyday",
+              "lead": false
+            },
+            "leadEmployeeId": "6a7f1cd3463c100da865ceca",
+            "subtaskDoneCount": 1,
+            "subtaskTotalCount": 1
+          },
+          {
+            "id": "6a817cd49cf7326e0f78dd50",
+            "title": "Client Task",
+            "priority": "HIGH",
+            "status": "COMPLETED",
+            "overdue": false,
+            "recurringIndicator": false,
+            "site": {
+              "id": "69ad3f30a981e856598569d9",
+              "name": "south benedict"
+            },
+            "shift": null,
+            "startDateTime": [
+              2026,
+              8,
+              16,
+              12,
+              2,
+              9
+            ],
+            "dueDateTime": [
+              2026,
+              8,
+              22,
+              12,
+              1
+            ],
+            "assignmentType": "INDIVIDUAL",
+            "assignees": [
+              {
+                "id": "67fcfa5be2afa0166b91bed8",
+                "name": "Retag Mohammed",
+                "lead": false
+              }
+            ],
+            "lead": {
+              "id": "67fcfa5be2afa0166b91bed8",
+              "name": "Retag Mohammed",
+              "lead": false
+            },
+            "leadEmployeeId": "67fcfa5be2afa0166b91bed8",
+            "subtaskDoneCount": 0,
+            "subtaskTotalCount": 0
+          },
+          {
+            "id": "6a817cd49cf7326e0f78dd52",
+            "title": "Client Task",
+            "priority": "HIGH",
+            "status": "COMPLETED",
+            "overdue": false,
+            "recurringIndicator": false,
+            "site": {
+              "id": "69ad3f30a981e856598569d9",
+              "name": "south benedict"
+            },
+            "shift": null,
+            "startDateTime": [
+              2026,
+              8,
+              16,
+              12,
+              2,
+              9
+            ],
+            "dueDateTime": [
+              2026,
+              8,
+              22,
+              12,
+              1
+            ],
+            "assignmentType": "INDIVIDUAL",
+            "assignees": [
+              {
+                "id": "67fcfa5be2afa0166b91bed8",
+                "name": "Retag Mohammed",
+                "lead": false
+              }
+            ],
+            "lead": {
+              "id": "67fcfa5be2afa0166b91bed8",
+              "name": "Retag Mohammed",
+              "lead": false
+            },
+            "leadEmployeeId": "67fcfa5be2afa0166b91bed8",
+            "subtaskDoneCount": 0,
+            "subtaskTotalCount": 0
+          },
+          {
+            "id": "6a7a44b3728ba1769c486025",
+            "title": "task for khlood ",
+            "priority": "MEDIUM",
+            "status": "COMPLETED",
+            "overdue": false,
+            "recurringIndicator": false,
+            "site": {
+              "id": "6457a4395eab8019701dacc5",
+              "name": "acuanix-el higaz"
+            },
+            "shift": null,
+            "startDateTime": [
+              2026,
+              8,
+              11,
+              0,
+              37,
+              9
+            ],
+            "dueDateTime": [
+              2026,
+              8,
+              26,
+              0,
+              37,
+              17
+            ],
+            "assignmentType": "INDIVIDUAL",
+            "assignees": [
+              {
+                "id": "69f9c62e97376a3eed929ec3",
+                "name": "Lara Mohamed",
+                "lead": false
+              }
+            ],
+            "lead": {
+              "id": "69f9c62e97376a3eed929ec3",
+              "name": "Lara Mohamed",
+              "lead": false
+            },
+            "leadEmployeeId": "69f9c62e97376a3eed929ec3",
+            "subtaskDoneCount": 0,
+            "subtaskTotalCount": 0
+          },
+          {
+            "id": "6a772ce16ee9b412f49309cd",
+            "title": "AhmedNGY",
+            "priority": "MEDIUM",
+            "status": "COMPLETED",
+            "overdue": false,
+            "recurringIndicator": false,
+            "site": {
+              "id": "6457a4395eab8019701dacc5",
+              "name": "acuanix-el higaz"
+            },
+            "shift": null,
+            "startDateTime": [
+              2026,
+              8,
+              8,
+              13,
+              17,
+              15
+            ],
+            "dueDateTime": [
+              2026,
+              8,
+              26,
+              13,
+              17,
+              19
+            ],
+            "assignmentType": "TEAM",
+            "assignees": [
+              {
+                "id": "64579f8f2279b657a41b6e59",
+                "name": "Omar abdelhady",
+                "lead": true
+              },
+              {
+                "id": "645a47318a90a52a25280e15",
+                "name": "Bassem Nasser",
+                "lead": false
+              },
+              {
+                "id": "6559f162ca50556ebb16a111",
+                "name": "Salma Ahmed",
+                "lead": false
+              },
+              {
+                "id": "66004be1962daf5ef6a3865a",
+                "name": "محمد طارق",
+                "lead": false
+              },
+              {
+                "id": "67fcdade763d165ac96f6ee4",
+                "name": "M7md Sala7",
+                "lead": false
+              },
+              {
+                "id": "686b86d70a1b7814b2d54527",
+                "name": "محمد طارق عيسى",
+                "lead": false
+              },
+              {
+                "id": "6a32c1654af54e032c4e242c",
+                "name": "assign diff wp",
+                "lead": false
+              },
+              {
+                "id": "6a38f64431ace57dfa25399f",
+                "name": "Mohamed Taha Test sheet creation",
+                "lead": false
+              },
+              {
+                "id": "6a428c778a1ccf11ad7bab58",
+                "name": "weekend test",
+                "lead": false
+              },
+              {
+                "id": "6a5604de81a39e011f59e4b6",
+                "name": "Test Attendance Sheet Creation",
+                "lead": false
+              },
+              {
+                "id": "6a57964281a39e011f59e5f0",
+                "name": "Khlood Supervisor",
+                "lead": false
+              },
+              {
+                "id": "6a6e5a099e59fa59cf656ac6",
+                "name": "fatma hr",
+                "lead": false
+              },
+              {
+                "id": "6a6e5b209e59fa59cf656ac9",
+                "name": "Ahmed HR",
+                "lead": false
+              },
+              {
+                "id": "6a6e87df9e59fa59cf656b94",
+                "name": "Khlood Mady",
+                "lead": false
+              },
+              {
+                "id": "6a720fb1ee6c5741113e2f5f",
+                "name": "buffer test",
+                "lead": false
+              }
+            ],
+            "lead": {
+              "id": "64579f8f2279b657a41b6e59",
+              "name": "Omar abdelhady",
+              "lead": true
+            },
+            "leadEmployeeId": "64579f8f2279b657a41b6e59",
+            "subtaskDoneCount": 0,
+            "subtaskTotalCount": 0
+          },
+          {
+            "id": "6a8eef420461b353c1142864",
+            "title": "Comp",
+            "priority": "MEDIUM",
+            "status": "COMPLETED",
+            "overdue": false,
+            "recurringIndicator": false,
+            "site": {
+              "id": "69ad3f30a981e856598569d9",
+              "name": "south benedict"
+            },
+            "shift": null,
+            "startDateTime": [
+              2026,
+              8,
+              26,
+              14,
+              50
+            ],
+            "dueDateTime": [
+              2026,
+              8,
+              26,
+              20,
+              50
+            ],
+            "assignmentType": "INDIVIDUAL",
+            "assignees": [
+              {
+                "id": "69ad442ae83edd5479fec11d",
+                "name": "Sandra Test Payroll",
+                "lead": false
+              }
+            ],
+            "lead": {
+              "id": "69ad442ae83edd5479fec11d",
+              "name": "Sandra Test Payroll",
+              "lead": false
+            },
+            "leadEmployeeId": "69ad442ae83edd5479fec11d",
+            "subtaskDoneCount": 0,
+            "subtaskTotalCount": 0
+          },
+          {
+            "id": "6a8f08cda327a46b1530e8be",
+            "title": "client verification ",
+            "priority": "MEDIUM",
+            "status": "COMPLETED",
+            "overdue": false,
+            "recurringIndicator": false,
+            "site": {
+              "id": "69ad3f30a981e856598569d9",
+              "name": "south benedict"
+            },
+            "shift": null,
+            "startDateTime": [
+              2026,
+              8,
+              25,
+              18,
+              38,
+              8
+            ],
+            "dueDateTime": [
+              2026,
+              8,
+              27,
+              18,
+              38,
+              11
+            ],
+            "assignmentType": "INDIVIDUAL",
+            "assignees": [
+              {
+                "id": "69ad442ae83edd5479fec11d",
+                "name": "Sandra Test Payroll",
+                "lead": false
+              }
+            ],
+            "lead": {
+              "id": "69ad442ae83edd5479fec11d",
+              "name": "Sandra Test Payroll",
+              "lead": false
+            },
+            "leadEmployeeId": "69ad442ae83edd5479fec11d",
+            "subtaskDoneCount": 0,
+            "subtaskTotalCount": 0
+          },
+          {
+            "id": "6a8eedaa0461b353c114285c",
+            "title": "Mohaaaaaamed",
+            "priority": "MEDIUM",
+            "status": "COMPLETED",
+            "overdue": false,
+            "recurringIndicator": false,
+            "site": {
+              "id": "69ad3f30a981e856598569d9",
+              "name": "south benedict"
+            },
+            "shift": null,
+            "startDateTime": [
+              2026,
+              8,
+              23,
+              16,
+              42
+            ],
+            "dueDateTime": [
+              2026,
+              8,
+              28,
+              16,
+              43
+            ],
+            "assignmentType": "INDIVIDUAL",
+            "assignees": [
+              {
+                "id": "69ad442ae83edd5479fec11d",
+                "name": "Sandra Test Payroll",
+                "lead": false
+              }
+            ],
+            "lead": {
+              "id": "69ad442ae83edd5479fec11d",
+              "name": "Sandra Test Payroll",
+              "lead": false
+            },
+            "leadEmployeeId": "69ad442ae83edd5479fec11d",
+            "subtaskDoneCount": 0,
+            "subtaskTotalCount": 0
+          },
+          {
+            "id": "6a81d4b59cf7326e0f78de36",
+            "title": "new task r",
+            "priority": "MEDIUM",
+            "status": "COMPLETED",
+            "overdue": false,
+            "recurringIndicator": false,
+            "site": {
+              "id": "6457a4395eab8019701dacc5",
+              "name": "acuanix-el higaz"
+            },
+            "shift": null,
+            "startDateTime": [
+              2026,
+              8,
+              17,
+              18,
+              16,
+              29
+            ],
+            "dueDateTime": [
+              2026,
+              8,
+              29,
+              18,
+              16,
+              37
+            ],
+            "assignmentType": "INDIVIDUAL",
+            "assignees": [
+              {
+                "id": "69f9c62e97376a3eed929ec3",
+                "name": "Lara Mohamed",
+                "lead": false
+              }
+            ],
+            "lead": {
+              "id": "69f9c62e97376a3eed929ec3",
+              "name": "Lara Mohamed",
+              "lead": false
+            },
+            "leadEmployeeId": "69f9c62e97376a3eed929ec3",
+            "subtaskDoneCount": 0,
+            "subtaskTotalCount": 0
+          },
+          {
+            "id": "6a74aa77f7c83e75145b6562",
+            "title": "client Verification Enabled",
+            "priority": "MEDIUM",
+            "status": "COMPLETED",
+            "overdue": false,
+            "recurringIndicator": false,
+            "site": {
+              "id": "6457a4395eab8019701dacc5",
+              "name": "acuanix-el higaz"
+            },
+            "shift": null,
+            "startDateTime": [
+              2026,
+              8,
+              6,
+              18,
+              37,
+              40
+            ],
+            "dueDateTime": [
+              2026,
+              8,
+              29,
+              18,
+              37,
+              44
+            ],
+            "assignmentType": "INDIVIDUAL",
+            "assignees": [
+              {
+                "id": "69f9c62e97376a3eed929ec3",
+                "name": "Lara Mohamed",
+                "lead": false
+              }
+            ],
+            "lead": {
+              "id": "69f9c62e97376a3eed929ec3",
+              "name": "Lara Mohamed",
+              "lead": false
+            },
+            "leadEmployeeId": "69f9c62e97376a3eed929ec3",
+            "subtaskDoneCount": 0,
+            "subtaskTotalCount": 0
+          },
+          {
+            "id": "6a81b2c69cf7326e0f78dde0",
+            "title": "test web",
+            "priority": "MEDIUM",
+            "status": "COMPLETED",
+            "overdue": false,
+            "recurringIndicator": false,
+            "site": {
+              "id": "6457a4395eab8019701dacc5",
+              "name": "acuanix-el higaz"
+            },
+            "shift": null,
+            "startDateTime": [
+              2026,
+              8,
+              17,
+              15,
+              50,
+              7
+            ],
+            "dueDateTime": [
+              2026,
+              8,
+              31,
+              15,
+              50,
+              17
+            ],
+            "assignmentType": "INDIVIDUAL",
+            "assignees": [
+              {
+                "id": "69f9c62e97376a3eed929ec3",
+                "name": "Lara Mohamed",
+                "lead": false
+              }
+            ],
+            "lead": {
+              "id": "69f9c62e97376a3eed929ec3",
+              "name": "Lara Mohamed",
+              "lead": false
+            },
+            "leadEmployeeId": "69f9c62e97376a3eed929ec3",
+            "subtaskDoneCount": 0,
+            "subtaskTotalCount": 0
+          },
+          {
+            "id": "6a81c7f89cf7326e0f78de1b",
+            "title": "documentaion",
+            "priority": "HIGH",
+            "status": "COMPLETED",
+            "overdue": false,
+            "recurringIndicator": false,
+            "site": {
+              "id": "6457a4395eab8019701dacc5",
+              "name": "acuanix-el higaz"
+            },
+            "shift": null,
+            "startDateTime": [
+              2026,
+              8,
+              17,
+              17,
+              16,
+              46
+            ],
+            "dueDateTime": [
+              2026,
+              8,
+              31,
+              17,
+              16,
+              54
+            ],
+            "assignmentType": "INDIVIDUAL",
+            "assignees": [
+              {
+                "id": "69f9c62e97376a3eed929ec3",
+                "name": "Lara Mohamed",
+                "lead": false
+              }
+            ],
+            "lead": {
+              "id": "69f9c62e97376a3eed929ec3",
+              "name": "Lara Mohamed",
+              "lead": false
+            },
+            "leadEmployeeId": "69f9c62e97376a3eed929ec3",
+            "subtaskDoneCount": 0,
+            "subtaskTotalCount": 0
+          },
+          {
+            "id": "6a83284a88aec923aeafa9e5",
+            "title": "Task Validation",
+            "priority": "MEDIUM",
+            "status": "COMPLETED",
+            "overdue": false,
+            "recurringIndicator": false,
+            "site": {
+              "id": "69ad3f30a981e856598569d9",
+              "name": "south benedict"
+            },
+            "shift": null,
+            "startDateTime": [
+              2026,
+              8,
+              1,
+              18,
+              23,
+              18
+            ],
+            "dueDateTime": [
+              2026,
+              8,
+              31,
+              18,
+              23,
+              21
+            ],
+            "assignmentType": "INDIVIDUAL",
+            "assignees": [
+              {
+                "id": "6a7f1cd3463c100da865ceca",
+                "name": "work everyday",
+                "lead": false
+              }
+            ],
+            "lead": {
+              "id": "6a7f1cd3463c100da865ceca",
+              "name": "work everyday",
+              "lead": false
+            },
+            "leadEmployeeId": "6a7f1cd3463c100da865ceca",
+            "subtaskDoneCount": 1,
+            "subtaskTotalCount": 1
+          },
+          {
+            "id": "6a9473726ad64a420f1b891d",
+            "title": "Docs",
+            "priority": "MEDIUM",
+            "status": "COMPLETED",
+            "overdue": false,
+            "recurringIndicator": false,
+            "site": {
+              "id": "69ad3f30a981e856598569d9",
+              "name": "south benedict"
+            },
+            "shift": null,
+            "startDateTime": [
+              2026,
+              8,
+              30,
+              21,
+              15,
+              12
+            ],
+            "dueDateTime": [
+              2026,
+              8,
+              31,
+              21,
+              16,
+              17
+            ],
+            "assignmentType": "INDIVIDUAL",
+            "assignees": [
+              {
+                "id": "69d62ec35e6945229b096827",
+                "name": "Mo Tarek",
+                "lead": false
+              }
+            ],
+            "lead": {
+              "id": "69d62ec35e6945229b096827",
+              "name": "Mo Tarek",
+              "lead": false
+            },
+            "leadEmployeeId": "69d62ec35e6945229b096827",
+            "subtaskDoneCount": 0,
+            "subtaskTotalCount": 0
+          },
+          {
+            "id": "6a95336e6ad64a420f1b89b7",
+            "title": "In progress not clocked in",
+            "priority": "MEDIUM",
+            "status": "COMPLETED",
+            "overdue": false,
+            "recurringIndicator": false,
+            "site": {
+              "id": "69ad3f30a981e856598569d9",
+              "name": "south benedict"
+            },
+            "shift": null,
+            "startDateTime": [
+              2026,
+              8,
+              31,
+              9,
+              54
+            ],
+            "dueDateTime": [
+              2026,
+              9,
+              1,
+              10,
+              54
+            ],
+            "assignmentType": "INDIVIDUAL",
+            "assignees": [
+              {
+                "id": "69d62ec35e6945229b096827",
+                "name": "Mo Tarek",
+                "lead": false
+              }
+            ],
+            "lead": {
+              "id": "69d62ec35e6945229b096827",
+              "name": "Mo Tarek",
+              "lead": false
+            },
+            "leadEmployeeId": "69d62ec35e6945229b096827",
+            "subtaskDoneCount": 0,
+            "subtaskTotalCount": 0
+          },
+          {
+            "id": "6a96c41329b4d678a550017b",
+            "title": "overdue notification",
+            "priority": "MEDIUM",
+            "status": "COMPLETED",
+            "overdue": false,
+            "recurringIndicator": false,
+            "site": {
+              "id": "69ad3f30a981e856598569d9",
+              "name": "south benedict"
+            },
+            "shift": null,
+            "startDateTime": [
+              2026,
+              9,
+              1,
+              13,
+              23,
+              20
+            ],
+            "dueDateTime": [
+              2026,
+              9,
+              1,
+              15,
+              28,
+              31
+            ],
+            "assignmentType": "INDIVIDUAL",
+            "assignees": [
+              {
+                "id": "69d62ec35e6945229b096827",
+                "name": "Mo Tarek",
+                "lead": false
+              }
+            ],
+            "lead": {
+              "id": "69d62ec35e6945229b096827",
+              "name": "Mo Tarek",
+              "lead": false
+            },
+            "leadEmployeeId": "69d62ec35e6945229b096827",
+            "subtaskDoneCount": 1,
+            "subtaskTotalCount": 1
+          },
+          {
+            "id": "6a96d08429b4d678a55001bf",
+            "title": "geofence notification",
+            "priority": "LOW",
+            "status": "COMPLETED",
+            "overdue": false,
+            "recurringIndicator": false,
+            "site": {
+              "id": "69ad3f30a981e856598569d9",
+              "name": "south benedict"
+            },
+            "shift": null,
+            "startDateTime": [
+              2026,
+              9,
+              1,
+              16,
+              17,
+              28
+            ],
+            "dueDateTime": [
+              2026,
+              9,
+              1,
+              16,
+              21,
+              32
+            ],
+            "assignmentType": "INDIVIDUAL",
+            "assignees": [
+              {
+                "id": "69d62ec35e6945229b096827",
+                "name": "Mo Tarek",
+                "lead": false
+              }
+            ],
+            "lead": {
+              "id": "69d62ec35e6945229b096827",
+              "name": "Mo Tarek",
+              "lead": false
+            },
+            "leadEmployeeId": "69d62ec35e6945229b096827",
+            "subtaskDoneCount": 0,
+            "subtaskTotalCount": 0
+          },
+          {
+            "id": "6abbc3857263dd7a9c1f17fc",
+            "title": "Test country code",
+            "priority": "URGENT",
+            "status": "COMPLETED",
+            "overdue": false,
+            "recurringIndicator": false,
+            "site": {
+              "id": "69ad3f30a981e856598569d9",
+              "name": "south benedict"
+            },
+            "shift": null,
+            "startDateTime": [
+              2026,
+              9,
+              28,
+              16,
+              54,
+              11
+            ],
+            "dueDateTime": [
+              2026,
+              9,
+              29,
+              17,
+              54,
+              16
+            ],
+            "assignmentType": "INDIVIDUAL",
+            "assignees": [
+              {
+                "id": "69d62ec35e6945229b096827",
+                "name": "Mo Tarek",
+                "lead": false
+              }
+            ],
+            "lead": {
+              "id": "69d62ec35e6945229b096827",
+              "name": "Mo Tarek",
+              "lead": false
+            },
+            "leadEmployeeId": "69d62ec35e6945229b096827",
+            "subtaskDoneCount": 0,
+            "subtaskTotalCount": 0
+          },
+          {
+            "id": "6a5cdc369d9d40103a8d2333",
+            "title": "QQQ",
+            "priority": "LOW",
+            "status": "COMPLETED",
+            "overdue": false,
+            "recurringIndicator": false,
+            "site": {
+              "id": "6718f12047bb640703a7ed4e",
+              "name": "مسجد محمد محجوب"
+            },
+            "shift": {
+              "id": "6a1d82415d39957d32a5914c",
+              "name": "For Ann VAC",
+              "recurring": false
+            },
+            "startDateTime": [
+              2026,
+              7,
+              19,
+              14,
+              15,
+              42
+            ],
+            "dueDateTime": [
+              2026,
+              9,
+              30,
+              14,
+              15,
+              45
+            ],
+            "assignmentType": "TEAM",
+            "assignees": [
+              {
+                "id": "64579f8f2279b657a41b6e59",
+                "name": "Omar abdelhady",
+                "lead": true
+              },
+              {
+                "id": "6559f162ca50556ebb16a111",
+                "name": "Salma Ahmed",
+                "lead": false
+              },
+              {
+                "id": "66004be1962daf5ef6a3865a",
+                "name": "محمد طارق",
+                "lead": false
+              },
+              {
+                "id": "686b86d70a1b7814b2d54527",
+                "name": "محمد طارق عيسى",
+                "lead": false
+              },
+              {
+                "id": "688b734ac587aa43144c05e5",
+                "name": "خلود سيد",
+                "lead": false
+              }
+            ],
+            "lead": {
+              "id": "64579f8f2279b657a41b6e59",
+              "name": "Omar abdelhady",
+              "lead": true
+            },
+            "leadEmployeeId": "64579f8f2279b657a41b6e59",
+            "subtaskDoneCount": 1,
+            "subtaskTotalCount": 5
+          },
+          {
+            "id": "6a32a4a8729dd22eb96338d6",
+            "title": "www",
+            "priority": "URGENT",
+            "status": "IN_PROGRESS",
+            "overdue": true,
+            "recurringIndicator": false,
+            "site": {
+              "id": "6457a4395eab8019701dacc5",
+              "name": "acuanix-el higaz"
+            },
+            "shift": {
+              "id": "697f1934a66147592121a48d",
+              "name": "10 minutes workplan",
+              "recurring": false
+            },
+            "startDateTime": [
+              2026,
+              6,
+              16,
+              13,
+              43,
+              7
+            ],
+            "dueDateTime": [
+              2026,
+              6,
+              17,
+              13,
+              43,
+              6,
+              291000000
+            ],
+            "assignmentType": "TEAM",
+            "assignees": [
+              {
+                "id": "6a84338acb95a90d4764e052",
+                "name": "new emp",
+                "lead": true
+              }
+            ],
+            "lead": {
+              "id": "6a84338acb95a90d4764e052",
+              "name": "new emp",
+              "lead": true
+            },
+            "leadEmployeeId": "6a84338acb95a90d4764e052",
+            "subtaskDoneCount": 0,
+            "subtaskTotalCount": 0
+          },
+          {
+            "id": "6a37df2c6d3fe32fd8cc5cd5",
+            "title": "Task three",
+            "priority": "URGENT",
+            "status": "IN_PROGRESS",
+            "overdue": true,
+            "recurringIndicator": false,
+            "site": {
+              "id": "6457a4395eab8019701dacc5",
+              "name": "acuanix-el higaz"
+            },
+            "shift": null,
+            "startDateTime": [
+              2026,
+              6,
+              4,
+              12,
+              54,
+              50
+            ],
+            "dueDateTime": [
+              2026,
+              6,
+              21,
+              12,
+              54,
+              49,
+              918000000
+            ],
+            "assignmentType": "TEAM",
+            "assignees": [
+              {
+                "id": "69e75c6fd5cf181ffe568e9d",
+                "name": "Taha Mo",
+                "lead": true
+              }
+            ],
+            "lead": {
+              "id": "69e75c6fd5cf181ffe568e9d",
+              "name": "Taha Mo",
+              "lead": true
+            },
+            "leadEmployeeId": "69e75c6fd5cf181ffe568e9d",
+            "subtaskDoneCount": 0,
+            "subtaskTotalCount": 0
+          },
+          {
+            "id": "6a37fb17c779181c11a9a601",
+            "title": "test1",
+            "priority": "MEDIUM",
+            "status": "IN_PROGRESS",
+            "overdue": true,
+            "recurringIndicator": false,
+            "site": {
+              "id": "6718f12047bb640703a7ed4e",
+              "name": "مسجد محمد محجوب"
+            },
+            "shift": null,
+            "startDateTime": [
+              2026,
+              6,
+              20,
+              17,
+              27
+            ],
+            "dueDateTime": [
+              2026,
+              6,
+              23,
+              17,
+              27
+            ],
+            "assignmentType": "TEAM",
+            "assignees": [
+              {
+                "id": "64579f8f2279b657a41b6e59",
+                "name": "Omar abdelhady",
+                "lead": true
+              },
+              {
+                "id": "686b86d70a1b7814b2d54527",
+                "name": "محمد طارق عيسى",
+                "lead": false
+              }
+            ],
+            "lead": {
+              "id": "64579f8f2279b657a41b6e59",
+              "name": "Omar abdelhady",
+              "lead": true
+            },
+            "leadEmployeeId": "64579f8f2279b657a41b6e59",
+            "subtaskDoneCount": 0,
+            "subtaskTotalCount": 0
+          },
+          {
+            "id": "6a3ba965a2f8bc17ca609565",
+            "title": "Motarek",
+            "priority": "MEDIUM",
+            "status": "IN_PROGRESS",
+            "overdue": true,
+            "recurringIndicator": false,
+            "site": {
+              "id": "68309059282f6c25518d1e0f",
+              "name": "maadi"
+            },
+            "shift": null,
+            "startDateTime": [
+              2026,
+              6,
+              24,
+              12,
+              45,
+              36
+            ],
+            "dueDateTime": [
+              2026,
+              6,
+              24,
+              14,
+              45
+            ],
+            "assignmentType": "TEAM",
+            "assignees": [
+              {
+                "id": "686b86d70a1b7814b2d54527",
+                "name": "محمد طارق عيسى",
+                "lead": true
+              },
+              {
+                "id": "688b734ac587aa43144c05e5",
+                "name": "خلود سيد",
+                "lead": false
+              }
+            ],
+            "lead": {
+              "id": "686b86d70a1b7814b2d54527",
+              "name": "محمد طارق عيسى",
+              "lead": true
+            },
+            "leadEmployeeId": "686b86d70a1b7814b2d54527",
+            "subtaskDoneCount": 1,
+            "subtaskTotalCount": 1
+          },
+          {
+            "id": "6a3be969f6025e7d8d43b1b0",
+            "title": "Task tane for tarek",
+            "priority": "MEDIUM",
+            "status": "IN_PROGRESS",
+            "overdue": true,
+            "recurringIndicator": false,
+            "site": {
+              "id": "68309059282f6c25518d1e0f",
+              "name": "maadi"
+            },
+            "shift": null,
+            "startDateTime": [
+              2026,
+              6,
+              24,
+              17,
+              26,
+              47
+            ],
+            "dueDateTime": [
+              2026,
+              6,
+              24,
+              19,
+              26
+            ],
+            "assignmentType": "INDIVIDUAL",
+            "assignees": [
+              {
+                "id": "686b86d70a1b7814b2d54527",
+                "name": "محمد طارق عيسى",
+                "lead": false
+              }
+            ],
+            "lead": {
+              "id": "686b86d70a1b7814b2d54527",
+              "name": "محمد طارق عيسى",
+              "lead": false
+            },
+            "leadEmployeeId": "686b86d70a1b7814b2d54527",
+            "subtaskDoneCount": 0,
+            "subtaskTotalCount": 0
+          },
+          {
+            "id": "6a3f7fbb26ea6b2d7aca995a",
+            "title": "Test status test",
+            "priority": "URGENT",
+            "status": "IN_PROGRESS",
+            "overdue": true,
+            "recurringIndicator": false,
+            "site": {
+              "id": "659d12f64fb27a3557561d1c",
+              "name": "aa"
+            },
+            "shift": null,
+            "startDateTime": [
+              2026,
+              6,
+              29,
+              7,
+              45,
+              40
+            ],
+            "dueDateTime": [
+              2026,
+              6,
+              30,
+              7,
+              45,
+              48
+            ],
+            "assignmentType": "INDIVIDUAL",
+            "assignees": [
+              {
+                "id": "686b86d70a1b7814b2d54527",
+                "name": "محمد طارق عيسى",
+                "lead": false
+              }
+            ],
+            "lead": {
+              "id": "686b86d70a1b7814b2d54527",
+              "name": "محمد طارق عيسى",
+              "lead": false
+            },
+            "leadEmployeeId": "686b86d70a1b7814b2d54527",
+            "subtaskDoneCount": 0,
+            "subtaskTotalCount": 1
+          },
+          {
+            "id": "6a3a4049e58f61b2cf59f054",
+            "title": "asas",
+            "priority": "MEDIUM",
+            "status": "IN_PROGRESS",
+            "overdue": true,
+            "recurringIndicator": false,
+            "site": {
+              "id": "69ee28e0d176ef5934c0f504",
+              "name": "internet plus 1"
+            },
+            "shift": null,
+            "startDateTime": [
+              2026,
+              6,
+              20,
+              13,
+              11,
+              49,
+              20000000
+            ],
+            "dueDateTime": [
+              2026,
+              6,
+              30,
+              13,
+              11,
+              50
+            ],
+            "assignmentType": "INDIVIDUAL",
+            "assignees": [
+              {
+                "id": "686b86d70a1b7814b2d54527",
+                "name": "محمد طارق عيسى",
+                "lead": false
+              }
+            ],
+            "lead": {
+              "id": "686b86d70a1b7814b2d54527",
+              "name": "محمد طارق عيسى",
+              "lead": false
+            },
+            "leadEmployeeId": "686b86d70a1b7814b2d54527",
+            "subtaskDoneCount": 0,
+            "subtaskTotalCount": 0
+          },
+          {
+            "id": "6a4bf2ea954d2177da6ce013",
+            "title": "By head",
+            "priority": "MEDIUM",
+            "status": "IN_PROGRESS",
+            "overdue": true,
+            "recurringIndicator": false,
+            "site": {
+              "id": "687d3745672e7063f10c474c",
+              "name": "2 hours"
+            },
+            "shift": null,
+            "startDateTime": [
+              2026,
+              7,
+              6,
+              21,
+              21,
+              17
+            ],
+            "dueDateTime": [
+              2026,
+              7,
+              6,
+              22,
+              21
+            ],
+            "assignmentType": "INDIVIDUAL",
+            "assignees": [
+              {
+                "id": "6a3915ff74d0425003ddf206",
+                "name": "Mohamed Taha",
+                "lead": false
+              }
+            ],
+            "lead": {
+              "id": "6a3915ff74d0425003ddf206",
+              "name": "Mohamed Taha",
+              "lead": false
+            },
+            "leadEmployeeId": "6a3915ff74d0425003ddf206",
+            "subtaskDoneCount": 0,
+            "subtaskTotalCount": 1
+          },
+          {
+            "id": "6a4bf3af954d2177da6ce018",
+            "title": "Task for taha team member",
+            "priority": "MEDIUM",
+            "status": "IN_PROGRESS",
+            "overdue": true,
+            "recurringIndicator": false,
+            "site": {
+              "id": "687d3745672e7063f10c474c",
+              "name": "2 hours"
+            },
+            "shift": null,
+            "startDateTime": [
+              2026,
+              7,
+              6,
+              21,
+              27,
+              16
+            ],
+            "dueDateTime": [
+              2026,
+              7,
+              6,
+              22,
+              27
+            ],
+            "assignmentType": "TEAM",
+            "assignees": [
+              {
+                "id": "6a1d76c5c3289a3d2e4fbeaa",
+                "name": "Test Supervisior",
+                "lead": true
+              },
+              {
+                "id": "6a1d7990c3289a3d2e4fbeac",
+                "name": "super added by head",
+                "lead": false
+              },
+              {
+                "id": "6a1d8befc3289a3d2e4fbeaf",
+                "name": "SV added by sv",
+                "lead": false
+              },
+              {
+                "id": "6a3915ff74d0425003ddf206",
+                "name": "Mohamed Taha",
+                "lead": false
+              }
+            ],
+            "lead": {
+              "id": "6a1d76c5c3289a3d2e4fbeaa",
+              "name": "Test Supervisior",
+              "lead": true
+            },
+            "leadEmployeeId": "6a1d76c5c3289a3d2e4fbeaa",
+            "subtaskDoneCount": 0,
+            "subtaskTotalCount": 0
+          },
+          {
+            "id": "6a5695ce9d9d40103a8d2318",
+            "title": "Kol 7aga",
+            "priority": "LOW",
+            "status": "IN_PROGRESS",
+            "overdue": true,
+            "recurringIndicator": false,
+            "site": {
+              "id": "6718f12047bb640703a7ed4e",
+              "name": "مسجد محمد محجوب"
+            },
+            "shift": null,
+            "startDateTime": [
+              2026,
+              7,
+              14,
+              23,
+              0,
+              42
+            ],
+            "dueDateTime": [
+              2026,
+              7,
+              15,
+              0,
+              1
+            ],
+            "assignmentType": "TEAM",
+            "assignees": [
+              {
+                "id": "64579f8f2279b657a41b6e59",
+                "name": "Omar abdelhady",
+                "lead": false
+              },
+              {
+                "id": "6559f162ca50556ebb16a111",
+                "name": "Salma Ahmed",
+                "lead": false
+              },
+              {
+                "id": "686b86d70a1b7814b2d54527",
+                "name": "محمد طارق عيسى",
+                "lead": true
+              },
+              {
+                "id": "688b734ac587aa43144c05e5",
+                "name": "خلود سيد",
+                "lead": false
+              },
+              {
+                "id": "692c6e3e3ae1a355170114e9",
+                "name": "salah Mohamed",
+                "lead": false
+              },
+              {
+                "id": "695b950e9bfc572d6b5c9675",
+                "name": "Aisha Omar",
+                "lead": false
+              },
+              {
+                "id": "69c4cefb16186b52e3abc498",
+                "name": "test emb last",
+                "lead": false
+              }
+            ],
+            "lead": {
+              "id": "686b86d70a1b7814b2d54527",
+              "name": "محمد طارق عيسى",
+              "lead": true
+            },
+            "leadEmployeeId": "686b86d70a1b7814b2d54527",
+            "subtaskDoneCount": 1,
+            "subtaskTotalCount": 2
+          },
+          {
+            "id": "6a42205f16338b2f2b363d71",
+            "title": "qqq",
+            "priority": "URGENT",
+            "status": "IN_PROGRESS",
+            "overdue": true,
+            "recurringIndicator": false,
+            "site": {
+              "id": "659d12f64fb27a3557561d1c",
+              "name": "aa"
+            },
+            "shift": null,
+            "startDateTime": [
+              2026,
+              6,
+              7,
+              7,
+              35,
+              8
+            ],
+            "dueDateTime": [
+              2026,
+              7,
+              22,
+              7,
+              35,
+              7
+            ],
+            "assignmentType": "TEAM",
+            "assignees": [
+              {
+                "id": "688b734ac587aa43144c05e5",
+                "name": "خلود سيد",
+                "lead": false
+              },
+              {
+                "id": "68907e98dc2fa71d730be786",
+                "name": "10 hours Employee 3",
+                "lead": true
+              }
+            ],
+            "lead": {
+              "id": "68907e98dc2fa71d730be786",
+              "name": "10 hours Employee 3",
+              "lead": true
+            },
+            "leadEmployeeId": "68907e98dc2fa71d730be786",
+            "subtaskDoneCount": 0,
+            "subtaskTotalCount": 0
+          },
+          {
+            "id": "6a6b5dbd08708f4d9ef94cca",
+            "title": "Kamal1",
+            "priority": "HIGH",
+            "status": "IN_PROGRESS",
+            "overdue": true,
+            "recurringIndicator": false,
+            "site": {
+              "id": "68309059282f6c25518d1e0f",
+              "name": "maadi"
+            },
+            "shift": null,
+            "startDateTime": [
+              2026,
+              7,
+              30,
+              17,
+              20,
+              21
+            ],
+            "dueDateTime": [
+              2026,
+              7,
+              31,
+              17,
+              20
+            ],
+            "assignmentType": "INDIVIDUAL",
+            "assignees": [
+              {
+                "id": "686b86d70a1b7814b2d54527",
+                "name": "محمد طارق عيسى",
+                "lead": false
+              }
+            ],
+            "lead": {
+              "id": "686b86d70a1b7814b2d54527",
+              "name": "محمد طارق عيسى",
+              "lead": false
+            },
+            "leadEmployeeId": "686b86d70a1b7814b2d54527",
+            "subtaskDoneCount": 0,
+            "subtaskTotalCount": 0
+          },
+          {
+            "id": "6a748789f7c83e75145b650d",
+            "title": "reassign notification",
+            "priority": "MEDIUM",
+            "status": "IN_PROGRESS",
+            "overdue": true,
+            "recurringIndicator": false,
+            "site": {
+              "id": "6457a4395eab8019701dacc5",
+              "name": "acuanix-el higaz"
+            },
+            "shift": null,
+            "startDateTime": [
+              2026,
+              8,
+              5,
+              15,
+              14,
+              40
+            ],
+            "dueDateTime": [
+              2026,
+              8,
+              6,
+              16,
+              9,
+              14
+            ],
+            "assignmentType": "INDIVIDUAL",
+            "assignees": [
+              {
+                "id": "6a32a94c11e3e42cb6fa322d",
+                "name": "Flexbile For Sites/Shift",
+                "lead": false
+              }
+            ],
+            "lead": {
+              "id": "6a32a94c11e3e42cb6fa322d",
+              "name": "Flexbile For Sites/Shift",
+              "lead": false
+            },
+            "leadEmployeeId": "6a32a94c11e3e42cb6fa322d",
+            "subtaskDoneCount": 0,
+            "subtaskTotalCount": 0
+          },
+          {
+            "id": "6a748917f7c83e75145b6522",
+            "title": "individual with subtask for reassign notification",
+            "priority": "LOW",
+            "status": "IN_PROGRESS",
+            "overdue": true,
+            "recurringIndicator": false,
+            "site": {
+              "id": "6457a4395eab8019701dacc5",
+              "name": "acuanix-el higaz"
+            },
+            "shift": null,
+            "startDateTime": [
+              2026,
+              8,
+              5,
+              16,
+              15,
+              22
+            ],
+            "dueDateTime": [
+              2026,
+              8,
+              6,
+              17,
+              15,
+              27
+            ],
+            "assignmentType": "INDIVIDUAL",
+            "assignees": [
+              {
+                "id": "6a32a94c11e3e42cb6fa322d",
+                "name": "Flexbile For Sites/Shift",
+                "lead": false
+              }
+            ],
+            "lead": {
+              "id": "6a32a94c11e3e42cb6fa322d",
+              "name": "Flexbile For Sites/Shift",
+              "lead": false
+            },
+            "leadEmployeeId": "6a32a94c11e3e42cb6fa322d",
+            "subtaskDoneCount": 1,
+            "subtaskTotalCount": 1
+          },
+          {
+            "id": "6a7adb94728ba1769c48604e",
+            "title": "Quick Approval Test",
+            "priority": "MEDIUM",
+            "status": "IN_PROGRESS",
+            "overdue": true,
+            "recurringIndicator": false,
+            "site": {
+              "id": "69ad3f30a981e856598569d9",
+              "name": "south benedict"
+            },
+            "shift": null,
+            "startDateTime": [
+              2026,
+              8,
+              10,
+              11,
+              20,
+              54
+            ],
+            "dueDateTime": [
+              2026,
+              8,
+              12,
+              11,
+              20,
+              57
+            ],
+            "assignmentType": "INDIVIDUAL",
+            "assignees": [
+              {
+                "id": "69f1ec32a91db1704b5e4465",
+                "name": "Ahmed2222 Nagy",
+                "lead": false
+              }
+            ],
+            "lead": {
+              "id": "69f1ec32a91db1704b5e4465",
+              "name": "Ahmed2222 Nagy",
+              "lead": false
+            },
+            "leadEmployeeId": "69f1ec32a91db1704b5e4465",
+            "subtaskDoneCount": 0,
+            "subtaskTotalCount": 0
+          },
+          {
+            "id": "6a80fe9a9cf7326e0f78dc79",
+            "title": "Test Code",
+            "priority": "HIGH",
+            "status": "IN_PROGRESS",
+            "overdue": true,
+            "recurringIndicator": false,
+            "site": {
+              "id": "69ad3f30a981e856598569d9",
+              "name": "south benedict"
+            },
+            "shift": null,
+            "startDateTime": [
+              2026,
+              8,
+              16,
+              3,
+              16
+            ],
+            "dueDateTime": [
+              2026,
+              8,
+              16,
+              3,
+              17
+            ],
+            "assignmentType": "INDIVIDUAL",
+            "assignees": [
+              {
+                "id": "67fcfa5be2afa0166b91bed8",
+                "name": "Retag Mohammed",
+                "lead": false
+              }
+            ],
+            "lead": {
+              "id": "67fcfa5be2afa0166b91bed8",
+              "name": "Retag Mohammed",
+              "lead": false
+            },
+            "leadEmployeeId": "67fcfa5be2afa0166b91bed8",
+            "subtaskDoneCount": 0,
+            "subtaskTotalCount": 0
+          },
+          {
+            "id": "6a82115f9cf7326e0f78de8a",
+            "title": "pick location",
+            "priority": "MEDIUM",
+            "status": "IN_PROGRESS",
+            "overdue": true,
+            "recurringIndicator": false,
+            "site": {
+              "id": "69ad3f30a981e856598569d9",
+              "name": "south benedict"
+            },
+            "shift": null,
+            "startDateTime": [
+              2026,
+              8,
+              16,
+              19,
+              41,
+              5
+            ],
+            "dueDateTime": [
+              2026,
+              8,
+              22,
+              22,
+              47
+            ],
+            "assignmentType": "TEAM",
+            "assignees": [
+              {
+                "id": "6a7f1cd3463c100da865ceca",
+                "name": "work everyday",
+                "lead": true
+              },
+              {
+                "id": "69d62ec35e6945229b096827",
+                "name": "Mo Tarek",
+                "lead": false
+              }
+            ],
+            "lead": {
+              "id": "6a7f1cd3463c100da865ceca",
+              "name": "work everyday",
+              "lead": true
+            },
+            "leadEmployeeId": "6a7f1cd3463c100da865ceca",
+            "subtaskDoneCount": 0,
+            "subtaskTotalCount": 0
+          },
+          {
+            "id": "6a7490eaf7c83e75145b6549",
+            "title": "diaa",
+            "priority": "MEDIUM",
+            "status": "IN_PROGRESS",
+            "overdue": true,
+            "recurringIndicator": false,
+            "site": {
+              "id": "6457a4395eab8019701dacc5",
+              "name": "acuanix-el higaz"
+            },
+            "shift": null,
+            "startDateTime": [
+              2026,
+              8,
+              1,
+              16,
+              45,
+              38
+            ],
+            "dueDateTime": [
+              2026,
+              8,
+              26,
+              16,
+              45,
+              43
+            ],
+            "assignmentType": "INDIVIDUAL",
+            "assignees": [
+              {
+                "id": "682fc32057a7b21fa23449dd",
+                "name": "rana raafat",
+                "lead": false
+              }
+            ],
+            "lead": {
+              "id": "682fc32057a7b21fa23449dd",
+              "name": "rana raafat",
+              "lead": false
+            },
+            "leadEmployeeId": "682fc32057a7b21fa23449dd",
+            "subtaskDoneCount": 0,
+            "subtaskTotalCount": 0
+          },
+          {
+            "id": "6a8c4dfa89279a10b2599467",
+            "title": "m salah",
+            "priority": "LOW",
+            "status": "IN_PROGRESS",
+            "overdue": true,
+            "recurringIndicator": false,
+            "site": {
+              "id": "6457a4395eab8019701dacc5",
+              "name": "acuanix-el higaz"
+            },
+            "shift": null,
+            "startDateTime": [
+              2026,
+              8,
+              24,
+              16,
+              57,
+              56
+            ],
+            "dueDateTime": [
+              2026,
+              8,
+              26,
+              16,
+              57,
+              57
+            ],
+            "assignmentType": "INDIVIDUAL",
+            "assignees": [
+              {
+                "id": "6968d0a40eb7d94471a2c0a3",
+                "name": "Omar Mohammad Tarek",
+                "lead": false
+              }
+            ],
+            "lead": {
+              "id": "6968d0a40eb7d94471a2c0a3",
+              "name": "Omar Mohammad Tarek",
+              "lead": false
+            },
+            "leadEmployeeId": "6968d0a40eb7d94471a2c0a3",
+            "subtaskDoneCount": 0,
+            "subtaskTotalCount": 0
+          },
+          {
+            "id": "6a9014941c54474438a2f62b",
+            "title": "test overdue",
+            "priority": "MEDIUM",
+            "status": "IN_PROGRESS",
+            "overdue": true,
+            "recurringIndicator": false,
+            "site": {
+              "id": "69ad3f30a981e856598569d9",
+              "name": "south benedict"
+            },
+            "shift": null,
+            "startDateTime": [
+              2026,
+              8,
+              26,
+              13,
+              39,
+              28
+            ],
+            "dueDateTime": [
+              2026,
+              8,
+              27,
+              13,
+              43,
+              35
+            ],
+            "assignmentType": "INDIVIDUAL",
+            "assignees": [
+              {
+                "id": "69ad442ae83edd5479fec11d",
+                "name": "Sandra Test Payroll",
+                "lead": false
+              }
+            ],
+            "lead": {
+              "id": "69ad442ae83edd5479fec11d",
+              "name": "Sandra Test Payroll",
+              "lead": false
+            },
+            "leadEmployeeId": "69ad442ae83edd5479fec11d",
+            "subtaskDoneCount": 0,
+            "subtaskTotalCount": 1
+          },
+          {
+            "id": "6a8c4e3089279a10b259946b",
+            "title": "m salah 2",
+            "priority": "LOW",
+            "status": "IN_PROGRESS",
+            "overdue": true,
+            "recurringIndicator": false,
+            "site": {
+              "id": "6457a4395eab8019701dacc5",
+              "name": "acuanix-el higaz"
+            },
+            "shift": null,
+            "startDateTime": [
+              2026,
+              8,
+              24,
+              16,
+              59,
+              2
+            ],
+            "dueDateTime": [
+              2026,
+              8,
+              27,
+              16,
+              59,
+              3
+            ],
+            "assignmentType": "INDIVIDUAL",
+            "assignees": [
+              {
+                "id": "6a32c1654af54e032c4e242c",
+                "name": "assign diff wp",
+                "lead": false
+              }
+            ],
+            "lead": {
+              "id": "6a32c1654af54e032c4e242c",
+              "name": "assign diff wp",
+              "lead": false
+            },
+            "leadEmployeeId": "6a32c1654af54e032c4e242c",
+            "subtaskDoneCount": 0,
+            "subtaskTotalCount": 0
+          },
+          {
+            "id": "6a74939cf7c83e75145b654f",
+            "title": "basem",
+            "priority": "LOW",
+            "status": "IN_PROGRESS",
+            "overdue": true,
+            "recurringIndicator": false,
+            "site": {
+              "id": "6457a4395eab8019701dacc5",
+              "name": "acuanix-el higaz"
+            },
+            "shift": null,
+            "startDateTime": [
+              2026,
+              8,
+              2,
+              16,
+              59,
+              53
+            ],
+            "dueDateTime": [
+              2026,
+              8,
+              27,
+              16,
+              59,
+              56
+            ],
+            "assignmentType": "INDIVIDUAL",
+            "assignees": [
+              {
+                "id": "682fc32057a7b21fa23449dd",
+                "name": "rana raafat",
+                "lead": false
+              }
+            ],
+            "lead": {
+              "id": "682fc32057a7b21fa23449dd",
+              "name": "rana raafat",
+              "lead": false
+            },
+            "leadEmployeeId": "682fc32057a7b21fa23449dd",
+            "subtaskDoneCount": 0,
+            "subtaskTotalCount": 0
+          },
+          {
+            "id": "6a8db4483ab98661cfa7989b",
+            "title": "test omar 2",
+            "priority": "LOW",
+            "status": "IN_PROGRESS",
+            "overdue": true,
+            "recurringIndicator": false,
+            "site": {
+              "id": "6457a4395eab8019701dacc5",
+              "name": "acuanix-el higaz"
+            },
+            "shift": null,
+            "startDateTime": [
+              2026,
+              8,
+              25,
+              18,
+              26,
+              49
+            ],
+            "dueDateTime": [
+              2026,
+              8,
+              27,
+              18,
+              26,
+              50
+            ],
+            "assignmentType": "INDIVIDUAL",
+            "assignees": [
+              {
+                "id": "69f9c62e97376a3eed929ec3",
+                "name": "Lara Mohamed",
+                "lead": false
+              }
+            ],
+            "lead": {
+              "id": "69f9c62e97376a3eed929ec3",
+              "name": "Lara Mohamed",
+              "lead": false
+            },
+            "leadEmployeeId": "69f9c62e97376a3eed929ec3",
+            "subtaskDoneCount": 0,
+            "subtaskTotalCount": 0
+          },
+          {
+            "id": "6a8c4e5889279a10b259946f",
+            "title": "m salah 3",
+            "priority": "LOW",
+            "status": "IN_PROGRESS",
+            "overdue": true,
+            "recurringIndicator": false,
+            "site": {
+              "id": "6457a4395eab8019701dacc5",
+              "name": "acuanix-el higaz"
+            },
+            "shift": null,
+            "startDateTime": [
+              2026,
+              8,
+              24,
+              16,
+              59,
+              40
+            ],
+            "dueDateTime": [
+              2026,
+              8,
+              28,
+              16,
+              59,
+              41
+            ],
+            "assignmentType": "INDIVIDUAL",
+            "assignees": [
+              {
+                "id": "6a143b4ebeb4f1341338d836",
+                "name": "Basem Naser",
+                "lead": false
+              }
+            ],
+            "lead": {
+              "id": "6a143b4ebeb4f1341338d836",
+              "name": "Basem Naser",
+              "lead": false
+            },
+            "leadEmployeeId": "6a143b4ebeb4f1341338d836",
+            "subtaskDoneCount": 0,
+            "subtaskTotalCount": 0
+          },
+          {
+            "id": "6a9051a11c54474438a2f6a0",
+            "title": "before and after ",
+            "priority": "MEDIUM",
+            "status": "IN_PROGRESS",
+            "overdue": true,
+            "recurringIndicator": false,
+            "site": {
+              "id": "69ad3f30a981e856598569d9",
+              "name": "south benedict"
+            },
+            "shift": null,
+            "startDateTime": [
+              2026,
+              8,
+              26,
+              18,
+              1,
+              10
+            ],
+            "dueDateTime": [
+              2026,
+              8,
+              28,
+              18,
+              1,
+              16
+            ],
+            "assignmentType": "INDIVIDUAL",
+            "assignees": [
+              {
+                "id": "69ad442ae83edd5479fec11d",
+                "name": "Sandra Test Payroll",
+                "lead": false
+              }
+            ],
+            "lead": {
+              "id": "69ad442ae83edd5479fec11d",
+              "name": "Sandra Test Payroll",
+              "lead": false
+            },
+            "leadEmployeeId": "69ad442ae83edd5479fec11d",
+            "subtaskDoneCount": 0,
+            "subtaskTotalCount": 0
+          },
+          {
+            "id": "6a8adf0db0ee824130f45afb",
+            "title": "ttestt",
+            "priority": "LOW",
+            "status": "IN_PROGRESS",
+            "overdue": true,
+            "recurringIndicator": false,
+            "site": {
+              "id": "6457a4395eab8019701dacc5",
+              "name": "acuanix-el higaz"
+            },
+            "shift": null,
+            "startDateTime": [
+              2026,
+              8,
+              23,
+              14,
+              52,
+              21
+            ],
+            "dueDateTime": [
+              2026,
+              8,
+              29,
+              19,
+              38,
+              54
+            ],
+            "assignmentType": "INDIVIDUAL",
+            "assignees": [
+              {
+                "id": "69f9c62e97376a3eed929ec3",
+                "name": "Lara Mohamed",
+                "lead": false
+              }
+            ],
+            "lead": {
+              "id": "69f9c62e97376a3eed929ec3",
+              "name": "Lara Mohamed",
+              "lead": false
+            },
+            "leadEmployeeId": "69f9c62e97376a3eed929ec3",
+            "subtaskDoneCount": 0,
+            "subtaskTotalCount": 0
+          },
+          {
+            "id": "6a86c3a1b0ee824130f45976",
+            "title": "fix bug document 2",
+            "priority": "LOW",
+            "status": "IN_PROGRESS",
+            "overdue": true,
+            "recurringIndicator": false,
+            "site": {
+              "id": "6457a4395eab8019701dacc5",
+              "name": "acuanix-el higaz"
+            },
+            "shift": null,
+            "startDateTime": [
+              2026,
+              8,
+              20,
+              12,
+              6,
+              15
+            ],
+            "dueDateTime": [
+              2026,
+              8,
+              29,
+              19,
+              44,
+              26
+            ],
+            "assignmentType": "INDIVIDUAL",
+            "assignees": [
+              {
+                "id": "6a5604de81a39e011f59e4b6",
+                "name": "Test Attendance Sheet Creation",
+                "lead": false
+              }
+            ],
+            "lead": {
+              "id": "6a5604de81a39e011f59e4b6",
+              "name": "Test Attendance Sheet Creation",
+              "lead": false
+            },
+            "leadEmployeeId": "6a5604de81a39e011f59e4b6",
+            "subtaskDoneCount": 0,
+            "subtaskTotalCount": 0
+          },
+          {
+            "id": "6a8307ac88aec923aeafa98b",
+            "title": "notification",
+            "priority": "MEDIUM",
+            "status": "IN_PROGRESS",
+            "overdue": true,
+            "recurringIndicator": false,
+            "site": {
+              "id": "69ad3f30a981e856598569d9",
+              "name": "south benedict"
+            },
+            "shift": null,
+            "startDateTime": [
+              2026,
+              8,
+              1,
+              16,
+              6,
+              55
+            ],
+            "dueDateTime": [
+              2026,
+              8,
+              31,
+              16,
+              6,
+              59
+            ],
+            "assignmentType": "INDIVIDUAL",
+            "assignees": [
+              {
+                "id": "6a7f1cd3463c100da865ceca",
+                "name": "work everyday",
+                "lead": false
+              }
+            ],
+            "lead": {
+              "id": "6a7f1cd3463c100da865ceca",
+              "name": "work everyday",
+              "lead": false
+            },
+            "leadEmployeeId": "6a7f1cd3463c100da865ceca",
+            "subtaskDoneCount": 1,
+            "subtaskTotalCount": 1
+          },
+          {
+            "id": "6a7346a8f7c83e75145b63de",
+            "title": "khlood tasks",
+            "priority": "HIGH",
+            "status": "IN_PROGRESS",
+            "overdue": true,
+            "recurringIndicator": false,
+            "site": {
+              "id": "6718f12047bb640703a7ed4e",
+              "name": "مسجد محمد محجوب"
+            },
+            "shift": null,
+            "startDateTime": [
+              2026,
+              8,
+              6,
+              17,
+              17,
+              41
+            ],
+            "dueDateTime": [
+              2026,
+              8,
+              31,
+              17,
+              17,
+              50
+            ],
+            "assignmentType": "TEAM",
+            "assignees": [
+              {
+                "id": "688b734ac587aa43144c05e5",
+                "name": "خلود سيد",
+                "lead": false
+              },
+              {
+                "id": "692c6e3e3ae1a355170114e9",
+                "name": "salah Mohamed",
+                "lead": true
+              },
+              {
+                "id": "69f9c62e97376a3eed929ec3",
+                "name": "Lara Mohamed",
+                "lead": false
+              }
+            ],
+            "lead": {
+              "id": "692c6e3e3ae1a355170114e9",
+              "name": "salah Mohamed",
+              "lead": true
+            },
+            "leadEmployeeId": "692c6e3e3ae1a355170114e9",
+            "subtaskDoneCount": 0,
+            "subtaskTotalCount": 0
+          },
+          {
+            "id": "6a81915c9cf7326e0f78dd71",
+            "title": "Taskat document tane w talet",
+            "priority": "HIGH",
+            "status": "IN_PROGRESS",
+            "overdue": true,
+            "recurringIndicator": false,
+            "site": {
+              "id": "69ad3f30a981e856598569d9",
+              "name": "south benedict"
+            },
+            "shift": null,
+            "startDateTime": [
+              2026,
+              8,
+              15,
+              13,
+              27,
+              58
+            ],
+            "dueDateTime": [
+              2026,
+              9,
+              1,
+              15,
+              3
+            ],
+            "assignmentType": "INDIVIDUAL",
+            "assignees": [
+              {
+                "id": "69ad41374c578c1b36b1193a",
+                "name": "Test Payroll",
+                "lead": false
+              }
+            ],
+            "lead": {
+              "id": "69ad41374c578c1b36b1193a",
+              "name": "Test Payroll",
+              "lead": false
+            },
+            "leadEmployeeId": "69ad41374c578c1b36b1193a",
+            "subtaskDoneCount": 0,
+            "subtaskTotalCount": 2
+          },
+          {
+            "id": "6a81e6889cf7326e0f78de6a",
+            "title": "checkpoint another test",
+            "priority": "MEDIUM",
+            "status": "IN_PROGRESS",
+            "overdue": true,
+            "recurringIndicator": false,
+            "site": {
+              "id": "69ad3f30a981e856598569d9",
+              "name": "south benedict"
+            },
+            "shift": null,
+            "startDateTime": [
+              2026,
+              8,
+              15,
+              19,
+              32,
+              29
+            ],
+            "dueDateTime": [
+              2026,
+              9,
+              1,
+              18,
+              38,
+              33
+            ],
+            "assignmentType": "TEAM",
+            "assignees": [
+              {
+                "id": "69d62ec35e6945229b096827",
+                "name": "Mo Tarek",
+                "lead": true
+              },
+              {
+                "id": "6a7f1cd3463c100da865ceca",
+                "name": "work everyday",
+                "lead": false
+              }
+            ],
+            "lead": {
+              "id": "69d62ec35e6945229b096827",
+              "name": "Mo Tarek",
+              "lead": true
+            },
+            "leadEmployeeId": "69d62ec35e6945229b096827",
+            "subtaskDoneCount": 0,
+            "subtaskTotalCount": 0
+          },
+          {
+            "id": "6a981a7c9fcb9300e7916e3d",
+            "title": "test tarek 2",
+            "priority": "LOW",
+            "status": "IN_PROGRESS",
+            "overdue": true,
+            "recurringIndicator": false,
+            "site": {
+              "id": "6457a4395eab8019701dacc5",
+              "name": "acuanix-el higaz"
+            },
+            "shift": null,
+            "startDateTime": [
+              2026,
+              9,
+              2,
+              15,
+              45,
+              11
+            ],
+            "dueDateTime": [
+              2026,
+              9,
+              2,
+              15,
+              45,
+              13
+            ],
+            "assignmentType": "INDIVIDUAL",
+            "assignees": [
+              {
+                "id": "69f9c62e97376a3eed929ec3",
+                "name": "Lara Mohamed",
+                "lead": false
+              }
+            ],
+            "lead": {
+              "id": "69f9c62e97376a3eed929ec3",
+              "name": "Lara Mohamed",
+              "lead": false
+            },
+            "leadEmployeeId": "69f9c62e97376a3eed929ec3",
+            "subtaskDoneCount": 0,
+            "subtaskTotalCount": 0
+          },
+          {
+            "id": "6a942c3c6ad64a420f1b885b",
+            "title": "Before",
+            "priority": "HIGH",
+            "status": "IN_PROGRESS",
+            "overdue": true,
+            "recurringIndicator": false,
+            "site": {
+              "id": "69ad3f30a981e856598569d9",
+              "name": "south benedict"
+            },
+            "shift": null,
+            "startDateTime": [
+              2026,
+              8,
+              30,
+              16,
+              11,
+              8
+            ],
+            "dueDateTime": [
+              2026,
+              9,
+              5,
+              16,
+              11
+            ],
+            "assignmentType": "INDIVIDUAL",
+            "assignees": [
+              {
+                "id": "69ad41374c578c1b36b1193a",
+                "name": "Test Payroll",
+                "lead": false
+              }
+            ],
+            "lead": {
+              "id": "69ad41374c578c1b36b1193a",
+              "name": "Test Payroll",
+              "lead": false
+            },
+            "leadEmployeeId": "69ad41374c578c1b36b1193a",
+            "subtaskDoneCount": 0,
+            "subtaskTotalCount": 1
+          },
+          {
+            "id": "6a89fd1cb0ee824130f45adf",
+            "title": "task on another site",
+            "priority": "HIGH",
+            "status": "IN_PROGRESS",
+            "overdue": true,
+            "recurringIndicator": false,
+            "site": {
+              "id": "6a89f64cf1e0132357e24a51",
+              "name": "another site"
+            },
+            "shift": null,
+            "startDateTime": [
+              2026,
+              8,
+              21,
+              22,
+              48,
+              10
+            ],
+            "dueDateTime": [
+              2026,
+              9,
+              30,
+              22,
+              15,
+              15
+            ],
+            "assignmentType": "TEAM",
+            "assignees": [
+              {
+                "id": "69ad4436e83edd5479fec12d",
+                "name": "Mallory Test Payroll",
+                "lead": true
+              },
+              {
+                "id": "69d62ec35e6945229b096827",
+                "name": "Mo Tarek",
+                "lead": false
+              }
+            ],
+            "lead": {
+              "id": "69ad4436e83edd5479fec12d",
+              "name": "Mallory Test Payroll",
+              "lead": true
+            },
+            "leadEmployeeId": "69ad4436e83edd5479fec12d",
+            "subtaskDoneCount": 0,
+            "subtaskTotalCount": 0
+          },
+          {
+            "id": "6ab28ad62acc4423455b36be",
+            "title": "Testing whatsapp for client verification",
+            "priority": "HIGH",
+            "status": "IN_PROGRESS",
+            "overdue": true,
+            "recurringIndicator": false,
+            "site": {
+              "id": "69ad3f30a981e856598569d9",
+              "name": "south benedict"
+            },
+            "shift": null,
+            "startDateTime": [
+              2026,
+              9,
+              22,
+              17,
+              2,
+              26
+            ],
+            "dueDateTime": [
+              2026,
+              10,
+              1,
+              17,
+              2,
+              30
+            ],
+            "assignmentType": "INDIVIDUAL",
+            "assignees": [
+              {
+                "id": "69ad442ae83edd5479fec11d",
+                "name": "Sandra Test Payroll",
+                "lead": false
+              }
+            ],
+            "lead": {
+              "id": "69ad442ae83edd5479fec11d",
+              "name": "Sandra Test Payroll",
+              "lead": false
+            },
+            "leadEmployeeId": "69ad442ae83edd5479fec11d",
+            "subtaskDoneCount": 0,
+            "subtaskTotalCount": 0
+          },
+          {
+            "id": "6a42775bc37ef13f89d69e80",
+            "title": " acuanix-el higaz",
+            "priority": "MEDIUM",
+            "status": "NOT_STARTED",
+            "overdue": true,
+            "recurringIndicator": false,
+            "site": {
+              "id": "659d12f64fb27a3557561d1c",
+              "name": "aa"
+            },
+            "shift": null,
+            "startDateTime": [
+              2026,
+              6,
+              1,
+              13,
+              46,
+              47
+            ],
+            "dueDateTime": [
+              2026,
+              6,
+              19,
+              13,
+              46,
+              50
+            ],
+            "assignmentType": "INDIVIDUAL",
+            "assignees": [
+              {
+                "id": "6a720fb1ee6c5741113e2f5f",
+                "name": "buffer test",
+                "lead": false
+              }
+            ],
+            "lead": {
+              "id": "6a720fb1ee6c5741113e2f5f",
+              "name": "buffer test",
+              "lead": false
+            },
+            "leadEmployeeId": "6a720fb1ee6c5741113e2f5f",
+            "subtaskDoneCount": 0,
+            "subtaskTotalCount": 0
+          },
+          {
+            "id": "6a37df026d3fe32fd8cc5cd3",
+            "title": "Task ",
+            "priority": "MEDIUM",
+            "status": "NOT_STARTED",
+            "overdue": true,
+            "recurringIndicator": false,
+            "site": {
+              "id": "6457a4395eab8019701dacc5",
+              "name": "acuanix-el higaz"
+            },
+            "shift": null,
+            "startDateTime": [
+              2026,
+              6,
+              1,
+              12,
+              54,
+              7
+            ],
+            "dueDateTime": [
+              2026,
+              6,
+              21,
+              12,
+              54,
+              10,
+              641000000
+            ],
+            "assignmentType": "INDIVIDUAL",
+            "assignees": [
+              {
+                "id": "64579f8f2279b657a41b6e59",
+                "name": "Omar abdelhady",
+                "lead": false
+              }
+            ],
+            "lead": {
+              "id": "64579f8f2279b657a41b6e59",
+              "name": "Omar abdelhady",
+              "lead": false
+            },
+            "leadEmployeeId": "64579f8f2279b657a41b6e59",
+            "subtaskDoneCount": 0,
+            "subtaskTotalCount": 0
+          },
+          {
+            "id": "6a3902a6c779181c11a9a605",
+            "title": "Create task",
+            "priority": "LOW",
+            "status": "NOT_STARTED",
+            "overdue": true,
+            "recurringIndicator": false,
+            "site": {
+              "id": "6457a4395eab8019701dacc5",
+              "name": "acuanix-el higaz"
+            },
+            "shift": null,
+            "startDateTime": [
+              2026,
+              6,
+              22,
+              12,
+              36,
+              47
+            ],
+            "dueDateTime": [
+              2026,
+              6,
+              23,
+              12,
+              36
+            ],
+            "assignmentType": "INDIVIDUAL",
+            "assignees": [
+              {
+                "id": "6559f162ca50556ebb16a111",
+                "name": "Salma Ahmed",
+                "lead": false
+              }
+            ],
+            "lead": {
+              "id": "6559f162ca50556ebb16a111",
+              "name": "Salma Ahmed",
+              "lead": false
+            },
+            "leadEmployeeId": "6559f162ca50556ebb16a111",
+            "subtaskDoneCount": 0,
+            "subtaskTotalCount": 1
+          },
+          {
+            "id": "6a390c60c779181c11a9a607",
+            "title": "Create task",
+            "priority": "LOW",
+            "status": "NOT_STARTED",
+            "overdue": true,
+            "recurringIndicator": false,
+            "site": {
+              "id": "6457a4395eab8019701dacc5",
+              "name": "acuanix-el higaz"
+            },
+            "shift": null,
+            "startDateTime": [
+              2026,
+              6,
+              22,
+              12,
+              36,
+              47
+            ],
+            "dueDateTime": [
+              2026,
+              6,
+              23,
+              12,
+              36
+            ],
+            "assignmentType": "INDIVIDUAL",
+            "assignees": [
+              {
+                "id": "6559f162ca50556ebb16a111",
+                "name": "Salma Ahmed",
+                "lead": false
+              }
+            ],
+            "lead": {
+              "id": "6559f162ca50556ebb16a111",
+              "name": "Salma Ahmed",
+              "lead": false
+            },
+            "leadEmployeeId": "6559f162ca50556ebb16a111",
+            "subtaskDoneCount": 0,
+            "subtaskTotalCount": 1
+          },
+          {
+            "id": "6a390cbcc779181c11a9a609",
+            "title": "Create task",
+            "priority": "LOW",
+            "status": "NOT_STARTED",
+            "overdue": true,
+            "recurringIndicator": false,
+            "site": {
+              "id": "6457a4395eab8019701dacc5",
+              "name": "acuanix-el higaz"
+            },
+            "shift": null,
+            "startDateTime": [
+              2026,
+              6,
+              22,
+              12,
+              36,
+              47
+            ],
+            "dueDateTime": [
+              2026,
+              6,
+              23,
+              12,
+              36
+            ],
+            "assignmentType": "INDIVIDUAL",
+            "assignees": [
+              {
+                "id": "6559f162ca50556ebb16a111",
+                "name": "Salma Ahmed",
+                "lead": false
+              }
+            ],
+            "lead": {
+              "id": "6559f162ca50556ebb16a111",
+              "name": "Salma Ahmed",
+              "lead": false
+            },
+            "leadEmployeeId": "6559f162ca50556ebb16a111",
+            "subtaskDoneCount": 0,
+            "subtaskTotalCount": 1
+          },
+          {
+            "id": "6a390dd4c779181c11a9a60b",
+            "title": "Create task",
+            "priority": "LOW",
+            "status": "NOT_STARTED",
+            "overdue": true,
+            "recurringIndicator": false,
+            "site": {
+              "id": "6457a4395eab8019701dacc5",
+              "name": "acuanix-el higaz"
+            },
+            "shift": null,
+            "startDateTime": [
+              2026,
+              6,
+              22,
+              12,
+              36,
+              47
+            ],
+            "dueDateTime": [
+              2026,
+              6,
+              23,
+              12,
+              36
+            ],
+            "assignmentType": "INDIVIDUAL",
+            "assignees": [
+              {
+                "id": "6559f162ca50556ebb16a111",
+                "name": "Salma Ahmed",
+                "lead": false
+              }
+            ],
+            "lead": {
+              "id": "6559f162ca50556ebb16a111",
+              "name": "Salma Ahmed",
+              "lead": false
+            },
+            "leadEmployeeId": "6559f162ca50556ebb16a111",
+            "subtaskDoneCount": 0,
+            "subtaskTotalCount": 1
+          },
+          {
+            "id": "6a39598103a5fb2549a51033",
+            "title": "Hsjs",
+            "priority": "URGENT",
+            "status": "NOT_STARTED",
+            "overdue": true,
+            "recurringIndicator": false,
+            "site": {
+              "id": "6457a4395eab8019701dacc5",
+              "name": "acuanix-el higaz"
+            },
+            "shift": null,
+            "startDateTime": [
+              2026,
+              6,
+              22,
+              18,
+              48,
+              35
+            ],
+            "dueDateTime": [
+              2026,
+              6,
+              23,
+              18,
+              48
+            ],
+            "assignmentType": "INDIVIDUAL",
+            "assignees": [
+              {
+                "id": "64579f8f2279b657a41b6e59",
+                "name": "Omar abdelhady",
+                "lead": false
+              }
+            ],
+            "lead": {
+              "id": "64579f8f2279b657a41b6e59",
+              "name": "Omar abdelhady",
+              "lead": false
+            },
+            "leadEmployeeId": "64579f8f2279b657a41b6e59",
+            "subtaskDoneCount": 0,
+            "subtaskTotalCount": 1
+          },
+          {
+            "id": "6a3959c703a5fb2549a51035",
+            "title": "Vvshs",
+            "priority": "URGENT",
+            "status": "NOT_STARTED",
+            "overdue": true,
+            "recurringIndicator": false,
+            "site": {
+              "id": "6457a4395eab8019701dacc5",
+              "name": "acuanix-el higaz"
+            },
+            "shift": null,
+            "startDateTime": [
+              2026,
+              6,
+              22,
+              18,
+              49,
+              54
+            ],
+            "dueDateTime": [
+              2026,
+              6,
+              23,
+              18,
+              49
+            ],
+            "assignmentType": "INDIVIDUAL",
+            "assignees": [
+              {
+                "id": "64579f8f2279b657a41b6e59",
+                "name": "Omar abdelhady",
+                "lead": false
+              }
+            ],
+            "lead": {
+              "id": "64579f8f2279b657a41b6e59",
+              "name": "Omar abdelhady",
+              "lead": false
+            },
+            "leadEmployeeId": "64579f8f2279b657a41b6e59",
+            "subtaskDoneCount": 0,
+            "subtaskTotalCount": 1
+          },
+          {
+            "id": "6a39721c03a5fb2549a51037",
+            "title": "Bbb",
+            "priority": "HIGH",
+            "status": "NOT_STARTED",
+            "overdue": true,
+            "recurringIndicator": false,
+            "site": {
+              "id": "6457a4395eab8019701dacc5",
+              "name": "acuanix-el higaz"
+            },
+            "shift": null,
+            "startDateTime": [
+              2026,
+              6,
+              21,
+              20,
+              32,
+              51
+            ],
+            "dueDateTime": [
+              2026,
+              6,
+              23,
+              20,
+              32,
+              54
+            ],
+            "assignmentType": "INDIVIDUAL",
+            "assignees": [
+              {
+                "id": "6559f162ca50556ebb16a111",
+                "name": "Salma Ahmed",
+                "lead": false
+              }
+            ],
+            "lead": {
+              "id": "6559f162ca50556ebb16a111",
+              "name": "Salma Ahmed",
+              "lead": false
+            },
+            "leadEmployeeId": "6559f162ca50556ebb16a111",
+            "subtaskDoneCount": 0,
+            "subtaskTotalCount": 0
+          },
+          {
+            "id": "6a3aabf6a2f8bc17ca609561",
+            "title": "Toot",
+            "priority": "MEDIUM",
+            "status": "NOT_STARTED",
+            "overdue": true,
+            "recurringIndicator": false,
+            "site": {
+              "id": "6457a4395eab8019701dacc5",
+              "name": "acuanix-el higaz"
+            },
+            "shift": null,
+            "startDateTime": [
+              2026,
+              6,
+              23,
+              18,
+              47,
+              14
+            ],
+            "dueDateTime": [
+              2026,
+              6,
+              23,
+              20,
+              47
+            ],
+            "assignmentType": "INDIVIDUAL",
+            "assignees": [
+              {
+                "id": "64579f8f2279b657a41b6e59",
+                "name": "Omar abdelhady",
+                "lead": false
+              }
+            ],
+            "lead": {
+              "id": "64579f8f2279b657a41b6e59",
+              "name": "Omar abdelhady",
+              "lead": false
+            },
+            "leadEmployeeId": "64579f8f2279b657a41b6e59",
+            "subtaskDoneCount": 0,
+            "subtaskTotalCount": 0
+          },
+          {
+            "id": "6a3a559103a5fb2549a5103b",
+            "title": "Welcome",
+            "priority": "HIGH",
+            "status": "NOT_STARTED",
+            "overdue": true,
+            "recurringIndicator": false,
+            "site": {
+              "id": "6457a4395eab8019701dacc5",
+              "name": "acuanix-el higaz"
+            },
+            "shift": null,
+            "startDateTime": [
+              2026,
+              6,
+              23,
+              9,
+              44,
+              36,
+              496000000
+            ],
+            "dueDateTime": [
+              2026,
+              6,
+              24,
+              9,
+              44,
+              37
+            ],
+            "assignmentType": "INDIVIDUAL",
+            "assignees": [
+              {
+                "id": "66004be1962daf5ef6a3865a",
+                "name": "محمد طارق",
+                "lead": false
+              }
+            ],
+            "lead": {
+              "id": "66004be1962daf5ef6a3865a",
+              "name": "محمد طارق",
+              "lead": false
+            },
+            "leadEmployeeId": "66004be1962daf5ef6a3865a",
+            "subtaskDoneCount": 0,
+            "subtaskTotalCount": 0
+          },
+          {
+            "id": "6a3a567f03a5fb2549a5103d",
+            "title": "Test WebSocket",
+            "priority": "MEDIUM",
+            "status": "NOT_STARTED",
+            "overdue": true,
+            "recurringIndicator": false,
+            "site": {
+              "id": "6457a4395eab8019701dacc5",
+              "name": "acuanix-el higaz"
+            },
+            "shift": null,
+            "startDateTime": [
+              2026,
+              6,
+              23,
+              9,
+              48,
+              33
+            ],
+            "dueDateTime": [
+              2026,
+              6,
+              24,
+              9,
+              48,
+              36
+            ],
+            "assignmentType": "INDIVIDUAL",
+            "assignees": [
+              {
+                "id": "6559f162ca50556ebb16a111",
+                "name": "Salma Ahmed",
+                "lead": false
+              }
+            ],
+            "lead": {
+              "id": "6559f162ca50556ebb16a111",
+              "name": "Salma Ahmed",
+              "lead": false
+            },
+            "leadEmployeeId": "6559f162ca50556ebb16a111",
+            "subtaskDoneCount": 0,
+            "subtaskTotalCount": 0
+          },
+          {
+            "id": "6a3a56f803a5fb2549a5103f",
+            "title": "Test WebSocket 2",
+            "priority": "MEDIUM",
+            "status": "NOT_STARTED",
+            "overdue": true,
+            "recurringIndicator": false,
+            "site": {
+              "id": "6457a4395eab8019701dacc5",
+              "name": "acuanix-el higaz"
+            },
+            "shift": null,
+            "startDateTime": [
+              2026,
+              6,
+              23,
+              9,
+              50,
+              35
+            ],
+            "dueDateTime": [
+              2026,
+              6,
+              24,
+              9,
+              50,
+              33
+            ],
+            "assignmentType": "INDIVIDUAL",
+            "assignees": [
+              {
+                "id": "6559f162ca50556ebb16a111",
+                "name": "Salma Ahmed",
+                "lead": false
+              }
+            ],
+            "lead": {
+              "id": "6559f162ca50556ebb16a111",
+              "name": "Salma Ahmed",
+              "lead": false
+            },
+            "leadEmployeeId": "6559f162ca50556ebb16a111",
+            "subtaskDoneCount": 0,
+            "subtaskTotalCount": 0
+          },
+          {
+            "id": "6a394d5303a5fb2549a51031",
+            "title": "Hhg",
+            "priority": "URGENT",
+            "status": "NOT_STARTED",
+            "overdue": true,
+            "recurringIndicator": false,
+            "site": {
+              "id": "6457a4395eab8019701dacc5",
+              "name": "acuanix-el higaz"
+            },
+            "shift": null,
+            "startDateTime": [
+              2026,
+              6,
+              23,
+              17,
+              56
+            ],
+            "dueDateTime": [
+              2026,
+              6,
+              24,
+              17,
+              56
+            ],
+            "assignmentType": "INDIVIDUAL",
+            "assignees": [
+              {
+                "id": "64579f8f2279b657a41b6e59",
+                "name": "Omar abdelhady",
+                "lead": false
+              }
+            ],
+            "lead": {
+              "id": "64579f8f2279b657a41b6e59",
+              "name": "Omar abdelhady",
+              "lead": false
+            },
+            "leadEmployeeId": "64579f8f2279b657a41b6e59",
+            "subtaskDoneCount": 0,
+            "subtaskTotalCount": 1
+          },
+          {
+            "id": "6a3be8dcf6025e7d8d43b1ae",
+            "title": "Task for salah",
+            "priority": "URGENT",
+            "status": "NOT_STARTED",
+            "overdue": true,
+            "recurringIndicator": false,
+            "site": {
+              "id": "68309059282f6c25518d1e0f",
+              "name": "maadi"
+            },
+            "shift": null,
+            "startDateTime": [
+              2026,
+              6,
+              24,
+              17,
+              24,
+              35
+            ],
+            "dueDateTime": [
+              2026,
+              6,
+              24,
+              19,
+              24
+            ],
+            "assignmentType": "INDIVIDUAL",
+            "assignees": [
+              {
+                "id": "686b86d70a1b7814b2d54527",
+                "name": "محمد طارق عيسى",
+                "lead": false
+              }
+            ],
+            "lead": {
+              "id": "686b86d70a1b7814b2d54527",
+              "name": "محمد طارق عيسى",
+              "lead": false
+            },
+            "leadEmployeeId": "686b86d70a1b7814b2d54527",
+            "subtaskDoneCount": 0,
+            "subtaskTotalCount": 0
+          },
+          {
+            "id": "6a3a524703a5fb2549a51039",
+            "title": "QQQQQQQQQQ",
+            "priority": "MEDIUM",
+            "status": "NOT_STARTED",
+            "overdue": true,
+            "recurringIndicator": false,
+            "site": {
+              "id": "6457a4395eab8019701dacc5",
+              "name": "acuanix-el higaz"
+            },
+            "shift": null,
+            "startDateTime": [
+              2026,
+              6,
+              23,
+              9,
+              30,
+              19
+            ],
+            "dueDateTime": [
+              2026,
+              6,
+              25,
+              9,
+              30,
+              22
+            ],
+            "assignmentType": "INDIVIDUAL",
+            "assignees": [
+              {
+                "id": "64579f8f2279b657a41b6e59",
+                "name": "Omar abdelhady",
+                "lead": false
+              }
+            ],
+            "lead": {
+              "id": "64579f8f2279b657a41b6e59",
+              "name": "Omar abdelhady",
+              "lead": false
+            },
+            "leadEmployeeId": "64579f8f2279b657a41b6e59",
+            "subtaskDoneCount": 0,
+            "subtaskTotalCount": 0
+          },
+          {
+            "id": "6a3cf6abf6025e7d8d43b1ba",
+            "title": "Task for test checklist ",
+            "priority": "MEDIUM",
+            "status": "NOT_STARTED",
+            "overdue": true,
+            "recurringIndicator": false,
+            "site": {
+              "id": "659d12f64fb27a3557561d1c",
+              "name": "aa"
+            },
+            "shift": {
+              "id": "6a1d82415d39957d32a5914c",
+              "name": "For Ann VAC",
+              "recurring": false
+            },
+            "startDateTime": [
+              2026,
+              6,
+              24,
+              9,
+              35,
+              27
+            ],
+            "dueDateTime": [
+              2026,
+              6,
+              25,
+              9,
+              35,
+              31,
+              866000000
+            ],
+            "assignmentType": "TEAM",
+            "assignees": [
+              {
+                "id": "68907e98dc2fa71d730be786",
+                "name": "10 hours Employee 3",
+                "lead": true
+              },
+              {
+                "id": "695b950e9bfc572d6b5c9675",
+                "name": "Aisha Omar",
+                "lead": false
+              }
+            ],
+            "lead": {
+              "id": "68907e98dc2fa71d730be786",
+              "name": "10 hours Employee 3",
+              "lead": true
+            },
+            "leadEmployeeId": "68907e98dc2fa71d730be786",
+            "subtaskDoneCount": 0,
+            "subtaskTotalCount": 0
+          },
+          {
+            "id": "6a3f7cfe26ea6b2d7aca9956",
+            "title": "Test status",
+            "priority": "MEDIUM",
+            "status": "NOT_STARTED",
+            "overdue": true,
+            "recurringIndicator": false,
+            "site": {
+              "id": "6457a4395eab8019701dacc5",
+              "name": "acuanix-el higaz"
+            },
+            "shift": null,
+            "startDateTime": [
+              2026,
+              4,
+              13,
+              8,
+              33,
+              57
+            ],
+            "dueDateTime": [
+              2026,
+              6,
+              27,
+              7,
+              33,
+              56,
+              717000000
+            ],
+            "assignmentType": "TEAM",
+            "assignees": [
+              {
+                "id": "66004be1962daf5ef6a3865a",
+                "name": "محمد طارق",
+                "lead": false
+              },
+              {
+                "id": "69e6c111d5cf181ffe568e95",
+                "name": "Muhammad Yosef",
+                "lead": true
+              },
+              {
+                "id": "688b734ac587aa43144c05e5",
+                "name": "خلود سيد",
+                "lead": false
+              },
+              {
+                "id": "68907e98dc2fa71d730be786",
+                "name": "10 hours Employee 3",
+                "lead": false
+              }
+            ],
+            "lead": {
+              "id": "69e6c111d5cf181ffe568e95",
+              "name": "Muhammad Yosef",
+              "lead": true
+            },
+            "leadEmployeeId": "69e6c111d5cf181ffe568e95",
+            "subtaskDoneCount": 0,
+            "subtaskTotalCount": 1
+          }
+        ],
+        "pageable": {
+          "sort": {
+            "sorted": false,
+            "empty": true,
+            "unsorted": true
+          },
+          "pageNumber": 1,
+          "pageSize": 100,
+          "offset": 100,
+          "paged": true,
+          "unpaged": false
+        },
+        "last": false,
+        "totalElements": 269,
+        "totalPages": 3,
+        "size": 100,
+        "number": 1,
+        "sort": {
+          "sorted": false,
+          "empty": true,
+          "unsorted": true
+        },
+        "first": false,
+        "numberOfElements": 100,
+        "empty": false
+      }
+    }
+  }
+}

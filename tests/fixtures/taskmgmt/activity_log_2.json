@@ -1,0 +1,35 @@
+{
+  "name": "activity_log_2",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/tasks/activity-log",
+    "params": {
+      "id": "6a37df026d3fe32fd8cc5cd3"
+    },
+    "body": null
+  },
+  "status": 200,
+  "elapsed_ms": 125,
+  "response": {
+    "date": "2026-10-03 05:02:40",
+    "content": {
+      "data": [
+        {
+          "id": "6a37df026d3fe32fd8cc5cd4",
+          "taskId": "6a37df026d3fe32fd8cc5cd3",
+          "subtaskId": null,
+          "actionType": "TASK_CREATED",
+          "actor": {
+            "id": "6457983d5eab8019701dacc3",
+            "name": "Acuanix",
+            "role": "EMPLOYER"
+          },
+          "timestamp": "2026-06-21 15:54:26",
+          "payload": {
+            "title": "Task "
+          }
+        }
+      ]
+    }
+  }
+}

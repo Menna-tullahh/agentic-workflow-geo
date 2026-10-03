@@ -1,0 +1,311 @@
+{
+  "name": "activity_log_1",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/tasks/activity-log",
+    "params": {
+      "id": "6a43e0c4c37ef13f89d69eda"
+    },
+    "body": null
+  },
+  "status": 200,
+  "elapsed_ms": 171,
+  "response": {
+    "date": "2026-10-03 05:02:39",
+    "content": {
+      "data": [
+        {
+          "id": "6a43e0c4c37ef13f89d69edb",
+          "taskId": "6a43e0c4c37ef13f89d69eda",
+          "subtaskId": null,
+          "actionType": "TASK_CREATED",
+          "actor": {
+            "id": "6a32b42c4af54e032c4e242b",
+            "name": "Sitesuper Created by SV",
+            "role": "SITE_SUPERVISOR"
+          },
+          "timestamp": "2026-06-30 18:29:08",
+          "payload": {
+            "title": "Task with everything"
+          }
+        },
+        {
+          "id": "6a44db6bee83fd0987a045ad",
+          "taskId": "6a43e0c4c37ef13f89d69eda",
+          "subtaskId": "1d94ff8a-f241-4949-87cc-e5ab3505ab25",
+          "actionType": "SUBTASK_STATUS_CHANGED",
+          "actor": {
+            "id": "6a32b42c4af54e032c4e242b",
+            "name": "Sitesuper Created by SV",
+            "role": "SITE_SUPERVISOR"
+          },
+          "timestamp": "2026-07-01 12:18:35",
+          "payload": {
+            "subtaskId": "1d94ff8a-f241-4949-87cc-e5ab3505ab25",
+            "from": "NOT_STARTED",
+            "to": "IN_PROGRESS"
+          }
+        },
+        {
+          "id": "6a44eba5954d2177da6cdf74",
+          "taskId": "6a43e0c4c37ef13f89d69eda",
+          "subtaskId": null,
+          "actionType": "STATUS_CHANGED",
+          "actor": {
+            "id": "6a32b42c4af54e032c4e242b",
+            "name": "Sitesuper Created by SV",
+            "role": "SITE_SUPERVISOR"
+          },
+          "timestamp": "2026-07-01 13:27:49",
+          "payload": {
+            "to": "ON_HOLD",
+            "subtasksPaused": true
+          }
+        },
+        {
+          "id": "6a44ebb6954d2177da6cdf75",
+          "taskId": "6a43e0c4c37ef13f89d69eda",
+          "subtaskId": null,
+          "actionType": "STATUS_CHANGED",
+          "actor": {
+            "id": "6a32b42c4af54e032c4e242b",
+            "name": "Sitesuper Created by SV",
+            "role": "SITE_SUPERVISOR"
+          },
+          "timestamp": "2026-07-01 13:28:06",
+          "payload": {
+            "to": "IN_PROGRESS"
+          }
+        },
+        {
+          "id": "6a44f6dc954d2177da6cdf7a",
+          "taskId": "6a43e0c4c37ef13f89d69eda",
+          "subtaskId": null,
+          "actionType": "PHOTO_UPLOADED",
+          "actor": {
+            "id": "6a32b42c4af54e032c4e242b",
+            "name": "Sitesuper Created by SV",
+            "role": "SITE_SUPERVISOR"
+          },
+          "timestamp": "2026-07-01 14:15:40",
+          "payload": {
+            "slot": "BEFORE"
+          }
+        },
+        {
+          "id": "6a44fcfa954d2177da6cdf7d",
+          "taskId": "6a43e0c4c37ef13f89d69eda",
+          "subtaskId": null,
+          "actionType": "TASK_UPDATED",
+          "actor": {
+            "id": "6a32b42c4af54e032c4e242b",
+            "name": "Sitesuper Created by SV",
+            "role": "SITE_SUPERVISOR"
+          },
+          "timestamp": "2026-07-01 14:41:46",
+          "payload": {
+            "taskId": "6a43e0c4c37ef13f89d69eda"
+          }
+        },
+        {
+          "id": "6a4a6c02954d2177da6cdfe0",
+          "taskId": "6a43e0c4c37ef13f89d69eda",
+          "subtaskId": "f005efcb-8f19-43cb-b86b-b9f9760a2939",
+          "actionType": "SUBTASK_ADDED",
+          "actor": {
+            "id": "6a32b42c4af54e032c4e242b",
+            "name": "Sitesuper Created by SV",
+            "role": "SITE_SUPERVISOR"
+          },
+          "timestamp": "2026-07-05 17:36:50",
+          "payload": {
+            "subtaskId": "f005efcb-8f19-43cb-b86b-b9f9760a2939",
+            "title": "for progress"
+          }
+        },
+        {
+          "id": "6a563bc19d9d40103a8d230a",
+          "taskId": "6a43e0c4c37ef13f89d69eda",
+          "subtaskId": null,
+          "actionType": "COMMENT_ADDED",
+          "actor": {
+            "id": "69f9c62e97376a3eed929ec3",
+            "name": "Lara Mohamed",
+            "role": "USER"
+          },
+          "timestamp": "2026-07-14 16:38:09",
+          "payload": {
+            "type": "TEXT",
+            "commentId": "6a563bc19d9d40103a8d2309"
+          }
+        },
+        {
+          "id": "6a563c109d9d40103a8d230c",
+          "taskId": "6a43e0c4c37ef13f89d69eda",
+          "subtaskId": null,
+          "actionType": "COMMENT_ADDED",
+          "actor": {
+            "id": "6a32b42c4af54e032c4e242b",
+            "name": "Sitesuper Created by SV",
+            "role": "SITE_SUPERVISOR"
+          },
+          "timestamp": "2026-07-14 16:39:28",
+          "payload": {
+            "type": "TEXT",
+            "commentId": "6a563c109d9d40103a8d230b"
+          }
+        },
+        {
+          "id": "6a5651529d9d40103a8d230f",
+          "taskId": "6a43e0c4c37ef13f89d69eda",
+          "subtaskId": null,
+          "actionType": "COMMENT_ADDED",
+          "actor": {
+            "id": "69f9c62e97376a3eed929ec3",
+            "name": "Lara Mohamed",
+            "role": "USER"
+          },
+          "timestamp": "2026-07-14 18:10:10",
+          "payload": {
+            "type": "TEXT",
+            "commentId": "6a5651529d9d40103a8d230e"
+          }
+        },
+        {
+          "id": "6a73545cf7c83e75145b6403",
+          "taskId": "6a43e0c4c37ef13f89d69eda",
+          "subtaskId": null,
+          "actionType": "STATUS_CHANGED",
+          "actor": {
+            "id": "69f9c62e97376a3eed929ec3",
+            "name": "Lara Mohamed",
+            "role": "USER"
+          },
+          "timestamp": "2026-08-05 18:18:52",
+          "payload": {
+            "subtasksPaused": true,
+            "reason": "",
+            "to": "ON_HOLD"
+          }
+        },
+        {
+          "id": "6a7b7c93d82944020f4193a3",
+          "taskId": "6a43e0c4c37ef13f89d69eda",
+          "subtaskId": null,
+          "actionType": "STATUS_CHANGED",
+          "actor": {
+            "id": "69f9c62e97376a3eed929ec3",
+            "name": "Lara Mohamed",
+            "role": "USER"
+          },
+          "timestamp": "2026-08-11 22:48:35",
+          "payload": {
+            "to": "IN_PROGRESS"
+          }
+        },
+        {
+          "id": "6a8d80a289279a10b25994fd",
+          "taskId": "6a43e0c4c37ef13f89d69eda",
+          "subtaskId": "1d94ff8a-f241-4949-87cc-e5ab3505ab25",
+          "actionType": "SUBTASK_STATUS_CHANGED",
+          "actor": {
+            "id": "69f9c62e97376a3eed929ec3",
+            "name": "Lara Mohamed",
+            "role": "USER"
+          },
+          "timestamp": "2026-08-25 14:46:42",
+          "payload": {
+            "subtaskId": "1d94ff8a-f241-4949-87cc-e5ab3505ab25",
+            "from": "ON_HOLD",
+            "to": "IN_PROGRESS",
+            "updateWithoutClocking": true
+          }
+        },
+        {
+          "id": "6a8d80a489279a10b25994fe",
+          "taskId": "6a43e0c4c37ef13f89d69eda",
+          "subtaskId": "26d6464d-f829-4327-866b-dc3134d55d89",
+          "actionType": "SUBTASK_STATUS_CHANGED",
+          "actor": {
+            "id": "69f9c62e97376a3eed929ec3",
+            "name": "Lara Mohamed",
+            "role": "USER"
+          },
+          "timestamp": "2026-08-25 14:46:44",
+          "payload": {
+            "subtaskId": "26d6464d-f829-4327-866b-dc3134d55d89",
+            "from": "ON_HOLD",
+            "to": "IN_PROGRESS",
+            "updateWithoutClocking": true
+          }
+        },
+        {
+          "id": "6a8d80a589279a10b25994ff",
+          "taskId": "6a43e0c4c37ef13f89d69eda",
+          "subtaskId": "f005efcb-8f19-43cb-b86b-b9f9760a2939",
+          "actionType": "SUBTASK_STATUS_CHANGED",
+          "actor": {
+            "id": "69f9c62e97376a3eed929ec3",
+            "name": "Lara Mohamed",
+            "role": "USER"
+          },
+          "timestamp": "2026-08-25 14:46:45",
+          "payload": {
+            "subtaskId": "f005efcb-8f19-43cb-b86b-b9f9760a2939",
+            "from": "ON_HOLD",
+            "to": "IN_PROGRESS",
+            "updateWithoutClocking": true
+          }
+        },
+        {
+          "id": "6a8dc94b3ab98661cfa798c1",
+          "taskId": "6a43e0c4c37ef13f89d69eda",
+          "subtaskId": null,
+          "actionType": "PHOTO_DELETED",
+          "actor": {
+            "id": "69f9c62e97376a3eed929ec3",
+            "name": "Lara Mohamed",
+            "role": "USER"
+          },
+          "timestamp": "2026-08-25 19:56:43",
+          "payload": {
+            "slot": "BEFORE"
+          }
+        },
+        {
+          "id": "6a8dc9593ab98661cfa798c2",
+          "taskId": "6a43e0c4c37ef13f89d69eda",
+          "subtaskId": null,
+          "actionType": "PHOTO_UPLOADED",
+          "actor": {
+            "id": "69f9c62e97376a3eed929ec3",
+            "name": "Lara Mohamed",
+            "role": "USER"
+          },
+          "timestamp": "2026-08-25 19:56:57",
+          "payload": {
+            "slot": "BEFORE"
+          }
+        },
+        {
+          "id": "6a9071f1ee930a793c52357d",
+          "taskId": "6a43e0c4c37ef13f89d69eda",
+          "subtaskId": null,
+          "actionType": "STATUS_CHANGED",
+          "actor": {
+            "id": "69f9c62e97376a3eed929ec3",
+            "name": "Lara Mohamed",
+            "role": "USER"
+          },
+          "timestamp": "2026-08-27 20:20:49",
+          "payload": {
+            "reason": "",
+            "to": "ON_HOLD",
+            "updateWithoutClocking": null,
+            "subtasksPaused": true
+          }
+        }
+      ]
+    }
+  }
+}

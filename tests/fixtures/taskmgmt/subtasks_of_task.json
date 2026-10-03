@@ -1,0 +1,21 @@
+{
+  "name": "subtasks_of_task",
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/tasks/board/subtasks",
+    "params": {
+      "page": 0,
+      "size": 20
+    },
+    "body": {
+      "id": "6a942c3c6ad64a420f1b885b"
+    }
+  },
+  "status": 401,
+  "elapsed_ms": 92,
+  "response": {
+    "error": {
+      "errorMessage": "Access denied, Unauthorized request!"
+    }
+  }
+}
