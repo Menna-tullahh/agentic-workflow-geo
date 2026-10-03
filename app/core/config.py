@@ -105,6 +105,10 @@ class Settings(BaseSettings):
     tasks_stale_default_days: int = Field(default=14, alias="TASKS_STALE_DEFAULT_DAYS")
     tasks_week_start: str = Field(default="sunday", alias="TASKS_WEEK_START")  # sunday|monday|saturday
     tasks_due_soon_hours: int = Field(default=48, alias="TASKS_DUE_SOON_HOURS")
+    tasks_analyzer_understand_model: str | None = Field(default=None, alias="TASKS_ANALYZER_UNDERSTAND_MODEL")  # None → openai_model
+    tasks_analyzer_answer_model: str | None = Field(default=None, alias="TASKS_ANALYZER_ANSWER_MODEL")          # used in P08
+    tasks_entity_match_min_score: float = Field(default=0.72, alias="TASKS_ENTITY_MATCH_MIN_SCORE")  # same default as best_name_match
+    tasks_max_site_calls: int = Field(default=30, alias="TASKS_MAX_SITE_CALLS")  # also used by P06
 
     # Task Management API (read-only client)
     taskmgmt_api_base_url: str = Field(default="https://stagingdev.geointime.com/taskmgmt", alias="TASKMGMT_API_BASE_URL")

@@ -1,7 +1,7 @@
 # P04: Resolution (canonical request → executable `ResolvedRequest`)
 
 **Phase A, part 4 of 9.**
-**Status:** ⬜ not started
+**Status:** ✅ done (2026-10-03).
 
 ## Goal
 
@@ -251,10 +251,22 @@ def resolve(canonical: CanonicalRequest, ctx: ResolveContext, directory: EntityD
 
 ## Done checklist
 
-- [ ] All files exist; `python -m pytest tests -q` passes (no network).
-- [ ] No HTTP call is made before the role check.
-- [ ] Every clarification and limitation uses an i18n key from the table (EN + AR).
-- [ ] Status line set to ✅ and the PLAN.md index updated.
+- [x] All files exist; `python -m pytest tests -q` passes (no network).
+- [x] No HTTP call is made before the role check.
+- [x] Every clarification and limitation uses an i18n key from the table (EN + AR).
+- [x] Status line set to ✅ and the PLAN.md index updated.
+
+## Implementation notes (2026-10-03)
+
+**Where the code differs from, or clarifies, the spec text:**
+- `test_resolve_employee_profile_fallback` used the name "Omaaaar abdelhady", but that name fuzzy-matches the stored name "Omar abdelhady" (about 0.90, same id) in the by-employee list, so the profile fallback never runs. The test uses **"Hagar Ali"** (an employee who exists only in the profile list), and a second test checks that "Omaaaar abdelhady" still resolves to the right id.
+- **USER role, privacy:** when a name is `ambiguous` or `none`, the result is `limitation ta.limit.own_tasks_only` instead of a clarification. The spec's "same outcomes as sites" would have listed colleagues' names as options or suggestions to an employee who may only see their own tasks. A name that matches exactly is still compared with `user_id` as the spec says.
+- **`ta.limit.site_not_in_scope`** is implemented as written but is practically unreachable today: `scope.site_ids` and the site lookup come from the same `directory.sites()` list, so a matched site is always in scope, and a supervisor asking about another site gets "couldn't find a site". It only matters if P12 shows the server does NOT scope the site list by token.
+- `stale_after_days` is read from each canonical query (the spec says `canonical.stale_after_days`; the field lives on the query).
+- One extra i18n key, `ta.fmt.task_count` ("{n} tasks" / "{n} مهمة"), which `format_options` needs.
+- `TaskMgmtError`s raised by the directory (401 for a token without board access, timeouts) are **not** caught in P04; P09 must turn them into a user message (`ta.error.*`).
+- `EntityDirectory.calls_made` counts directory-level client calls (a paged aggregate such as by-employee counts as one).
+- `@me` for the EMPLOYER role never reaches P04 (P03 drops it, D-5); for other roles it resolves to `user_id` and is labelled "@me".
 
 ## Kickoff prompt
 

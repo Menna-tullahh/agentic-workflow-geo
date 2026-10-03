@@ -1,0 +1,894 @@
+# Core golden set (Phase A) for the understanding step. P12 extends it to >= 150.
+#
+# Format (see docs/tasks_analyzer/parts/P03_understanding.md, "Golden set"):
+#   id        unique
+#   family    SP-01..SP-24 / OS-01..OS-21 from question_bank.md, or a section-C kind:
+#             C-write_action, C-not_tasks, C-trend_history, C-other, C-clarify
+#   lang      en | ar
+#   role      optional, default EMPLOYER
+#   rules     rulebook ids exercised
+#   (write the time-window key as "on" in quotes: unquoted, YAML reads `on` as the boolean true)
+#   expect    kind (analytics | clarification | out_of_scope), out_of_scope_reason, and partial queries
+#             (compared only on the keys given). A filter is [field, op, [values]].
+#             `filters: []` means "no LLM filter expected"; leaving `filters` out means "not compared".
+version: 1
+items:
+  # ------------------------------------------------------------------ A. Status & progress
+  - id: SP01-en-1
+    family: SP-01
+    lang: en
+    rules: [U13, U14, U17]
+    question: "Give me a breakdown of all tasks by status"
+    expect:
+      kind: analytics
+      queries:
+        - {topic: status_progress, shape: breakdown, group_by: [status], filters: []}
+
+  - id: SP01-ar-1
+    family: SP-01
+    lang: ar
+    rules: [U13, U17]
+    question: "كم مهمة عندي في كل حالة؟"
+    expect:
+      kind: analytics
+      queries:
+        - {topic: status_progress, shape: breakdown, group_by: [status], filters: []}
+
+  - id: SP02-en-1
+    family: SP-02
+    lang: en
+    rules: [U10, U19]
+    question: "How many tasks are not started?"
+    expect:
+      kind: analytics
+      queries:
+        - topic: status_progress
+          shape: metric
+          filters:
+            - [status, in, [NOT_STARTED]]
+
+  - id: SP02-ar-1
+    family: SP-02
+    lang: ar
+    rules: [U10, U19]
+    question: "كم مهمة قيد التنفيذ؟"
+    expect:
+      kind: analytics
+      queries:
+        - topic: status_progress
+          shape: metric
+          filters:
+            - [status, in, [IN_PROGRESS]]
+
+  - id: SP03-en-1
+    family: SP-03
+    lang: en
+    rules: [U10, U21]
+    question: "Which tasks are awaiting client response?"
+    expect:
+      kind: analytics
+      queries:
+        - topic: status_progress
+          shape: list
+          filters:
+            - [status, in, [AWAITING_CLIENT_RESPONSE]]
+
+  - id: SP03-ar-1
+    family: SP-03
+    lang: ar
+    rules: [U10, U21]
+    question: "اعرض المهام المعلقة"
+    expect:
+      kind: analytics
+      queries:
+        - topic: status_progress
+          shape: list
+          filters:
+            - [status, in, [ON_HOLD]]
+
+  - id: SP04-en-1
+    family: SP-04
+    lang: en
+    rules: [U08, U19]
+    question: "How many tasks are pending review?"
+    expect:
+      kind: analytics
+      queries:
+        - topic: status_progress
+          shape: metric
+          filters:
+            - [status_category, in, [in_review]]
+
+  - id: SP04-ar-1
+    family: SP-04
+    lang: ar
+    rules: [U08, U19]
+    question: "كم مهمة بانتظار الموافقة؟"
+    expect:
+      kind: analytics
+      queries:
+        - topic: status_progress
+          shape: metric
+          filters:
+            # U08: "pending approval" is listed under the category, and the exact status is allowed too
+            - any_of:
+                - [status, in, [PENDING_APPROVAL]]
+                - [status_category, in, [in_review]]
+
+  - id: SP05-en-1
+    family: SP-05
+    lang: en
+    rules: [U15, U19]
+    question: "What's the completion rate at Nasr City?"
+    expect:
+      kind: analytics
+      queries:
+        - topic: status_progress
+          shape: metric
+          metrics: [completion_rate]
+          filters:
+            - [site, in, [Nasr City]]
+
+  - id: SP06-en-1
+    family: SP-06
+    lang: en
+    rules: [U23]
+    question: "What is the completion rate of tasks due this month?"
+    expect:
+      kind: analytics
+      queries:
+        - topic: status_progress
+          shape: metric
+          metrics: [completion_rate]
+          time_window: {"on": due_date, preset: this_month}
+
+  - id: SP06-en-2
+    family: SP-06
+    lang: en
+    rules: [U24, U21]
+    question: "Which tasks are due between 1 and 15 September?"
+    expect:
+      kind: analytics
+      queries:
+        - shape: list
+          time_window: {"on": due_date, preset: custom}
+
+  - id: SP07-en-1
+    family: SP-07
+    lang: en
+    rules: [U09, U19]
+    question: "How many tasks did we complete today?"
+    expect:
+      kind: analytics
+      queries:
+        - topic: status_progress
+          shape: metric
+          metrics: [completed_count]
+          time_window: {"on": completed_date, preset: today}
+
+  - id: SP08-en-1
+    family: SP-08
+    lang: en
+    rules: [U11]
+    question: "What's left on HVAC Zone 2?"
+    expect:
+      kind: analytics
+      queries:
+        - {topic: status_progress, shape: detail, target_task: "HVAC Zone 2"}
+
+  - id: SP09-en-1
+    family: SP-09
+    lang: en
+    rules: [U10, U21]
+    question: "Which tasks are under 50% done?"
+    expect:
+      kind: analytics
+      queries:
+        - topic: status_progress
+          shape: list
+          filters:
+            - [progress_pct, lt, ["50"]]
+
+  - id: SP10-en-1
+    family: SP-10
+    lang: en
+    rules: [U07]
+    question: "What's the average progress of open tasks?"
+    expect:
+      kind: analytics
+      queries:
+        - topic: status_progress
+          shape: metric
+          metrics: [avg_progress_pct]
+          filters:
+            - [status_category, in, [open]]
+
+  - id: SP11-en-1
+    family: SP-11
+    lang: en
+    rules: [U07, U10]
+    question: "How many urgent tasks are still open?"
+    expect:
+      kind: analytics
+      queries:
+        - topic: status_progress
+          shape: metric
+          filters:
+            - [priority, in, [URGENT]]
+            - [status_category, in, [open]]
+
+  - id: SP12-en-1
+    family: SP-12
+    lang: en
+    rules: [U17, U09]
+    question: "Which site completed the most tasks?"
+    expect:
+      kind: analytics
+      queries:
+        - topic: status_progress
+          shape: breakdown
+          group_by: [site]
+
+  - id: SP12-ar-1
+    family: SP-12
+    lang: ar
+    rules: [U15, U17]
+    question: "حالة المهام في المعادي"
+    expect:
+      kind: analytics
+      queries:
+        - topic: status_progress
+          shape: breakdown
+          group_by: [status]
+          filters:
+            - [site, in, ["المعادي"]]
+
+  - id: SP13-ar-1
+    family: SP-13
+    lang: ar
+    rules: [U16]
+    question: "من عنده أكثر عدد من المهام؟"
+    expect:
+      kind: analytics
+      queries:
+        - {topic: status_progress, shape: breakdown, group_by: [assignee], limit: 1}
+
+  - id: SP14-en-1
+    family: SP-14
+    lang: en
+    rules: [U17]
+    question: "For each site, show how many tasks are in each status"
+    expect:
+      kind: analytics
+      queries:
+        - {topic: status_progress, shape: breakdown, group_by: [site, status]}
+
+  - id: SP15-en-1
+    family: SP-15
+    lang: en
+    rules: [U17, U23]
+    question: "Show today's tasks by status"
+    expect:
+      kind: analytics
+      queries:
+        - topic: status_progress
+          shape: breakdown
+          group_by: [status]
+          time_window: {"on": scheduled, preset: today}
+
+  - id: SP16-en-1
+    family: SP-16
+    lang: en
+    rules: [U25]
+    question: "How many subtasks are done in 'Site inspection'?"
+    expect:
+      kind: analytics
+      queries:
+        - topic: status_progress
+          shape: metric
+          subject: subtask
+          target_task: "Site inspection"
+          filters:
+            - [subtask_status, in, [DONE]]
+
+  - id: SP17-en-1
+    family: SP-17
+    lang: en
+    rules: [U11]
+    question: "How much of the checklist is done for the Fire drill task?"
+    expect:
+      kind: analytics
+      queries:
+        - {topic: status_progress, shape: detail, target_task: "Fire drill"}
+
+  - id: SP18-en-1
+    family: SP-18
+    lang: en
+    rules: [U20]
+    question: "Is anything pending approval?"
+    expect:
+      kind: analytics
+      queries:
+        - {topic: status_progress, shape: metric, yes_no: true}
+
+  - id: SP19-en-1
+    family: SP-19
+    lang: en
+    rules: [U12, U27]
+    question: "Give me an overview of my tasks"
+    expect:
+      kind: analytics
+      queries:
+        - {topic: status_progress, shape: summary}
+
+  - id: SP19-ar-1
+    family: SP-19
+    lang: ar
+    rules: [U12, U28]
+    question: "ملخص مهامي"
+    expect:
+      kind: analytics
+      queries:
+        - {topic: status_progress, shape: summary}
+
+  - id: SP19-en-2
+    family: SP-19
+    lang: en
+    rules: [U28]
+    question: "How are my tasks?"
+    expect:
+      kind: analytics
+      queries:
+        - {topic: status_progress, shape: summary}
+
+  - id: SP19-ar-2
+    family: SP-19
+    lang: ar
+    rules: [U28]
+    question: "أخبار المهام؟"
+    expect:
+      kind: analytics
+      queries:
+        - {topic: status_progress, shape: summary}
+
+  - id: SP20-en-1
+    family: SP-20
+    lang: en
+    rules: [U22, U15]
+    question: "Compare Maadi and Nasr City"
+    expect:
+      kind: analytics
+      queries:
+        - topic: status_progress
+          shape: breakdown
+          group_by: [site]
+          filters:
+            - [site, in, [Maadi, Nasr City]]
+
+  - id: SP21-en-1
+    family: SP-21
+    lang: en
+    rules: [U32]
+    question: "Are we completing more tasks than last week?"
+    expect:
+      kind: out_of_scope
+      out_of_scope_reason: trend_history
+
+  - id: SP22-en-1
+    family: SP-22
+    lang: en
+    role: SITE_SUPERVISOR
+    rules: [U13, U21]
+    question: "Which tasks do I lead?"
+    expect:
+      kind: analytics
+      queries:
+        - topic: status_progress
+          shape: list
+          filters:
+            - [lead, in, ["@me"]]
+
+  - id: SP22-en-2
+    family: SP-22
+    lang: en
+    rules: [U17]
+    question: "Show team vs individual tasks"
+    expect:
+      kind: analytics
+      queries:
+        - {topic: status_progress, shape: breakdown, group_by: [assignment_type]}
+
+  - id: SP23-en-1
+    family: SP-23
+    lang: en
+    rules: [U19]
+    question: "How many draft tasks are there?"
+    expect:
+      kind: analytics
+      queries:
+        - topic: status_progress
+          shape: metric
+          filters:
+            - [is_draft, is_true, []]
+
+  - id: SP24-en-1
+    family: SP-24
+    lang: en
+    rules: [U11, U15]
+    question: "What's the status of the 'Quarterly audit' task?"
+    expect:
+      kind: analytics
+      queries:
+        - {topic: status_progress, shape: detail, target_task: "Quarterly audit"}
+
+  # Arabic names and sites with a glued preposition: the LLM must drop a real preposition («ل» in «لمحمد»)
+  # and keep a letter that belongs to the name («وليد», «بسمة»).
+  - id: NAME-ar-1
+    family: SP-13
+    lang: ar
+    rules: [U15, U35, U21]
+    question: "اعرض المهام لمحمد"
+    expect:
+      kind: analytics
+      queries:
+        - topic: status_progress
+          shape: list
+          filters:
+            - [assignee, in, ["محمد"]]
+
+  - id: NAME-ar-2
+    family: SP-13
+    lang: ar
+    rules: [U15, U35, U21]
+    question: "اعرض مهام وليد"
+    expect:
+      kind: analytics
+      queries:
+        - topic: status_progress
+          shape: list
+          filters:
+            - [assignee, in, ["وليد"]]
+
+  - id: NAME-ar-3
+    family: SP-13
+    lang: ar
+    rules: [U15, U35, U21]
+    question: "اعرض مهام بسمة"
+    expect:
+      kind: analytics
+      queries:
+        - topic: status_progress
+          shape: list
+          filters:
+            - [assignee, in, ["بسمة"]]
+
+  - id: NAME-ar-4
+    family: SP-12
+    lang: ar
+    rules: [U15, U35, U21]
+    question: "اعرض المهام بالمعادي"
+    expect:
+      kind: analytics
+      queries:
+        - topic: status_progress
+          shape: list
+          filters:
+            - [site, in, ["المعادي"]]
+
+  # ------------------------------------------------------------------ B. Overdue & stale
+  - id: OS01-ar-1
+    family: OS-01
+    lang: ar
+    rules: [U01, U19]
+    question: "كم عدد المهام المتأخرة الآن؟"
+    expect:
+      kind: analytics
+      queries:
+        - {topic: overdue_stale, shape: metric, metrics: [overdue_count]}
+
+  - id: OS01-en-2
+    family: OS-01
+    lang: en
+    rules: [U14, U19, U01]
+    question: "How many tasks are overdue across the whole company?"
+    expect:
+      kind: analytics
+      queries:
+        - {topic: overdue_stale, shape: metric, metrics: [overdue_count], filters: []}
+
+  - id: OS01-en-3
+    family: OS-01
+    lang: en
+    rules: [U26, U01, U03]
+    question: "How many tasks are overdue, and which tasks are stale?"
+    expect:
+      kind: analytics
+      queries:
+        - {topic: overdue_stale, shape: metric, metrics: [overdue_count]}
+        - topic: overdue_stale
+          shape: list
+          filters:
+            - [is_stale, is_true, []]
+
+  - id: OS02-en-1
+    family: OS-02
+    lang: en
+    rules: [U01, U21]
+    question: "Show me the late tasks"
+    expect:
+      kind: analytics
+      queries:
+        - topic: overdue_stale
+          shape: list
+          filters:
+            - [is_overdue, is_true, []]
+          sort: {by: days_overdue, direction: desc}
+
+  - id: OS03-en-1
+    family: OS-03
+    lang: en
+    rules: [U18, U01]
+    question: "What's the most overdue task?"
+    expect:
+      kind: analytics
+      queries:
+        - {topic: overdue_stale, shape: list, limit: 1}
+
+  - id: OS04-en-1
+    family: OS-04
+    lang: en
+    rules: [U02]
+    question: "What is the average number of days overdue?"
+    expect:
+      kind: analytics
+      queries:
+        - {topic: overdue_stale, shape: metric, metrics: [avg_days_overdue]}
+
+  - id: OS05-en-1
+    family: OS-05
+    lang: en
+    rules: [U16, U01]
+    question: "Who has the most overdue tasks?"
+    expect:
+      kind: analytics
+      queries:
+        - {topic: overdue_stale, shape: breakdown, group_by: [assignee], limit: 1}
+
+  - id: OS06-ar-1
+    family: OS-06
+    lang: ar
+    rules: [U17, U01]
+    question: "أي موقع فيه أكثر مهام متأخرة؟"
+    expect:
+      kind: analytics
+      queries:
+        - {topic: overdue_stale, shape: breakdown, group_by: [site]}
+
+  - id: OS07-en-1
+    family: OS-07
+    lang: en
+    rules: [U01, U21]
+    question: "List the overdue urgent tasks"
+    expect:
+      kind: analytics
+      queries:
+        - topic: overdue_stale
+          shape: list
+          filters:
+            - [priority, in, [URGENT]]
+            - [is_overdue, is_true, []]
+
+  - id: OS08-en-1
+    family: OS-08
+    lang: en
+    rules: [U01, U19]
+    question: "What share of open tasks are overdue?"
+    expect:
+      kind: analytics
+      queries:
+        - {topic: overdue_stale, shape: metric, metrics: [overdue_rate]}
+
+  - id: OS09-en-1
+    family: OS-09
+    lang: en
+    rules: [U05, U21]
+    question: "What's about to be late?"
+    expect:
+      kind: analytics
+      queries:
+        - topic: overdue_stale
+          shape: list
+          filters:
+            - [is_due_soon, is_true, []]
+
+  - id: OS09-ar-1
+    family: OS-09
+    lang: ar
+    rules: [U05, U23]
+    question: "ما المهام التي تستحق خلال يومين؟"
+    expect:
+      kind: analytics
+      queries:
+        - topic: overdue_stale
+          shape: list
+          time_window: {"on": due_date, preset: next_n_days, n_days: 2}
+
+  - id: OS10-en-1
+    family: OS-10
+    lang: en
+    rules: [U23, U10, U21]
+    question: "Which tasks due today haven't started?"
+    expect:
+      kind: analytics
+      queries:
+        - topic: overdue_stale
+          shape: list
+          filters:
+            - [status, in, [NOT_STARTED]]
+          time_window: {"on": due_date, preset: today}
+
+  - id: OS11-en-1
+    family: OS-11
+    lang: en
+    rules: [U06, U21]
+    question: "Which tasks should have started but haven't?"
+    expect:
+      kind: analytics
+      queries:
+        - topic: overdue_stale
+          shape: list
+          filters:
+            - [is_late_start, is_true, []]
+
+  - id: OS12-en-1
+    family: OS-12
+    lang: en
+    rules: [U03, U21]
+    question: "What's stale?"
+    expect:
+      kind: analytics
+      queries:
+        - topic: overdue_stale
+          shape: list
+          filters:
+            - [is_stale, is_true, []]
+
+  - id: OS12-ar-1
+    family: OS-12
+    lang: ar
+    rules: [U03]
+    question: "مهام بدون أي تحديث"
+    expect:
+      kind: analytics
+      queries:
+        - topic: overdue_stale
+          shape: list
+          filters:
+            - [is_stale, is_true, []]
+
+  - id: OS13-en-1
+    family: OS-13
+    lang: en
+    rules: [U04, U10, U21]
+    question: "Which tasks have been pending approval for more than 2 days?"
+    expect:
+      kind: analytics
+      queries:
+        - topic: overdue_stale
+          shape: list
+          filters:
+            - [status, in, [PENDING_APPROVAL]]
+            - [days_in_status, gt, ["2"]]
+
+  - id: OS13-ar-1
+    family: OS-13
+    lang: ar
+    rules: [U04, U10, U21]
+    question: "ما المهام المعلقة منذ أكثر من 3 أيام؟"
+    expect:
+      kind: analytics
+      queries:
+        - topic: overdue_stale
+          shape: list
+          filters:
+            - [status, in, [ON_HOLD]]
+            - [days_in_status, gt, ["3"]]
+
+  - id: OS14-en-1
+    family: OS-14
+    lang: en
+    rules: [U03, U16]
+    question: "Who has the most stale tasks?"
+    expect:
+      kind: analytics
+      queries:
+        - {topic: overdue_stale, shape: breakdown, group_by: [assignee]}
+
+  - id: OS15-en-1
+    family: OS-15
+    lang: en
+    rules: [U25, U01, U21]
+    question: "Show the overdue subtasks"
+    expect:
+      kind: analytics
+      queries:
+        - topic: overdue_stale
+          shape: list
+          subject: subtask
+          filters:
+            - [is_overdue, is_true, []]
+
+  - id: OS16-en-1
+    family: OS-16
+    lang: en
+    rules: [U01, U10, U19]
+    question: "How many of the late tasks are on hold?"
+    expect:
+      kind: analytics
+      queries:
+        - topic: overdue_stale
+          shape: metric
+          filters:
+            - [is_overdue, is_true, []]
+            - [status, in, [ON_HOLD]]
+
+  - id: OS17-en-1
+    family: OS-17
+    lang: en
+    rules: [U20, U15, U01]
+    question: "Is anything overdue at Nasr City?"
+    expect:
+      kind: analytics
+      queries:
+        - {topic: overdue_stale, shape: metric, yes_no: true}
+
+  - id: OS18-en-1
+    family: OS-18
+    lang: en
+    rules: [U09, U23]
+    question: "How many tasks were completed late this month?"
+    expect:
+      kind: analytics
+      queries:
+        - topic: overdue_stale
+          shape: metric
+          metrics: [completed_late_count]
+          time_window: {"on": completed_date, preset: this_month}
+
+  - id: OS19-ar-1
+    family: OS-19
+    lang: ar
+    rules: [U32]
+    question: "هل عدد المهام المتأخرة بيزيد؟"
+    expect:
+      kind: out_of_scope
+      out_of_scope_reason: trend_history
+
+  - id: OS20-en-1
+    family: OS-20
+    lang: en
+    rules: [U11]
+    question: "When is the Fire drill task due?"
+    expect:
+      kind: analytics
+      queries:
+        - {shape: detail, target_task: "Fire drill"}
+
+  - id: OS21-en-1
+    family: OS-21
+    lang: en
+    rules: [U27]
+    question: "What needs my attention?"
+    expect:
+      kind: analytics
+      queries:
+        - {topic: overdue_stale, shape: summary}
+
+  - id: OS21-ar-1
+    family: OS-21
+    lang: ar
+    rules: [U27]
+    question: "تقرير المهام المتأخرة"
+    expect:
+      kind: analytics
+      queries:
+        - {topic: overdue_stale, shape: summary}
+
+  # ------------------------------------------------------------------ other roles ("my" never adds an assignee filter)
+  - id: ROLE-sup-1
+    family: SP-01
+    lang: en
+    role: SITE_SUPERVISOR
+    rules: [U13, U17]
+    question: "Show me my tasks by status"
+    expect:
+      kind: analytics
+      queries:
+        - {topic: status_progress, shape: breakdown, group_by: [status], filters: []}
+
+  - id: ROLE-user-1
+    family: OS-02
+    lang: en
+    role: USER
+    rules: [U13, U01, U21]
+    question: "Which of my tasks are overdue?"
+    expect:
+      kind: analytics
+      queries:
+        - topic: overdue_stale
+          shape: list
+          filters:
+            - [is_overdue, is_true, []]
+
+  - id: ROLE-user-ar-1
+    family: OS-17
+    lang: ar
+    role: USER
+    rules: [U13, U20]
+    question: "عندي مهام متأخرة؟"
+    expect:
+      kind: analytics
+      queries:
+        - {topic: overdue_stale, shape: metric, yes_no: true}
+
+  # ------------------------------------------------------------------ C. Out of scope and clarification
+  - id: OOS-write-en-1
+    family: C-write_action
+    lang: en
+    rules: [U30]
+    question: "Reassign the Fire drill task to Sara"
+    expect:
+      kind: out_of_scope
+      out_of_scope_reason: write_action
+
+  - id: OOS-write-ar-1
+    family: C-write_action
+    lang: ar
+    rules: [U30]
+    question: "اعتمد مهمة الصيانة الشهرية"
+    expect:
+      kind: out_of_scope
+      out_of_scope_reason: write_action
+
+  - id: OOS-other-en-1
+    family: C-not_tasks
+    lang: en
+    rules: [U31]
+    question: "Who was absent yesterday?"
+    expect:
+      kind: out_of_scope
+      out_of_scope_reason: not_tasks
+
+  - id: OOS-other-ar-1
+    family: C-not_tasks
+    lang: ar
+    rules: [U31]
+    question: "كم إجازة أخد محمد؟"
+    expect:
+      kind: out_of_scope
+      out_of_scope_reason: not_tasks
+
+  - id: OOS-predict-en-1
+    family: C-other
+    lang: en
+    rules: [U31]
+    question: "Who will miss the deadline next week?"
+    expect:
+      kind: out_of_scope
+      out_of_scope_reason: other
+
+  - id: CLAR-en-1
+    family: C-clarify
+    lang: en
+    rules: [U29]
+    question: "Is it done yet?"
+    expect:
+      kind: clarification
+
+  - id: CLAR-ar-1
+    family: C-clarify
+    lang: ar
+    rules: [U29]
+    question: "وصلت لفين المهمة دي؟"
+    expect:
+      kind: clarification

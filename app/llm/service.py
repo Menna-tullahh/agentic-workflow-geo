@@ -40,6 +40,10 @@ class LLMService:
                 logger.exception("Failed initializing OpenAI client: %s", e)
                 self._client = None
 
+    @property
+    def is_configured(self) -> bool:
+        return self._client is not None
+
     @staticmethod
     def _sha256(text: str) -> str:
         return hashlib.sha256(text.encode("utf-8")).hexdigest()

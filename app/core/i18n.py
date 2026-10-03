@@ -77,6 +77,121 @@ _STRINGS: dict[str, dict[str, str]] = {
         "en": "Add Office marked as done. Returning to Workplan wizard with office **{office_name}**.",
         "ar": "تم اعتبار إضافة المكتب مكتملة. جارٍ الرجوع إلى معالج الـ Workplan مع المكتب **{office_name}**.",
     },
+
+    # --- Tasks analyzer: understanding (P03) ---
+    "ta.clarify.generic": {
+        "en": (
+            "I couldn't work out the task question. You can ask, for example: "
+            "\"How many tasks are overdue?\", \"Status breakdown of tasks at <site>\" or "
+            "\"Which tasks haven't been updated in a week?\""
+        ),
+        "ar": (
+            "لم أفهم سؤال المهام. يمكنك مثلًا أن تسأل: \"كم مهمة متأخرة؟\" أو "
+            "\"توزيع حالات المهام في موقع <اسم الموقع>\" أو \"ما المهام التي لم يتم تحديثها منذ أسبوع؟\""
+        ),
+    },
+    "ta.clarify.which_task_missing": {
+        "en": "Which task do you mean? Please tell me its name.",
+        "ar": "أي مهمة تقصد؟ من فضلك اذكر اسمها.",
+    },
+    "ta.oos.write_action": {
+        "en": "I can only report on tasks; I can't change them. You can update tasks from the Task Board.",
+        "ar": "يمكنني فقط عرض معلومات المهام ولا أستطيع تعديلها. يمكنك تحديث المهام من لوحة المهام.",
+    },
+    "ta.oos.not_tasks": {
+        "en": (
+            "I can answer questions about task status, progress, and overdue or stale tasks. "
+            "For other topics, please ask the assistant directly."
+        ),
+        "ar": (
+            "يمكنني الإجابة عن أسئلة حالة المهام وتقدّمها والمهام المتأخرة أو الراكدة. "
+            "للمواضيع الأخرى اسأل المساعد مباشرة."
+        ),
+    },
+    "ta.oos.trend_history": {
+        "en": (
+            "I can't compare with past periods yet, because I only see tasks as they are now. "
+            "I can tell you the current status, what's overdue, or what was completed in a period."
+        ),
+        "ar": (
+            "لا يمكنني المقارنة بفترات سابقة حاليًا لأنني أرى المهام بوضعها الحالي فقط. "
+            "يمكنني إخبارك بالحالة الحالية أو المهام المتأخرة أو ما اكتمل خلال فترة معينة."
+        ),
+    },
+    "ta.oos.other": {
+        "en": (
+            "I can help with task status, progress, and overdue or stale tasks. "
+            "Could you rephrase your question about tasks?"
+        ),
+        "ar": (
+            "يمكنني المساعدة في حالة المهام وتقدّمها والمهام المتأخرة أو الراكدة. "
+            "هل يمكنك إعادة صياغة سؤالك عن المهام؟"
+        ),
+    },
+    "ta.error.llm_unavailable": {
+        "en": "Task analytics isn't available right now (the language service isn't configured).",
+        "ar": "تحليلات المهام غير متاحة حاليًا (خدمة اللغة غير مهيأة).",
+    },
+
+    # --- Tasks analyzer: resolution (P04) ---
+    "ta.limit.role_no_access": {
+        "en": "Task analytics isn't available for your role.",
+        "ar": "تحليلات المهام غير متاحة لدورك.",
+    },
+    "ta.limit.own_tasks_only": {
+        "en": "I can only show your own tasks, so I can't report on other employees.",
+        "ar": "يمكنني عرض مهامك أنت فقط، لذلك لا أستطيع عرض بيانات موظفين آخرين.",
+    },
+    "ta.limit.no_team_view": {
+        "en": "I can only show your own tasks, so I can't compare employees.",
+        "ar": "يمكنني عرض مهامك أنت فقط، لذلك لا أستطيع المقارنة بين الموظفين.",
+    },
+    "ta.limit.site_not_in_scope": {
+        "en": "\"{name}\" isn't one of your sites, so I can't show its tasks.",
+        "ar": "\"{name}\" ليس من مواقعك، لذلك لا أستطيع عرض مهامه.",
+    },
+    "ta.clarify.which_site": {
+        "en": (
+            "I found more than one site matching \"{name}\". Which one do you mean?\n{options}\n"
+            "Please reply with the full site name."
+        ),
+        "ar": "وجدت أكثر من موقع يطابق \"{name}\". أيّها تقصد؟\n{options}\nمن فضلك اكتب اسم الموقع كاملًا.",
+    },
+    "ta.clarify.site_not_found": {
+        "en": "I couldn't find a site called \"{name}\".{suggestions}",
+        "ar": "لم أجد موقعًا باسم \"{name}\".{suggestions}",
+    },
+    "ta.clarify.which_employee": {
+        "en": (
+            "I found more than one employee matching \"{name}\". Who do you mean?\n{options}\n"
+            "Please reply with the full name."
+        ),
+        "ar": "وجدت أكثر من موظف يطابق \"{name}\". من تقصد؟\n{options}\nمن فضلك اكتب الاسم كاملًا.",
+    },
+    "ta.clarify.employee_not_found": {
+        "en": "I couldn't find an employee called \"{name}\".{suggestions}",
+        "ar": "لم أجد موظفًا باسم \"{name}\".{suggestions}",
+    },
+    "ta.clarify.which_task": {
+        "en": (
+            "I found more than one task matching \"{name}\". Which one do you mean?\n{options}\n"
+            "Please reply with the full task name."
+        ),
+        "ar": "وجدت أكثر من مهمة تطابق \"{name}\". أيّها تقصد؟\n{options}\nمن فضلك اكتب اسم المهمة كاملًا.",
+    },
+    "ta.clarify.task_not_found": {
+        "en": "I couldn't find a task called \"{name}\".",
+        "ar": "لم أجد مهمة باسم \"{name}\".",
+    },
+    "ta.suggest.did_you_mean": {
+        "en": " Did you mean: {names}?",
+        "ar": " هل تقصد: {names}؟",
+    },
+    # Not in the spec table: the "N tasks" wording used by format_options.
+    "ta.fmt.task_count": {
+        "en": "{n} tasks",
+        "ar": "{n} مهمة",
+    },
 }
 
 

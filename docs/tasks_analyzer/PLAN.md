@@ -173,8 +173,8 @@ scripts/
 | P00 | – | API discovery, capture and sanitize scripts, `api_notes.md` | – | – | ✅ |
 | [P01](parts/P01_taskmgmt_client.md) | A | Task Management client + test harness | P00 | after merge: **U1** re-capture single-page fixtures | ✅ (U1 open) |
 | [P02](parts/P02_semantic_layer.md) | A | Semantic layer (catalog, definitions, time windows, roles) | P01 | – | ✅ |
-| [P03](parts/P03_understanding.md) | A | Understanding: question → canonical request | P02 | **U2** run `eval_understanding.py` (OpenAI key) and paste the results | ⬜ |
-| [P04](parts/P04_resolution.md) | A | Resolution: names → IDs, scope, periods | P03 | – | ⬜ |
+| [P03](parts/P03_understanding.md) | A | Understanding: question → canonical request | P02 | **U2** run `eval_understanding.py` (OpenAI key) and paste the results | ✅ |
+| [P04](parts/P04_resolution.md) | A | Resolution: names → IDs, scope, periods | P03 | – | ✅ |
 | [P05](parts/P05_planner.md) | A | Planner: strategies + pushdown | P04 | – | ⬜ |
 | [P06](parts/P06_executor.md) | A | Executor + normalization | P05 + **U1** | – | ⬜ |
 | [P07](parts/P07_compute.md) | A | Compute engine + pipeline | P06 | – | ⬜ |
