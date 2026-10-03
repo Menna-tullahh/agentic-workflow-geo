@@ -86,6 +86,7 @@ def build_initial_state(
     office_match_min_ratio: Optional[float] = None,
     employee_api_base_url: Optional[str] = None,
     shift_api_base_url: Optional[str] = None,
+    taskmgmt_api_base_url: Optional[str] = None,
 ) -> OrchestratorState:
     ctx = RequestContext(
         employer_id=employer_id,
@@ -103,6 +104,7 @@ def build_initial_state(
         "office_match_min_ratio": office_match_min_ratio,
         "employee_api_base_url": employee_api_base_url,
         "shift_api_base_url": shift_api_base_url,
+        "taskmgmt_api_base_url": taskmgmt_api_base_url,
     }
     # approvals = ApprovalsState(
     #     required=False,

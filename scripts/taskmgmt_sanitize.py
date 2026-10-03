@@ -6,6 +6,11 @@ Strips URLs (e.g. pre-signed S3 image links), phone numbers and coordinates; kee
 Usage:
     python scripts/taskmgmt_sanitize.py                      # latest folder under tests/fixtures/taskmgmt/raw
     python scripts/taskmgmt_sanitize.py --raw tests/fixtures/taskmgmt/raw/20261003_073428
+    python scripts/taskmgmt_sanitize.py --only cards_p0_s1000,tasks_list_p0_s1000
+                                                             # add/replace just these fixtures; the others are kept
+
+`_source.json` records where fixtures came from: {"default": "<capture>", "files": {"<name>": "<capture>"}}.
+A full run sets `default` (and empties `files`); `--only` adds the named files to `files`.
 """
 from __future__ import annotations
 
@@ -42,15 +47,63 @@ def _latest_raw_dir() -> Path:
     return dirs[-1]
 
 
+def _write_fixture(src: Path, out_dir: Path) -> None:
+    text = json.dumps(sanitize(json.loads(src.read_text(encoding="utf-8"))), ensure_ascii=False, indent=2)
+    leaked = [s for s in FORBIDDEN_SUBSTRINGS if s in text]
+    if leaked:
+        sys.exit(f"{src.name}: sanitized output still contains {leaked}")
+    (out_dir / src.name).write_text(text + "\n", encoding="utf-8")
+
+
+def _read_source(out_dir: Path) -> dict:
+    """Current `_source.json`, accepting the older {"raw_capture": "<capture>"} form."""
+    path = out_dir / "_source.json"
+    try:
+        current = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        current = {}
+    default = current.get("default", current.get("raw_capture"))
+    files = current.get("files") if isinstance(current.get("files"), dict) else {}
+    return {"default": default, "files": dict(files)}
+
+
+def _write_source(out_dir: Path, source: dict) -> None:
+    (out_dir / "_source.json").write_text(json.dumps(source) + "\n", encoding="utf-8")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--raw", default=None, help="Raw capture folder (default: latest).")
     parser.add_argument("--out", default=str(DEFAULT_OUT_DIR))
+    parser.add_argument(
+        "--only",
+        default=None,
+        help="Comma-separated fixture names (e.g. cards_p0_s1000,tasks_list_p0_s1000). "
+        "Writes only these and keeps every other fixture as it is.",
+    )
     args = parser.parse_args()
 
     raw_dir = Path(args.raw) if args.raw else _latest_raw_dir()
     out_dir = Path(args.out)
     out_dir.mkdir(parents=True, exist_ok=True)
+
+    if args.only is not None:
+        names = [n.strip().removesuffix(".json") for n in args.only.split(",") if n.strip()]
+        if not names:
+            sys.exit("--only needs at least one fixture name")
+        sources = []
+        for name in names:
+            src = raw_dir / f"{name}.json"
+            if name.startswith("auth_probe_") or not src.is_file():
+                sys.exit(f"{name}: no such capture file in {raw_dir}")
+            sources.append(src)
+        source = _read_source(out_dir)
+        for src in sources:
+            _write_fixture(src, out_dir)
+            source["files"][src.stem] = raw_dir.name
+        _write_source(out_dir, source)
+        print(f"Wrote {len(sources)} sanitized fixtures ({', '.join(names)}) from {raw_dir} to {out_dir}; others untouched")
+        return
 
     # Fixtures always reflect exactly one capture: drop the previous set (raw/ is untouched).
     for stale in out_dir.glob("*.json"):
@@ -60,13 +113,9 @@ def main() -> None:
     for src in sorted(raw_dir.glob("*.json")):
         if src.name.startswith("auth_probe_"):
             continue
-        text = json.dumps(sanitize(json.loads(src.read_text(encoding="utf-8"))), ensure_ascii=False, indent=2)
-        leaked = [s for s in FORBIDDEN_SUBSTRINGS if s in text]
-        if leaked:
-            sys.exit(f"{src.name}: sanitized output still contains {leaked}")
-        (out_dir / src.name).write_text(text + "\n", encoding="utf-8")
+        _write_fixture(src, out_dir)
         written += 1
-    (out_dir / "_source.json").write_text(json.dumps({"raw_capture": raw_dir.name}) + "\n", encoding="utf-8")
+    _write_source(out_dir, {"default": raw_dir.name, "files": {}})
     print(f"Wrote {written} sanitized fixtures from {raw_dir} to {out_dir}")
 
 

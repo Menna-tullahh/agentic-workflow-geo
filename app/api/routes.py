@@ -53,6 +53,7 @@ def orchestrate(req: OrchestrateRequest, request: Request,
         office_match_min_ratio=settings.office_match_min_ratio,
         employee_api_base_url=getattr(settings, "employee_api_base_url", None),
         shift_api_base_url=getattr(settings, "shift_api_base_url", None),
+        taskmgmt_api_base_url=settings.taskmgmt_api_base_url,
     )
     final_state = graph.invoke(initial_state)
 

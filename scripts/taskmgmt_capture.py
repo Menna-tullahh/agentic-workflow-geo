@@ -281,7 +281,7 @@ def _collect_pages(
 
 
 def _probe_page_size(rec: Recorder, prefix: str, method: str, path: str, *, body: Optional[Dict[str, Any]], size: int) -> None:
-    status, data = rec.call(f"{prefix}_p0_s{size}", method, path, params={"page": 0, "size": size}, body=body, save=False)
+    status, data = rec.call(f"{prefix}_p0_s{size}", method, path, params={"page": 0, "size": size}, body=body, save=True)
     items = _items(data)
     rec.notes[f"{prefix}_single_page_s{size}"] = {
         "status": status,

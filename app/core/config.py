@@ -103,3 +103,9 @@ class Settings(BaseSettings):
 
     # Tasks analyzer
     tasks_stale_default_days: int = Field(default=14, alias="TASKS_STALE_DEFAULT_DAYS")
+
+    # Task Management API (read-only client)
+    taskmgmt_api_base_url: str = Field(default="https://stagingdev.geointime.com/taskmgmt", alias="TASKMGMT_API_BASE_URL")
+    taskmgmt_page_size: int = Field(default=1000, alias="TASKMGMT_PAGE_SIZE")
+    taskmgmt_timeout_s: float = Field(default=10.0, alias="TASKMGMT_TIMEOUT_S")
+    taskmgmt_list_timeout_s: float = Field(default=20.0, alias="TASKMGMT_LIST_TIMEOUT_S")

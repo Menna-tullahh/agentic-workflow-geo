@@ -19,5 +19,12 @@ dependencies = [
 
 ]
 
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "pyyaml>=6.0"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
 [tool.uvicorn]
 factory = false

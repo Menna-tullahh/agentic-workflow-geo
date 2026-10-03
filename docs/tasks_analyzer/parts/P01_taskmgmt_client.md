@@ -1,7 +1,7 @@
 # P01: Task Management client + test harness
 
 **Phase A, part 1 of 9.**
-**Status:** ⬜ not started
+**Status:** ✅ done (2026-10-03). User action **U1** (re-capture the single-page fixtures) is still open; it does not block P02–P05.
 
 ## Goal
 
@@ -350,12 +350,12 @@ P06, P07 and P09 tests use `cards_p0_s1000.json` as the full, correct row set. S
 
 ## Done checklist
 
-- [ ] All files above exist; `python -m pytest tests/integrations -q` passes with no network access.
-- [ ] `TaskMgmtClient` has no method that calls a route outside `READ_ONLY_ROUTES`.
-- [ ] `routes.py` and `ws.py` both pass `taskmgmt_api_base_url`.
-- [ ] Capture script saves the single-page probes; the sanitizer supports `--only` (and a test or manual run shows the other fixtures are left untouched).
-- [ ] No `.pyc`, `.env`, logs or `raw/` fixtures staged.
-- [ ] Status line at the top of this file set to ✅ and the PLAN.md index updated.
+- [x] All files above exist; `python -m pytest tests/integrations -q` passes with no network access.
+- [x] `TaskMgmtClient` has no method that calls a route outside `READ_ONLY_ROUTES`.
+- [x] `routes.py` and `ws.py` both pass `taskmgmt_api_base_url`.
+- [x] Capture script saves the single-page probes; the sanitizer supports `--only` (and a test or manual run shows the other fixtures are left untouched).
+- [x] No `.pyc`, `.env`, logs or `raw/` fixtures staged.
+- [x] Status line at the top of this file set to ✅ and the PLAN.md index updated.
 
 ## Kickoff prompt (paste to Sonnet)
 

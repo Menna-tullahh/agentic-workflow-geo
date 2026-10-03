@@ -255,6 +255,7 @@ async def ws_orchestrate(websocket: WebSocket) -> None:
                 state_memory=state_memory,
                 workplan_offices_path=settings.workplan_offices_path,
                 office_match_min_ratio=settings.office_match_min_ratio,
+                taskmgmt_api_base_url=settings.taskmgmt_api_base_url,
             )
 
             # Run orchestrator
