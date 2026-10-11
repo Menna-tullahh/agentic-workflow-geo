@@ -109,7 +109,7 @@ def test_trace_of_a_grounded_answer():
     [attempt] = trace["attempts"]
     assert attempt == {"attempt": 1, "retry_note": False, "user_prompt_chars": len(llm.calls[0]["user_prompt"]),
                        "returned": GOOD, "error": None, "cleaned_text": GOOD["response_text"], "bad_numbers": [],
-                       "accepted": True}
+                       "issues": [], "accepted": True}
 
 
 def test_trace_keeps_the_refused_text_and_the_numbers_that_failed():
@@ -129,3 +129,58 @@ def test_trace_of_a_failed_parse_and_of_an_unconfigured_llm():
     assert _compose(FakeLLM([boom])).trace["attempts"][0]["error"] == "exception: RuntimeError"
     skipped = _compose(FakeLLM([], configured=False))
     assert skipped.trace["llm_configured"] is False and skipped.trace["payload"] is None and skipped.trace["attempts"] == []
+
+
+# ------------------------------------------------------------------ claims the number check cannot see (a real failure)
+
+IN_PROGRESS = [result("metric", totals=[metric("task_count", 34)], row_count_total=34,
+                      interpretation="All tasks, in progress.")]
+SAYS_NONE = {"response_text": "There are no tasks in progress.", "follow_ups": []}
+SAYS_34 = {"response_text": "There are 34 tasks in progress.", "follow_ups": []}
+
+
+def test_an_answer_that_ignores_non_empty_data_is_retried_with_the_real_figures():
+    llm = FakeLLM([SAYS_NONE, SAYS_34])
+    out = _compose(llm, IN_PROGRESS)
+    assert (out.source, out.grounding, out.llm_calls, out.text) == ("llm", "retry_pass", 2, "There are 34 tasks in progress.")
+    note = llm.calls[1]["user_prompt"]
+    assert note.startswith(llm.calls[0]["user_prompt"])
+    assert "Your answer does not state the result, but the data is not empty (task_count = 34)" in note
+    first, second = out.trace["attempts"]
+    assert (first["issues"], first["accepted"], second["issues"], second["accepted"]) == (["missing_figures"], False, [], True)
+
+
+def test_an_answer_that_keeps_ignoring_the_data_falls_back_to_the_template():
+    out = _compose(FakeLLM([SAYS_NONE, SAYS_NONE]), IN_PROGRESS)
+    assert (out.source, out.grounding, out.llm_calls) == ("template", "fallback", 2)
+    assert out.text == render_results(IN_PROGRESS, "en") == "Tasks: 34"
+    assert out.issues == ["missing_figures"] and out.bad_numbers == []
+
+
+def test_no_tasks_is_a_right_answer_when_the_total_is_zero():
+    zero = [result("metric", totals=[metric("task_count", 0)], row_count_total=0, interpretation="All tasks, on hold.")]
+    out = _compose(FakeLLM([{"response_text": "There are no tasks on hold.", "follow_ups": []}]), zero)
+    assert (out.source, out.grounding, out.llm_calls) == ("llm", "pass", 1)
+
+
+def test_a_yes_no_answer_must_agree_with_the_data():
+    yes = [result("metric", yes_no=True, totals=[metric("task_count", 6)], row_count_total=6)]
+    llm = FakeLLM([{"response_text": "No, there are 6 such tasks.", "follow_ups": []},
+                   {"response_text": "Yes, there are 6 tasks on hold.", "follow_ups": []}])
+    out = _compose(llm, yes)
+    assert (out.grounding, out.text) == ("retry_pass", "Yes, there are 6 tasks on hold.")
+    assert out.trace["attempts"][0]["issues"] == ["yes_no_mismatch"]
+    assert "Your Yes / No is the opposite of what the data says." in llm.calls[1]["user_prompt"]
+
+
+def test_an_empty_answer_is_refused_with_its_own_reason():
+    out = _compose(FakeLLM([{"response_text": "  ", "follow_ups": []}] * 2), IN_PROGRESS)
+    assert (out.source, out.issues) == ("template", ["empty_answer"])
+
+
+def test_the_prompt_says_what_empty_means_and_what_the_fields_are():
+    prompt = build_system_prompt("en", [])
+    assert '- Only a result with "nothing_matched": true is empty' in prompt
+    assert '"totals" are the exact figures asked for (a total of 0 is a real answer' in prompt
+    assert '"more_rows" how many are not shown' in prompt and '"more_groups" are not shown' in prompt
+    assert "If results are empty" not in prompt                  # the old rule the model misapplied

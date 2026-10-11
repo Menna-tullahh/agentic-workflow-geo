@@ -1,5 +1,6 @@
 from app.modules.tasks_analyzer.answering.formatting import clean_follow_ups, fmt_number, plain_text, short_date
-from app.modules.tasks_analyzer.answering.grounding import allowed_numbers, check, extract_numbers
+from app.modules.tasks_analyzer.answering.grounding import allowed_numbers, check, check_claims, evidence_of, extract_numbers
+from tests.helpers.results import group, metric, result, row, subtask, detail
 
 
 def test_extract_numbers():
@@ -70,3 +71,74 @@ def test_short_date_and_numbers():
     assert short_date("2026-10-03T14:00", "en", current_year=2026, with_time=True) == "3 Oct 14:00"
     assert short_date(None, "en") == ""
     assert fmt_number(12.0, "count") == "12" and fmt_number(33.333, "pct") == "33.3" and fmt_number(None, "pct") == "–"
+
+
+
+def test_extract_numbers_understands_arabic_separators():
+    assert extract_numbers("نسبة الإنجاز ٥٣٫٩٪ من ١٬٢٣٤ مهمة") == ["53.9", "1234"]
+
+
+# ------------------------------------------------------------------ check_claims
+
+
+COUNT_34 = [result("metric", totals=[metric("task_count", 34)], row_count_total=34)]
+
+
+def test_the_real_failure_no_tasks_next_to_a_total_of_34():
+    assert check_claims("There are no tasks in progress.", COUNT_34) == ["missing_figures"]
+    assert check_claims("There are 34 tasks in progress.", COUNT_34) == []
+    assert check_claims("يوجد ٣٤ مهمة قيد التنفيذ.", COUNT_34) == []             # Arabic digits count too
+
+
+def test_zero_totals_need_no_figure():
+    zero = [result("metric", totals=[metric("task_count", 0)], row_count_total=0)]
+    assert check_claims("There are no tasks in progress.", zero) == []
+    assert check_claims("I didn't find any tasks.", [result("list", interpretation="Overdue tasks")]) == []
+
+
+def test_roundings_count_as_stating_the_figure():
+    rate = [result("metric", totals=[metric("completion_rate", 53.94, "pct")], row_count_total=269)]
+    assert check_claims("About 54% of the tasks are completed.", rate) == []
+    assert check_claims("53.9% are completed.", rate) == []
+    assert check_claims("Most tasks are completed.", rate) == ["missing_figures"]
+
+
+def test_lists_and_breakdowns_are_recognized_by_titles_labels_or_counts():
+    listing = [result("list", rows=[row(1, title="Fix the gate"), row(2, title="Paint the hall")], row_count_total=2)]
+    assert check_claims("- Fix the gate — On hold", listing) == []                # a title is enough
+    assert check_claims("Two tasks match.", listing) == ["missing_figures"]
+    breakdown = [result("breakdown", groups=[group("On hold", 6), group("Pending", 4)], group_count_total=2)]
+    assert check_claims("Most are on hold.", breakdown) == []                     # a group label is enough
+    assert check_claims("6 are waiting.", breakdown) == []                        # so is a group count
+    assert check_claims("Nothing matched.", breakdown) == ["missing_figures"]
+    subtasks = [result("list", subject="subtask", subtask_rows=[subtask(1, title="Wire the panel")], row_count_total=1)]
+    assert check_claims("Wire the panel is overdue.", subtasks) == []
+
+
+def test_a_detail_is_recognized_by_its_task_title():
+    one = [result("detail", detail=detail(task=row(1, title="Task with everything", progress_pct=None)), row_count_total=1)]
+    assert check_claims("Task with everything is on hold.", one) == []
+
+
+def test_short_titles_do_not_count_as_evidence():
+    tiny = [result("list", rows=[row(1, title="aa")], row_count_total=1)]
+    assert evidence_of(tiny).words == []
+    assert check_claims("aa", tiny) == ["missing_figures"]                       # the title alone is not evidence
+    assert check_claims("1 task: aa", tiny) == []                                 # the count is
+
+
+def test_yes_no_polarity():
+    yes = [result("metric", yes_no=True, totals=[metric("task_count", 6)], row_count_total=6)]
+    no = [result("metric", yes_no=False, totals=[metric("task_count", 0)], row_count_total=0)]
+    assert check_claims("Yes, 6 tasks are on hold.", yes) == []
+    assert check_claims("No, but 6 tasks are on hold.", yes) == ["yes_no_mismatch"]
+    assert check_claims("نعم، توجد 6 مهام معلقة.", yes) == []
+    assert check_claims("لا توجد مهام معلقة.", yes) == ["missing_figures", "yes_no_mismatch"]
+    assert check_claims("No, there are none.", no) == []
+    assert check_claims("Yes.", no) == ["yes_no_mismatch"]
+    assert check_claims("There are 6 tasks on hold.", yes) == []                  # no Yes/No word: not judged
+
+
+def test_evidence_summary_names_the_figures():
+    data = [result("breakdown", totals=[metric("task_count", 10)], groups=[group("On hold", 6)], group_count_total=1)]
+    assert evidence_of(data).summary == ["task_count = 10", "On hold: 6"]

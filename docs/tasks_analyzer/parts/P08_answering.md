@@ -297,6 +297,37 @@ You write the final answer for GeoInTime task analytics, using ONLY the JSON dat
 
 **Verified:** all 72 spec strings (metrics, dimensions, template pieces, assumptions, caveats, definitions) match the spec tables word for word (script); the system prompt equals the spec block (script); 15 deliberate breaks (tolerance, ordinals, markdown strip, 1,500 cut, follow-up cap, IDs in the payload, trimming, null-dropping, call cap, unconfigured check, retry state, "and more", yes/no rule, period trim, the "Never mention IDs" line) were each caught by a test.
 
+## Change after a real failure (2026-10-11)
+
+**What happened.** "how many tasks in progress?" was answered **"There are no tasks in progress."** while the result said
+`task_count = 34`. The debug view showed why: the payload of a count question also carried `rows: []`, `groups: []`,
+`subtasks: []` and `group_count_total: 0`, and the model (`gpt-4o-mini`, the default answer model) took them as "the result is
+empty" (the prompt said "If results are empty, say nothing matched"). The number check let it through: the sentence had no
+number in it.
+
+**What changed (D-28):**
+- **Payload (rule 2 refined):** each result carries only the fields of its shape: `metric` → `totals` (+ `yes_no`);
+  `breakdown` → `totals`, `groups`, `group_count_total`, `more_groups`; `list` → `rows` (or `subtasks`), `row_count_total`,
+  `more_rows`; `detail` → `detail`. An empty list or breakdown says `"nothing_matched": true`. `more_rows` / `more_groups` are
+  given so "…and N more" is quoted, not calculated (a calculated number would fail the number check). `row_count_total` is no
+  longer sent for counts (for board counts it is the base total, e.g. 269 next to `overdue_count = 123`).
+- **Prompt:** "If results are empty, …" is replaced by: only a result with `"nothing_matched": true` is empty; every other
+  result has data, so state its numbers (a total of 0 is a real answer); plus what `totals`, `groups`, `rows`,
+  `row_count_total`, `more_rows` and `more_groups` mean.
+- **Grounding (rule 9 extended):** after the number check, `grounding.check_claims` refuses an answer when
+  `missing_figures`: the data is not empty (some total, group or row) but the answer mentions none of it (no figure, rounding
+  included, no group label, no task title of 3+ characters), or `yes_no_mismatch`: it starts with Yes / No (نعم / لا) and the
+  data says the opposite. Data with nothing in it needs no figure ("There are no tasks…" is right for a total of 0).
+  A refused answer gets the one retry, told the real figures ("…the data is not empty (task_count = 34). Rewrite it and state
+  these numbers."); a second refusal falls back to the template, as before. An empty text is refused as `empty_answer`.
+- `AnswerResult.issues` (new, defaulted) holds the reasons of the last refusal; the audit event `answer.done`, the debug view
+  (`answer.issues`, `answer.attempts[].issues`) and the overview warnings show them.
+- `extract_numbers` also reads the Arabic decimal and thousands separators (٫ ٬).
+
+Not verified against the real model here (no OpenAI calls from the tests). With the guard, a model that still answers "no
+tasks" next to real numbers can no longer reach the user: the template answers instead. If refusals show up often in the debug
+view, set `TASKS_ANALYZER_ANSWER_MODEL=gpt-4.1` (the understanding step already uses it).
+
 ## Kickoff prompt
 
 > Read `docs/tasks_analyzer/PLAN.md` and `docs/tasks_analyzer/parts/P08_answering.md`. Implement the payload builder, prompt, grounding, templates and composer exactly. Copy the i18n strings verbatim. Use FakeLLM in tests. Stop and ask before changing a contract. Run `python -m pytest tests -q`, paste the summary and update the status line. Don't commit.

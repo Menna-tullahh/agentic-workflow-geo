@@ -183,11 +183,15 @@ and `result` (the numbers of the ResultSet without rows: `interpretation`, `row_
 
 ### `answer` (P08)
 `source` (`llm` / `template`), `grounding` (`pass`, `retry_pass`, `fallback`, `skipped`), `llm_calls`, `bad_numbers`,
+`issues` (why the last answer was refused: `missing_figures` = it ignored data that is not empty, `yes_no_mismatch`,
+`empty_answer`),
 `model`, `llm_configured`, `final_text`, `follow_ups`, `scope_sentence`, `topic_guidance`,
 `payload` (**exactly the ID-free JSON the LLM received**), `system_prompt`, `max_list_position_allowed`, and
 `attempts[]`: `retry_note` (the second attempt carries "These numbers are not in the data…"), `user_prompt_chars`,
 `returned {response_text, follow_ups}` (what the LLM said, **including text that was refused**), `error`
-(`parse_failed`, `exception: <Type>`), `cleaned_text`, `bad_numbers`, `accepted`.
+(`parse_failed`, `exception: <Type>`), `cleaned_text`, `bad_numbers`, `issues`, `accepted`.
+When the first answer was refused, `overview.warnings` says so ("the first answer was refused and rewritten (problems:
+['missing_figures'])") and the second attempt's prompt ends with the real figures.
 
 ### `error`
 Only when `kind` is `error`: `node`, `step` (`execute` for a failed API call, otherwise the first step of the node),

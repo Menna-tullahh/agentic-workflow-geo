@@ -78,16 +78,34 @@ def _detail(detail: DetailResult, lang: str, year: int | None, timed: bool) -> d
 
 
 def _result(result: ResultSet, lang: str, year: int | None) -> dict[str, Any]:
+    """Only the fields that mean something for the shape. Empty lists and zero counts that don't apply (e.g. `rows: []`
+    on a count question) are NOT sent: a model read them as "nothing matched" and answered "no tasks" next to a total
+    of 34. An empty result says so explicitly with `nothing_matched`; a "how many more" is given, never computed."""
     timed = wants_time(result)
-    return _drop_none({
-        "section": result.section, "shape": result.shape, "interpretation": result.interpretation,
-        "totals": _metrics(result.totals),
-        "groups": [_group(g) for g in result.groups[:MAX_ITEMS]], "group_count_total": result.group_count_total,
-        "rows": [_row(r, lang, year, timed) for r in result.rows[:MAX_ITEMS]], "row_count_total": result.row_count_total,
-        "subtasks": [_subtask(s, lang, year, timed) for s in result.subtask_rows[:MAX_ITEMS]],
-        "detail": _detail(result.detail, lang, year, timed) if result.detail is not None else None,
-        "yes_no": result.yes_no,
-    })
+    out: dict[str, Any] = {"section": result.section, "shape": result.shape, "interpretation": result.interpretation,
+                           "totals": _metrics(result.totals) or None, "yes_no": result.yes_no}
+    if result.shape == "breakdown":
+        groups = [_group(g) for g in result.groups[:MAX_ITEMS]]
+        if groups:
+            out.update(groups=groups, group_count_total=result.group_count_total)
+            if result.group_count_total > len(groups):
+                out["more_groups"] = result.group_count_total - len(groups)
+        else:
+            out["nothing_matched"] = True
+    elif result.shape == "list":
+        if result.subject == "subtask":
+            key, items = "subtasks", [_subtask(s, lang, year, timed) for s in result.subtask_rows[:MAX_ITEMS]]
+        else:
+            key, items = "rows", [_row(r, lang, year, timed) for r in result.rows[:MAX_ITEMS]]
+        if items:
+            out.update({key: items, "row_count_total": result.row_count_total})
+            if result.row_count_total > len(items):
+                out["more_rows"] = result.row_count_total - len(items)
+        else:
+            out["nothing_matched"] = True
+    elif result.shape == "detail" and result.detail is not None:
+        out["detail"] = _detail(result.detail, lang, year, timed)
+    return _drop_none(out)
 
 
 def assumption_params(result: ResultSet, code: str, lang: str) -> dict[str, Any] | None:

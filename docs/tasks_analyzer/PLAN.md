@@ -231,6 +231,7 @@ scripts/
 ### 8.2 Open questions (none blocks Phase A)
 
 | ID | Question | Needed by |
+| D-28 | An answer must state what the data says. Besides the number check, an answer to data that is not empty must mention some of it (a figure, a group or a task title), and a Yes / No must agree with the data; otherwise it is retried once, then the template answers. The answering payload sends only the fields of each result's shape, and an empty result says `nothing_matched`. (A real answer was "There are no tasks in progress." next to a total of 34.) |
 |---|---|---|
 | Q-B4 | Timezone of `dueDateTime` / `startDateTime` / activity timestamps vs `approval.approvedAt` (the user is checking the DB). The hypothesis is encoded in `dates.py`. | P12 (task 7) |
 | Q-C7 | The API never flags past-due `PENDING_APPROVAL` tasks as overdue. Is that intended? (We follow the flag.) | P12 |

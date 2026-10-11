@@ -284,6 +284,7 @@ def answer_section(answer: AnswerResult, *, model: str | None, scope_text: str) 
         "grounding": answer.grounding,
         "llm_calls": answer.llm_calls,
         "bad_numbers": list(answer.bad_numbers),
+        "issues": list(getattr(answer, "issues", [])),   # missing_figures, yes_no_mismatch, empty_answer
         "model": model,
         "llm_configured": trace.get("llm_configured"),
         "final_text": answer.text,
@@ -446,6 +447,16 @@ def _pipeline(data: Mapping[str, Any], *, kind: str, finished_in: str) -> list[d
     return entries
 
 
+def _refusal(bad_numbers: Any, issues: Any) -> str:
+    """Why an answer was refused, in a few words."""
+    reasons = []
+    if bad_numbers:
+        reasons.append(f"numbers not in the data: {list(bad_numbers)}")
+    if issues:
+        reasons.append(f"problems: {list(issues)}")
+    return "; ".join(reasons) or "its answer could not be read"
+
+
 def _warnings(data: Mapping[str, Any]) -> list[str]:
     warnings: list[str] = []
     understanding = data.get("understanding") or {}
@@ -460,7 +471,10 @@ def _warnings(data: Mapping[str, Any]) -> list[str]:
         warnings.append(f"{http['errors']} HTTP attempt(s) ended with an error status")
     answer = data.get("answer") or {}
     if answer.get("grounding") == "fallback":
-        warnings.append(f"the answer fell back to the template (numbers not in the data: {answer.get('bad_numbers')})")
+        warnings.append(f"the answer fell back to the template ({_refusal(answer.get('bad_numbers'), answer.get('issues'))})")
+    elif answer.get("grounding") == "retry_pass":
+        first = (answer.get("attempts") or [{}])[0]
+        warnings.append(f"the first answer was refused and rewritten ({_refusal(first.get('bad_numbers'), first.get('issues'))})")
     elif answer.get("grounding") == "skipped":
         warnings.append("the answering LLM is not configured: the template answered")
     codes = sorted({c["code"] for q in (data.get("compute") or {}).get("queries", [])

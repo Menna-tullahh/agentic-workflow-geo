@@ -81,3 +81,50 @@ def test_payload_text_is_stable_json():
     text = payload_text(_payload([result("metric", totals=[metric("task_count", 3)], row_count_total=3)], "ar"))
     assert json.loads(text)["language"] == "ar"
     assert "\\u" not in text                    # non-ASCII stays readable (ensure_ascii=False)
+
+
+# ------------------------------------------------------------------ only the fields of the shape (after a real failure)
+
+
+def test_a_count_result_carries_only_its_totals():
+    # the LLM read `rows: []`, `groups: []` and `group_count_total: 0` as "nothing matched" and answered
+    # "There are no tasks in progress." next to a total of 34: those fields are no longer sent for a count
+    out = _payload([result("metric", totals=[metric("task_count", 34)], row_count_total=34,
+                           interpretation="All tasks, in progress.")])["results"][0]
+    assert out == {"shape": "metric", "interpretation": "All tasks, in progress.", "totals": {"task_count": 34}}
+
+
+def test_lists_say_how_many_match_and_how_many_are_not_shown():
+    out = _payload([result("list", rows=[row(i) for i in range(1, 13)], row_count_total=14)])["results"][0]
+    assert set(out) == {"shape", "interpretation", "rows", "row_count_total", "more_rows"}
+    assert len(out["rows"]) == 10 and out["row_count_total"] == 14 and out["more_rows"] == 4
+    shown_all = _payload([result("list", rows=[row(1)], row_count_total=1)])["results"][0]
+    assert "more_rows" not in shown_all
+    subtasks = _payload([result("list", subject="subtask", subtask_rows=[subtask(1)], row_count_total=1)])["results"][0]
+    assert set(subtasks) == {"shape", "interpretation", "subtasks", "row_count_total"}
+
+
+def test_breakdowns_say_how_many_groups_are_not_shown():
+    out = _payload([result("breakdown", groups=[group("On hold", 6), group("Pending", 4)], group_count_total=3,
+                           totals=[metric("task_count", 11)])])["results"][0]
+    assert set(out) == {"shape", "interpretation", "totals", "groups", "group_count_total", "more_groups"}
+    assert out["more_groups"] == 1 and "rows" not in out
+
+
+def test_an_empty_result_says_so_explicitly():
+    empty_list = _payload([result("list", interpretation="Overdue tasks")])["results"][0]
+    empty_breakdown = _payload([result("breakdown", interpretation="Overdue tasks")])["results"][0]
+    assert empty_list == {"shape": "list", "interpretation": "Overdue tasks", "nothing_matched": True}
+    assert empty_breakdown == {"shape": "breakdown", "interpretation": "Overdue tasks", "nothing_matched": True}
+    zero = _payload([result("metric", totals=[metric("task_count", 0)])])["results"][0]
+    assert "nothing_matched" not in zero and zero["totals"] == {"task_count": 0}   # a count of 0 is a real answer
+
+
+def test_a_detail_result_carries_only_its_detail():
+    out = _payload([result("detail", detail=detail(), row_count_total=1)])["results"][0]
+    assert set(out) == {"shape", "interpretation", "detail"}
+
+
+def test_yes_no_and_section_are_kept():
+    out = _payload([result("metric", section="headline", yes_no=True, totals=[metric("task_count", 6)])])["results"][0]
+    assert out["yes_no"] is True and out["section"] == "headline"

@@ -21,4 +21,5 @@ class AnswerResult:
     grounding: Literal["pass", "retry_pass", "fallback", "skipped"]
     llm_calls: int
     bad_numbers: list[str]               # last grounding failure (audit)
+    issues: list[str] = field(default_factory=list)       # last refusal: missing_figures, yes_no_mismatch, empty_answer
     trace: dict[str, Any] = field(default_factory=dict)   # debug view: payload, prompts, every LLM attempt

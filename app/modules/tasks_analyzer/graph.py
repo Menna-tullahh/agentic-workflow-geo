@@ -335,7 +335,7 @@ class _Nodes:
             model=getattr(self.llm_answer, "model", None) if self.llm_answer.is_configured else None))
         event = audit_event(ANSWER, "answer.done", {
             "source": answer.source, "grounding": answer.grounding, "llm_calls": answer.llm_calls,
-            "bad_numbers": answer.bad_numbers, "chars": len(answer.text)},
+            "bad_numbers": answer.bad_numbers, "issues": answer.issues, "chars": len(answer.text)},
             "warning" if answer.grounding == "fallback" else "info")
         request = (analysis.get("understand") or {}).get("request")
         return self.final(ANSWER, state, trace, "analytics", answer.text, language=language, events=[event],
