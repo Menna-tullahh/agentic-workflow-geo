@@ -14,6 +14,8 @@ from app.modules.workstyle import build_runner as build_ws_runner, router as wp_
 from app.modules.tasks_analyzer import build_runner as build_ta_runner
 from app.api.ws import router as ws_router
 from app.api.voice import router as voice_router
+from app.reporting.api import router as exports_router
+from app.reporting.store import build_export_store
 
 def create_app() -> FastAPI:
     settings = Settings()
@@ -31,11 +33,15 @@ def create_app() -> FastAPI:
         description="Orchestrator + independently modules.",
     )
 
+    # Analytics export snapshots (PDF downloads)
+    export_store = build_export_store(settings)
+    app.state.export_store = export_store
+
     # Dependency injection container setup
     module_registry = ModuleRegistry()
     module_registry.register("knowledge_assistant", build_ka_runner(settings))
     module_registry.register("workstyle", build_ws_runner(settings))
-    module_registry.register("tasks_analyzer", build_ta_runner(settings))
+    module_registry.register("tasks_analyzer", build_ta_runner(settings, export_store))
 
     app.state.settings = settings
     app.state.module_registry = module_registry
@@ -52,6 +58,9 @@ def create_app() -> FastAPI:
 
     # Voice endpoints (speech-to-text)
     app.include_router(voice_router)
+
+    # Analytics PDF downloads
+    app.include_router(exports_router)
 
     # Module endpoints
     app.include_router(ka_router(prefix="/v1/modules/knowledge-assistant"))

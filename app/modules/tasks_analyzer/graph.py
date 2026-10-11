@@ -1,5 +1,8 @@
 """The tasks analyzer graph: understand → resolve → run (plan + execute + compute) → answer.
 
+An export request ("export this as pdf") skips all of that and goes straight to `export`, which snapshots the
+conversation's analytics history (filled by `answer`) for the PDF download.
+
 Every node can end the graph early with a final message. The nodes only return NEW values (the orchestrator state
 merges them; `audit_log` has an append reducer).
 
@@ -8,6 +11,7 @@ With `TASKS_ANALYZER_DEBUG` on, every node also adds a section to a `DebugTrace`
 from __future__ import annotations
 
 import functools
+import logging
 import time
 from typing import Any, Callable, Mapping
 
@@ -45,10 +49,17 @@ from app.modules.tasks_analyzer.semantic.definitions import Thresholds
 from app.modules.tasks_analyzer.semantic.roles import scope_for, scope_sentence
 from app.modules.tasks_analyzer.topics import overdue_stale, status_progress
 from app.modules.tasks_analyzer.tracing import CallLog
+from app.modules.tasks_analyzer.reporting import history_entry
+from app.modules.tasks_analyzer.understanding.export_intent import is_export_request
 from app.modules.tasks_analyzer.understanding.extractor import understand
 from app.modules.tasks_analyzer.understanding.preprocess import detect_language, normalize_text
 from app.orchestrator.contracts import ResultEnvelope, TasksAnalyzerCommand
 from app.orchestrator.state import OrchestratorState, audit_event
+from app.reporting.exporter import create_export, parse_scope
+from app.reporting.history import append_entry, load_entries
+from app.reporting.store import ExportStore
+
+logger = logging.getLogger(__name__)
 
 ClientFactory = Callable[[Mapping[str, Any]], TaskMgmtClient]     # receives state["context"]
 
@@ -56,6 +67,7 @@ UNDERSTAND = "tasks_analyzer.understand"
 RESOLVE = "tasks_analyzer.resolve"
 RUN = "tasks_analyzer.run"
 ANSWER = "tasks_analyzer.answer"
+EXPORT = "tasks_analyzer.export"
 END_NODE = "__end__"
 
 DEFAULT_TIMEZONE = "Africa/Cairo"
@@ -94,10 +106,10 @@ def _events(node: str, events: list[tuple[str, dict, str]]) -> list:
 
 def envelope(kind: str, language: str, *, reason: str | None = None, options: list | None = None,
              request: dict | None = None, results: list | None = None, entities: list | None = None,
-             answer: dict | None = None, debug: dict | None = None) -> dict:
+             answer: dict | None = None, export: dict | None = None, debug: dict | None = None) -> dict:
     return ResultEnvelope(ok=kind != "error", message=f"tasks_analyzer.{kind}", data={
         "kind": kind, "language": language, "reason": reason, "options": options or [], "request": request,
-        "results": results or [], "entities": entities or [], "answer": answer, "debug": debug,
+        "results": results or [], "entities": entities or [], "answer": answer, "export": export, "debug": debug,
     }).model_dump()
 
 
@@ -130,12 +142,15 @@ def _error_key(exc: BaseException) -> str | None:
 
 class _Nodes:
     def __init__(self, *, llm_understand: LLMService, llm_answer: LLMService, settings: Any,
-                 client_factory: ClientFactory, clock: Clock) -> None:
+                 client_factory: ClientFactory, clock: Clock, export_store: ExportStore | None) -> None:
         self.llm_understand = llm_understand
         self.llm_answer = llm_answer
         self.settings = settings
         self.client_factory = client_factory
         self.clock = clock
+        self.export_store = export_store
+        self.history_limit = int(getattr(settings, "analytics_history_limit", 10))
+        self.history_max_rows = int(getattr(settings, "analytics_history_max_rows", 50))
         self.week_start = str(getattr(settings, "tasks_week_start", "sunday"))
         self.thresholds = Thresholds(stale_after_days=int(getattr(settings, "tasks_stale_default_days", 14)),
                                      due_soon_hours=int(getattr(settings, "tasks_due_soon_hours", 48)))
@@ -176,11 +191,13 @@ class _Nodes:
 
     def final(self, node: str, state: OrchestratorState, trace: DebugTrace, kind: str, text: str, *,
               language: str | None = None, reason: str | None = None, events: list | None = None,
-              analysis: dict | None = None, **envelope_fields: Any) -> dict[str, Any]:
-        """Ends the graph with a message (and, in debug mode, the whole debug view)."""
+              analysis: dict | None = None, state_memory: dict | None = None,
+              **envelope_fields: Any) -> dict[str, Any]:
+        """Ends the graph with a message (and, in debug mode, the whole debug view). `state_memory`, when given, is
+        the WHOLE new memory (the orchestrator state has no reducer for it)."""
         language = language or _language(state)
         events = list(events or [])
-        trace.finish({"analytics": "done", "error": "error"}.get(kind, "stopped"))
+        trace.finish({"analytics": "done", "export": "done", "error": "error"}.get(kind, "stopped"))
         debug = trace.build(
             question=user_text_of(state), kind=kind, reason=reason, language=language, finished_in=node,
             audit=[*(state.get("audit_log") or []), *events], settings=self.settings, models=self.models())
@@ -192,6 +209,8 @@ class _Nodes:
         }
         if analysis is not None:
             out["tasks_analysis"] = {k: v for k, v in analysis.items() if k != "debug"}   # the debug view is in `result`
+        if state_memory is not None:
+            out["state_memory"] = state_memory
         return out
 
     def proceed(self, trace: DebugTrace, analysis: dict[str, Any], next_node: str, events: list) -> dict[str, Any]:
@@ -342,21 +361,64 @@ class _Nodes:
                           analysis=analysis, request=request, results=analysis["results"],
                           entities=[e.model_dump(mode="json") for e in resolved.entities],
                           answer={"source": answer.source, "grounding": answer.grounding,
-                                  "follow_ups": answer.follow_ups})
+                                  "follow_ups": answer.follow_ups},
+                          state_memory=self.remember(state, language, answer.text, results))
+
+    def remember(self, state: OrchestratorState, language: str, text: str, results: list[ResultSet]) -> dict | None:
+        """The memory with this answer added to the analytics history (for the PDF export), or None to leave the
+        memory alone. Never raises: the history must not cost the user an answer."""
+        try:
+            entry = history_entry(question=user_text_of(state), language=language, answer_text=text, results=results,
+                                  asked_at=self.clock.now().isoformat(), max_rows=self.history_max_rows)
+            return append_entry(state.get("state_memory") or {}, entry, limit=self.history_limit)
+        except Exception:  # noqa: BLE001
+            logger.exception("tasks_analyzer: could not add the answer to the analytics history")
+            return None
+
+    # ---- export (P14): the conversation's analytics → a PDF snapshot (no LLM, no Task Management call)
+
+    def export(self, state: OrchestratorState, trace: DebugTrace) -> dict[str, Any]:
+        ctx = _context(state)
+        text = user_text_of(state)
+        language = detect_language(normalize_text(text), ctx.get("locale"))
+        entries = load_entries(state.get("state_memory") or {})
+        if not entries or self.export_store is None:
+            key = "ta.export.empty" if not entries else "ta.export.unavailable"
+            return self.final(EXPORT, state, trace, "limitation", render_message(key, language), reason=key,
+                              language=language, events=[audit_event(EXPORT, "export.skipped", {"reason": key})])
+        chosen = entries[-parse_scope(text, len(entries)):]
+        info = create_export(
+            self.export_store, chosen, employer_id=str(ctx.get("employer_id") or ""),
+            user_id=str(ctx.get("user_id") or ""), language=language,
+            timezone=ctx.get("timezone") or DEFAULT_TIMEZONE, now=self.clock.now(),
+            ttl_hours=int(getattr(self.settings, "export_ttl_hours", 24)))
+        event = audit_event(EXPORT, "export.created", {"export_id": info.export_id, "questions": info.questions,
+                                                       "available": len(entries)})
+        return self.final(EXPORT, state, trace, "export", render_message("ta.export.ready", language, n=info.questions),
+                          language=language, events=[event], export=info.to_dict())
 
 
 # --- graph --------------------------------------------------------------------------------------------------------
 
 def build_graph(*, llm_understand: LLMService, llm_answer: LLMService, settings: Any,
-                client_factory: ClientFactory, clock: Clock):
+                client_factory: ClientFactory, clock: Clock, export_store: ExportStore | None = None):
     nodes = _Nodes(llm_understand=llm_understand, llm_answer=llm_answer, settings=settings,
-                   client_factory=client_factory, clock=clock)
+                   client_factory=client_factory, clock=clock, export_store=export_store)
     graph = StateGraph(OrchestratorState)
     graph.add_node(UNDERSTAND, nodes.guarded(UNDERSTAND, nodes.understand))
     graph.add_node(RESOLVE, nodes.guarded(RESOLVE, nodes.resolve))
     graph.add_node(RUN, nodes.guarded(RUN, nodes.run))
     graph.add_node(ANSWER, nodes.guarded(ANSWER, nodes.answer))
-    graph.add_edge(START, UNDERSTAND)
+    graph.add_node(EXPORT, nodes.guarded(EXPORT, nodes.export))
+
+    def entry(state: OrchestratorState) -> str:
+        try:
+            return EXPORT if is_export_request(user_text_of(state)) else UNDERSTAND
+        except Exception:  # noqa: BLE001 - a bad command payload is reported by understand
+            return UNDERSTAND
+
+    graph.add_conditional_edges(START, entry, {EXPORT: EXPORT, UNDERSTAND: UNDERSTAND})
+    graph.add_edge(EXPORT, END)
 
     def route(next_node: str):
         def choose(state: OrchestratorState) -> str:

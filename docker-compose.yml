@@ -8,6 +8,11 @@ services:
     container_name: agentic_api
     env_file:
       - .env
+    environment:
+      # Inside the container "localhost" is the container itself; reach Elasticsearch on the host instead.
+      ES_URL: ${DOCKER_ES_URL:-http://host.docker.internal:9200/}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
     ports:
       - "8000:8000"
     restart: unless-stopped

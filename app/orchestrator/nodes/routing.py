@@ -5,6 +5,7 @@ from typing import Dict, Any
 from app.llm.service import LLMService
 from app.orchestrator.contracts import Intent, ValidationReport, ValidationIssue
 from app.orchestrator.state import OrchestratorState, audit_event, state_get
+from app.reporting.history import HISTORY_KEY
 
 
 ROUTER_SYSTEM_PROMPT = """
@@ -12,7 +13,7 @@ You are the GeoInTime Orchestrator Router. your name is GeoAI.
 
 Choose ONE module:
 - workstyle: when the user asks to create/update/publish/manage a working arrangement such as schedules, shifts, fixed hours, rotations, staffing hours, work plans, or any workstyle setup for people/teams. Also when the user asks to add/create an office, branch, location, site, team, group, or department.
-- tasks_analyzer: when the user asks analytical/reporting questions about their existing tasks or project progress — e.g. task status breakdowns, overall progress, overdue tasks, stale/no-activity tasks, workload, delivery risk. Always read_only.
+- tasks_analyzer: when the user asks analytical/reporting questions about their existing tasks or project progress — e.g. task status breakdowns, overall progress, overdue tasks, stale/no-activity tasks, workload, delivery risk. Also when the user asks to export / download / print / save the analytics answers of this conversation as a PDF or report (e.g. "export this as pdf", «صدّر التقرير PDF»). Always read_only.
 - knowledge_assistant: everything else (Q&A, troubleshooting, usage guidance, conversation not requesting a workstyle setup or a task analysis).
 
 Return ONLY JSON matching schema:
@@ -61,6 +62,20 @@ def _wizard_routing_context(state_memory: dict) -> str:
         "ROUTING_RULE: If the user message is asking a question (how/what/why/explain) "
         "or requesting help/documentation, route to knowledge_assistant. "
         "If the user message provides data that fills the current step, route to workstyle.\n"
+    )
+
+
+def _analytics_history_context(state_memory: dict) -> str:
+    """Tells the router that this conversation has analytics answers, so "export it" / "send me that as pdf" goes to
+    tasks_analyzer (which holds the export) and not to the help center."""
+    count = len(((state_memory or {}).get(HISTORY_KEY) or {}).get("entries") or [])
+    if not count:
+        return ""
+    return (
+        f"ANALYTICS_HISTORY: {count} answered analytics questions in this conversation\n"
+        "ROUTING_RULE: If the user asks to export, download, print or save these answers/the report "
+        "(e.g. as PDF), route to tasks_analyzer. A how-to question about exporting something in the product "
+        "(e.g. the attendance sheet) is still knowledge_assistant.\n"
     )
 
 
@@ -134,6 +149,7 @@ def routing_node(state: OrchestratorState, llm: LLMService, module_registry) -> 
 
     user_prompt = (
         f"{wizard_ctx}"
+        f"{_analytics_history_context(state_memory)}"
         f"Employer: {employer_id}\nUser: {user_id}\n"
         f"User message:\n{text}"
     )

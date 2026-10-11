@@ -24,6 +24,33 @@ class ElasticsearchStoreConfig:
     username: str | None = None
     password: str | None = None
 
+
+def build_es_client(cfg: ElasticsearchStoreConfig) -> Elasticsearch:
+    """Also used by the export store (app/reporting/store.py)."""
+    # NOTE: if your cluster uses HTTPS + self-signed certs locally, see TLS section below.
+    if cfg.api_key:
+        return Elasticsearch(cfg.url, api_key=cfg.api_key, request_timeout=cfg.request_timeout_s)
+
+    # Username/password auth
+    if getattr(cfg, "username", None) and getattr(cfg, "password", None):
+        return Elasticsearch(
+            cfg.url,
+            basic_auth=(cfg.username, cfg.password),
+            request_timeout=cfg.request_timeout_s,
+        )
+
+    return Elasticsearch(cfg.url, request_timeout=cfg.request_timeout_s)
+
+
+def is_not_found(exc: Exception) -> bool:
+    # Be defensive across client versions.
+    name = exc.__class__.__name__.lower()
+    if "notfound" in name:
+        return True
+    msg = str(exc).lower()
+    return "404" in msg or "not found" in msg
+
+
 class ElasticsearchStateStore(StateStore):
     """
     Elasticsearch-backed state store.
@@ -100,19 +127,7 @@ class ElasticsearchStateStore(StateStore):
     # --------------------
 
     def _build_client(self, cfg: ElasticsearchStoreConfig):
-        # NOTE: if your cluster uses HTTPS + self-signed certs locally, see TLS section below.
-        if cfg.api_key:
-            return Elasticsearch(cfg.url, api_key=cfg.api_key, request_timeout=cfg.request_timeout_s)
-
-        # Username/password auth
-        if getattr(cfg, "username", None) and getattr(cfg, "password", None):
-            return Elasticsearch(
-                cfg.url,
-                basic_auth=(cfg.username, cfg.password),
-                request_timeout=cfg.request_timeout_s,
-            )
-
-        return Elasticsearch(cfg.url, request_timeout=cfg.request_timeout_s)
+        return build_es_client(cfg)
 
     def _ensure_index_exists(self) -> None:
         """
@@ -139,9 +154,4 @@ class ElasticsearchStateStore(StateStore):
         logger.info("Created Elasticsearch index for state memory: %s", idx)
 
     def _is_not_found(self, exc: Exception) -> bool:
-        # Be defensive across client versions.
-        name = exc.__class__.__name__.lower()
-        if "notfound" in name:
-            return True
-        msg = str(exc).lower()
-        return "404" in msg or "not found" in msg
+        return is_not_found(exc)

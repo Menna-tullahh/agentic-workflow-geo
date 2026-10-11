@@ -328,8 +328,10 @@ def test_runner_returns_only_new_values_and_never_raises():
     graph = build_test_graph(understand_outputs=[SHOTS["FS10"].output], transport=full_cards_transport())
     state = initial_state("How many tasks are overdue?")
     delta = wrap_graph(graph.graph)(state)
-    assert set(delta) == {"response_text", "result", "tasks_analysis", "next_tasks_analyzer_node", "audit_log"}
+    assert set(delta) == {"response_text", "result", "tasks_analysis", "next_tasks_analyzer_node", "audit_log",
+                          "state_memory"}
     assert delta["next_tasks_analyzer_node"] == "__end__"
+    assert len(delta["state_memory"]["analytics_history"]["entries"]) == 1     # P14: the answer is remembered
     types = [e.event_type for e in delta["audit_log"]]
     assert "request_received" not in types and types[0] == "understand.input" and types[-1] == "answer.done"
 

@@ -10,13 +10,15 @@ from app.modules.tasks_analyzer.clock import SystemClock
 from app.modules.tasks_analyzer.debug_report import debug_enabled
 from app.modules.tasks_analyzer.graph import build_graph, error_delta
 from app.orchestrator.state import OrchestratorState
+from app.reporting.store import ExportStore
 
 logger = logging.getLogger(__name__)
 
 Runner = Callable[[OrchestratorState], Dict[str, Any]]
 
 # What the runner hands back to the orchestrator (everything else in the state is the orchestrator's own).
-OUTPUT_KEYS = ("response_text", "result", "tasks_analysis", "next_tasks_analyzer_node")
+# `state_memory` carries the analytics history (the routes persist it).
+OUTPUT_KEYS = ("response_text", "result", "tasks_analysis", "next_tasks_analyzer_node", "state_memory")
 
 
 def wrap_graph(graph) -> Runner:
@@ -51,7 +53,7 @@ def log_debug_state(settings) -> None:
                     "in .env and restart to turn it on")
 
 
-def build_runner(settings) -> Runner:
+def build_runner(settings, export_store: ExportStore | None = None) -> Runner:
     log_debug_state(settings)
     api_key = getattr(settings, "openai_api_key", None)
     default_model = getattr(settings, "openai_model", "gpt-4o-mini")
@@ -73,5 +75,5 @@ def build_runner(settings) -> Runner:
             page_size=settings.taskmgmt_page_size)
 
     graph = build_graph(llm_understand=llm_understand, llm_answer=llm_answer, settings=settings,
-                        client_factory=client_factory, clock=SystemClock())
+                        client_factory=client_factory, clock=SystemClock(), export_store=export_store)
     return wrap_graph(graph)

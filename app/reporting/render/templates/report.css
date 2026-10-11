@@ -1,0 +1,66 @@
+/* Print stylesheet for WeasyPrint. Fonts come from the system (Docker: fonts-noto-core). */
+@page {
+  size: A4;
+  margin: 18mm 16mm 20mm 16mm;
+  @bottom-center { font-family: "Noto Sans", "DejaVu Sans", Arial, sans-serif; font-size: 8pt; color: #6b7280; }
+}
+
+:root {
+  --ink: #111827;
+  --muted: #6b7280;
+  --line: #e5e7eb;
+  --head: #f3f4f6;
+  --accent: #2563eb;
+}
+
+html { color: var(--ink); background: #ffffff; }
+body {
+  font-family: "Noto Sans", "Noto Naskh Arabic", "Noto Sans Arabic", "DejaVu Sans", Arial, sans-serif;
+  font-size: 10pt;
+  line-height: 1.45;
+  margin: 0;
+}
+[lang="ar"], [dir="rtl"] {
+  font-family: "Noto Naskh Arabic", "Noto Sans Arabic", "Noto Sans", "DejaVu Sans", Arial, sans-serif;
+}
+
+h1 { font-size: 22pt; margin: 0 0 4pt; }
+h2 { font-size: 13pt; margin: 14pt 0 4pt; }
+h3 { font-size: 10.5pt; margin: 10pt 0 4pt; }
+p { margin: 2pt 0; }
+.muted { color: var(--muted); font-size: 8.5pt; }
+
+.cover { page-break-after: always; }
+.toc { padding-inline-start: 18pt; }
+.toc li { margin: 3pt 0; }
+.toc a { color: var(--ink); text-decoration: none; }
+.toc a::after { content: leader(".") target-counter(attr(href), page); color: var(--muted); }
+
+.entry { page-break-before: auto; margin-bottom: 18pt; border-top: 2pt solid var(--accent); padding-top: 6pt; }
+/* Never leave a question's heading alone at the bottom of a page: keep it with the start of its answer. */
+.entry-head { break-inside: avoid; break-after: avoid; }
+.block h3, .answer h3 { break-after: avoid; }
+.entry + .entry { margin-top: 10pt; }
+.entry-label { color: var(--accent); font-size: 8.5pt; font-weight: bold; text-transform: uppercase; }
+.question { margin-top: 2pt; }
+.answer { background: #f9fafb; border: 0.5pt solid var(--line); padding: 4pt 8pt; margin: 6pt 0; }
+.answer h3 { margin-top: 2pt; }
+
+.block { margin: 8pt 0; page-break-inside: auto; }
+.kpis { display: flex; flex-wrap: wrap; gap: 6pt; }
+.kpi { border: 0.5pt solid var(--line); padding: 5pt 8pt; min-width: 80pt; }
+.kpi-value { font-size: 15pt; font-weight: bold; }
+.kpi-label { color: var(--muted); font-size: 8.5pt; }
+
+table { width: 100%; border-collapse: collapse; font-size: 8.5pt; }
+th, td { border: 0.5pt solid var(--line); padding: 3pt 5pt; text-align: start; vertical-align: top; }
+thead th { background: var(--head); }
+tr { page-break-inside: avoid; }
+
+.bar-row { display: flex; align-items: center; gap: 6pt; margin: 2pt 0; page-break-inside: avoid; }
+.bar-label { width: 32%; font-size: 8.5pt; }
+.bar-track { flex: 1; background: var(--head); height: 8pt; }
+.bar-fill { background: var(--accent); height: 8pt; }
+.bar-value { width: 16%; font-size: 8.5pt; text-align: end; }
+
+.notes { color: var(--muted); font-size: 8.5pt; padding-inline-start: 14pt; }

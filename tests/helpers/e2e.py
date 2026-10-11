@@ -129,10 +129,11 @@ class E2EGraph:
 
 
 def build_test_graph(*, understand_outputs: list, answer_outputs: list | None = None, transport: FakeTransport,
-                     settings_overrides: dict | None = None, understand_configured: bool = True) -> E2EGraph:
+                     settings_overrides: dict | None = None, understand_configured: bool = True,
+                     export_store=None) -> E2EGraph:
     """FakeLLM for both steps (answer_outputs=None → llm_answer unconfigured → templates), FixedClock(FIXTURE_NOW),
     a client factory over `transport`, Settings(_env_file=None, **overrides) (override keys are the env aliases,
-    e.g. {"TASKS_ANALYZER_DEBUG": True})."""
+    e.g. {"TASKS_ANALYZER_DEBUG": True}), and the export store of the PDF export (None → exporting is unavailable)."""
     settings = Settings(_env_file=None, **(settings_overrides or {}))
     llm_understand = FakeLLM(understand_outputs, configured=understand_configured)
     llm_answer = FakeLLM(answer_outputs or [], configured=answer_outputs is not None)
@@ -147,7 +148,7 @@ def build_test_graph(*, understand_outputs: list, answer_outputs: list | None = 
         return client
 
     graph = build_graph(llm_understand=llm_understand, llm_answer=llm_answer, settings=settings,
-                        client_factory=client_factory, clock=FixedClock(FIXTURE_NOW))
+                        client_factory=client_factory, clock=FixedClock(FIXTURE_NOW), export_store=export_store)
     return E2EGraph(graph, llm_understand, llm_answer, transport, settings, clients)
 
 

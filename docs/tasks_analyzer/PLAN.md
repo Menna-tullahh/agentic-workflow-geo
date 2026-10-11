@@ -152,6 +152,8 @@ scripts/
 | `TASKS_CONCURRENCY` / `TASKS_TIME_BUDGET_S` | 8 / 10 | P06 |
 | `TASKS_ANALYZER_DEBUG` / `TASKS_ANALYZER_DEBUG_PROMPTS` | false / false | P09 |
 | `TASKS_MEMORY_TTL_MIN` | 30 | P10 |
+| `ANALYTICS_HISTORY_LIMIT` / `ANALYTICS_HISTORY_MAX_ROWS` | 10 / 50 | P14 |
+| `EXPORT_TTL_HOURS` / `EXPORT_BACKEND` / `EXPORT_ES_INDEX` / `EXPORT_MAX_PDF_PAGES` | 24 / → `MEMORY_BACKEND` / `agentic_analytics_exports` / 60 | P14 |
 
 ---
 
@@ -186,11 +188,13 @@ scripts/
 | [P11](parts/P11_orchestrator_polish.md) | B | Orchestrator polish (router, WS parity) | P09 | – | ⬜ |
 | [P12](parts/P12_evaluation.md) | B | Evaluation + hardening (≥ 150 golden, latency, roles, TZ) | P09 (P10) | tokens per role, DB TZ answer, prod volume | ⬜ |
 | [P13](parts/P13_backend_handoff.md) | B | Backend hand-off note (optional) | P09 (P12) | review | ⬜ |
+| [P14](parts/P14_export_pdf.md) | B | Analytics history + PDF export (`app/reporting`) | P09 | **U4** check a real PDF from the Docker image | ✅ (U4 open) |
 
 **User actions:**
 - **U1:** fresh EMPLOYER token → `TASKMGMT_TOKEN='…' python scripts/taskmgmt_capture.py`, then `python scripts/taskmgmt_sanitize.py --only cards_p0_s1000,tasks_list_p0_s1000`.
 - **U2:** run `python scripts/eval_understanding.py` with `OPENAI_API_KEY` and paste the summary into P03.
 - **U3:** manual `/v1/orchestrate` run against staging (recipe in P09).
+- **U4:** in the Docker image (WeasyPrint + Pango + Noto fonts), ask a few EN/AR questions, export, download the PDF and check the layout and the Arabic shaping (recipe in P14).
 
 ---
 
@@ -227,11 +231,11 @@ scripts/
 | D-25 | Drafts are excluded unless asked. Exception: board aggregates (R3) count whatever the board counts (P05). |
 | D-26 | Production volume is unknown, so the defaults apply (rows 5,000, enrichment 150). Measured in P12. |
 | D-27 | `result.data.debug` is the full, organized debug view of a request (every step P03–P08, every HTTP request, the filter funnel, the LLM attempts). It is off by default (`TASKS_ANALYZER_DEBUG`), never holds a token, header or raw API response, and changes no result. See `debug_response.md`. |
+| D-28 | An answer must state what the data says. Besides the number check, an answer to data that is not empty must mention some of it (a figure, a group or a task title), and a Yes / No must agree with the data; otherwise it is retried once, then the template answers. The answering payload sends only the fields of each result's shape, and an empty result says `nothing_matched`. (A real answer was "There are no tasks in progress." next to a total of 34.) |
 
 ### 8.2 Open questions (none blocks Phase A)
 
 | ID | Question | Needed by |
-| D-28 | An answer must state what the data says. Besides the number check, an answer to data that is not empty must mention some of it (a figure, a group or a task title), and a Yes / No must agree with the data; otherwise it is retried once, then the template answers. The answering payload sends only the fields of each result's shape, and an empty result says `nothing_matched`. (A real answer was "There are no tasks in progress." next to a total of 34.) |
 |---|---|---|
 | Q-B4 | Timezone of `dueDateTime` / `startDateTime` / activity timestamps vs `approval.approvedAt` (the user is checking the DB). The hypothesis is encoded in `dates.py`. | P12 (task 7) |
 | Q-C7 | The API never flags past-due `PENDING_APPROVAL` tasks as overdue. Is that intended? (We follow the flag.) | P12 |

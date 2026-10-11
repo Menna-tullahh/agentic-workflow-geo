@@ -118,6 +118,15 @@ class Settings(BaseSettings):
     tasks_analyzer_debug: bool = Field(default=False, alias="TASKS_ANALYZER_DEBUG")  # adds data.debug to the result
     tasks_analyzer_debug_prompts: bool = Field(default=False, alias="TASKS_ANALYZER_DEBUG_PROMPTS")  # + the full understanding system prompt (also turns the debug view on)
 
+    # Analytics history + PDF export (app/reporting, P14)
+    analytics_history_limit: int = Field(default=10, alias="ANALYTICS_HISTORY_LIMIT")  # answers kept per conversation; 0 = off
+    analytics_history_max_rows: int = Field(default=50, alias="ANALYTICS_HISTORY_MAX_ROWS")  # table rows kept per result
+    export_ttl_hours: int = Field(default=24, alias="EXPORT_TTL_HOURS")
+    export_backend: str | None = Field(default=None, alias="EXPORT_BACKEND")  # in_memory|elasticsearch; None → MEMORY_BACKEND
+    export_es_index: str = Field(default="agentic_analytics_exports", alias="EXPORT_ES_INDEX")
+    export_max_pdf_pages: int = Field(default=60, alias="EXPORT_MAX_PDF_PAGES")
+    export_check_owner: bool = Field(default=False, alias="EXPORT_CHECK_OWNER")  # off for now: any valid caller with the id can download
+
     # Task Management API (read-only client)
     taskmgmt_api_base_url: str = Field(default="https://stagingdev.geointime.com/taskmgmt", alias="TASKMGMT_API_BASE_URL")
     taskmgmt_page_size: int = Field(default=1000, alias="TASKMGMT_PAGE_SIZE")

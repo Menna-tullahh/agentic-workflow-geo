@@ -5,9 +5,11 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 
 WORKDIR /app
 
-# System deps (kept minimal)
+# System deps (kept minimal). Pango/HarfBuzz + Noto fonts: WeasyPrint PDF export (Arabic shaping, RTL).
 RUN apt-get update && apt-get install -y --no-install-recommends \
     ca-certificates \
+    libpango-1.0-0 libpangoft2-1.0-0 libharfbuzz0b libharfbuzz-subset0 libffi8 \
+    fonts-noto-core \
   && rm -rf /var/lib/apt/lists/*
 
 # Install Python deps
