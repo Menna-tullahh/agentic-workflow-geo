@@ -1,7 +1,39 @@
-**/__pycashe__/
-app.zip
-infra/
+# --- Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.egg-info/
+build/
+dist/
+
+# --- Virtual environments
+.venv/
+venv/
+
+# --- Secrets and local configuration (copy .env.example to .env; never commit real values)
+.env
+.env.*
+!.env.example
+
+# --- Logs and runtime output
 logs/
+*.log
+
+# --- Archives and infrastructure
+app.zip
 *.zip
-# Raw Task Management API captures (unsanitized staging data)
+infra/
+
+# --- Raw Task Management API captures (unsanitized staging data)
 tests/fixtures/taskmgmt/raw/
+
+# --- Editors, tools and OS files
+.vscode/
+.idea/
+.claude/
+.DS_Store
+Thumbs.db
