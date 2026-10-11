@@ -7,6 +7,7 @@ from typing import Any, Callable, Dict, Mapping
 from app.integrations.taskmgmt import TaskMgmtClient
 from app.llm.service import LLMService
 from app.modules.tasks_analyzer.clock import SystemClock
+from app.modules.tasks_analyzer.debug_report import debug_enabled
 from app.modules.tasks_analyzer.graph import build_graph, error_delta
 from app.orchestrator.state import OrchestratorState
 
@@ -39,7 +40,19 @@ def _is_arabic_locale(locale: Any) -> bool:
     return str(locale or "").lower().startswith("ar")
 
 
+def log_debug_state(settings) -> None:
+    """One line at start-up, so a missing or misspelled flag is visible in the log instead of a silent `debug: null`."""
+    if debug_enabled(settings):
+        logger.info("tasks_analyzer: debug view ON (result.data.debug is filled; TASKS_ANALYZER_DEBUG=%s, "
+                    "TASKS_ANALYZER_DEBUG_PROMPTS=%s)", getattr(settings, "tasks_analyzer_debug", False),
+                    getattr(settings, "tasks_analyzer_debug_prompts", False))
+    else:
+        logger.info("tasks_analyzer: debug view OFF (result.data.debug is null); set TASKS_ANALYZER_DEBUG=true "
+                    "in .env and restart to turn it on")
+
+
 def build_runner(settings) -> Runner:
+    log_debug_state(settings)
     api_key = getattr(settings, "openai_api_key", None)
     default_model = getattr(settings, "openai_model", "gpt-4o-mini")
     prefer_parse = getattr(settings, "openai_prefer_responses_parse", True)

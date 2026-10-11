@@ -5,11 +5,12 @@ paged, `groupData` shapes differ per aggregate. Never logs the token or response
 """
 from __future__ import annotations
 
+import copy
 import logging
 import re
 import time
 from dataclasses import dataclass
-from typing import Any, Generic, TypeVar
+from typing import Any, Callable, Generic, TypeVar
 
 from pydantic import BaseModel, ConfigDict, ValidationError
 
@@ -135,11 +136,35 @@ class TaskMgmtClient:
         self._backoff_s = backoff_s
         self._transport: Transport = transport if transport is not None else RequestsTransport()
         self._requests_made = 0
+        self._observer: Callable[[dict[str, Any]], None] | None = None
 
     @property
     def requests_made(self) -> int:
         """Total HTTP calls by this instance, retries included (for audit/tests)."""
         return self._requests_made
+
+    def observe(self, callback: Callable[[dict[str, Any]], None] | None) -> None:
+        """Debug tracing: `callback(entry)` runs after every HTTP attempt (retries included) with the method, path,
+        url, params, body, status, error, timing and a small summary of the response. Entries never carry headers or
+        the token. A failing callback is ignored; `None` switches tracing off."""
+        self._observer = callback
+
+    def describe(self) -> dict[str, Any]:
+        """The client's configuration, safe to show (the token itself is never included)."""
+        return {
+            "base_url": self._base_url,
+            "language": self._language,
+            "timeout_s": self._timeout_s,
+            "list_timeout_s": self._list_timeout_s,
+            "page_size": self._page_size,
+            "max_retries": self._max_retries,
+            "backoff_s": self._backoff_s,
+            "authorization": {
+                "present": self._token is not None,
+                "sent_with_bearer_prefix": self._token is not None and bool(_BEARER_RE.match(self._token)),
+            },
+            "read_only_routes": len(READ_ONLY_ROUTES),
+        }
 
     # ------------------------------------------------------------------ public API
 
@@ -284,18 +309,47 @@ class TaskMgmtClient:
             except TransportError as exc:
                 failure, failed_status = f"transport_error: {exc}", None
                 log.debug("taskmgmt %s %s transport error (attempt %d/%d)", method, path, attempt, attempts)
+                self._notify(method, url, path, params, body, attempt, attempts, started, None, failure, None)
             else:
                 log.debug(
                     "taskmgmt %s %s -> %d in %d ms",
                     method, path, response.status, int((time.monotonic() - started) * 1000),
                 )
                 if response.status < 500:
+                    self._notify(method, url, path, params, body, attempt, attempts, started, response.status, None,
+                                 response.json)
                     return self._parse(response, path)
                 failure, failed_status = f"http_{response.status}", response.status
+                self._notify(method, url, path, params, body, attempt, attempts, started, response.status, failure,
+                             response.json)
             if attempt < attempts and self._backoff_s > 0:
                 time.sleep(self._backoff_s * attempt)
 
         raise TaskMgmtUnavailable(failure, status=failed_status, path=path)
+
+    def _notify(self, method: str, url: str, path: str, params: dict[str, Any] | None, body: Any, attempt: int,
+                attempts: int, started: float, status: int | None, error: str | None, parsed: Any) -> None:
+        observer = self._observer
+        if observer is None:
+            return
+        entry = {
+            "method": method,
+            "path": path,
+            "url": url,
+            "params": dict(params) if params else None,
+            "body": copy.deepcopy(body) if body is not None else None,
+            "attempt": attempt,
+            "max_attempts": attempts,
+            "status": status,
+            "error": error,
+            "will_retry": error is not None and attempt < attempts,
+            "elapsed_ms": int((time.monotonic() - started) * 1000),
+            "response": _response_summary(parsed),
+        }
+        try:
+            observer(entry)
+        except Exception:  # tracing must never break a call
+            log.debug("taskmgmt observer failed", exc_info=True)
 
     @staticmethod
     def _parse(response: HttpResponse, path: str) -> Any:
@@ -318,6 +372,31 @@ class TaskMgmtClient:
 
 
 # ---------------------------------------------------------------------- envelope helpers
+
+
+def _response_summary(body: Any) -> dict[str, Any] | None:
+    """What a response held, without keeping it: row count and the server's totals (for debug tracing)."""
+    if not isinstance(body, dict):
+        return None
+    out: dict[str, Any] = {}
+    content = body.get("content")
+    data = content.get("data") if isinstance(content, dict) else None
+    if isinstance(data, list):
+        out["rows"] = len(data)
+    elif isinstance(data, dict) and isinstance(data.get("content"), list):
+        out["rows"] = len(data["content"])
+        for key in ("totalElements", "totalPages", "last"):
+            if key in data:
+                out[key] = data[key]
+    for key in ("totalElements", "totalPages", "lastPage"):
+        if key in body:
+            out[key] = body[key]
+    if isinstance(content, dict) and isinstance(content.get("total"), int):
+        out["total"] = content["total"]
+    message = _error_message(body)
+    if message:
+        out["error_message"] = message
+    return out or None
 
 
 def _error_message(body: Any) -> str | None:

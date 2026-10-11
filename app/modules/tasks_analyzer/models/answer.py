@@ -1,8 +1,8 @@
 """The final answer: what the answering LLM must return, and what the composer hands back."""
 from __future__ import annotations
 
-from dataclasses import dataclass
-from typing import Literal
+from dataclasses import dataclass, field
+from typing import Any, Literal
 
 from pydantic import BaseModel, ConfigDict
 
@@ -21,3 +21,4 @@ class AnswerResult:
     grounding: Literal["pass", "retry_pass", "fallback", "skipped"]
     llm_calls: int
     bad_numbers: list[str]               # last grounding failure (audit)
+    trace: dict[str, Any] = field(default_factory=dict)   # debug view: payload, prompts, every LLM attempt

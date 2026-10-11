@@ -17,18 +17,18 @@ from app.modules.tasks_analyzer.semantic.statuses import is_open
 from app.modules.tasks_analyzer.semantic.time_windows import resolve_period
 from app.modules.tasks_analyzer.service import wrap_graph
 from app.modules.tasks_analyzer.topics import overdue_stale, status_progress
-from app.modules.tasks_analyzer.understanding.fewshots import load_fewshots
 from tests.helpers.e2e import (
     CARDS,
+    SHOTS,
+    ask,
     build_test_graph,
+    fewshot_output,
     full_cards_transport,
     initial_state,
-    run_question,
 )
 from tests.helpers.fixtures import load_fixture
 
 CAIRO = ZoneInfo("Africa/Cairo")
-SHOTS = {shot.id: shot for shot in load_fewshots("B")}
 ACTIVITY_PATH = "/api/v1/tasks/activity-log"
 DETAILS_PATH = "/api/v1/tasks/details"
 
@@ -56,27 +56,6 @@ def start_of(row: dict):
 
 def local_iso(moment) -> str:
     return moment.astimezone(CAIRO).strftime("%Y-%m-%dT%H:%M")
-
-
-def fewshot_output(fs_id: str, *, replace: tuple[str, str] | None = None):
-    """The few-shot's expected understanding output (optionally with one text replaced) as the LLM's answer."""
-    shot = SHOTS[fs_id]
-    if replace is None:
-        return shot.output
-    return json.loads(shot.output.model_dump_json().replace(*replace))
-
-
-def ask(fs_id: str, *, text: str | None = None, output=None, role: str = "EMPLOYER", user_id: str = "u-1",
-        answer_outputs: list | None = None, transport=None, settings_overrides: dict | None = None,
-        understand_configured: bool = True):
-    shot = SHOTS[fs_id]
-    graph = build_test_graph(
-        understand_outputs=[output if output is not None else shot.output] if understand_configured else [],
-        answer_outputs=answer_outputs, transport=transport or full_cards_transport(),
-        settings_overrides=settings_overrides, understand_configured=understand_configured)
-    state = run_question(graph, text or shot.question, role=role, user_id=user_id,
-                         locale="ar-EG" if shot.lang == "ar" else "en-US")
-    return state, state["result"]["data"], graph
 
 
 def assert_plain(text: str) -> None:
@@ -337,7 +316,7 @@ def test_25b_grounded_llm_answer_is_used():
 
 def test_26_debug_flag():
     _, on, _ = ask("FS10", settings_overrides={"TASKS_ANALYZER_DEBUG": True})
-    assert on["debug"]["plan_preview"] and on["debug"]["calls_made"] == 1
+    assert on["debug"]["plan"]["preview"] and on["debug"]["execution"]["stats"]["logical_calls_made"] == 1
     _, off, _ = ask("FS10")
     assert off["debug"] is None
 

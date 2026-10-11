@@ -1,7 +1,7 @@
 """Request models: what the LLM fills (strict-mode safe), what the canonicalizer produces, and the outcomes."""
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import datetime
 from typing import Literal
 
@@ -151,3 +151,5 @@ class UnderstandContext:
 class UnderstandResult:
     outcome: UnderstandOutcome
     events: list[tuple[str, dict, str]]        # (event_type, payload, severity) for audit_event(...)
+    attempts: list[dict] = field(default_factory=list)   # per LLM call: purpose, user prompt, parsed request (debug)
+    system_prompt: str = ""                   # the system prompt used (debug shows its size and hash)

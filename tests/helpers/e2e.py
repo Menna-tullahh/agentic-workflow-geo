@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import copy
+import json
 from dataclasses import dataclass
 from typing import Any, Sequence
 from urllib.parse import urlsplit
@@ -12,6 +13,7 @@ from app.integrations.taskmgmt.transport import HttpResponse
 from app.modules.tasks_analyzer.clock import FIXTURE_NOW, FixedClock
 from app.modules.tasks_analyzer.graph import build_graph
 from app.modules.tasks_analyzer.service import wrap_graph
+from app.modules.tasks_analyzer.understanding.fewshots import load_fewshots
 from app.orchestrator.state import OrchestratorState, build_initial_state
 from tests.helpers.fake_llm import FakeLLM
 from tests.helpers.fake_transport import FakeTransport, RecordedCall
@@ -115,6 +117,7 @@ class E2EGraph:
     llm_answer: FakeLLM
     transport: FakeTransport
     settings: Settings
+    clients: list[TaskMgmtClient]        # every client the graph created (one per node that talks to the API)
 
     def invoke(self, state: OrchestratorState) -> dict:
         return self.graph.invoke(state)
@@ -134,14 +137,18 @@ def build_test_graph(*, understand_outputs: list, answer_outputs: list | None = 
     llm_understand = FakeLLM(understand_outputs, configured=understand_configured)
     llm_answer = FakeLLM(answer_outputs or [], configured=answer_outputs is not None)
 
+    clients: list[TaskMgmtClient] = []
+
     def client_factory(ctx) -> TaskMgmtClient:
-        return TaskMgmtClient(base_url=BASE_URL, token=(ctx.get("auth") or {}).get("authorization"),
-                              language="ar" if str(ctx.get("locale") or "").startswith("ar") else "en",
-                              backoff_s=0, transport=transport)
+        client = TaskMgmtClient(base_url=BASE_URL, token=(ctx.get("auth") or {}).get("authorization"),
+                                language="ar" if str(ctx.get("locale") or "").startswith("ar") else "en",
+                                backoff_s=0, transport=transport)
+        clients.append(client)
+        return client
 
     graph = build_graph(llm_understand=llm_understand, llm_answer=llm_answer, settings=settings,
                         client_factory=client_factory, clock=FixedClock(FIXTURE_NOW))
-    return E2EGraph(graph, llm_understand, llm_answer, transport, settings)
+    return E2EGraph(graph, llm_understand, llm_answer, transport, settings, clients)
 
 
 def initial_state(text: str, *, role: str = "EMPLOYER", user_id: str = "u-1", locale: str = "en-US") -> OrchestratorState:
@@ -156,3 +163,36 @@ def run_question(graph: E2EGraph, text: str, *, role: str = "EMPLOYER", user_id:
                  locale: str = "en-US") -> dict:
     """Builds a minimal OrchestratorState (the context like build_initial_state, command payload) and invokes the graph."""
     return graph.invoke(initial_state(text, role=role, user_id=user_id, locale=locale))
+
+
+# ---------------------------------------------------------------------- the few-shot questions as end-to-end inputs
+
+SHOTS = {shot.id: shot for shot in load_fewshots("B")}
+
+
+def fewshot_output(fs_id: str, *, replace: tuple[str, str] | None = None):
+    """The few-shot's expected understanding output (optionally with one text replaced) as the LLM's answer."""
+    shot = SHOTS[fs_id]
+    if replace is None:
+        return shot.output
+    return json.loads(shot.output.model_dump_json().replace(*replace))
+
+
+def ask(fs_id: str, *, text: str | None = None, output=None, role: str = "EMPLOYER", user_id: str = "u-1",
+        answer_outputs: list | None = None, transport=None, settings_overrides: dict | None = None,
+        understand_configured: bool = True):
+    """Runs one few-shot question through the whole graph. `output` may be a list when the LLM is asked several
+    times. Returns (final state, result.data, the E2EGraph)."""
+    shot = SHOTS[fs_id]
+    if not understand_configured:
+        outputs: list = []
+    elif isinstance(output, list):
+        outputs = output
+    else:
+        outputs = [output if output is not None else shot.output]
+    graph = build_test_graph(
+        understand_outputs=outputs, answer_outputs=answer_outputs, transport=transport or full_cards_transport(),
+        settings_overrides=settings_overrides, understand_configured=understand_configured)
+    state = run_question(graph, text or shot.question, role=role, user_id=user_id,
+                         locale="ar-EG" if shot.lang == "ar" else "en-US")
+    return state, state["result"]["data"], graph

@@ -269,3 +269,108 @@ def test_counts_by_priority(client, fake_transport):
     result = client.counts_by_priority(TaskFilter())
     assert {i.key for i in result.items} == {"URGENT", "HIGH", "MEDIUM", "LOW"}
     assert result.total is None
+
+
+# ---------------------------------------------------------------------- debug tracing (observer, describe)
+
+
+def test_observer_sees_every_attempt_with_body_params_and_response_summary(client, fake_transport):
+    fake_transport.add(*CARDS, "cards_p0_s1000")
+    seen: list[dict] = []
+    client.observe(seen.append)
+    client.task_cards(TaskFilter(status="IN_PROGRESS"))
+    assert len(seen) == 1
+    entry = seen[0]
+    assert (entry["method"], entry["path"]) == CARDS
+    assert entry["url"] == "https://x/taskmgmt/api/v1/tasks/board/cards"
+    assert entry["params"] == {"page": 0, "size": 1000} and entry["body"] == {"status": "IN_PROGRESS"}
+    assert entry["status"] == 200 and entry["error"] is None and entry["will_retry"] is False
+    assert (entry["attempt"], entry["max_attempts"]) == (1, 3) and entry["elapsed_ms"] >= 0
+    assert entry["response"]["rows"] == 269 and entry["response"]["totalElements"] == 269
+
+
+def test_observer_marks_retries_and_failures(client, fake_transport):
+    fake_transport.add(*ENUMS, (503, {}))
+    fake_transport.add(*ENUMS, "lookups_enums")
+    seen: list[dict] = []
+    client.observe(seen.append)
+    client.enums()
+    assert [(e["attempt"], e["status"], e["error"], e["will_retry"]) for e in seen] == [
+        (1, 503, "http_503", True), (2, 200, None, False)]
+
+
+def test_observer_marks_the_last_failed_attempt_as_final():
+    class Down:
+        def request(self, method, url, **kwargs):
+            raise TransportError("ReadTimeout")
+
+    down = TaskMgmtClient(base_url="https://x/taskmgmt", token="t", backoff_s=0, transport=Down())
+    seen: list[dict] = []
+    down.observe(seen.append)
+    with pytest.raises(TaskMgmtUnavailable):
+        down.enums()
+    assert [e["will_retry"] for e in seen] == [True, True, False]
+    assert all(e["status"] is None and e["error"] == "transport_error: ReadTimeout" for e in seen)
+
+
+def test_observer_reports_client_errors_and_the_servers_message(client, fake_transport):
+    fake_transport.add(*STATISTICS, "board_statistics")
+    seen: list[dict] = []
+    client.observe(seen.append)
+    with pytest.raises(TaskMgmtAuthError):
+        client._call(*STATISTICS)
+    assert seen[0]["status"] == 401 and seen[0]["will_retry"] is False
+
+
+def test_observer_entries_never_contain_the_token_or_headers(client, fake_transport):
+    fake_transport.add(*ENUMS, "lookups_enums")
+    seen: list[dict] = []
+    client.observe(seen.append)
+    client.enums()
+    text = repr(seen)
+    assert "TESTTOKEN" not in text and "Authorization" not in text and "authorization" not in text.lower()
+    assert "headers" not in seen[0]
+
+
+def test_observer_gets_a_copy_of_the_body(client, fake_transport):
+    fake_transport.add(*BY_STATUS, (503, {}))
+    fake_transport.add(*BY_STATUS, "by_status_all")
+
+    def tamper(entry):
+        entry["body"]["siteIds"].append("tampered")      # an observer that scribbles on what it was given
+
+    client.observe(tamper)
+    client.counts_by_status(TaskFilter(siteIds=["s1"]))
+    # the retry still sent the original body: the observer only ever saw a copy
+    assert [c.json_body for c in fake_transport.calls] == [{"siteIds": ["s1"]}, {"siteIds": ["s1"]}]
+
+
+def test_a_failing_observer_never_breaks_a_call(client, fake_transport):
+    fake_transport.add(*ENUMS, "lookups_enums")
+
+    def broken(_entry):
+        raise RuntimeError("observer bug")
+
+    client.observe(broken)
+    assert "OVER_DUE" in client.enums().task_status
+
+
+def test_observer_can_be_switched_off(client, fake_transport):
+    fake_transport.add(*ENUMS, "lookups_enums")
+    seen: list[dict] = []
+    client.observe(seen.append)
+    client.observe(None)
+    client.enums()
+    assert seen == []
+
+
+def test_describe_is_safe_to_show(client):
+    info = client.describe()
+    assert info == {
+        "base_url": "https://x/taskmgmt", "language": "en", "timeout_s": 10.0, "list_timeout_s": 20.0,
+        "page_size": 1000, "max_retries": 2, "backoff_s": 0, "read_only_routes": len(READ_ONLY_ROUTES),
+        "authorization": {"present": True, "sent_with_bearer_prefix": False},
+    }
+    assert "TESTTOKEN" not in repr(info)
+    anonymous = TaskMgmtClient(base_url="https://x/taskmgmt", token=None, transport=FakeTransport()).describe()
+    assert anonymous["authorization"] == {"present": False, "sent_with_bearer_prefix": False}

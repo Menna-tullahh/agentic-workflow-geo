@@ -6,7 +6,7 @@ from typing import Any
 
 from app.modules.tasks_analyzer.models.plan import ApiCall, ExecutionPlan, QueryPlan
 
-_ENDPOINTS = {
+ENDPOINTS = {
     "cards": "POST board/cards",
     "counts_status": "POST board/by-status",
     "counts_priority": "POST board/by-priority",
@@ -16,7 +16,7 @@ _ENDPOINTS = {
     "details": "GET tasks/details",
     "activity_log": "GET tasks/activity-log",
 }
-_STRATEGY_LABELS = {
+STRATEGY_LABELS = {
     "R1": "detail", "R2": "subtasks", "R3a": "totals", "R3b": "grouped counts", "R4": "caller stats", "R5": "rows",
 }
 _ID_KEYS = ("siteIds", "assigneeEmployeeId", "id")
@@ -43,11 +43,11 @@ def _call_line(call: ApiCall) -> str:
     if call.task_id is not None:
         body["id"] = call.task_id
     text = json.dumps(_shorten_ids(body), sort_keys=True, separators=(",", ":"), ensure_ascii=False)
-    return f"  {_ENDPOINTS[call.op]} {text}  [{call.tag}]"
+    return f"  {ENDPOINTS[call.op]} {text}  [{call.tag}]"
 
 
 def _query_lines(qp: QueryPlan) -> list[str]:
-    summary = f"Q{qp.query_index} {qp.strategy} {_STRATEGY_LABELS[qp.strategy]} · site_tagging={qp.site_tagging}"
+    summary = f"Q{qp.query_index} {qp.strategy} {STRATEGY_LABELS[qp.strategy]} · site_tagging={qp.site_tagging}"
     if qp.enrichment is not None:
         summary += f" · enrich={qp.enrichment.kind}[{','.join(qp.enrichment.reasons)}] max {qp.enrichment.max_tasks}"
     lines = [summary, *(_call_line(call) for call in qp.calls)]

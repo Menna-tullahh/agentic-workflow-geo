@@ -6,10 +6,12 @@ from datetime import datetime, timedelta
 from types import SimpleNamespace
 from zoneinfo import ZoneInfo
 
+import pytest
+
 from app.integrations.taskmgmt.dates import parse_api_datetime
 from app.modules.tasks_analyzer.clock import FIXTURE_NOW, FixedClock
 from app.modules.tasks_analyzer.compute.pipeline import run_all
-from app.modules.tasks_analyzer.execution.executor import Executor
+from app.modules.tasks_analyzer.execution.executor import ExecutionError, Executor
 from app.modules.tasks_analyzer.models.request import Sort, UnderstandContext
 from app.modules.tasks_analyzer.models.resolved import (
     EntityRef,
@@ -350,3 +352,65 @@ def test_overdue_few_shot_chain_fs11(client, fake_transport):
     assert days == sorted(days, reverse=True)
     # "overdue" was implied by "more than 3 days late" (a default filter), so it is not part of the sentence
     assert result.interpretation == "All tasks, urgent, more than 3 days overdue."
+
+
+# ------------------------------------------------------------------ debug tracing (the optional `trace` list)
+
+
+def run_traced(client, *queries: ResolvedQuery, scope: Scope = ALL_SCOPE):
+    request = ResolvedRequest(language="en", timezone="Africa/Cairo", now=FIXTURE_NOW, scope=scope, summary_topic=None,
+                              queries=[q.model_copy(update={"index": i}) for i, q in enumerate(queries)], entities=[])
+    clock = FixedClock(FIXTURE_NOW)
+    executor = Executor(client, settings=SETTINGS, clock=clock, timezone="Africa/Cairo")
+    trace: list[dict] = []
+    results = run_all(request, plan(request, settings=SETTINGS), executor, settings=SETTINGS, clock=clock, trace=trace)
+    return results, trace
+
+
+def test_trace_funnel_counts_the_rows_left_after_each_filter(client, fake_transport):
+    rows = [card(0, status="IN_PROGRESS"), card(1, status="ON_HOLD"), card(2, status="IN_PROGRESS"), card(3, status="COMPLETED")]
+    fake_transport.add(*CARDS, page(rows))
+    q = rq(shape="metric", filters=[rf("status", "in", "IN_PROGRESS"), rf("priority", "in", "LOW", origin="default")])
+    results, trace = run_traced(client, q)
+    [record] = trace
+    assert record["query_index"] == 0 and record["strategy"] == "R5"
+    assert record["facts"] == {"fetched": 4, "by_status": {"IN_PROGRESS": 2, "ON_HOLD": 1, "COMPLETED": 1}}
+    assert [(s["step"], s.get("field"), s["rows"]) for s in record["funnel"]] == [
+        ("fetched", None, 4), ("filter", "status", 2), ("filter", "priority", 0)]
+    assert record["funnel"][2]["origin"] == "default" and record["funnel"][-1]["rows"] == results[0].row_count_total == 0
+    assert set(record["timings_ms"]) == {"fetch", "enrich", "compute"}
+
+
+def test_trace_funnel_has_a_window_step(client, fake_transport):
+    fake_transport.add(*CARDS, page([card(0, due=datetime(2026, 10, 1, 9, 0)), card(1, due=datetime(2026, 12, 1, 9, 0))]))
+    q = rq(window=window("due_date", "this_week"))
+    results, trace = run_traced(client, q)
+    last = trace[0]["funnel"][-1]
+    assert (last["step"], last["on"], last["preset"], last["rows"]) == ("window", "due_date", "this_week", 1)
+    assert results[0].row_count_total == 1
+
+
+def test_a_trace_changes_nothing_about_the_results(client, fake_transport):
+    fake_transport.add(*CARDS, page([card(i) for i in range(5)]))
+    q = rq(filters=[rf("status", "in", "IN_PROGRESS")])
+    plain, _ = run(client, q)
+    traced_results, trace = run_traced(client, q)
+    assert [r.model_dump() for r in plain] == [r.model_dump() for r in traced_results] and len(trace) == 1
+
+
+def test_trace_of_counts_and_failures(client, fake_transport):
+    fake_transport.add(*BY_STATUS, "by_status_all")
+    _, trace = run_traced(client, rq(shape="metric", metrics=["overdue_count"]))
+    assert trace[0]["strategy"] == "R3a" and trace[0]["counts"]["base"]["total"] == 269
+    assert "funnel" not in trace[0]
+    fake_transport._routes.clear()
+    fake_transport.add(*CARDS, (401, {}))
+    request = ResolvedRequest(language="en", timezone="Africa/Cairo", now=FIXTURE_NOW, scope=ALL_SCOPE, summary_topic=None,
+                              queries=[rq(index=0)], entities=[])
+    clock = FixedClock(FIXTURE_NOW)
+    failing: list[dict] = []
+    with pytest.raises(ExecutionError):
+        run_all(request, plan(request, settings=SETTINGS), Executor(client, settings=SETTINGS, clock=clock,
+                                                                   timezone="Africa/Cairo"),
+                settings=SETTINGS, clock=clock, trace=failing)
+    assert failing == [{"query_index": 0, "strategy": "R5"}]      # the query that failed still left its trace

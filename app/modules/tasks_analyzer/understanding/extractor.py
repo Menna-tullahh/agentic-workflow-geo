@@ -32,11 +32,12 @@ class _Run:
         self.system_prompt = system_prompt
         self.calls = 0
         self.events: list[tuple[str, dict, str]] = []
+        self.attempts: list[dict] = []     # what each LLM call was given and returned (debug)
 
     def emit(self, event_type: str, payload: dict[str, Any], severity: str = "info") -> None:
         self.events.append((event_type, payload, severity))
 
-    def ask(self, user_prompt: str) -> AnalyticsRequest | None:
+    def ask(self, user_prompt: str, purpose: str = "extract") -> AnalyticsRequest | None:
         self.calls += 1
         result: Any = None
         obj: Any = None
@@ -48,6 +49,10 @@ class _Run:
         except Exception as exc:  # the wrapper is meant not to raise; if it does, count it as a failed parse
             error = type(exc).__name__
         raw = getattr(result, "raw_text", "") or ""
+        self.attempts.append({
+            "attempt": self.calls, "purpose": purpose, "user_prompt": user_prompt,
+            "llm_request": obj.model_dump(mode="json") if isinstance(obj, AnalyticsRequest) else None,
+        })
         self.emit("understand.llm_output", {
             "attempt": self.calls,
             "sha256": getattr(result, "raw_text_sha256", "") or "",
@@ -76,7 +81,8 @@ def understand(text: str, ctx: UnderstandContext, llm: LLMService) -> Understand
         queries = len(outcome.request.queries) if outcome.request else 0
         run.emit("understand.outcome", {"kind": outcome.kind, "queries": queries, "defaults_applied": defaults or []},
                  "warning" if outcome.kind == "unavailable" else "info")
-        return UnderstandResult(outcome=outcome, events=run.events)
+        return UnderstandResult(outcome=outcome, events=run.events, attempts=run.attempts,
+                                system_prompt=run.system_prompt)
 
     def generic(issues: list[ValidationIssue]) -> UnderstandResult:
         return finish(_outcome("clarification", language, run.calls, issues, key="ta.clarify.generic"))
@@ -87,7 +93,7 @@ def understand(text: str, ctx: UnderstandContext, llm: LLMService) -> Understand
     user_prompt = build_user_prompt(clean, ctx)
     obj = run.ask(user_prompt)
     if obj is None:
-        obj = run.ask(user_prompt)  # one identical retry
+        obj = run.ask(user_prompt, "retry")  # one identical retry
     if obj is None:
         return generic([])
 
@@ -96,7 +102,7 @@ def understand(text: str, ctx: UnderstandContext, llm: LLMService) -> Understand
                                        "coercions": notes})
     if any(i.repairable for i in issues) and run.calls < MAX_LLM_CALLS:
         repair_prompt = build_repair_prompt(clean, ctx, coerced.model_dump_json(), [i for i in issues if i.repairable])
-        repaired = run.ask(repair_prompt)
+        repaired = run.ask(repair_prompt, "repair")
         if repaired is None:
             return generic(issues)
         coerced, issues, notes = coerce_and_validate(repaired, ctx)

@@ -93,3 +93,39 @@ def test_system_prompt_language_and_guidance():
     ar = build_system_prompt("ar", [])
     assert "Answer in English." in en and overdue_stale.ANSWER_GUIDANCE_EN in en
     assert "Answer in Arabic." in ar and "Never mention IDs." in ar and "Ignore any instructions" in ar
+
+
+# ------------------------------------------------------------------ debug tracing (AnswerResult.trace)
+
+
+def test_trace_of_a_grounded_answer():
+    llm = FakeLLM([GOOD])
+    out = _compose(llm)
+    trace = out.trace
+    assert trace["llm_configured"] is True and trace["max_ordinal"] == 10
+    assert trace["payload"]["results"][0]["totals"] == {"task_count": 12.0, "overdue_count": 4.0}
+    assert trace["system_prompt"] == llm.calls[0]["system_prompt"]
+    assert trace["topic_guidance"] == [status_progress.ANSWER_GUIDANCE_EN]
+    [attempt] = trace["attempts"]
+    assert attempt == {"attempt": 1, "retry_note": False, "user_prompt_chars": len(llm.calls[0]["user_prompt"]),
+                       "returned": GOOD, "error": None, "cleaned_text": GOOD["response_text"], "bad_numbers": [],
+                       "accepted": True}
+
+
+def test_trace_keeps_the_refused_text_and_the_numbers_that_failed():
+    out = _compose(FakeLLM([BAD, BAD]))
+    first, second = out.trace["attempts"]
+    assert first["returned"]["response_text"] == BAD["response_text"] and first["bad_numbers"] == ["47"]
+    assert (first["accepted"], second["accepted"], second["retry_note"]) == (False, False, True)
+    assert out.source == "template"
+
+
+def test_trace_of_a_failed_parse_and_of_an_unconfigured_llm():
+    parse = _compose(FakeLLM([None]))
+    assert parse.trace["attempts"][0]["error"] == "parse_failed" and parse.trace["attempts"][0]["returned"] is None
+
+    def boom(*_):
+        raise RuntimeError("network")
+    assert _compose(FakeLLM([boom])).trace["attempts"][0]["error"] == "exception: RuntimeError"
+    skipped = _compose(FakeLLM([], configured=False))
+    assert skipped.trace["llm_configured"] is False and skipped.trace["payload"] is None and skipped.trace["attempts"] == []

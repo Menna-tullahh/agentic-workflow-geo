@@ -44,6 +44,11 @@ class LLMService:
     def is_configured(self) -> bool:
         return self._client is not None
 
+    @property
+    def model(self) -> str:
+        """The model name this wrapper calls (for debug output)."""
+        return self._model
+
     @staticmethod
     def _sha256(text: str) -> str:
         return hashlib.sha256(text.encode("utf-8")).hexdigest()

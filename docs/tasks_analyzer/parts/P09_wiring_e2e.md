@@ -48,6 +48,7 @@ tests/tasks_analyzer/test_orchestrator_smoke.py
 
 ```python
 tasks_analyzer_debug: bool = Field(default=False, alias="TASKS_ANALYZER_DEBUG")
+tasks_analyzer_debug_prompts: bool = Field(default=False, alias="TASKS_ANALYZER_DEBUG_PROMPTS")   # added after P09: + full system prompt
 ```
 
 ## Contracts
@@ -95,7 +96,8 @@ ResultEnvelope(ok=True, message="tasks_analyzer.<kind>", data={
     "results": [ResultSet dict, ...],               # analytics only (row ids included here, never in the text)
     "entities": [EntityRef dict, ...],
     "answer": {"source": "llm" | "template", "grounding": "...", "follow_ups": [...]} | None,
-    "debug": {"plan_preview": [...], "calls_made": n, "elapsed_ms": n} | None,   # only if settings.tasks_analyzer_debug
+    "debug": {...} | None,       # only if settings.tasks_analyzer_debug: the full, organized debug view
+                                 # (layout and every field: ../debug_response.md)
 })
 ```
 
@@ -195,7 +197,7 @@ Each test feeds the matching few-shot `out` (expanded) as the understanding outp
 | 23 | 401 from board/cards | kind error `ta.error.no_access`, `ok False` |
 | 24 | `llm_understand` unconfigured | `unavailable` `ta.error.llm_unavailable` |
 | 25 | answer LLM returns an invented number twice | template text, `grounding "fallback"` |
-| 26 | `TASKS_ANALYZER_DEBUG=true` | `data.debug.plan_preview` present; when false, `debug` is None |
+| 26 | `TASKS_ANALYZER_DEBUG=true` | `data.debug` has the plan and the execution stats (the whole view is tested in `test_debug_trace.py`); when false, `debug` is None |
 
 **`test_orchestrator_smoke.py`:** build the real orchestrator (`build_orchestrator`) with a `ModuleRegistry` whose `tasks_analyzer` runner is `build_test_graph(...)`. Monkeypatch `app.orchestrator.graph.LLMService` so routing returns `Intent(module="tasks_analyzer", action="query", sensitivity="read_only", confidence=1, needs_clarification=False)`. Invoke with FS10; assert `response_text` is non-empty and `result.message == "tasks_analyzer.analytics"`.
 
@@ -237,6 +239,15 @@ Each test feeds the matching few-shot `out` (expanded) as the understanding outp
 - `tests/helpers/e2e.py`: `full_cards_transport` is a `FakeTransport` subclass that answers `board/cards` from the capture (narrowed only by `siteIds` / `search` / `assigneeEmployeeId`; the site of a card comes from `tasks_list_p0_s1000`). An `extra` route replaces the default routes of the same method and path. `build_test_graph` returns an `E2EGraph` (compiled graph + the fakes, with `.invoke()` and `.runner`) so tests can count LLM and HTTP calls.
 - Test adjustments to the table: **#17** FS16 «أحمد» matches no employee in the capture, so it is asserted as `employee_not_found`, plus a Latin "Ahmed" variant that gives `which_employee` with 5 options; **#5** uses the FS04 output with the target "Task with everything"; **#13** may be empty (it is, at the fixture time); **#8** the completed-this-week answer is empty because the capture has no completion times in the activity logs that were fetched (the `completion_time_unknown` caveat explains it). Extra tests: a grounded LLM answer, a row-based question at a site (checks `siteIds` is sent), 401 while resolving names, 503/400 mapping, an unexpected exception in a node, the runner contract, no tokens in the audit log, no ids in any text.
 - **Start-up check:** `.env` selects the Elasticsearch memory backend, so `create_app()` fails locally when nothing listens on `localhost:9200` (this has nothing to do with the analyzer). Run it with `MEMORY_BACKEND=in_memory`.
+
+**Debug view (added after the first P09 delivery).** `data.debug` was first just `{plan_preview, calls_made, elapsed_ms}`. It is now the full,
+organized view of the request (overview, pipeline, request, understanding, resolution, plan, execution with every HTTP request,
+compute funnel, answer attempts, settings, audit). Layout, every field, how to read it and what it never contains:
+[`../debug_response.md`](../debug_response.md). New files: `app/modules/tasks_analyzer/debug_report.py` (sections + assembly),
+`app/modules/tasks_analyzer/tracing.py` (thread-safe call log), `tests/tasks_analyzer/test_debug_trace.py`. Small additive hooks, none of which
+changes a result: `TaskMgmtClient.observe()` / `describe()` (P01), `Executor(log=…)` (P06), `run_all(trace=…)` (P07),
+`UnderstandResult.attempts` / `.system_prompt` (P03), `AnswerResult.trace` (P08), `LLMService.model`, `TASKS_ANALYZER_DEBUG_PROMPTS`. Setting only `TASKS_ANALYZER_DEBUG_PROMPTS` also turns the view on (a real run showed `debug: null` when only that flag was in `.env`), and `build_runner` logs once at start-up whether the view is ON or OFF.
+`graph.py` became a small class of nodes (`_Nodes`) so every node can add its section, including on early stops and errors.
 
 **Findings worth knowing (not blockers):**
 - "Show this week's tasks by status" and the other row-based answers cover the capture's date range; the numbers in the e2e tests are the capture's, not today's.

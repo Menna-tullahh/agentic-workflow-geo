@@ -1,10 +1,14 @@
 """The tasks analyzer graph: understand → resolve → run (plan + execute + compute) → answer.
 
 Every node can end the graph early with a final message. The nodes only return NEW values (the orchestrator state
-merges them; `audit_log` has an append reducer)."""
+merges them; `audit_log` has an append reducer).
+
+With `TASKS_ANALYZER_DEBUG` on, every node also adds a section to a `DebugTrace` and the final envelope carries it as
+`data.debug` (see debug_report.py). With it off nothing is collected and `data.debug` is None."""
 from __future__ import annotations
 
 import functools
+import time
 from typing import Any, Callable, Mapping
 
 from langgraph.graph import END, START, StateGraph
@@ -16,6 +20,19 @@ from app.modules.tasks_analyzer.answering.composer import compose_answer
 from app.modules.tasks_analyzer.answering.templates import render_message
 from app.modules.tasks_analyzer.clock import Clock
 from app.modules.tasks_analyzer.compute.pipeline import run_all
+from app.modules.tasks_analyzer.debug_report import (
+    DebugTrace,
+    answer_section,
+    compute_section,
+    error_section,
+    execution_section,
+    ms_since,
+    plan_section,
+    request_section,
+    resolution_failed_section,
+    resolution_section,
+    understanding_section,
+)
 from app.modules.tasks_analyzer.execution.executor import ExecutionError, Executor
 from app.modules.tasks_analyzer.models.request import CanonicalRequest, UnderstandContext
 from app.modules.tasks_analyzer.models.resolved import ResolvedRequest
@@ -27,6 +44,7 @@ from app.modules.tasks_analyzer.resolution.resolver import ResolveContext, resol
 from app.modules.tasks_analyzer.semantic.definitions import Thresholds
 from app.modules.tasks_analyzer.semantic.roles import scope_for, scope_sentence
 from app.modules.tasks_analyzer.topics import overdue_stale, status_progress
+from app.modules.tasks_analyzer.tracing import CallLog
 from app.modules.tasks_analyzer.understanding.extractor import understand
 from app.modules.tasks_analyzer.understanding.preprocess import detect_language, normalize_text
 from app.orchestrator.contracts import ResultEnvelope, TasksAnalyzerCommand
@@ -83,28 +101,17 @@ def envelope(kind: str, language: str, *, reason: str | None = None, options: li
     }).model_dump()
 
 
-def final(node: str, state: OrchestratorState, kind: str, text: str, *, language: str | None = None,
-          reason: str | None = None, events: list | None = None, analysis: dict | None = None,
-          **envelope_fields: Any) -> dict[str, Any]:
-    """Ends the graph with a message."""
-    out: dict[str, Any] = {
-        "response_text": text,
-        "result": envelope(kind, language or _language(state), reason=reason, **envelope_fields),
-        "next_tasks_analyzer_node": END_NODE,
-        "audit_log": list(events or []),
-    }
-    if analysis is not None:
-        out["tasks_analysis"] = analysis
-    return out
-
-
 def error_delta(node: str, state: OrchestratorState, key: str, *, events: list | None = None,
                 exc: BaseException | None = None) -> dict[str, Any]:
+    """A bare error ending (no debug view). Used by the runner as its last line of defence."""
     language = _language(state)
-    extra = [audit_event(node, "error", {"reason": key, **({"exception": type(exc).__name__} if exc else {})},
-                         "error")]
-    return final(node, state, "error", render_message(key, language), reason=key, events=(events or []) + extra,
-                 language=language)
+    event = audit_event(node, "error", {"reason": key, **({"exception": type(exc).__name__} if exc else {})}, "error")
+    return {
+        "response_text": render_message(key, language),
+        "result": envelope("error", language, reason=key),
+        "next_tasks_analyzer_node": END_NODE,
+        "audit_log": [*(events or []), event],
+    }
 
 
 def _error_key(exc: BaseException) -> str | None:
@@ -119,63 +126,144 @@ def _error_key(exc: BaseException) -> str | None:
     return None
 
 
-def safe_node(node: str):
-    """The runner never raises: a known service error becomes its message, anything else `ta.error.unexpected`
-    (only the exception type is logged)."""
-    def decorate(fn: Callable[[OrchestratorState], dict[str, Any]]):
+# --- the nodes ----------------------------------------------------------------------------------------------------
+
+class _Nodes:
+    def __init__(self, *, llm_understand: LLMService, llm_answer: LLMService, settings: Any,
+                 client_factory: ClientFactory, clock: Clock) -> None:
+        self.llm_understand = llm_understand
+        self.llm_answer = llm_answer
+        self.settings = settings
+        self.client_factory = client_factory
+        self.clock = clock
+        self.week_start = str(getattr(settings, "tasks_week_start", "sunday"))
+        self.thresholds = Thresholds(stale_after_days=int(getattr(settings, "tasks_stale_default_days", 14)),
+                                     due_soon_hours=int(getattr(settings, "tasks_due_soon_hours", 48)))
+
+    # ---- plumbing shared by the nodes
+
+    def guarded(self, node: str, fn: Callable[[OrchestratorState, DebugTrace], dict[str, Any]]):
+        """The runner never raises: a known service error becomes its message, anything else `ta.error.unexpected`
+        (the audit event carries only the exception type)."""
         @functools.wraps(fn)
         def wrapper(state: OrchestratorState) -> dict[str, Any]:
+            trace = DebugTrace.load(state, self.settings)
+            trace.start(node)
             try:
-                return fn(state)
+                return fn(state, trace)
             except Exception as exc:  # noqa: BLE001 - this is the boundary
-                return error_delta(node, state, _error_key(exc) or "ta.error.unexpected", exc=exc)
+                return self.error(node, state, trace, exc)
         return wrapper
-    return decorate
 
+    def models(self) -> dict[str, Any]:
+        return {"understand": getattr(self.llm_understand, "model", None),
+                "answer": getattr(self.llm_answer, "model", None)}
 
-# --- graph --------------------------------------------------------------------------------------------------------
+    def observed(self, client: Any, stage: str, trace: DebugTrace) -> CallLog | None:
+        """Debug only: records every HTTP attempt the client makes."""
+        if not trace.enabled:
+            return None
+        log = CallLog(stage)
+        observe = getattr(client, "observe", None)
+        if observe is not None:
+            observe(log.on_http)
+        return log
 
-def build_graph(*, llm_understand: LLMService, llm_answer: LLMService, settings: Any,
-                client_factory: ClientFactory, clock: Clock):
-    week_start = str(getattr(settings, "tasks_week_start", "sunday"))
+    @staticmethod
+    def describe(client: Any) -> dict[str, Any] | None:
+        describe = getattr(client, "describe", None)
+        return describe() if describe is not None else None
 
-    @safe_node(UNDERSTAND)
-    def understand_node(state: OrchestratorState) -> dict[str, Any]:
+    def final(self, node: str, state: OrchestratorState, trace: DebugTrace, kind: str, text: str, *,
+              language: str | None = None, reason: str | None = None, events: list | None = None,
+              analysis: dict | None = None, **envelope_fields: Any) -> dict[str, Any]:
+        """Ends the graph with a message (and, in debug mode, the whole debug view)."""
+        language = language or _language(state)
+        events = list(events or [])
+        trace.finish({"analytics": "done", "error": "error"}.get(kind, "stopped"))
+        debug = trace.build(
+            question=user_text_of(state), kind=kind, reason=reason, language=language, finished_in=node,
+            audit=[*(state.get("audit_log") or []), *events], settings=self.settings, models=self.models())
+        out: dict[str, Any] = {
+            "response_text": text,
+            "result": envelope(kind, language, reason=reason, debug=debug, **envelope_fields),
+            "next_tasks_analyzer_node": END_NODE,
+            "audit_log": events,
+        }
+        if analysis is not None:
+            out["tasks_analysis"] = {k: v for k, v in analysis.items() if k != "debug"}   # the debug view is in `result`
+        return out
+
+    def proceed(self, trace: DebugTrace, analysis: dict[str, Any], next_node: str, events: list) -> dict[str, Any]:
+        """Hands over to the next node, passing the debug data along."""
+        trace.finish("continue")
+        if trace.enabled:
+            analysis["debug"] = trace.export()
+        return {"tasks_analysis": analysis, "next_tasks_analyzer_node": next_node, "audit_log": events}
+
+    def error(self, node: str, state: OrchestratorState, trace: DebugTrace, exc: BaseException, *,
+              key: str | None = None, events: list | None = None, step: str | None = None) -> dict[str, Any]:
+        key = key or _error_key(exc) or "ta.error.unexpected"
+        language = _language(state)
+        trace.put("error", lambda: error_section(exc, node=node, step=step))
+        event = audit_event(node, "error", {"reason": key, "exception": type(exc).__name__}, "error")
+        return self.final(node, state, trace, "error", render_message(key, language), reason=key, language=language,
+                          events=[*(events or []), event])
+
+    # ---- understand (P03)
+
+    def understand(self, state: OrchestratorState, trace: DebugTrace) -> dict[str, Any]:
         ctx = _context(state)
         text = user_text_of(state)
         role_scope = scope_for(ctx.get("role"))
         language = detect_language(normalize_text(text), ctx.get("locale"))
+        now = self.clock.now()
+        timezone = ctx.get("timezone") or DEFAULT_TIMEZONE
+        trace.put("request", lambda: request_section(
+            text=text, ctx=ctx, role_scope=role_scope, now=now, timezone=timezone, week_start=self.week_start,
+            stale_after_days=self.thresholds.stale_after_days, due_soon_hours=self.thresholds.due_soon_hours))
         if role_scope.scope == "none":       # no access: no LLM call, no HTTP call
             key = "ta.limit.role_no_access"
-            return final(UNDERSTAND, state, "limitation", render_message(key, language), reason=key,
-                         language=language, events=[audit_event(UNDERSTAND, "understand.role_blocked",
-                                                                {"role": role_scope.role}, "warning")])
-        uctx = UnderstandContext(now=clock.now(), timezone=ctx.get("timezone") or DEFAULT_TIMEZONE,
-                                 locale=str(ctx.get("locale") or ""), role_scope=role_scope, week_start=week_start)
-        res = understand(text, uctx, llm_understand)
+            return self.final(UNDERSTAND, state, trace, "limitation", render_message(key, language), reason=key,
+                              language=language, events=[audit_event(UNDERSTAND, "understand.role_blocked",
+                                                                     {"role": role_scope.role}, "warning")])
+        uctx = UnderstandContext(now=now, timezone=timezone, locale=str(ctx.get("locale") or ""),
+                                 role_scope=role_scope, week_start=self.week_start)
+        res = understand(text, uctx, self.llm_understand)
         outcome, events = res.outcome, _events(UNDERSTAND, res.events)
+        trace.put("understanding", lambda: understanding_section(
+            res, model=getattr(self.llm_understand, "model", None), locale=uctx.locale, include_prompt=trace.prompts))
         analysis = {"language": outcome.language, "understand": outcome.model_dump(mode="json")}
         if outcome.kind != "analytics":
             message = outcome.message_text or render_message(outcome.message_key or "ta.error.unexpected",
                                                              outcome.language)
-            return final(UNDERSTAND, state, outcome.kind, message, reason=outcome.message_key,
-                         language=outcome.language, events=events, analysis=analysis)
-        return {"tasks_analysis": analysis, "next_tasks_analyzer_node": RESOLVE, "audit_log": events}
+            return self.final(UNDERSTAND, state, trace, outcome.kind, message, reason=outcome.message_key,
+                              language=outcome.language, events=events, analysis=analysis)
+        return self.proceed(trace, analysis, RESOLVE, events)
 
-    @safe_node(RESOLVE)
-    def resolve_node(state: OrchestratorState) -> dict[str, Any]:
+    # ---- resolve (P04)
+
+    def resolve(self, state: OrchestratorState, trace: DebugTrace) -> dict[str, Any]:
         ctx = _context(state)
         analysis = _analysis(state)
         language = analysis["language"]
         canonical = CanonicalRequest.model_validate(analysis["understand"]["request"])
-        directory = EntityDirectory(client_factory(ctx), max_site_calls=int(getattr(settings, "tasks_max_site_calls", 30)))
+        client = self.client_factory(ctx)
+        log = self.observed(client, "resolve", trace)
+        directory = EntityDirectory(client, max_site_calls=int(getattr(self.settings, "tasks_max_site_calls", 30)))
         rctx = ResolveContext(
-            now=clock.now(), timezone=ctx.get("timezone") or DEFAULT_TIMEZONE, user_id=str(ctx.get("user_id") or ""),
-            employer_id=str(ctx.get("employer_id") or ""), role_scope=scope_for(ctx.get("role")), week_start=week_start,
-            thresholds=Thresholds(stale_after_days=int(getattr(settings, "tasks_stale_default_days", 14)),
-                                  due_soon_hours=int(getattr(settings, "tasks_due_soon_hours", 48))),
-            entity_min_score=float(getattr(settings, "tasks_entity_match_min_score", 0.72)))
-        outcome = resolve(canonical, rctx, directory)
+            now=self.clock.now(), timezone=ctx.get("timezone") or DEFAULT_TIMEZONE,
+            user_id=str(ctx.get("user_id") or ""), employer_id=str(ctx.get("employer_id") or ""),
+            role_scope=scope_for(ctx.get("role")), week_start=self.week_start, thresholds=self.thresholds,
+            entity_min_score=float(getattr(self.settings, "tasks_entity_match_min_score", 0.72)))
+        try:
+            outcome = resolve(canonical, rctx, directory)
+        except Exception:
+            trace.put("resolution", lambda: resolution_failed_section(
+                log, directory_calls=directory.calls_made, client=self.describe(client)))
+            raise
+        trace.put("resolution", lambda: resolution_section(
+            outcome, log, directory_calls=directory.calls_made, client=self.describe(client)))
         event = audit_event(RESOLVE, "resolve.outcome", {
             "status": outcome.status, "key": outcome.message_key, "field": outcome.field,
             "options": len(outcome.options), "sites_calls": getattr(directory, "calls_made", None)})
@@ -183,66 +271,91 @@ def build_graph(*, llm_understand: LLMService, llm_answer: LLMService, settings:
             key = outcome.message_key or "ta.error.unexpected"
             kind = "limitation" if outcome.status == "limitation" else "clarification"
             text = render_message(key, language, **outcome.message_params, options=outcome.options)
-            return final(RESOLVE, state, kind, text, reason=key, language=language, events=[event],
-                         options=[o.model_dump(mode="json") for o in outcome.options], analysis=analysis)
+            return self.final(RESOLVE, state, trace, kind, text, reason=key, language=language, events=[event],
+                              options=[o.model_dump(mode="json") for o in outcome.options], analysis=analysis)
         assert outcome.request is not None
         analysis["resolved"] = outcome.request.model_dump(mode="json")
-        return {"tasks_analysis": analysis, "next_tasks_analyzer_node": RUN, "audit_log": [event]}
+        return self.proceed(trace, analysis, RUN, [event])
 
-    @safe_node(RUN)
-    def run_node(state: OrchestratorState) -> dict[str, Any]:
+    # ---- run: plan (P05) + execute (P06) + compute (P07)
+
+    def run(self, state: OrchestratorState, trace: DebugTrace) -> dict[str, Any]:
         ctx = _context(state)
         analysis = _analysis(state)
         resolved = ResolvedRequest.model_validate(analysis["resolved"])
-        execution_plan = plan(resolved, settings=settings)
+        planning = time.perf_counter()
+        execution_plan = plan(resolved, settings=self.settings)
         preview = plan_preview(execution_plan)
-        executor = Executor(client_factory(ctx), settings=settings, clock=clock, timezone=resolved.timezone)
+        plan_ms = ms_since(planning)
+        trace.put("plan", lambda: plan_section(execution_plan, preview, elapsed_ms=plan_ms))
+        client = self.client_factory(ctx)
+        log = self.observed(client, "run", trace)
+        executor = Executor(client, settings=self.settings, clock=self.clock, timezone=resolved.timezone, log=log)
+        records: list[dict] | None = [] if trace.enabled else None
         plan_event = audit_event(RUN, "run.plan", {"plan_preview": preview})
+        results: list[ResultSet] = []
+        failure: ExecutionError | None = None
         try:
-            results = run_all(resolved, execution_plan, executor, settings=settings, clock=clock)
+            results = run_all(resolved, execution_plan, executor, settings=self.settings, clock=self.clock,
+                              trace=records)
         except ExecutionError as exc:
-            key = f"ta.error.{exc.kind}"
-            return error_delta(RUN, state, key, events=[plan_event], exc=exc)
+            failure = exc
+        finally:   # also on failure: the calls that were made are the clue
+            if trace.enabled and log is not None and records is not None:
+                trace.put("execution", lambda: execution_section(
+                    log, client=self.describe(client), settings=self.settings, executor_ms=executor.elapsed_ms,
+                    logical_calls_made=executor.calls_made))
+                trace.put("compute", lambda: compute_section(records, results))
+        if failure is not None:
+            return self.error(RUN, state, trace, failure, key=f"ta.error.{failure.kind}", events=[plan_event],
+                              step="execute")
         analysis.update({
             "results": [r.model_dump(mode="json") for r in results], "plan_preview": preview,
             "calls_made": executor.calls_made, "elapsed_ms": executor.elapsed_ms})
         codes = sorted({c.code for r in results for c in r.caveats})
         done = audit_event(RUN, "run.done", {"calls_made": executor.calls_made, "elapsed_ms": executor.elapsed_ms,
                                              "caveats": codes, "results": len(results)})
-        return {"tasks_analysis": analysis, "next_tasks_analyzer_node": ANSWER, "audit_log": [plan_event, done]}
+        return self.proceed(trace, analysis, ANSWER, [plan_event, done])
 
-    @safe_node(ANSWER)
-    def answer_node(state: OrchestratorState) -> dict[str, Any]:
+    # ---- answer (P08)
+
+    def answer(self, state: OrchestratorState, trace: DebugTrace) -> dict[str, Any]:
         ctx = _context(state)
         analysis = _analysis(state)
         language = analysis["language"]
         results = [ResultSet.model_validate(r) for r in analysis["results"]]
         resolved = ResolvedRequest.model_validate(analysis["resolved"])
         topics = list(dict.fromkeys(r.topic for r in results))
+        scope_text = scope_sentence(scope_for(ctx.get("role")), language)
         answer = compose_answer(
-            question=user_text_of(state), language=language,
-            scope_sentence=scope_sentence(scope_for(ctx.get("role")), language), results=results,
-            topic_guidance=[_GUIDANCE[t] for t in topics if t in _GUIDANCE], llm=llm_answer)
-        debug = None
-        if getattr(settings, "tasks_analyzer_debug", False):
-            debug = {"plan_preview": analysis.get("plan_preview", []), "calls_made": analysis.get("calls_made"),
-                     "elapsed_ms": analysis.get("elapsed_ms")}
+            question=user_text_of(state), language=language, scope_sentence=scope_text, results=results,
+            topic_guidance=[_GUIDANCE[t] for t in topics if t in _GUIDANCE], llm=self.llm_answer)
+        trace.put("answer", lambda: answer_section(
+            answer, scope_text=scope_text,
+            model=getattr(self.llm_answer, "model", None) if self.llm_answer.is_configured else None))
         event = audit_event(ANSWER, "answer.done", {
             "source": answer.source, "grounding": answer.grounding, "llm_calls": answer.llm_calls,
             "bad_numbers": answer.bad_numbers, "chars": len(answer.text)},
             "warning" if answer.grounding == "fallback" else "info")
         request = (analysis.get("understand") or {}).get("request")
-        return final(ANSWER, state, "analytics", answer.text, language=language, events=[event], analysis=analysis,
-                     request=request, results=analysis["results"],
-                     entities=[e.model_dump(mode="json") for e in resolved.entities],
-                     answer={"source": answer.source, "grounding": answer.grounding, "follow_ups": answer.follow_ups},
-                     debug=debug)
+        return self.final(ANSWER, state, trace, "analytics", answer.text, language=language, events=[event],
+                          analysis=analysis, request=request, results=analysis["results"],
+                          entities=[e.model_dump(mode="json") for e in resolved.entities],
+                          answer={"source": answer.source, "grounding": answer.grounding,
+                                  "follow_ups": answer.follow_ups})
 
+
+# --- graph --------------------------------------------------------------------------------------------------------
+
+def build_graph(*, llm_understand: LLMService, llm_answer: LLMService, settings: Any,
+                client_factory: ClientFactory, clock: Clock):
+    nodes = _Nodes(llm_understand=llm_understand, llm_answer=llm_answer, settings=settings,
+                   client_factory=client_factory, clock=clock)
     graph = StateGraph(OrchestratorState)
-    graph.add_node(UNDERSTAND, understand_node)
-    graph.add_node(RESOLVE, resolve_node)
-    graph.add_node(RUN, run_node)
-    graph.add_node(ANSWER, answer_node)
+    graph.add_node(UNDERSTAND, nodes.guarded(UNDERSTAND, nodes.understand))
+    graph.add_node(RESOLVE, nodes.guarded(RESOLVE, nodes.resolve))
+    graph.add_node(RUN, nodes.guarded(RUN, nodes.run))
+    graph.add_node(ANSWER, nodes.guarded(ANSWER, nodes.answer))
     graph.add_edge(START, UNDERSTAND)
 
     def route(next_node: str):
@@ -254,4 +367,3 @@ def build_graph(*, llm_understand: LLMService, llm_answer: LLMService, settings:
         graph.add_conditional_edges(source, route(target), {target: target, END: END})
     graph.add_edge(ANSWER, END)
     return graph.compile()
-

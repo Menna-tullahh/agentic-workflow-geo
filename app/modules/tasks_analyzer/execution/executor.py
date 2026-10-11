@@ -33,6 +33,7 @@ from app.modules.tasks_analyzer.execution.normalize import (
 from app.modules.tasks_analyzer.models.facts import FetchResult, SubtaskFact, TaskFact
 from app.modules.tasks_analyzer.models.plan import ApiCall, QueryPlan
 from app.modules.tasks_analyzer.models.resolved import Caveat
+from app.modules.tasks_analyzer.tracing import CallLog, summarize_result
 
 T = TypeVar("T")
 R = TypeVar("R")
@@ -55,8 +56,10 @@ def _to_execution_error(exc: TaskMgmtError) -> ExecutionError:
 
 
 class Executor:
-    def __init__(self, client: TaskMgmtClient, *, settings: Any, clock: Clock, timezone: str) -> None:
+    def __init__(self, client: TaskMgmtClient, *, settings: Any, clock: Clock, timezone: str,
+                 log: CallLog | None = None) -> None:
         self._client = client
+        self._log = log           # debug tracing only (TASKS_ANALYZER_DEBUG); never changes behavior
         self._settings = settings
         self._clock = clock
         self._tz = timezone
@@ -88,11 +91,26 @@ class Executor:
                 self._cache[key] = future
                 self._calls += 1
         if owner:
+            record = self._log.begin(call) if self._log is not None else None
             try:
-                future.set_result(self._dispatch(call))
+                result = self._dispatch_logged(call, record)
+                future.set_result(result)
+                if record is not None:
+                    record.update(outcome="ok", result=summarize_result(result))
             except BaseException as exc:  # noqa: BLE001 - every waiter gets the same outcome
                 future.set_exception(exc)
+                if record is not None:
+                    record.update(outcome="error", error={"type": type(exc).__name__, "status": getattr(exc, "status", None),
+                                                          "message": str(exc)[:200]})
+        elif self._log is not None:
+            self._log.hit(call)
         return future.result()
+
+    def _dispatch_logged(self, call: ApiCall, record: dict | None) -> Any:
+        if record is None or self._log is None:
+            return self._dispatch(call)
+        with self._log.running(record):
+            return self._dispatch(call)
 
     def _dispatch(self, call: ApiCall) -> Any:
         flt = TaskFilter(**call.filter)
@@ -227,6 +245,7 @@ class Executor:
         cap = self._max_enrich.get(fr.query_index, int(self._settings.tasks_max_enrich))
         ids = list(dict.fromkeys(task_ids))
         caveats: list[Caveat] = []
+        candidates = len(ids)
         if len(ids) > cap:
             caveats.append(Caveat(code="enrichment_capped", params={"checked": cap, "candidates": len(ids)}))
             ids = ids[:cap]
@@ -250,6 +269,10 @@ class Executor:
                     failed += 1
         if failed or skipped:
             caveats.append(Caveat(code="enrichment_partial", params={"failed": failed + skipped}))
+        if self._log is not None:
+            self._log.enrichment({
+                "query_index": fr.query_index, "kind": kind, "candidates": candidates, "cap": cap, "checked": len(ids),
+                "looked_up": len(submitted), "skipped_time_budget": skipped, "failed": failed, "task_ids": ids})
 
         facts: list[TaskFact] = []
         subtasks: list[SubtaskFact] = list(fr.subtasks)

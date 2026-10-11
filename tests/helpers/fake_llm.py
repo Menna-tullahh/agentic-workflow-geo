@@ -17,6 +17,7 @@ class FakeLLM:
     Asking for more responses than were scripted raises AssertionError (a test bug, not a silent pass)."""
 
     is_configured: bool = True
+    model: str = "fake-llm"
     calls: list[dict]                      # {"system_prompt", "user_prompt", "output_model"}
 
     def __init__(self, responses: list, *, configured: bool = True) -> None:

@@ -412,3 +412,75 @@ def test_only_facts_leave_the_executor(client, fake_transport):
         for value in (f.start_at, f.due_at):
             assert value is None or value.utcoffset() == timedelta(0)  # aware UTC, never naive
     assert datetime.now(timezone.utc).tzinfo is not None
+
+
+# ------------------------------------------------------------------ debug tracing (the optional call log)
+
+
+def traced(client, **settings):
+    from app.modules.tasks_analyzer.tracing import CallLog
+    log = CallLog("run")
+    client.observe(log.on_http)
+    merged = SimpleNamespace(**{**SETTINGS.__dict__, **settings})
+    return Executor(client, settings=merged, clock=FixedClock(FIXTURE_NOW), timezone="Africa/Cairo", log=log), log
+
+
+def test_the_call_log_records_misses_hits_results_and_the_http_attempts(client, fake_transport):
+    fake_transport.add(*CARDS, "cards_search")
+    ex, log = traced(client)
+    ex.fetch(qplan(base_call(search="subtask"), index=0))
+    ex.fetch(qplan(base_call(search="subtask"), index=1))
+    snapshot = log.snapshot()
+    first, second = snapshot["calls"]
+    assert (first["seq"], first["op"], first["tag"], first["cache"], first["outcome"]) == (1, "cards", "base", "miss", "ok")
+    assert first["filter"] == {"search": "subtask"} and first["result"]["rows"] == 12 and first["http"] == [1]
+    assert (second["seq"], second["cache"], second["http"]) == (2, "hit", []) and "outcome" not in second
+    assert snapshot["cache_hits"] == 1 and ex.calls_made == 1
+    [attempt] = snapshot["http"]["requests"]
+    assert attempt["call"] == 1 and attempt["body"] == {"search": "subtask"} and attempt["status"] == 200
+
+
+def test_the_call_log_records_a_failed_call(client, fake_transport):
+    fake_transport.add(*CARDS, (401, {"error": {"errorMessage": "Access denied"}}))
+    ex, log = traced(client)
+    with pytest.raises(ExecutionError):
+        ex.fetch(qplan(base_call()))
+    [call] = log.snapshot()["calls"]
+    assert call["outcome"] == "error" and call["error"] == {
+        "type": "TaskMgmtAuthError", "status": 401, "message": "Access denied"}
+
+
+def test_the_call_log_records_the_enrichment(client, fake_transport):
+    ids = [r["id"] for r in cards_data("cards_p0_s1000")[:3]]
+    for task_id, name in zip(ids, ("activity_log_1", "activity_log_2", "activity_log_3")):
+        route_by_param(fake_transport, ACTIVITY, "id", task_id, name)
+    ex, log = traced(client, tasks_max_enrich=2)
+    ex.enrich(fetch_result(*(fact(i) for i in ids)), ids, "activity")
+    snapshot = log.snapshot()
+    [record] = snapshot["enrichment"]
+    assert record == {"query_index": 0, "kind": "activity", "candidates": 3, "cap": 2, "checked": 2, "looked_up": 2,
+                      "skipped_time_budget": 0, "failed": 0, "task_ids": ids[:2]}
+    [group] = snapshot["calls"]                                   # the look-ups are one grouped entry
+    assert (group["op"], group["tag"], group["count"], group["ok"], group["failed"]) == ("activity_log", "enrich", 2, 2, 0)
+    assert len(group["http"]) == 2 and len(snapshot["http"]["requests"]) == 2
+
+
+def test_enrichment_failures_are_named_in_the_group(client, fake_transport):
+    ok_id, bad_id = "ok-1", "bad-1"
+    route_by_param(fake_transport, ACTIVITY, "id", ok_id, "activity_log_1")
+    fake_transport.add(*ACTIVITY, (401, {}), match=lambda params, body: params.get("id") == bad_id)
+    ex, log = traced(client)
+    ex.enrich(fetch_result(fact(ok_id), fact(bad_id)), [ok_id, bad_id], "activity")
+    [group] = log.snapshot()["calls"]
+    assert (group["count"], group["ok"], group["failed"]) == (2, 1, 1)
+    [failure] = group["failures"]
+    assert failure["task_id"] == bad_id and failure["error"]["type"] == "TaskMgmtAuthError"
+    assert failure["error"]["status"] == 401
+
+
+def test_without_a_log_nothing_is_recorded_and_results_are_the_same(client, fake_transport):
+    fake_transport.add(*CARDS, "cards_search")
+    plain = executor(client).fetch(qplan(base_call(search="subtask")))
+    ex, _ = traced(client)
+    with_log = ex.fetch(qplan(base_call(search="subtask")))
+    assert [f.id for f in plain.facts] == [f.id for f in with_log.facts]

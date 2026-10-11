@@ -226,3 +226,30 @@ def test_summary_question_expands():
 def test_every_analytics_fewshot_goes_through_understand(fewshot_id):
     outcome = understand("q", ctx(), FakeLLM([shot(fewshot_id)])).outcome
     assert outcome.kind == "analytics" and outcome.llm_calls == 1 and outcome.issues == []
+
+
+# ------------------------------------------------------------------ debug tracing (attempts, system prompt)
+
+
+def test_every_llm_call_is_recorded_with_its_purpose_prompt_and_parsed_request():
+    from app.modules.tasks_analyzer.understanding.prompt import build_system_prompt
+    llm = FakeLLM([BAD_OP, GOOD])
+    result = understand(QUESTION, ctx(), llm)
+    first, second = result.attempts
+    assert (first["attempt"], first["purpose"]) == (1, "extract") and (second["attempt"], second["purpose"]) == (2, "repair")
+    assert first["user_prompt"] == llm.calls[0]["user_prompt"] and second["user_prompt"] == llm.calls[1]["user_prompt"]
+    assert first["llm_request"]["queries"][0]["filters"][0]["op"] == "gt"      # what the LLM returned, before the fix
+    assert second["llm_request"]["queries"][0]["filters"][0]["op"] == "in"
+    assert result.system_prompt == build_system_prompt() == llm.calls[0]["system_prompt"]
+
+
+def test_a_parse_failure_is_recorded_as_an_attempt_without_a_request():
+    llm = FakeLLM([None, None])
+    result = understand(QUESTION, ctx(), llm)
+    assert [(a["purpose"], a["llm_request"]) for a in result.attempts] == [("extract", None), ("retry", None)]
+    assert result.attempts[0]["user_prompt"] == result.attempts[1]["user_prompt"]
+
+
+def test_no_attempts_when_the_llm_is_not_configured():
+    result = understand(QUESTION, ctx(), FakeLLM([], configured=False))
+    assert result.attempts == [] and result.outcome.kind == "unavailable"

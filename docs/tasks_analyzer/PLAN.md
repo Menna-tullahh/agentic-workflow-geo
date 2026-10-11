@@ -9,6 +9,7 @@
 | `PLAN.md` (this file) | overview, conventions, settings, part index, decisions, risks |
 | [`api_notes.md`](api_notes.md) | verified API behavior (two staging captures) |
 | [`question_bank.md`](question_bank.md) | every supported question family and how it's answered |
+| [`debug_response.md`](debug_response.md) | the debug view in `result.data.debug`: layout, every field, how to read it |
 | [`parts/`](parts/) | one self-contained spec per build part (contracts, rules, tests, done-checklist, kickoff prompt) |
 
 ---
@@ -82,6 +83,7 @@ app/integrations/taskmgmt/                P01  read-only client
 app/modules/tasks_analyzer/
   __init__.py  service.py  graph.py       P09  wiring (DI: build_graph(llm_understand, llm_answer, settings, client_factory, clock))
   clock.py                                P02
+  debug_report.py  tracing.py             P09  the debug view of the response (see debug_response.md)
   memory.py                               P10
   models/                                 data models (NOT "contracts/": the legacy contracts.py exists until P09)
     request.py (P03)  resolved.py (P04)  plan.py (P05)  facts.py (P06)  result.py (P07)  answer.py (P08)
@@ -106,7 +108,7 @@ scripts/
 - `app/orchestrator/state.py`: `build_initial_state(taskmgmt_api_base_url=…)` (P01) and the `tasks_analysis` state key (P09);
 - `app/api/routes.py` and `ws.py`: pass the base URL (P01);
 - `app/orchestrator/nodes/routing.py`: unchanged in Phase A (already routes to `tasks_analyzer`); improved in P10/P11;
-- `app/llm/service.py`: only `is_configured` is added (P03).
+- `app/llm/service.py`: only `is_configured` (P03) and the read-only `model` (debug view, P09) are added.
 
 ---
 
@@ -148,7 +150,7 @@ scripts/
 | `TASKS_USE_AGGREGATES` / `TASKS_USE_EMPLOYEE_STATS` | true / false | P05 |
 | `TASKS_MAX_ENRICH` / `TASKS_MAX_ROWS` | 150 / 5000 | P05 / P06 |
 | `TASKS_CONCURRENCY` / `TASKS_TIME_BUDGET_S` | 8 / 10 | P06 |
-| `TASKS_ANALYZER_DEBUG` | false | P09 |
+| `TASKS_ANALYZER_DEBUG` / `TASKS_ANALYZER_DEBUG_PROMPTS` | false / false | P09 |
 | `TASKS_MEMORY_TTL_MIN` | 30 | P10 |
 
 ---
@@ -224,6 +226,7 @@ scripts/
 | D-24 | Status groups: not_started · active · paused · waiting_client · in_review (DONE_PENDING, PENDING_VERIFICATION, PENDING_APPROVAL) · done. |
 | D-25 | Drafts are excluded unless asked. Exception: board aggregates (R3) count whatever the board counts (P05). |
 | D-26 | Production volume is unknown, so the defaults apply (rows 5,000, enrichment 150). Measured in P12. |
+| D-27 | `result.data.debug` is the full, organized debug view of a request (every step P03–P08, every HTTP request, the filter funnel, the LLM attempts). It is off by default (`TASKS_ANALYZER_DEBUG`), never holds a token, header or raw API response, and changes no result. See `debug_response.md`. |
 
 ### 8.2 Open questions (none blocks Phase A)
 
