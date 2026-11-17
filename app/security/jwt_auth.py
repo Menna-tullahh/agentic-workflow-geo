@@ -78,6 +78,14 @@ def verify_jwt_token(settings: Settings, token: str) -> Dict[str, Any]:
         raise AuthError("Invalid or expired token")
 
 
+def _strip_bearer(value: str) -> str:
+    """The token without an optional 'Bearer ' scheme: browsers send 'Bearer <token>', other clients the bare token."""
+    parts = value.strip().split(None, 1)
+    if len(parts) == 2 and parts[0].lower() == "bearer":
+        return parts[1].strip()
+    return value.strip()
+
+
 def _maybe_match(value_from_req: Optional[str], value_from_claim: Optional[Any]) -> bool:
     if value_from_claim is None:
         return True  # nothing to match
@@ -102,7 +110,7 @@ def require_jwt(
 
     # Decrypt wrapper token -> raw JWT BEFORE verifying
     try:
-        raw_jwt = decrypt_bearer_token(settings, token.strip())
+        raw_jwt = decrypt_bearer_token(settings, _strip_bearer(token))
     except TokenDecryptError:
         # Avoid leaking internal error details.
         raise AuthError("Invalid token")

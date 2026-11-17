@@ -248,13 +248,16 @@ async def ws_orchestrate(websocket: WebSocket) -> None:
                 role=req.role,
                 timezone=req.timezone,
                 locale=req.locale,
-                authorization=f"Bearer {wrapped_token}" if wrapped_token else None,
+                # Forwarded as-is, like the HTTP route does: the GeoInTime gateway rejects a "Bearer " prefix.
+                authorization=wrapped_token or None,
                 workplan_api_base_url=settings.workplan_api_base_url,
                 workstyle_confirmation=None,
                 thread_id=thread_id,
                 state_memory=state_memory,
                 workplan_offices_path=settings.workplan_offices_path,
                 office_match_min_ratio=settings.office_match_min_ratio,
+                employee_api_base_url=getattr(settings, "employee_api_base_url", None),
+                shift_api_base_url=getattr(settings, "shift_api_base_url", None),
                 taskmgmt_api_base_url=settings.taskmgmt_api_base_url,
             )
 

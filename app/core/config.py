@@ -75,6 +75,10 @@ class Settings(BaseSettings):
 
     jwt_enforce_request_match: bool = Field(default=True, alias="JWT_ENFORCE_REQUEST_MATCH")
 
+    # Browser clients on another origin (the web app). Comma-separated, e.g. "http://localhost:4200".
+    # Empty = no CORS headers. WebSockets are not subject to CORS.
+    cors_allow_origins: str = Field(default="", alias="CORS_ALLOW_ORIGINS")
+
     workplan_api_base_url: str = Field(
     default="https://109.205.182.70:8760",
     alias="WORKPLAN_API_BASE_URL",

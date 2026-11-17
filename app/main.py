@@ -16,6 +16,7 @@ from app.api.ws import router as ws_router
 from app.api.voice import router as voice_router
 from app.reporting.api import router as exports_router
 from app.reporting.store import build_export_store
+from app.security.cors import add_cors
 
 def create_app() -> FastAPI:
     settings = Settings()
@@ -32,6 +33,9 @@ def create_app() -> FastAPI:
         version="0.1.0",
         description="Orchestrator + independently modules.",
     )
+
+    # Browser clients on another origin (CORS_ALLOW_ORIGINS)
+    add_cors(app, settings)
 
     # Analytics export snapshots (PDF downloads)
     export_store = build_export_store(settings)
