@@ -86,6 +86,8 @@ def make_workplan_subagent_node(llm: LLMService) -> Callable[[OrchestratorState]
                     data={
                         "wizard": wiz.model_dump(),
                         "missing": add_missing,
+                        # The add-office wizard keeps its own state; clients draw its step from it.
+                        "add_office_wizard": next_memory.get("add_office_wizard"),
                     },
                 ).model_dump()
 

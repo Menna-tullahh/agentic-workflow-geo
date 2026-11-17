@@ -87,6 +87,8 @@ def parse_bool_from_text(text: str) -> Optional[bool]:
     # if is_negative(text):
     #     return False
     t = (text or "").strip().lower()
+    if t in {"no", "n", "nope"}:
+        return False
     if t in {"true", "on", "enabled", "enable"}:
         return True
     if t in {"false", "off", "disabled", "disable"}:
@@ -96,10 +98,11 @@ def parse_bool_from_text(text: str) -> Optional[bool]:
 
 def parse_break_type(text: str) -> Optional[BreakType]:
     t = (text or "").lower()
-    if "paid" in t:
-        return "paid"
+    # "unpaid" contains "paid", so it is checked first.
     if "unpaid" in t:
         return "unpaid"
+    if "paid" in t:
+        return "paid"
     return None
 
 

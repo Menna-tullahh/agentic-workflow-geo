@@ -430,6 +430,10 @@ def _extract_for_step(
 
     # Step 7 (default)
     if step == 7:
+        # A clear yes/no first: the skip check (LLM) reads a bare "yes" as "skip".
+        b = parse_bool_from_text(user_text)
+        if b is not None:
+            return Step7Extract(is_default=b), {"is_default": b}
         if is_skip_intent(llm, user_text):
             return Step7Extract(is_default=False), {"is_default": False}
         obj = _llm_extract(llm, system_prompt=_step_system_prompt(7), user_text=user_text, model=Step7Extract)
@@ -442,6 +446,10 @@ def _extract_for_step(
 
     # Step 8 (periodic)
     if step == 8:
+        # A clear yes/no first: the skip check (LLM) reads a bare "yes" as "skip".
+        b = parse_bool_from_text(user_text)
+        if b is not None:
+            return Step8Extract(periodic_attendance=b), {"periodic_attendance": b}
         if is_skip_intent(llm, user_text):
             return Step8Extract(periodic_attendance=False), {"periodic_attendance": False}
         obj = _llm_extract(llm, system_prompt=_step_system_prompt(8), user_text=user_text, model=Step8Extract)

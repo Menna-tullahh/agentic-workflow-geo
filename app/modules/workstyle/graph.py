@@ -16,6 +16,7 @@ from app.modules.workstyle.subagents.add_team.agent import handle_add_team_agent
 from app.modules.workstyle.contracts import WorkstyleConfirmationDecision
 from app.modules.workstyle.cancel_utils import (
     is_cancel_intent,
+    is_cancel_confirmed,
     is_cancel_declined,
     has_active_wizard,
     clear_all_wizard_state,
@@ -78,6 +79,12 @@ Rules:
 
 Return ONLY JSON matching WorkstyleConfirmationDecision.
 """.strip()
+
+_CANCEL_QUESTION = (
+    "Are you sure you want to cancel?\n"
+    "All progress will be deleted and **cannot be retrieved**.\n\n"
+    "Reply **yes** to confirm cancellation, or **no** to continue."
+)
 
 _ADD_OFFICE_RE = re.compile(
     r"\b(add|create|new|register)\b.*\b(office|location|branch|site)\b",
@@ -246,9 +253,10 @@ def build_graph(llm: LLMService):
 
         # ── Cancel confirmation pending ──────────────────────────────
         if state_memory.get("cancel_pending"):
-            if is_affirmative(user_text):
+            if is_cancel_confirmed(user_text):
                 cleaned = clear_all_wizard_state(state_memory)
                 return {
+                    "result": ResultEnvelope(ok=True, message="workstyle_cancelled", data={}).model_dump(),
                     "state_memory": cleaned,
                     "response_text": (
                         "Your session has been cancelled. "
@@ -274,27 +282,32 @@ def build_graph(llm: LLMService):
                         else "workstyle.standalone_add_team"
                     )
                 return result
-            else:
-                # Unclear response — re-ask
+            elif is_cancel_intent(user_text):
+                # Asked to cancel again: ask again.
                 return {
-                    "response_text": (
-                        "Please reply **yes** to cancel and delete all progress, "
-                        "or **no** to continue where you left off."
-                    ),
+                    "result": ResultEnvelope(ok=True, message="workstyle_cancel_pending", data={}).model_dump(),
+                    "response_text": _CANCEL_QUESTION,
                     "next_workstyle_node": "__end__",
-                    "audit_log": [audit_event(node, "cancel_confirmation_unclear", {})],
+                    "audit_log": [audit_event(node, "cancel_intent_detected", {})],
+                }
+            else:
+                # Neither yes nor no: the user moved on (answered a step, confirmed the review…).
+                # Drop the pending cancel and handle the message normally, like a "no" without the re-prompt.
+                cleaned = dict(state_memory)
+                cleaned.pop("cancel_pending", None)
+                return {
+                    "state_memory": cleaned,
+                    "audit_log": [audit_event(node, "cancel_abandoned", {})],
                 }
 
         # ── Cancel intent detection ──────────────────────────────────
         if is_cancel_intent(user_text) and has_active_wizard(state_memory):
             next_memory = deep_merge(state_memory, {"cancel_pending": True})
             return {
+                # Marker for clients that ask "cancel this setup?" with buttons (the web app).
+                "result": ResultEnvelope(ok=True, message="workstyle_cancel_pending", data={}).model_dump(),
                 "state_memory": next_memory,
-                "response_text": (
-                    "Are you sure you want to cancel?\n"
-                    "All progress will be deleted and **cannot be retrieved**.\n\n"
-                    "Reply **yes** to confirm cancellation, or **no** to continue."
-                ),
+                "response_text": _CANCEL_QUESTION,
                 "next_workstyle_node": "__end__",
                 "audit_log": [audit_event(node, "cancel_intent_detected", {})],
             }
@@ -362,8 +375,12 @@ def build_graph(llm: LLMService):
     def confirm_gate_node(state: OrchestratorState) -> Dict[str, Any]:
         node = "workstyle.confirm_gate"
 
-        # ── If classify already routed to a standalone agent, pass through ──
+        # ── If classify already answered (cancel asked / confirmed), stop: the wizard must not overwrite it ──
         next_ws = state.get("next_workstyle_node") or ""
+        if next_ws == "__end__":
+            return {"audit_log": [audit_event(node, "passthrough_end", {})]}
+
+        # ── If classify already routed to a standalone agent, pass through ──
         if next_ws in ("workstyle.standalone_add_office", "workstyle.standalone_add_team"):
             return {
                 "next_workstyle_node": next_ws,
@@ -429,7 +446,14 @@ def build_graph(llm: LLMService):
                 state_memory,
                 {"workstyle": {"pending_confirmation": True, "proposed_type": proposed_type}},
             )
+            # Marker for clients that draw the choice as a card (the web app); the text stays for the others.
+            result = ResultEnvelope(
+                ok=True,
+                message="workstyle_choice_required",
+                data={"proposed_type": proposed_type},
+            ).model_dump()
             return {
+                "result": result,
                 "state_memory": next_memory,
                 "response_text": (
                     f"It is detected that you chose to create **{proposed_type}**.\n"

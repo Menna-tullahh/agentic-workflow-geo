@@ -452,6 +452,7 @@ def handle_shift_wizard(
             )
             wiz.status = "completed"
             wiz.draft["created_shift"] = created
+            wiz.draft["published"] = not draft_mode
             memory = set_wizard(memory, wiz)
             return memory, wiz, ("Shift published successfully." if not draft_mode else "Shift saved as draft successfully."), []
         except Exception as exc:

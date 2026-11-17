@@ -12,7 +12,16 @@ from app.modules.workstyle.subagents.workplan.general_prompt import EXPLICIT_MUL
 from app.modules.workstyle.subagents.workplan.utils import DayMode, Weekday, normalize_weekday, parse_break_type, parse_time_hhmm
 
 
+# The multi-fill must only take explicitly labeled fields; the LLM sometimes fills a field from another
+# field's label ("remote days: Tue, Thu" → work_days), so the labels are also checked in the text itself.
+_WORK_DAYS_LABEL = re.compile(r"\b(working|work)\s*days\s*[:=]", re.IGNORECASE)
+_DEFAULT_LABEL = re.compile(r"\bdefault(\s*work\s*plan)?\s*[:=]\s*(yes|no)\b", re.IGNORECASE)
+_PERIODIC_LABEL = re.compile(r"\bperiodic\s*attendance\s*[:=]\s*(yes|no)\b", re.IGNORECASE)
 
+
+def _labeled_yes_no(pattern: re.Pattern, user_text: str) -> Optional[bool]:
+    m = pattern.search(user_text or "")
+    return None if m is None else m.group(m.lastindex).lower() == "yes"
 
 
 def _llm_extract(
@@ -83,7 +92,7 @@ def _explicit_multi_patch(llm: LLMService, *, user_text: str, draft: Dict[str, A
         patch["workplan_name"] = ex.workplan_name.strip()
 
     # Working days explicitly labeled
-    if ex.work_days:
+    if ex.work_days and _WORK_DAYS_LABEL.search(user_text or ""):
         days: List[Weekday] = []
         for d in ex.work_days:
             wd = normalize_weekday(d)
@@ -155,11 +164,14 @@ def _explicit_multi_patch(llm: LLMService, *, user_text: str, draft: Dict[str, A
                 bs["answered"] = True
             patch["break_settings"] = bs
 
-    if ex.is_default is not None:
-        patch["is_default"] = bool(ex.is_default)
+    # Yes/no fields: read from the label itself; the LLM answer is not trusted for these.
+    is_default = _labeled_yes_no(_DEFAULT_LABEL, user_text)
+    if is_default is not None:
+        patch["is_default"] = is_default
 
-    if ex.periodic_attendance is not None:
-        patch["periodic_attendance"] = bool(ex.periodic_attendance)
+    periodic = _labeled_yes_no(_PERIODIC_LABEL, user_text)
+    if periodic is not None:
+        patch["periodic_attendance"] = periodic
 
     return ex, patch
 

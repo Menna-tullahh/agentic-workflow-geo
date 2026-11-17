@@ -49,6 +49,16 @@ def is_cancel_intent(text: str) -> bool:
     return False
 
 
+def is_cancel_confirmed(text: str) -> bool:
+    """Return True if the user said yes to "cancel this setup?".
+
+    "confirm" / "confirmed" don't count: they are how a setup's own review is confirmed,
+    and a cancel left pending must never turn a confirmation into a deletion.
+    """
+    t = (text or "").strip().lower()
+    return is_affirmative(t) and t not in {"confirm", "confirmed"}
+
+
 def is_cancel_declined(text: str) -> bool:
     """Return True if the user explicitly declined the cancel confirmation."""
     t = (text or "").strip().lower()
